@@ -395,7 +395,10 @@ L.gojo=f=>{const tt=T();
 L.sukuna=f=>{body(f,'#ff9fb0','#4a0a14');jHand(f,'#ffd3da');hpt(f,'#000');};
 function unlockPulse(f,col){ring(f.x,f.y,f.r*3.2,col,.5);ring(f.x,f.y,f.r*1.9,col,.35);burst(f.x,f.y,14,[col,'#fff'],260,4,0,.5);fx({k:'upulse',dur:.6,draw:(g,k)=>{g.save();g.globalAlpha=.45*(1-k);g.fillStyle=col;g.beginPath();g.arc(f.x,f.y,f.r*(1.2+2.4*k),0,7);g.fill();g.restore();}});}   /* cosmetic: moves unlocked */
 E.cond=(f,id)=>{if(id==='domain'&&(f.id==='gojo'||f.id==='sukuna'))return false;   /* the domain only triggers at 1% health (it is only previewable) */
- if(f.id==='gojo'&&(id==='blueMax'||id==='maxRed'||id==='purple200')){const mx=id==='blueMax'||id==='maxRed'||id==='purple200';if(f.domActive)return mx;return mx?f.hp<=f.mx*.5:true;}};   /* in Unlimited Void Gojo only uses Maximum Output Blue, Maximum Output Red and 200% Purple; outside it they unlock below 50% health */
+ if(f.id!=='gojo')return true;
+ const mx=id==='blueMax'||id==='maxRed'||id==='purple200';
+ if(f.domActive)return mx;   /* in Unlimited Void Gojo only uses Maximum Output Blue, Maximum Output Red and 200% Hollow Purple */
+ return mx?f.hp<=f.mx*.5:true;};   /* outside it, those three unlock below 50% health */
 /* ---- Gojo: Infinity ---- */
 const infUp=f=>f.inf!==undefined&&f.inf>0&&T()>=f.infBrk&&E.mv('gojo','infinity')&&!f.domActive;
 E.infAbsorb=(tg,n)=>{const G=ST.gojo;if(tg.inf===undefined){tg.inf=G.infMax;tg.infBrk=0;}if(!infUp(tg))return n;const a=Math.min(n,tg.inf);tg.inf-=a;ring(tg.x,tg.y,tg.r+G.infR,'#8fdcff',.22);
