@@ -281,7 +281,7 @@ function titleDraw(){let segs;
  segs.forEach((s,i)=>{txt(s[0],x,60,sz,s[1],'left',lum(s[1])<110?'#fff':0);x+=ws[i];});   /* name colour follows the body colour; dark ones get a white outline */
  if(PV)txt('PREVIEW AGAINST A DUMMY',CW/2,88,9,'#aaa','center');}
 /* ---- Focus Mode: click a cooldown bar to follow one fighter; zoom slider, fighter list and an X to leave ---- */
-let FOC=null,ZOOM=2,FUI=null,focKey='';const CAM={x:0,y:0};
+let FOC=null,FOCBACK=null,ZOOM=2,FUI=null,focKey='';const CAM={x:0,y:0};
 const focAlive=()=>OR.filter(f=>f.id==='dup'?F.some(o=>o.id==='dup'&&!o.dead&&o.tm===f.tm):!f.dead);
 const focTarget=f=>f.id==='dup'&&f.dead?(F.find(o=>o.id==='dup'&&!o.dead&&o.tm===f.tm)||f):f;
 function focCur(){return OR.find(o=>o===FOC||(o.id==='dup'&&FOC&&FOC.id==='dup'&&o.tm===FOC.tm));}
@@ -293,12 +293,17 @@ function focUI(show){if(!FUI){FUI=document.createElement('div');FUI.id='focusui'
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&FOC)exitFocus();});
   document.addEventListener('mousemove',e=>{if(!FOC)return;const sh=document.body.classList.contains('showbar');document.body.classList.toggle('showbar',e.clientY<(sh?90:18));});}   /* top controls slide down when the mouse touches the top edge */
  FUI.style.display=show?'block':'none';}
-function enterFocus(f){if(over||!f)return;FOC=focTarget(f);CAM.x=FOC.x;CAM.y=FOC.y;focKey='';document.body.classList.add('focus');focUI(true);focList();}
-function exitFocus(){FOC=null;document.body.classList.remove('focus');document.body.classList.remove('showbar');if(FUI)FUI.style.display='none';}
+function enterFocus(f){if(over||!f)return;FOCBACK=null;FOC=focTarget(f);CAM.x=FOC.x;CAM.y=FOC.y;focKey='';document.body.classList.add('focus');focUI(true);focList();}
+function exitFocus(){FOC=null;FOCBACK=null;document.body.classList.remove('focus');document.body.classList.remove('showbar');if(FUI)FUI.style.display='none';}
 /* Focus Mode: sounds get quieter with distance from the focused fighter and are silent far away */
 E.sndGain=()=>{if(!FOC||!E.sp||!isFinite(E.sp.x))return 1;const d=Math.hypot(E.sp.x-FOC.x,E.sp.y-FOC.y),r0=CW/ZOOM*.5,r1=r0*2.6,k=cl((d-r0)/(r1-r0),0,1);return k>=1?0:Math.pow(1-k,2);};
 {const g0=Sfx.gain;if(typeof g0==='function')Sfx.gain=function(id){return g0.call(Sfx,id)*E.sndGain();};}
 function focusTick(){if(!FOC)return null;if(over){exitFocus();return null;}   /* match over: full arena comes back */
+ const D=E.dom,domIn=(o)=>o===D.f||(D.ph==='active'?D.inside.has(o):Math.hypot(o.x-D.cx,o.y-D.cy)<D.Rmax+o.r*.3);
+ if(D&&!D.f.dead){   /* a domain is up: stay with someone inside it; if the focused fighter is outside, watch the caster until it ends */
+  if(FOC.dead||FOC.dying){const c=focAlive().filter(domIn).sort((a,b)=>Math.hypot(a.x-FOC.x,a.y-FOC.y)-Math.hypot(b.x-FOC.x,b.y-FOC.y))[0];if(c)FOC=focTarget(c);}
+  if(!(FOC.dead||FOC.dying)&&!domIn(FOC)){if(!FOCBACK)FOCBACK=focCur()||FOC;FOC=D.f;}
+ }else if(FOCBACK){const b=FOCBACK;FOCBACK=null;if(!b.dead&&!b.dying)FOC=focTarget(b);}   /* domain over: back to the original fighter if still alive */
  if(FOC.dead||FOC.dying){const n=focAlive()[0];if(n){FOC=focTarget(n);}else{exitFocus();return null;}}
  CAM.x+=(FOC.x-CAM.x)*.25;CAM.y+=(FOC.y-CAM.y)*.25;focList();return FOC;}
 function draw(){
@@ -350,5 +355,5 @@ if(PV){const bar=document.querySelector('.bar'),bk=bar.querySelector('a');for(co
    r.oninput=()=>{o.textContent=r.value;};r.onchange=()=>{const v=+r.value;try{const all=JSON.parse(localStorage.getItem(PVOV)||'{}');all[PV.ch]=Object.assign(all[PV.ch]||{},{[k]:v});localStorage.setItem(PVOV,JSON.stringify(all));}catch(e){}ST[PV.ch][k]=v;reset();};
    w.append(lab+': ',o,r);box.append(w);}cv.after(box);}}
 E.start=()=>{reset();(document.fonts&&document.fonts.load?document.fonts.load('12px "Press Start 2P"'):Promise.resolve()).catch(()=>{}).then(()=>requestAnimationFrame(frame));};
-E.reset=reset;E.step=step;E.draw=draw;E.state=()=>({F,H,over,win,t});
+E.focus=()=>FOC;E.enterFocus=enterFocus;E.reset=reset;E.step=step;E.draw=draw;E.state=()=>({F,H,over,win,t});
 })();

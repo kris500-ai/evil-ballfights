@@ -33,8 +33,6 @@ const SECTIONS=[
   ['rsN','Rotating Slash: slashes',3,'count'],['rsBl','Rotating Slash: blades in the first slash',4,'count'],['rsDmg','Rotating Slash: damage per slash',6*X,'damage'],
   ['tnN','Sword Tunnel: swords per row',19,'count'],['tnDmg','Sword Tunnel: sword contact damage',2*X,'damage'],['tnVol','Sword Tunnel: circle volley damage per sword',8*X,'damage'],['tnV','Sword Tunnel: sword speed (shortform)',640,'px/s'],['tnVL','Sword Tunnel: sword speed (longform)',1800,'px/s'],['tnVS','Sword Tunnel: circle volley speed (shortform)',3500,'px/s'],['tnVSL','Sword Tunnel: circle volley speed (longform)',8000,'px/s'],
   ['bxN','Box Splitter: cuts',2,'count'],['bxDmg','Box Splitter: cut damage',10*X,'damage'],['bxPN','Box Splitter: projectiles per side',8,'count'],['bxPNL','Box Splitter: projectiles per side (longform)',20,'count'],['bxPDmg','Box Splitter: projectile damage',4*X,'damage'],
-  ['hsN','Halving Slash: slashes (shortform)',3,'count'],['hsNL','Halving Slash: slashes (longform)',5,'count'],['hsDmg','Halving Slash: slash damage',6*X,'damage'],['hsSw','Halving Slash: tracking swords',8,'count'],['hsSwDmg','Halving Slash: sword damage',8*X,'damage'],
-  ['roShock','Roar: shockwave damage',0,'damage'],['roN','Roar: finale cuts',4,'count'],['roDmg','Roar: finale cut damage',10*X,'damage'],
   ['gap','Time between attacks',5,'seconds']]},
  {id:'mah',title:'Mahoraga',char:true,name:'Mahoraga',fill:'#cfcfcf',line:'#777777',text:'#fff',stats:[
   ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
@@ -147,16 +145,14 @@ const MOVES={
   {id:'track',name:'TRACKING SWORDS',when:'Always',desc:'Many swords follow a target and strike one after another.'},
   {id:'rot',name:'ROTATING SLASH',when:'Always',desc:'Spinning red blades detonate across the whole arena.'},
   {id:'tunnel',name:'SWORD TUNNEL',when:'Always',desc:'A wall of fast swords, then a circle volley at the nearest enemies. The volley is very fast and pierces everything across the arena.'},
-  {id:'box',name:'BOX SPLITTER',when:'Always',desc:'Cuts the whole arena in half (vertical, horizontal or diagonal, never aimed at one fighter) and the cut spits projectiles.'},
-  {id:'halve',name:'HALVING SLASH',when:'Always',desc:'Halves the arena again and again, shoves enemies into the smaller half, then stabs it with swords.'},
-  {id:'roar',name:'ROAR',when:'Always',desc:'A shockwave, then slashing cuts across the arena and a final sweeping slash.'}],
+  {id:'box',name:'BOX SPLITTER',when:'Always',desc:'Cuts the whole arena in half (vertical, horizontal or diagonal, never aimed at one fighter) and the cut spits projectiles.'}],
  gojo:[{id:'infinity',kind:P,name:'INFINITY BARRIER',when:'Passive',desc:'An invisible field of infinitely divided space: incoming projectiles slow to a halt before touching him and strikes are absorbed, until the barrier is overloaded (it then drops briefly and recharges).'},
   {id:'blue',name:'CURSED TECHNIQUE LAPSE: BLUE',when:'Always',desc:'A point of intense gravity appears at the target and drags fighters and projectiles violently inward.'},
-  {id:'blueMax',name:'MAXIMUM OUTPUT: BLUE',when:'Below 50% health',desc:'Unlocked below half health. A roving sphere of amplified attraction that tears across the arena, crushing whatever it sucks in.'},
+  {id:'blueMax',name:'MAXIMUM OUTPUT: BLUE',when:'Only in Unlimited Void',desc:'Only used while his Unlimited Void is active. A roving sphere of amplified attraction that tears across the arena, crushing whatever it sucks in.'},
   {id:'red',name:'CURSED TECHNIQUE REVERSAL: RED',when:'Always',desc:'A compact orb of repulsion from his fingertip that blasts the target backwards through several walls; the explosion also bounces nearby enemies, with far weaker wall damage.'},
   {id:'purple',name:'HOLLOW TECHNIQUE: PURPLE',when:'Always',desc:'Blue and Red collide into a large purple orb that is fired at high speed and erases everything in its path.'},
-  {id:'maxRed',name:'MAXIMUM OUTPUT: RED',when:'Below 50% health',desc:'Unlocked below half health. A thin, piercing beam of red with translucent energy rings pulsing around it.'},
-  {id:'purple200',name:'200% HOLLOW PURPLE',when:'Below 50% health',desc:'Unlocked below half health. He retreats to the far wall, chants, and fires a city-block-wide wave of annihilation.'},
+  {id:'maxRed',name:'MAXIMUM OUTPUT: RED',when:'Only in Unlimited Void',desc:'Only used while his Unlimited Void is active. A thin, piercing beam of red with translucent energy rings pulsing around it.'},
+  {id:'purple200',name:'200% HOLLOW PURPLE',when:'Only in Unlimited Void',desc:'Only used while his Unlimited Void is active. He retreats to the far wall, chants, and fires a city-block-wide wave of annihilation.'},
   {id:'tp',name:'TELEPORTATION & SPATIAL COMPRESSION',when:'Always',desc:'Folds space to appear behind the target again and again for a rapid martial-arts combo.'},
   {id:'domain',name:'UNLIMITED VOID',when:'Below 1% health',desc:'Cannot die in the first phase. Under 1% health he expands a black domain (time slows, everything outside freezes and fades to black). Everything trapped inside is frozen with its attacks while Gojo regenerates, takes reduced damage and attacks with a hugely shortened cooldown, for 20 seconds or until all trapped enemies die. Empty domain: it shatters and he dies. Only the first domain user in a match gets a domain. Preview runs the domain now.'}],
  sukuna:[{id:'dismantle',name:'DISMANTLE',when:'Always',desc:'A flick of the finger sends nearly invisible, high-speed slashing waves across the arena.'},
@@ -177,8 +173,8 @@ const MOVES={
 const ORDER={sans:{pre:['barrage','blaster','slam','wall']},mah:{pre:['sword','rush','shadow','eslash'],post:['sword','adSword','rush','adRush','shadow','eslash']},dup:{pre:[]},
  wither:{pre:['barrage','charged','barrage','charged'],post:['dash','volley','barrage','dash','charged','volley']},
  opm:{pre:['punches','nPunch','hops','jumps'],post:['shops','flip','omni','serious']},
- knight:{pre:['star','orbit','track','rot','tunnel','box','halve','roar']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
-const VERSION='V12.1';
+ knight:{pre:['star','orbit','track','rot','tunnel','box']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
+const VERSION='V12.2';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
