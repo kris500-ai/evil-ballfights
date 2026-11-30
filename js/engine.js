@@ -92,6 +92,7 @@ function reset(){
  dupT=ST.dup.int;dupTs={dup:ST.dup.int,mutant:ST.mutant.int};E.cloned=0;ds=1;E.MV=loadMv();pkNext=BOSS?0:PLUS?ST.match.pkPInt:ST.match.pkInt;PK.length=0;document.getElementById("pause").textContent='Pause';paused=false;
 }
 function die(f){if(f.dead||f.dying)return;E.sp=f;if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo and Sukuna cannot die while their domain is ready */
+ if(f.id==='kaizo'&&!f.deathDone&&!over&&!f.minion&&E.mv('kaizo','desp')&&E.kDesp){E.kDesp(f);return;}   /* Kaizo Knight: desperation attack before dying */
  if(f.id==='wither'&&!f.deathDone&&!over&&!f.minion&&E.mv('wither','death')){f.dying=1;f.hp=0;f.gen++;f.frz=t+ST.wither.ddT+.3;f.chg=t;f.chgT=ST.wither.ddT;f.vx=f.vy=0;f.wth=0;E.sfx('wDeath',1,1,'wd');
   E.bk=bsOf(f);sched(ST.wither.ddT,()=>{if(f.dead)return;E.expl(f,f.x,f.y,ST.wither.ddR,ST.wither.ddDmg,1);f.dying=0;f.deathDone=1;die(f);});E.bk=1;return;}
  f.dead=1;f.hp=0;f.gen++;oaT=-1;
@@ -118,6 +119,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  const adapted=tg.ad&&tg.seen&&tg.seen.has(key);if(tg.seen&&!tg.ad)tg.seen.add(key);
  if(tg.id==='mah'){if(adapted)tg.hy=t+.45;else if(tg.ad)tg.hr=t+.45;}   /* yellow flash = adapted, red = not adapted */   /* Mahoraga remembers what hit him */
  if(tg.arm)n*=ST.wither.arMul;
+ {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&sf.id==='kaizo'&&ST.kaizo)n*=ST.kaizo.dmul;}   /* Kaizo Knight: configurable damage multiplier */
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;   /* innate damage reduction (Knight) */
  if(tg.domActive&&ST[tg.id]&&ST[tg.id].domDR)n*=1-ST[tg.id].domDR/100;   /* domain casters take reduced damage instead of being invulnerable */
  tg.hp-=n;{const ow=src&&(src.own||src.root||src.owner||src);if(ow&&ow.dealt!==undefined)ow.dealt+=n;}   /* damage done this match, shown in the HUD */
@@ -179,7 +181,7 @@ function mutate(c,p){const S=ST.mutant,u=(a,b)=>a+(b-a)*rnd(),hm=u(S.hpMin,S.hpM
  if(m.leech){a=tintC(a,[255,70,70],.28);b=tintC(b,[255,70,70],.28);}
  if(m.regen){a=tintC(a,[255,225,60],.32);b=tintC(b,[255,225,60],.32);}
  if(m.poison){a=tintC(a,[0,0,0],.38);b=tintC(b,[0,0,0],.38);}
- c.cf='rgb('+a+')';c.cl='rgb('+b+')';}
+ c.cf='rgb('+a+')';c.cl='rgb('+b+')';c.mp=t+.7;burst(c.x,c.y,14,['#3dff5a','#26c538'],240,4,0,.6);}   /* green pulse whenever a clone mutates */
 function dupHit(a,b){if(a.id==='dup'){E.dmg(a,b,ST.dup.contact);return;}if(a.id!=='mutant')return;const S=ST.mutant,m=a.mut||{},n=S.contact*a.dm;
  const ok=E.dmg(a,b,n,m.poison?{poison:1}:undefined);if(ok&&m.leech&&!a.dead)a.hp=Math.min(a.mx,a.hp+n*S.leech);}   /* Leech heals the clone by a share of the damage it dealt */
 function cloneAll(id){id=id||'dup';E.cloned=1;for(const q of OR)if(q.id===id&&!q.dead)q.atkN++;let cnt=0;for(const f of F)if(f.id===id&&!f.dead)cnt++;const n=F.length,cap=ST[id].cap;

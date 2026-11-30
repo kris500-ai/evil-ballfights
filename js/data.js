@@ -110,6 +110,13 @@ const SECTIONS=[
   ['domThr','Malevolent Shrine: activates below (fraction of max HP)',.01,'fraction'],['domHeal','Malevolent Shrine: instant heal when it starts (fraction of max HP)',.25,'fraction'],['domR','Malevolent Shrine: domain radius (longform; shortform covers the whole arena)',400,'radius px'],['domDur','Malevolent Shrine: duration',20,'seconds'],['domExp','Malevolent Shrine: expansion time (game time)',.8,'seconds'],['domSlow','Malevolent Shrine: time scale while expanding',.5,'multiplier'],['domRegen','Malevolent Shrine: health regenerated per second (fraction of max HP)',.04,'fraction'],['domDR','Malevolent Shrine: damage reduction while it is up',50,'%'],['domDps','Malevolent Shrine: damage over time inside the domain (per second)',25,'damage'],['domCd','Malevolent Shrine: attack cooldown multiplier for Sukuna while it is up',2,'multiplier'],
   ['gap','Time between attacks',4,'seconds']]},
  {id:'dummy',title:'Training Dummy',hidden:true,name:'Dummy',fill:'#E4D96F',line:'#444444',text:'#000',stats:[['hp','Health',500,'HP'],['ifr','Immunity frames',0,'seconds']]}];
+{const k=SECTIONS.find(s=>s.id==='knight'),z=JSON.parse(JSON.stringify(k));   /* Kaizo Knight: a stronger Roaring Knight with its own copy of every Knight stat */
+ z.id='kaizo';z.title=z.name='Kaizo Knight';z.fill='#ffffff';z.line='#85a2fd';z.text='#000';z.rndBl=1;z.stats.find(a=>a[0]==='gap')[2]=3.5;
+ z.stats.push(['dmul','Damage multiplier (applies to everything he deals)',1.5,'multiplier'],
+  ['dsN','Desperation: stars gathered (Star Storm stars on the field are used first, the rest are topped up)',10,'count'],['dsAbs','Desperation: absorption duration',3,'seconds'],['dsPause','Desperation: pause before the roar',.5,'seconds'],['dsRel','Desperation: star release duration',2,'seconds'],
+  ['dsStarDmg','Desperation: star contact damage',4*X,'damage'],['dsGrav','Desperation: time the stars drift back before exploding',.9,'seconds'],['dsFragN','Desperation: fragments per star',6,'count'],['dsFragDmg','Desperation: fragment damage',3*X,'damage'],['dsFragV','Desperation: fragment speed',260,'px/s'],
+  ['dsMark','Desperation: time the final slash is marked before it lands',1.6,'seconds'],['dsW','Desperation: final slash width (whole arena long)',240,'px'],['dsDmg','Desperation: final slash damage',70*X,'damage']);
+ SECTIONS.splice(SECTIONS.indexOf(k)+1,0,z);}
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Hidden)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
@@ -187,8 +194,9 @@ const MOVES={
 const ORDER={sans:{pre:['barrage','blaster','slam','wall']},mah:{pre:['sword','rush','shadow','eslash'],post:['sword','adSword','rush','adRush','shadow','eslash']},dup:{pre:[]},mutant:{pre:[]},
  wither:{pre:['barrage','charged','barrage','charged'],post:['dash','volley','barrage','dash','charged','volley']},
  opm:{pre:['punches','nPunch','hops','jumps'],post:['shops','flip','omni','serious']},
- knight:{pre:['star','orbit','track','rot','tunnel','box']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
-const VERSION='V12.4';
+ knight:{pre:['star','orbit','track','rot','tunnel','box']},kaizo:{pre:['star','orbit','track','rot','tunnel','box']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
+MOVES.kaizo=[...MOVES.knight.map(m=>({...m})),{id:'desp',kind:P,name:'DESPERATION: STARFALL',when:'On death',desc:'When killed he turns invincible, teleports to the arena centre and pulls the Star Storm stars into his body in a spiral. After a short pause he roars and fires them all out one by one; they drift back and explode into fragments that only vanish when they hit an enemy. Then he marks one huge slash across the whole arena, slashes for massive damage and finally dies. If everyone else is gone by then, he survives on 1 health.'}];
+const VERSION='V12.5';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
