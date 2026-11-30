@@ -1,7 +1,8 @@
 let cfg=loadCfg()||{arena:'short',mode:'ffa',roster:[{id:'sans',team:0},{id:'mah',team:1}]};
 cfg.roster=cfg.roster.filter(e=>e.id==='random'||CHARS.some(c=>c.id===e.id));
 const $=s=>document.querySelector(s),save=()=>saveCfg(cfg),byId=id=>CHARS.find(c=>c.id===id);
-const ARENAS={short:['Shortform','The 480 x 480 arena from the shorts. Best for 2 to 6 fighters.'],long:['Longform','The wide arena with the diamond block, health pickups and a 10 minute clock. Built for 8 or more fighters.'],
+const ARENAS={short:['Shortform','The 480 x 480 arena from the shorts. Best for 2 to 6 fighters.'],long:['Longform (small)','The wide arena with the diamond block, health pickups and a 10 minute clock. Built for 8 or more fighters.'],
+ plus:['Longform','The wide arena extended up and down into a plus sign, with no diamond block. Four health pickups appear at each end of the plus, and the clock runs 10 minutes. Built for 8 or more fighters.'],
  boss:['Boss','A huge arena: one Boss with 100x health against a whole party. Health packs appear in all four corners.']};
 function fixBoss(){if(cfg.arena!=='boss')return;const b=cfg.roster.filter(e=>e.boss);if(b.length>1)b.slice(1).forEach(e=>e.boss=false);if(!b.length&&cfg.roster.length)cfg.roster[0].boss=true;}
 function seg(el,opts,cur,fn){el.innerHTML='';for(const [k,l] of opts){const b=document.createElement('button');b.textContent=l;b.className=k===cur?'on':'';b.onclick=()=>{fn(k);fixBoss();save();render()};el.append(b);}}

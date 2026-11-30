@@ -147,3 +147,8 @@ nav a[href="index.html"]:not(.on):hover,nav a[href="editor.html"]:not(.on):hover
 a.ver{text-decoration:none;font:700 8px "Press Start 2P","Courier New",monospace;color:var(--dim);padding:2px 0}a.ver:hover,a.ver:focus-visible{color:#fff;text-decoration:underline;outline:none}
 body.fp header a.ver{font-size:10px;color:#cfcfcf}
 nav a.ver{border:0;padding:2px 0;font-size:8px}
+
+/* V12.1: speed slider (six fixed stops: 0.25x, 0.5x, 1x, 2x, 4x, 8x) */
+.bar .spdw{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border:3px solid var(--line);background:#000;color:var(--fg);font:10px "Press Start 2P","Courier New",monospace}
+.bar .spdw input{width:150px;margin:0;padding:0;border:0;background:none;accent-color:var(--y);cursor:pointer}
+.bar .spdw b{min-width:5ch;text-align:right;color:var(--y);font-weight:400}
