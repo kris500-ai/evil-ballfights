@@ -1,0 +1,200 @@
+/* ===== BALL FIGHTS data. Every number the fights use lives in SECTIONS (edit it on the Stats page). =====
+   Health and damage defaults are the shorts' values x5. To add a character: add a section with char:true,
+   give it stats, then add its moves in js/attacks.js. */
+const X=5;
+const TEAMS=[{n:'Red',c:'#ff4d4d'},{n:'Yellow',c:'#ffd84a'},{n:'Green',c:'#22d82e'},{n:'Blue',c:'#2f6bff'}];
+const FFA=['#ff4d4d','#ffd84a','#22d82e','#2f6bff','#ff9a2e','#4ac8ff','#9d6bff','#ffffff'];
+const SPRITES={"punch":{"cw":48,"ch":40,"cols":8,"pv":[17,21],"d":[60,60,60,60,60,60,60,60,60,60,60]},"spark":{"cw":64,"ch":64,"cols":8,"pv":[32,32],"d":[80,80,80,80,80,80,80,80]},"ring":{"cw":120,"ch":52,"cols":8,"pv":[60,30],"d":[70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70]},"dust":{"cw":72,"ch":40,"cols":8,"pv":[36,33],"d":[70,70,70,70,70,70,70,70,70,70,70,70,70,70]},"rock":{"cw":64,"ch":56,"cols":8,"pv":[30,44],"d":[60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60]},"poof":{"cw":48,"ch":48,"cols":8,"pv":[24,28],"d":[70,70,70,70,70,70,70,70,70,70,70,70,70]},"slam":{"cw":128,"ch":64,"cols":8,"pv":[64,44],"d":[70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70]}};
+/* [key, label, default, unit] */
+const SECTIONS=[
+ {id:'match',title:'Match',stats:[['clip','Clip length (shortform)',60,'seconds'],['clipL','Clip length (longform)',600,'seconds'],['clipB','Clip length (boss arena)',600,'seconds'],['domCd','Domain cooldown (shortform): after a domain ends, Gojo and Sukuna cannot start one',30,'seconds'],['domCdL','Domain cooldown (longform and boss arena)',60,'seconds'],['seed','Random seed',12345,'number'],
+  ['pk','Health pickup (longform)',150,'HP'],['pkInt','Health pickup interval (first one at the same time)',30,'seconds'],['pkB','Health packs (boss arena, one per corner)',50,'HP'],['pkBInt','Health pack interval (boss arena)',30,'seconds'],['bk','Boss attack and effect scale (Boss arena)',4,'multiplier'],['bossParty','Party health multiplier (Boss arena)',5,'multiplier']]},
+ {id:'wither',title:'Wither',char:true,name:'Wither',fill:'#24252b',line:'#7a7d8a',text:'#fff',stats:[
+  ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['bdDmg','Birth Detonation',10*X,'damage'],['bdR','Birth Detonation blast (radius)',330,'radius px'],
+  ['skDmg','Skull Fire: damage (each)',5*X,'damage'],['skN','Skull Fire: skulls per barrage',3,'count'],['skWin','Skull Fire: launch window',1.5,'seconds'],['skR','Skull Fire: blast (radius)',70,'radius px'],['skTurn','Skull Fire: homing turn rate',1.1,'radians/s'],
+  ['sbV','Skull Barrage: volleys',3,'count'],['sbN','Skull Barrage: skulls per volley',2,'count'],['sbAng','Skull Barrage: divergence angle',90,'degrees'],['sbDmg','Skull Barrage: damage (each)',5*X,'damage'],['sbTurn','Skull Barrage: homing turn rate',2.2,'radians/s'],
+  ['chDmg','Charged Blue Skull',12*X,'damage'],['chN','Charged Blue Skulls fired',1,'count'],['chR','Charged Blue Skull blast (radius)',125,'radius px'],['chTurn','Charged Blue Skull homing turn rate',.7,'radians/s'],
+  ['arFrac','Wither Armor activates below',.5,'fraction'],['arMul','Wither Armor damage taken',.5,'multiplier'],
+  ['dsDmg','Dashing Charge',8*X,'damage'],['dsN','Dashing Charges per use',2,'count'],
+  ['smDmg','Skeleton Summon blast',8*X,'damage'],['smN','Wither Skeletons summoned',4,'count'],['smR','Skeleton Summon blast (radius)',115,'radius px'],
+  ['ddDmg','Death Detonation',10*X,'damage'],['ddR','Death Detonation blast (radius)',330,'radius px'],['ddT','Death Detonation charge time',3,'seconds'],
+  ['gap','Time between attacks',4,'seconds']]},
+ {id:'wfx',title:'Wither effect',stats:[['tick','Decay tick',1*X,'damage'],['int','Tick interval',.66,'seconds'],['dur','Duration after a hit',7,'seconds'],['minions','Tick duplicates and minions',1,'0 or 1']]},
+ {id:'skel',title:'Wither Skeleton',stats:[['hp','Health (each)',10*X,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sword','Stone sword',4*X,'damage'],['cd','Sword cooldown',1,'seconds']]},
+ {id:'dup',title:'Duplicator',char:true,name:'Duplicator',fill:'#ff00ff',line:'#000000',text:'#000',stats:[
+  ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['contact','Contact damage',1*X,'damage'],
+  ['per','Duplicates made per split',1,'count'],['int','Duplication interval',5,'seconds'],['cap','Swarm cap',600,'clones']]},
+ {id:'knight',title:'Roaring Knight',char:true,name:'Roaring Knight',fill:'#000000',line:'#ffffff',text:'#fff',stats:[
+  ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dr','Innate damage reduction',20,'%'],
+  ['starN','Star Storm: stars fired',8,'count'],['starNL','Star Storm: stars fired (longform)',20,'count'],['starVL','Star Storm: speed multiplier (longform)',1.8,'multiplier'],['starDmg','Star Storm: star contact damage',4*X,'damage'],['fragN','Star Storm: fragments per star',6,'count'],['fragDmg','Star Storm: fragment damage',2*X,'damage'],
+  ['starSwN','Star Storm: stars that also shoot a sword',0,'count'],['starSwDmg','Star Storm: shot sword damage',0,'damage'],
+  ['swN','Orbiting Swords: swords',4,'count'],['swDmg','Orbiting Swords: damage each',2*X,'damage'],['trN','Tracking Swords: swords',14,'count'],['trDmg','Tracking Swords: damage each',4*X,'damage'],['trInt','Tracking Swords: launch interval',.2,'seconds'],
+  ['rsN','Rotating Slash: slashes',3,'count'],['rsBl','Rotating Slash: blades in the first slash',4,'count'],['rsDmg','Rotating Slash: damage per slash',6*X,'damage'],
+  ['tnN','Sword Tunnel: swords per row',19,'count'],['tnDmg','Sword Tunnel: sword contact damage',2*X,'damage'],['tnVol','Sword Tunnel: circle volley damage per sword',8*X,'damage'],['tnV','Sword Tunnel: sword speed (shortform)',640,'px/s'],['tnVL','Sword Tunnel: sword speed (longform)',1800,'px/s'],['tnVS','Sword Tunnel: circle volley speed (shortform)',3500,'px/s'],['tnVSL','Sword Tunnel: circle volley speed (longform)',8000,'px/s'],
+  ['bxN','Box Splitter: cuts',2,'count'],['bxDmg','Box Splitter: cut damage',10*X,'damage'],['bxPN','Box Splitter: projectiles per side',8,'count'],['bxPNL','Box Splitter: projectiles per side (longform)',20,'count'],['bxPDmg','Box Splitter: projectile damage',4*X,'damage'],
+  ['hsN','Halving Slash: slashes (shortform)',3,'count'],['hsNL','Halving Slash: slashes (longform)',5,'count'],['hsDmg','Halving Slash: slash damage',6*X,'damage'],['hsSw','Halving Slash: tracking swords',8,'count'],['hsSwDmg','Halving Slash: sword damage',8*X,'damage'],
+  ['roShock','Roar: shockwave damage',0,'damage'],['roN','Roar: finale cuts',4,'count'],['roDmg','Roar: finale cut damage',10*X,'damage'],
+  ['gap','Time between attacks',5,'seconds']]},
+ {id:'mah',title:'Mahoraga',char:true,name:'Mahoraga',fill:'#cfcfcf',line:'#777777',text:'#fff',stats:[
+  ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['adAtk','Attacks every other fighter must make before he adapts',4,'count'],['regen','Regeneration of damage from attacks he adapted to',1500,'HP/s'],['nreg','Natural regeneration while adapted',10,'HP/s'],['adSwHit','Hits from Sword or Super Sword before he adapts',5,'count'],['adDupHit','Hits from Duplicator before he adapts',10,'count'],
+  ['swDmg','Sword of Extermination',4*X,'damage'],['swN','Sword of Extermination: slashes per use',3,'count'],['spDmg','Sword of Extermination: splash damage',2*X,'damage'],['spR','Sword of Extermination: splash radius (radius)',70,'radius px'],
+  ['rsDmg','Seismic Rush',6*X,'damage'],['rsN','Seismic Rush: rushes per use',2,'count'],['rsR','Seismic Rush: radius (radius)',100,'radius px'],
+  ['esDmg','Energy-Transmuted Slash',4*X,'damage'],['esN','Energy-Transmuted Slash: slashes per use',3,'count'],['esAng','Energy-Transmuted Slash: cone angle',60,'degrees'],['esLen','Energy-Transmuted Slash: reach',1100,'px'],
+  ['shDmg','Shadow Emergence',4*X,'damage'],['shN','Shadow Emergence: ambushes per use',4,'count'],
+  ['adSw','Adapted Sword of Extermination',30*X,'damage'],['adSwR','Adapted Sword: radius (radius)',150,'radius px'],
+  ['adRs','Adapted Seismic Rush',40*X,'damage'],['adRsR','Adapted Rush: radius (radius)',240,'radius px'],['adGap','Adapted attack interval',1,'seconds'],
+  ['gap','Time between attacks',5,'seconds']]},
+ {id:'sans',title:'Sans',char:true,name:'Sans',fill:'#ffffff',line:'#777777',text:'#000',stats:[
+  ['hp','Health',1*X,'HP'],['dodges','Dodges',30,'dodges'],['dgIfr','Immunity frames after each dash',.5,'seconds'],
+  ['bbN','Bone Barrage: waves',8,'count'],['bbDmg','Bone Barrage: damage per wave hit',3*X,'damage'],
+  ['gbN','Gaster Blaster: beams',3,'count'],['gbDmg','Gaster Blaster: damage per beam',7*X,'damage'],
+  ['gsN','Gravity Slam: slams',3,'count'],['gsDmg','Gravity Slam: damage per slam',5*X,'damage'],
+  ['krTick','KARMA Drain: damage per tick',1*X,'damage'],['krInt','KARMA Drain: tick interval',.7,'seconds'],['krDur','KARMA Drain: duration after a hit',10000,'seconds'],['krStack','KARMA Drain: tick speed-up per extra stack',.5,'multiplier'],['krMax','KARMA Drain: max stacks',10,'count'],
+  ['bwN','Bone Wall: waves',8,'count'],['bwDmg','Bone Wall: damage per wave hit',3*X,'damage'],
+  ['bcN','Blaster Circle: blasters',30,'count'],['bcDmg','Blaster Circle: damage per beam',1*X,'damage'],['bcCh','Blaster Circle: charge time',.9,'seconds'],
+  ['gpN','Gravity Pierce: slams',3,'count'],['gpDmg','Gravity Pierce: damage per slam',8*X,'damage'],['gpTrap','Gravity Pierce: trap time',1,'seconds'],
+  ['gap','Time between attacks',4,'seconds']]},
+ {id:'opm',title:'One Punch Man',char:true,name:'One Punch Man',fill:'#f2c933',line:'#6b5a14',text:'#fff',stats:[
+  ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['lsHeal','Serious Mode: health restored on entering it (fraction of max HP, can be above 1)',1,'fraction'],['lsDR','Serious Mode: damage reduction',50,'%'],
+  ['npN','Consecutive Normal Punches: punches',5,'count'],['npDmg','Consecutive Normal Punches: damage each',3*X,'damage'],
+  ['npuDmg','Normal Punch',20*X,'damage'],['npuCh','Normal Punch: charge time',.3,'seconds'],
+  ['hpN','Normal Side Jumps: punches',5,'count'],['hpDmg','Normal Side Jumps: damage each',3*X,'damage'],
+  ['omN','Normal Volley: strikes',8,'count'],['omDmg','Normal Volley: damage each',3*X,'damage'],
+  ['tfN','Serious Table Flip: debris volleys',5,'count'],['tfD','Serious Table Flip: debris per volley',4,'count'],['tfDmg','Serious Table Flip: damage per debris',3*X,'damage'],
+  ['shN','Serious Side Hops: afterimages',36,'count'],['shDur','Serious Side Hops: duration',4,'seconds'],['shRate','Serious Side Hops: punches per second',6,'count'],['shRot','Serious Side Hops: afterimage rotation speed',14,'radians/s'],['shDmg','Serious Side Hops: punch damage',3*X,'damage'],
+  ['omxN','Omni Serious Punch: afterimages',8,'count'],['omxDmg','Omni Serious Punch',400,'damage'],['omxSlow','Omni Serious Punch: time slow',.25,'multiplier'],
+  ['spDmg','Serious Punch',70*X,'damage'],['spCh','Serious Punch: charge time',.66,'seconds'],
+  ['gap','Time between attacks',4,'seconds']]},
+ {id:'sword',title:'Sword',char:true,name:'Sword',fill:'#ff6666',line:'#000000',text:'#000',stats:[
+  ['hp','Health',500,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['dmg0','First hit damage',1*X,'damage'],['dmgInc','Damage added after every hit',1*X,'damage'],
+  ['spin','Spin speed',5,'radians/s'],['len','Sword length',100,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s'],['pcd','Parry cooldown (no new parry for this long)',0.8,'seconds']]},
+ {id:'ssword',title:'Super Sword',char:true,name:'Super Sword',fill:'#ffffff',line:'#e0202a',text:'#000',stats:[
+  ['hp','Health',1000,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['dmg0','First hit damage',1*X,'damage'],['dmgInc','Damage added after every hit',1*X,'damage'],
+  ['spin','Base spin speed (scales with damage)',5,'radians/s'],['maxSpin','Max spin speed',30,'radians/s'],['spinGain','Spin speed gained per hit',5,'radians/s'],['tint','Hits for the sword to turn fully red',20,'count'],['len','Sword length',100,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s'],['pcd','Parry cooldown (no new parry for this long)',0.8,'seconds']]},
+ {id:'xbow',title:'Crossbow',char:true,name:'Crossbow',fill:'#74a02c',line:'#000000',text:'#000',stats:[
+  ['hp','Health',500,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['dmg0','First bolt damage',1*X,'damage'],['dmgInc','Damage added to the next bolt after every hit',1*X,'damage'],
+  ['rate','Time between bolts',1,'seconds'],['recoil','Recoil: kick-back speed per shot',700,'px/s'],['boltV','Bolt speed',1600,'px/s'],['aimTurn','Aiming turn rate',9,'radians/s'],['len','Crossbow size',130,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s']]},
+ {id:'stick',title:'Stick',char:true,name:'Stick',fill:'#8a5cc7',line:'#2a1545',text:'#fff',stats:[
+  ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dmg','Stick hit damage (the sweep itself)',4*X,'damage'],['wallDmg','Damage on every wall hit while flying',8*X,'damage'],['chg','Charge time',2,'seconds'],['sw','Swing time',.3,'seconds'],
+  ['crawl','Creep speed toward the target while charging',330,'px/s'],['kbV','Knockback speed',1800,'px/s'],['bnc0','Bounces on the first hit',1,'count'],['bncInc','Extra bounces added by every further hit',1,'count'],['kbMax','Max bounces one launch can last',10,'count'],['len','Stick length',100,'px'],['gap','Time between attacks',4,'seconds']]},
+ {id:'gojo',title:'Satoru Gojo',char:true,name:'Gojo',fill:'#cfe9ff',line:'#2a5bff',text:'#000',stats:[
+  ['hp','Health',80*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['infMax','Infinity Barrier: damage it can absorb',12*X,'damage'],['infRegen','Infinity Barrier: recharge',8,'HP/s'],['infBreak','Infinity Barrier: down time once broken',5,'seconds'],['infR','Infinity Barrier: radius beyond his body',26,'px'],
+  ['blDur','Blue: duration',2,'seconds'],['blR','Blue: pull range',300,'radius px'],['blPull','Blue: pull speed',320,'px/s'],['blOrb','Blue: core size',46,'radius px'],['blDmg','Blue: damage per tick',3,'damage'],['blTick','Blue: tick interval',.25,'seconds'],
+  ['bmDur','Maximum Output Blue: duration',4.5,'seconds'],['bmSp','Maximum Output Blue: roving speed',210,'px/s'],['bmOrb','Maximum Output Blue: core size',80,'radius px'],['bmR','Maximum Output Blue: pull range',420,'radius px'],['bmPull','Maximum Output Blue: pull speed',420,'px/s'],['bmDmg','Maximum Output Blue: damage per tick',6,'damage'],
+  ['rdDmg','Red: damage',18,'damage'],['rdSp','Red: orb speed',1100,'px/s'],['rdWalls','Red: walls the target is blasted through',3,'count'],['rdWd','Red: damage on every wall hit',2*X,'damage'],['rdExpR','Red: explosion radius (bounces nearby enemies)',170,'radius px'],['rdExpWd','Red: explosion wall-hit damage (much lower)',2,'damage'],
+  ['pCh','Hollow Purple: charge time',1,'seconds'],['pDmg','Hollow Purple: damage',10*X,'damage'],['pSp','Hollow Purple: orb speed',1400,'px/s'],['pOrb','Hollow Purple: orb size',70,'radius px'],
+  ['p2Ch','200% Hollow Purple: chant time',2.2,'seconds'],['p2Dmg','200% Hollow Purple: damage',22*X,'damage'],['p2W','200% Hollow Purple: width',190,'radius px'],
+  ['mrCh','Maximum Output Red: charge time',.8,'seconds'],['mrDmg','Maximum Output Red: damage',14*X,'damage'],['mrW','Maximum Output Red: beam width',18,'radius px'],
+  ['tpN','Teleportation: combo strikes',5,'count'],['tpDmg','Teleportation: damage per strike',2*X,'damage'],['tpInt','Teleportation: time between strikes',.22,'seconds'],
+  ['domThr','Unlimited Void: activates below (fraction of max HP)',.01,'fraction'],['domR','Unlimited Void: domain radius (longform; shortform covers the whole arena)',400,'radius px'],['domDur','Unlimited Void: duration',20,'seconds'],['domExp','Unlimited Void: expansion time (game time)',.8,'seconds'],['domSlow','Unlimited Void: time scale while expanding',.5,'multiplier'],['domRegen','Unlimited Void: health regenerated per second (fraction of max HP)',.04,'fraction'],['domDR','Unlimited Void: damage reduction while it is up',50,'%'],['domCd','Unlimited Void: attack cooldown multiplier for Gojo',.15,'multiplier'],
+  ['gap','Time between attacks',4,'seconds']]},
+ {id:'sukuna',title:'Ryomen Sukuna',char:true,name:'Sukuna',fill:'#ff8fa3',line:'#4a0a14',text:'#000',stats:[
+  ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['dsN','Dismantle: slashing waves',7,'count'],['dsDmg','Dismantle: damage each',2.5*X,'damage'],['dsSp','Dismantle: wave speed',1300,'px/s'],
+  ['clN','Cleave: slashes',6,'count'],['clDmg','Cleave: base damage per slash',2*X,'damage'],['clPct','Cleave: extra damage (fraction of the target\'s max HP)',.02,'fraction'],
+  ['swDmg','Spiderweb Cleave: damage',8*X,'damage'],['swR','Spiderweb Cleave: web radius',380,'radius px'],['swL','Spiderweb Cleave: radial lines',12,'count'],['swW','Spiderweb Cleave: line thickness',14,'radius px'],
+  ['dfCh','Divine Flame: draw time',.9,'seconds'],['dfDmg','Divine Flame: damage',14*X,'damage'],['dfR','Divine Flame: pillar radius',225,'radius px'],['dfSp','Divine Flame: arrow speed',1200,'px/s'],['dfBurn','Divine Flame: burn damage per tick',X,'damage'],['dfBurnT','Divine Flame: burn duration',2,'seconds'],
+  ['wcCh','World-Cutting Slash: charge time',.9,'seconds'],['wcDmg','World-Cutting Slash: damage',16*X,'damage'],['wcW','World-Cutting Slash: width',40,'radius px'],
+  ['bfN','Black Flash: strikes',3,'count'],['bfDmg','Black Flash: first strike damage',3*X,'damage'],['bfMul','Black Flash: damage multiplier per strike',1.8,'multiplier'],
+  ['ltN','Kamutoke Lightning: bolts',7,'count'],['ltDmg','Kamutoke Lightning: damage per bolt',5*X,'damage'],['ltR','Kamutoke Lightning: blast radius',70,'radius px'],['ltWarn','Kamutoke Lightning: warning time',.6,'seconds'],
+  ['domThr','Malevolent Shrine: activates below (fraction of max HP)',.01,'fraction'],['domR','Malevolent Shrine: domain radius (longform; shortform covers the whole arena)',400,'radius px'],['domDur','Malevolent Shrine: duration',20,'seconds'],['domExp','Malevolent Shrine: expansion time (game time)',.8,'seconds'],['domSlow','Malevolent Shrine: time scale while expanding',.5,'multiplier'],['domRegen','Malevolent Shrine: health regenerated per second (fraction of max HP)',.04,'fraction'],['domDR','Malevolent Shrine: damage reduction while it is up',50,'%'],['domDps','Malevolent Shrine: damage over time inside the domain (per second)',25,'damage'],
+  ['gap','Time between attacks',4,'seconds']]},
+ {id:'dummy',title:'Training Dummy',hidden:true,name:'Dummy',fill:'#E4D96F',line:'#444444',text:'#000',stats:[['hp','Health',500,'HP'],['ifr','Immunity frames',0,'seconds']]}];
+const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
+/* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
+   its function to IMPL in js/attacks.js. It shows up on the Moves page automatically and joins the character's
+   rotation (moves not named in ORDER are appended to the end of the normal rotation). ===== */
+const P='passive';   /* kind:'passive' = gimmicks shown on the Moves page in their own style (no preview) */
+const MOVES={
+ sans:[{id:'barrage',name:'BONE BARRAGE',when:'Always',desc:'Waves of bones sweep across from the left with a gap about half the arena tall.'},
+  {id:'blaster',name:'GASTER BLASTER',when:'Always',desc:'Blasters appear around a target and fire piercing beams.'},
+  {id:'slam',name:'GRAVITY SLAM',when:'Always',desc:'Turns a target blue and slams it into a random wall (left, right, up or down).'},
+  {id:'wall',name:'BONE WALL',when:'Always',desc:'Waves of bones fall from the top with a gap about half the arena wide.'},
+  {id:'circle',name:'BLASTER CIRCLE',when:'After 5 attacks',needAtk:5,desc:'Dozens of Gaster Blasters ring the nearest enemy and fire together.'},
+  {id:'pierce',name:'GRAVITY PIERCE',when:'After 5 attacks',needAtk:5,desc:'A stronger slam: a red box marks the impact area, Sans slams the target into the wall inside it, then bones erupt from the wall and cut it.'},
+  {id:'dodge',kind:P,name:'DODGE',when:'Passive',desc:'Sidesteps incoming hits until he runs out of dodges, with only 5 HP behind them.'},
+  {id:'karma',kind:P,name:'KARMA',when:'Passive',desc:'His hits poison the target. Repeated hits stack and drain faster. It can never kill.'}],
+ mah:[{id:'sword',name:'SWORD OF EXTERMINATION',when:'Always',desc:'Slashes the nearest enemy with splash damage.'},
+  {id:'rush',name:'SEISMIC RUSH',when:'Always',desc:'Rushes in and slams the ground in a radius.'},
+  {id:'shadow',name:'SHADOW EMERGENCE',when:'Always',desc:'Sinks into shadow, then bursts out beside a target and cuts.'},
+  {id:'eslash',name:'ENERGY-TRANSMUTED SLASH',when:'Always',desc:'Fires a shockwave cone that cuts every enemy it passes through.'},
+  {id:'adSword',name:'ADAPTED SWORD OF EXTERMINATION',when:'After adapting',desc:'A huge golden sword slam.'},
+  {id:'adRush',name:'ADAPTED SEISMIC RUSH',when:'After adapting',desc:'A huge golden ground slam.'},
+  {id:'adapt',kind:P,name:'ADAPTATION',when:'Passive',desc:'Once every other fighter has made 4 attacks (or, in a 1v1 only, hit him 5 times for Swords, 10 for Duplicator; in bigger matches Swords and Duplicators are ignored) he adapts, once per match. Attacks and status effects (KARMA, Wither) he already took flash yellow and are regenerated almost instantly. New ones flash red and hurt for good. He also regenerates slowly. His cooldowns shorten.'}],
+ dup:[{id:'split',kind:P,name:'DUPLICATION',when:'Passive',desc:'Every duplicator splits on a timer up to the swarm cap. Killing the original kills every clone. Enemies only target the original.'}],
+ wither:[{id:'birth',name:'BIRTH DETONATION',when:'On spawn',desc:'Charges the moment the fight starts, then blasts everything nearby.'},
+  {id:'barrage',name:'SKULL FIRE',when:'Always',desc:'Fires a volley of slow-turning Wither Skulls.'},
+  {id:'charged',name:'CHARGED SKULL',when:'Always',desc:'Fires a heavy blue skull with a bigger blast.'},
+  {id:'volley',name:'SKULL BARRAGE',when:'After armor',desc:'Volleys of two skulls that fly apart at 90 degrees, then curve in on the same or different enemies.'},
+  {id:'dash',name:'DASHING CHARGE',when:'After armor',desc:'Dashes across the arena through enemies.'},
+  {id:'death',name:'DEATH DETONATION',when:'On death',desc:'When killed he turns invincible and flashes white, then explodes before dying. If the blast takes out everyone left, the match is a draw.'},
+  {id:'armor',kind:P,name:'WITHER ARMOR',when:'Passive',desc:'Below half health he takes less damage and summons Wither Skeletons.'},
+  {id:'decay',kind:P,name:'WITHER EFFECT',when:'Passive',desc:'His attacks leave a decay that ticks damage for several seconds.'}],
+ opm:[{id:'punches',name:'CONSECUTIVE NORMAL PUNCHES',when:'Always',desc:'A rapid chain of punches.'},
+  {id:'nPunch',name:'NORMAL PUNCH',when:'Always',desc:'A one-off, weaker Serious Punch.'},
+  {id:'hops',name:'NORMAL SIDE JUMPS',when:'Always',desc:'Hops around the target, punching each time.'},
+  {id:'jumps',name:'NORMAL VOLLEY',when:'Always',desc:'His body vanishes while afterimages surround the target and punch, then he dodges back into the arena.'},
+  {id:'flip',name:'SERIOUS TABLE FLIP',when:'In Serious Mode',desc:'Debris volleys cover one random half of the arena. Debris count scales with arena width; it flies as high as the arena.'},
+  {id:'shops',name:'SERIOUS SIDE HOPS',when:'In Serious Mode',desc:'His body vanishes while dozens of fast-spinning afterimages race around the arena and land punches, then he dodges back in.'},
+  {id:'omni',name:'OMNI SERIOUS PUNCH',when:'In Serious Mode',desc:'Time slows as 8 afterimages close in, then all throw a Serious Punch at once.'},
+  {id:'serious',name:'SERIOUS PUNCH',when:'In Serious Mode',desc:'A charged punch that pierces everything in line.'},
+  {id:'laststand',kind:P,name:'SERIOUS MODE',when:'Passive',desc:'When his health runs out he enters Serious Mode: his border pulses red, he is healed by a set fraction of his max health (can go past it) and takes reduced damage. From then on he only uses Serious attacks.'}],
+ knight:[{id:'star',name:'STAR STORM',when:'Always',desc:'Stars fly out, return, then burst into fragments.'},
+  {id:'orbit',name:'ORBITING SWORDS',when:'Always',desc:'A huge stationary ring of swords that all strike one target.'},
+  {id:'track',name:'TRACKING SWORDS',when:'Always',desc:'Many swords follow a target and strike one after another.'},
+  {id:'rot',name:'ROTATING SLASH',when:'Always',desc:'Spinning red blades detonate across the whole arena.'},
+  {id:'tunnel',name:'SWORD TUNNEL',when:'Always',desc:'A wall of fast swords, then a circle volley at the nearest enemies. The volley is very fast and pierces everything across the arena.'},
+  {id:'box',name:'BOX SPLITTER',when:'Always',desc:'Cuts the whole arena in half (vertical, horizontal or diagonal, never aimed at one fighter) and the cut spits projectiles.'},
+  {id:'halve',name:'HALVING SLASH',when:'Always',desc:'Halves the arena again and again, shoves enemies into the smaller half, then stabs it with swords.'},
+  {id:'roar',name:'ROAR',when:'Always',desc:'A shockwave, then slashing cuts across the arena and a final sweeping slash.'}],
+ gojo:[{id:'infinity',kind:P,name:'INFINITY BARRIER',when:'Passive',desc:'An invisible field of infinitely divided space: incoming projectiles slow to a halt before touching him and strikes are absorbed, until the barrier is overloaded (it then drops briefly and recharges).'},
+  {id:'blue',name:'CURSED TECHNIQUE LAPSE: BLUE',when:'Always',desc:'A point of intense gravity appears at the target and drags fighters and projectiles violently inward.'},
+  {id:'blueMax',name:'MAXIMUM OUTPUT: BLUE',when:'Below 50% health',desc:'Unlocked below half health. A roving sphere of amplified attraction that tears across the arena, crushing whatever it sucks in.'},
+  {id:'red',name:'CURSED TECHNIQUE REVERSAL: RED',when:'Always',desc:'A compact orb of repulsion from his fingertip that blasts the target backwards through several walls; the explosion also bounces nearby enemies, with far weaker wall damage.'},
+  {id:'purple',name:'HOLLOW TECHNIQUE: PURPLE',when:'Always',desc:'Blue and Red collide into a large purple orb that is fired at high speed and erases everything in its path.'},
+  {id:'maxRed',name:'MAXIMUM OUTPUT: RED',when:'Always',desc:'A thin, piercing beam of red with translucent energy rings pulsing around it.'},
+  {id:'purple200',name:'200% HOLLOW PURPLE',when:'Below 50% health',desc:'Unlocked below half health. He retreats to the far wall, chants, and fires a city-block-wide wave of annihilation.'},
+  {id:'tp',name:'TELEPORTATION & SPATIAL COMPRESSION',when:'Always',desc:'Folds space to appear behind the target again and again for a rapid martial-arts combo.'},
+  {id:'domain',name:'UNLIMITED VOID',when:'Below 1% health',desc:'Cannot die in the first phase. Under 1% health he expands a black domain (time slows, everything outside freezes and fades to black). Everything trapped inside is frozen with its attacks while Gojo regenerates, takes reduced damage and attacks with a hugely shortened cooldown, for 20 seconds or until all trapped enemies die. Empty domain: it shatters and he dies. Only the first domain user in a match gets a domain. Preview runs the domain now.'}],
+ sukuna:[{id:'dismantle',name:'DISMANTLE',when:'Always',desc:'A flick of the finger sends nearly invisible, high-speed slashing waves across the arena.'},
+  {id:'cleave',name:'CLEAVE',when:'Always',desc:'Closes in and delivers adaptive slashes that hit harder against tougher targets (extra damage scales with their max health).'},
+  {id:'spiderweb',name:'SPIDERWEB CLEAVE',when:'Always',desc:'Palm on the floor: a web of cutting lines spreads across the ground, shattering it into flying rubble.'},
+  {id:'divine',name:'DIVINE FLAME (FURNACE)',when:'Always',desc:'Draws a flaming arrow that detonates into a towering pillar of fire and ash, leaving the ground burning.'},
+  {id:'wcs',name:'WORLD-CUTTING SLASH',when:'Always',desc:'Marks a line through the target, then cuts across the whole arena, ignoring dodges, barriers and invulnerability.'},
+  {id:'blackflash',name:'BLACK FLASH',when:'Always',desc:'A chain of strikes landed with perfect timing; every strike hits harder than the last.'},
+  {id:'lightning',name:'KAMUTOKE LIGHTNING',when:'Always',desc:'Swings his vajra and calls down warned lightning bolts around the arena.'},
+  {id:'domain',name:'MALEVOLENT SHRINE',when:'Below 1% health',desc:'Cannot die in the first phase. Under 1% health he expands a black domain (time slows, everything outside freezes and fades to black) that becomes the Malevolent Shrine: trapped enemies take damage over time (it counts as Cleave and Dismantle for Mahoraga) while Sukuna regenerates and takes reduced damage, for 20 seconds or until all trapped enemies die. Empty domain: it shatters and he dies. Only the first domain user in a match gets a domain. Preview runs the domain now.'}],
+ stick:[{id:'swing',name:'ENCHANTED SWEEP',when:'Always',desc:'Charges for 2 seconds, then sweeps in a wide arc. The hit does a little damage and launches the target at constant speed; it takes damage on every wall it hits. Each extra hit on the same target adds one more wall (and more wall damage) before it stops.'}],
+ xbow:[{id:'shoot',name:'CROSSBOW BOLT',when:'Always',desc:'Wanders and homes in like the Sword, aims at the nearest enemy and fires a bolt every second (configurable). Each shot kicks the crossbow backwards. Bolts pierce everything in their path and every hit adds damage to the next bolt. The crossbow itself does no damage. Preview: it keeps shooting the dummy (stuck at 1 HP) until you press Restart.'},
+  {id:'recoil',kind:P,name:'RECOIL',when:'Passive',desc:'The crossbow is knocked back by every shot. Swords parry off the crossbow itself.'}],
+ sword:[{id:'spin',name:'SPIN ATTACK',when:'Always',desc:'Spins and homes in on its target; every hit adds damage (the Super Sword also spins faster). Preview: it attacks the dummy for 5 seconds, then the dummy dies and it restarts.'},
+  {id:'parry',kind:P,name:'PARRY',when:'Passive',desc:'His blade spins around him and hits harder after every hit (n+1). Touching another weapon (or the Stick) parries him and reverses his spin. After a parry he cannot be parried again for the parry cooldown, so he can attack instead of getting stunlocked.'}],
+ ssword:[{id:'spin',name:'SPIN ATTACK',when:'Always',desc:'Spins and homes in on its target; every hit adds damage (the Super Sword also spins faster). Preview: it attacks the dummy for 5 seconds, then the dummy dies and it restarts.'},
+  {id:'parry',kind:P,name:'PARRY',when:'Passive',desc:'Like Sword, but the spin speeds up with his damage and the blade turns redder with every hit. Touching another weapon (or the Stick) parries him. Shares the parry cooldown stat.'}]};
+const ORDER={sans:{pre:['barrage','blaster','slam','wall']},mah:{pre:['sword','rush','shadow','eslash'],post:['sword','adSword','rush','adRush','shadow','eslash']},dup:{pre:[]},
+ wither:{pre:['barrage','charged','barrage','charged'],post:['dash','volley','barrage','dash','charged','volley']},
+ opm:{pre:['punches','nPunch','hops','jumps'],post:['shops','flip','omni','serious']},
+ knight:{pre:['star','orbit','track','rot','tunnel','box','halve','roar']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
+const VERSION='V11';
+/* user move names and move order (set on the Moves page) */
+const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
+function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
+function saveMvNames(o){try{localStorage.setItem(MVNAMES,JSON.stringify(o));}catch(e){}}
+function mvName(c,id,def){const n=(loadMvNames()[c]||{})[id];return n||def;}
+function loadMvOrder(){try{return JSON.parse(localStorage.getItem(MVORDER)||'{}')||{};}catch(e){return{};}}
+function saveMvOrder(o){try{localStorage.setItem(MVORDER,JSON.stringify(o));}catch(e){}}
+function mvSort(c,ms){const o=loadMvOrder()[c]||[];if(!o.length)return ms.slice();const ix=m=>{const i=o.indexOf(m.id);return i<0?999:i;};return ms.map((m,i)=>[m,i]).sort((a,b)=>ix(a[0])-ix(b[0])||a[1]-b[1]).map(q=>q[0]);}
+const MVKEY='ballfights.moves.v1';
+function loadMv(){try{return JSON.parse(localStorage.getItem(MVKEY))||{}}catch(e){return{}}}
+function saveMv(o){try{localStorage.setItem(MVKEY,JSON.stringify(o))}catch(e){}}
+function moveOn(c,id,mv){mv=mv||loadMv();return !(mv[c]&&mv[c][id]===false);}
+/* ---- persistence (localStorage) ---- */
+const KEY='ballfights.stats.v2',CFG='ballfights.cfg.v2';
+function loadOv(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function saveOv(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function loadStats(){const ov=loadOv(),r={};for(const s of SECTIONS){r[s.id]={};for(const [k,,d] of s.stats){const v=ov[s.id]&&ov[s.id][k];r[s.id][k]=typeof v==='number'&&isFinite(v)?v:d;}}return r;}
+function loadCfg(){try{return JSON.parse(localStorage.getItem(CFG))||null}catch(e){return null}}
+function saveCfg(c){try{localStorage.setItem(CFG,JSON.stringify(c))}catch(e){}}

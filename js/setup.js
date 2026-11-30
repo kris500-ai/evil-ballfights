@@ -1,0 +1,34 @@
+let cfg=loadCfg()||{arena:'short',mode:'ffa',roster:[{id:'sans',team:0},{id:'mah',team:1}]};
+cfg.roster=cfg.roster.filter(e=>e.id==='random'||CHARS.some(c=>c.id===e.id));
+const $=s=>document.querySelector(s),save=()=>saveCfg(cfg),byId=id=>CHARS.find(c=>c.id===id);
+const ARENAS={short:['Shortform','The 480 x 480 arena from the shorts. Best for 2 to 6 fighters.'],long:['Longform','The wide arena with the diamond block, health pickups and a 10 minute clock. Built for 8 or more fighters.'],
+ boss:['Boss','A huge arena: one Boss with 100x health against a whole party. Health packs appear in all four corners.']};
+function fixBoss(){if(cfg.arena!=='boss')return;const b=cfg.roster.filter(e=>e.boss);if(b.length>1)b.slice(1).forEach(e=>e.boss=false);if(!b.length&&cfg.roster.length)cfg.roster[0].boss=true;}
+function seg(el,opts,cur,fn){el.innerHTML='';for(const [k,l] of opts){const b=document.createElement('button');b.textContent=l;b.className=k===cur?'on':'';b.onclick=()=>{fn(k);fixBoss();save();render()};el.append(b);}}
+const ball=c=>c?`<span class="dot" style="background:${c.fill};border-color:${c.line}"></span>`:'<span class="dot rnd">?</span>';
+function add(id){const c=byId(id),boss=cfg.arena==='boss'&&(c&&c.bossOnly||!cfg.roster.some(e=>e.boss));
+ if(boss)cfg.roster.forEach(e=>e.boss=false);cfg.roster.push({id,team:cfg.roster.length%2,boss:!!boss});}
+function render(){
+ seg($('#arena'),Object.entries(ARENAS).map(([k,v])=>[k,v[0]]),cfg.arena,k=>cfg.arena=k);$('#arenaNote').textContent=ARENAS[cfg.arena][1];
+ const bossMode=cfg.arena==='boss';$('#teamsec').style.display=bossMode?'none':'';
+ seg($('#mode'),[['ffa','Free-for-all'],['teams','Teams']],cfg.mode,k=>cfg.mode=k);
+ seg($('#rndn'),[[1,'x1'],[2,'x2'],[4,'x4'],[8,'x8']],cfg.rndN||1,k=>cfg.rndN=k);
+ const grid=$('#grid');grid.innerHTML='';
+ const rb=document.createElement('button');rb.className='card';rb.innerHTML=`${ball(null)}<span>Random</span>`;rb.title='A different random character each match';rb.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add('random');save();render()};grid.append(rb);
+ for(const c of CHARS){if(c.bossOnly&&!bossMode)continue;const b=document.createElement('button');b.className='card';b.innerHTML=`${ball(c)}<span>${c.name}${c.bossOnly?' (Boss only)':''}</span>`;b.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add(c.id);save();render()};grid.append(b);}
+ const r=$('#roster');r.innerHTML='';
+ cfg.roster.forEach((e,i)=>{const c=byId(e.id),row=document.createElement('div');row.className='rost';
+  const ring=bossMode?(e.boss?TEAMS[0].c:TEAMS[3].c):cfg.mode==='teams'?TEAMS[e.team].c:null;
+  row.innerHTML=`${ball(c)}<b>${c?c.name:'Random'}${e.boss?' <i class="bosstag">BOSS</i>':''}</b>${ring?`<span class="ringc" style="border-color:${ring}" title="Ring color in the fight"></span>`:''}`;
+  if(bossMode){const b=document.createElement('button');b.textContent=e.boss?'Is the Boss':'Make Boss';b.className=e.boss?'on':'';b.onclick=()=>{cfg.roster.forEach(q=>q.boss=false);e.boss=true;save();render()};row.append(b);}
+  else if(cfg.mode==='teams')TEAMS.forEach((t,ti)=>{const b=document.createElement('button');b.className='tm'+(e.team===ti?' on':'');b.style.background=t.c;b.title=t.n+' team';b.setAttribute('aria-label',t.n+' team');b.onclick=()=>{e.team=ti;save();render()};row.append(b);});
+  const x=document.createElement('button');x.textContent='Remove';x.onclick=()=>{cfg.roster.splice(i,1);fixBoss();save();render()};row.append(x);r.append(row);});
+ $('#count').textContent='('+cfg.roster.length+' fighters)';
+ const teams=new Set(cfg.roster.map(e=>e.team));let m='';
+ if(cfg.roster.length<2)m='Add at least 2 fighters.';else if(bossMode&&cfg.roster.filter(e=>e.boss).length!==1)m='Choose exactly one Boss.';else if(!bossMode&&cfg.mode==='teams'&&teams.size<2)m='Put fighters on at least 2 different teams.';
+ $('#msg').textContent=m;$('#go').disabled=!!m;
+}
+$('#clear').onclick=()=>{cfg.roster=[];save();render()};
+$('#fill').onclick=()=>{const l=CHARS.filter(c=>!c.bossOnly);while(cfg.roster.length<8)add(l[(Math.random()*l.length)|0].id);save();render()};
+$('#go').onclick=()=>{fixBoss();save();location.href='fight.html'};
+fixBoss();render();
