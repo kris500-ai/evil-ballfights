@@ -101,6 +101,7 @@ const SECTIONS=[
   ['domThr','Malevolent Shrine: activates below (fraction of max HP)',.01,'fraction'],['domHeal','Malevolent Shrine: instant heal when it starts (fraction of max HP)',.25,'fraction'],['domR','Malevolent Shrine: domain radius (longform; shortform covers the whole arena)',400,'radius px'],['domDur','Malevolent Shrine: duration',20,'seconds'],['domExp','Malevolent Shrine: expansion time (game time)',.8,'seconds'],['domSlow','Malevolent Shrine: time scale while expanding',.5,'multiplier'],['domRegen','Malevolent Shrine: health regenerated per second (fraction of max HP)',.04,'fraction'],['domDR','Malevolent Shrine: damage reduction while it is up',50,'%'],['domDps','Malevolent Shrine: damage over time inside the domain (per second)',25,'damage'],['domCd','Malevolent Shrine: attack cooldown multiplier for Sukuna while it is up',2,'multiplier'],
   ['gap','Time between attacks',4,'seconds']]},
  {id:'dummy',title:'Training Dummy',hidden:true,name:'Dummy',fill:'#E4D96F',line:'#444444',text:'#000',stats:[['hp','Health',500,'HP'],['ifr','Immunity frames',0,'seconds']]}];
+for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random)',0,'toggle']);   /* for balancing random matchups */
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
    its function to IMPL in js/attacks.js. It shows up on the Moves page automatically and joins the character's
@@ -148,11 +149,11 @@ const MOVES={
   {id:'box',name:'BOX SPLITTER',when:'Always',desc:'Cuts the whole arena in half (vertical, horizontal or diagonal, never aimed at one fighter) and the cut spits projectiles.'}],
  gojo:[{id:'infinity',kind:P,name:'INFINITY BARRIER',when:'Passive',desc:'An invisible field of infinitely divided space: incoming projectiles slow to a halt before touching him and strikes are absorbed, until the barrier is overloaded (it then drops briefly and recharges).'},
   {id:'blue',name:'CURSED TECHNIQUE LAPSE: BLUE',when:'Always',desc:'A point of intense gravity appears at the target and drags fighters and projectiles violently inward.'},
-  {id:'blueMax',name:'MAXIMUM OUTPUT: BLUE',when:'Only in Unlimited Void',desc:'Only used while his Unlimited Void is active. A roving sphere of amplified attraction that tears across the arena, crushing whatever it sucks in.'},
+  {id:'blueMax',name:'MAXIMUM OUTPUT: BLUE',when:'Below 50% health, and in Unlimited Void',desc:'Unlocked below half health. In Unlimited Void these three are the only attacks he uses. A roving sphere of amplified attraction that tears across the arena, crushing whatever it sucks in.'},
   {id:'red',name:'CURSED TECHNIQUE REVERSAL: RED',when:'Always',desc:'A compact orb of repulsion from his fingertip that blasts the target backwards through several walls; the explosion also bounces nearby enemies, with far weaker wall damage.'},
   {id:'purple',name:'HOLLOW TECHNIQUE: PURPLE',when:'Always',desc:'Blue and Red collide into a large purple orb that is fired at high speed and erases everything in its path.'},
-  {id:'maxRed',name:'MAXIMUM OUTPUT: RED',when:'Only in Unlimited Void',desc:'Only used while his Unlimited Void is active. A thin, piercing beam of red with translucent energy rings pulsing around it.'},
-  {id:'purple200',name:'200% HOLLOW PURPLE',when:'Only in Unlimited Void',desc:'Only used while his Unlimited Void is active. He retreats to the far wall, chants, and fires a city-block-wide wave of annihilation.'},
+  {id:'maxRed',name:'MAXIMUM OUTPUT: RED',when:'Below 50% health, and in Unlimited Void',desc:'Unlocked below half health. In Unlimited Void these three are the only attacks he uses. A thin, piercing beam of red with translucent energy rings pulsing around it.'},
+  {id:'purple200',name:'200% HOLLOW PURPLE',when:'Below 50% health, and in Unlimited Void',desc:'Unlocked below half health. In Unlimited Void these three are the only attacks he uses. He retreats to the far wall, chants, and fires a city-block-wide wave of annihilation.'},
   {id:'tp',name:'TELEPORTATION & SPATIAL COMPRESSION',when:'Always',desc:'Folds space to appear behind the target again and again for a rapid martial-arts combo.'},
   {id:'domain',name:'UNLIMITED VOID',when:'Below 1% health',desc:'Cannot die in the first phase. Under 1% health he expands a black domain (time slows, everything outside freezes and fades to black). Everything trapped inside is frozen with its attacks while Gojo regenerates, takes reduced damage and attacks with a hugely shortened cooldown, for 20 seconds or until all trapped enemies die. Empty domain: it shatters and he dies. Only the first domain user in a match gets a domain. Preview runs the domain now.'}],
  sukuna:[{id:'dismantle',name:'DISMANTLE',when:'Always',desc:'A flick of the finger sends nearly invisible, high-speed slashing waves across the arena.'},
@@ -174,7 +175,7 @@ const ORDER={sans:{pre:['barrage','blaster','slam','wall']},mah:{pre:['sword','r
  wither:{pre:['barrage','charged','barrage','charged'],post:['dash','volley','barrage','dash','charged','volley']},
  opm:{pre:['punches','nPunch','hops','jumps'],post:['shops','flip','omni','serious']},
  knight:{pre:['star','orbit','track','rot','tunnel','box']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
-const VERSION='V12.2';
+const VERSION='V12.3';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

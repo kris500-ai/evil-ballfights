@@ -72,13 +72,13 @@ function mkF(id,tm,ring,x,y,a,rm){const s=ST[id],sec=SECTIONS.find(q=>q.id===id)
   home:s.turn||0,pool:0,dying:0,deathDone:0,dummy:id==='dummy'?1:0,root:null,boss:0,seen:id==='mah'?new Set():null,atkN:0,dealt:0,adDone:0,fill:sec.fill||'#16161b',line:sec.line||'#9a9aa8',text:sec.text||'#fff',name:sec.name||'Skeleton'};}
 E.mkF=mkF;
 let RNDP=[];   /* random characters stay the same on Rematch; Rematch with new seed rerolls them */
-const pickRandom=()=>{const l=CHARS.filter(c=>!c.bossOnly);return l[(Math.random()*l.length)|0].id;};
+const pickRandom=all=>{let l=CHARS.filter(c=>!c.bossOnly);if(!all){const k=l.filter(c=>!(ST[c.id]&&ST[c.id].rndBl));if(k.length)l=k;}return l[(Math.random()*l.length)|0].id;};   /* normal Random skips characters with the blacklist toggle on; True Random picks from everyone */
 function reset(){
  t=0;E.t=0;E.sh=0;E.ts=1;E.dom=null;E.domFirst=null;E.domCdEnd=0;E.domCdLen=0;oaT=-1;for(const a of [F,H,FX,PT,Q,OR])a.length=0;over=0;win=null;ended=false;acc=0;LS={};seed=ST.match.seed|0;
  const cx=AR.x+AR.w/2,cy=AR.y+AR.h/2;
  if(PV){applyPvOv();R0=E.R0=BOSS?34:(LONG?34:38);let h;if(BOSS){h=mkF(PV.ch,0,'#ff4d4d',cx,cy,rnd()*6.28,5.5);h.hp=h.mx=h.hp*100;h.boss=1;}else h=mkF(PV.ch,0,'#ffffff',AR.x+110,cy,0);h.orig=1;h.next=PV.ch==='stick'?.8:1e9;const d=mkF('dummy',1,'#888888',BOSS?AR.x+AR.w-150:(PV.ch==='sword'||PV.ch==='ssword'||PV.ch==='xbow')?cx+AR.w*.1:AR.x+AR.w-110,cy,0);d.vx=d.vy=0;d.sp=0;d.home=0;d.next=1e9;F.push(h,d);OR.push(h);pv={ph:0,at:0,dur:0,t0:.8};}
  else{
-  const ro=cfg.roster.map((r,i)=>({...r,i,id:r.id==='random'?(RNDP[i]=RNDP[i]||pickRandom()):r.id,tm:BOSS?(r.boss?0:1):(FFAM?i:r.team)}));
+  const ro=cfg.roster.map((r,i)=>({...r,i,id:(r.id==='random'||r.id==='trandom')?(RNDP[i]=RNDP[i]||pickRandom(r.id==='trandom')):r.id,tm:BOSS?(r.boss?0:1):(FFAM?i:r.team)}));
   if(BOSS&&!ro.some(r=>r.tm===0)){ro[0].tm=0;}
   ro.sort((a,b)=>a.tm-b.tm);const n=ro.length;
   R0=E.R0=LONG?34:(n<=3?38:n<=6?30:24);
@@ -221,7 +221,7 @@ function step(dt){
  if(PLUS)for(const f of F)if(!f.dead&&!f.hid&&!f.domOut)voidPush(f,f.r);   /* plus arena: nobody is left inside a corner notch (collisions can shove frozen balls into one) */
  for(const h of H){if(E.domFrozenH&&E.domFrozenH(h))continue;E.sp=isFinite(h.x)?h:(h.src||null);E.bk=h.bk||1;let ns=1;if(!h.upd){const sp=Math.hypot(h.vx,h.vy);ns=Math.max(1,Math.min(14,Math.ceil(sp*dt/24)));}   /* fast hazards move in sub-steps so they cannot skip over targets */
   for(let q=0;q<ns&&h.life>0;q++){if(h.upd)h.upd(h,dt);else{h.x+=h.vx*dt/ns;h.y+=h.vy*dt/ns;}
-   if(h.r>0&&!h.off&&h.life>0)near(h.x,h.y,h.r,e=>{if(e.dead||e.hid||e.tm===h.tm||h.grp.has(e)||h.life<=0)return;if(Math.hypot(e.x-h.x,e.y-h.y)<e.r+h.r){h.grp.add(e);E.dmg(h.src,e,h.dmg,h.o);if(h.hit)h.hit(h,e);if(h.die)h.life=0;}});}
+   if(h.r>0&&!h.off&&h.life>0)near(h.x,h.y,h.r,e=>{if(e.dead||e.hid||e.tm===h.tm||h.grp.has(e)||h.life<=0)return;if(Math.hypot(e.x-h.x,e.y-h.y)<e.r+h.r){h.grp.add(e);h.ok=E.dmg(h.src,e,h.dmg,h.o);if(h.hit)h.hit(h,e);if(h.die)h.life=0;}});}
   h.life-=dt;}
  E.bk=1;E.sp=null;
  if(E.domStep)E.domStep(dt);
@@ -317,9 +317,10 @@ function draw(){
  g.save();E.arPath(g);g.clip();g.translate(sx,sy);
  if(E.domBg)E.domBg(g);
  if(OB){g.save();g.translate(OB.cx,OB.cy);g.rotate(.7854);g.fillStyle='#000';g.fillRect(-OB.s,-OB.s,OB.s*2,OB.s*2);g.lineWidth=5;g.strokeStyle='#fff';g.strokeRect(-OB.s,-OB.s,OB.s*2,OB.s*2);g.restore();}
+ for(const f of FX)if(f.k==='shatter')drawFx(f);   /* domain glass sits behind everything else */
  for(const k of PK)drawPk(k);
  for(const h of H)if(h.draw)h.draw(g,h);
- for(const f of FX)if(f.k!=='spr'&&f.k!=='txt')drawFx(f);
+ for(const f of FX)if(f.k!=='spr'&&f.k!=='txt'&&f.k!=='shatter')drawFx(f);
  for(const p of PT){const k=(t-p.t)/p.l;g.save();g.globalAlpha=1-k*k;g.translate(p.x,p.y);g.rotate(p.r+k*4);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/2,p.s,p.s);g.restore();}
  for(const f of FX)if(f.k==='spr')drawSpr(f);
  drawClones();for(const f of F)drawF(f);

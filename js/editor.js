@@ -31,8 +31,8 @@ function render(){
   let idx=0;
   for(const [k,label,def,unit] of s.stats){
    const cur=ov[s.id]&&typeof ov[s.id][k]==='number'?ov[s.id][k]:def,row=document.createElement('label'),c=IC[catOf(label,unit)];row.className='line'+(cur!==def?' chg':'')+(idx++%2?' alt':'');
-   row.innerHTML=`<span class="ic" style="color:${c[0]}" title="${c[1]}">${c[2]}</span><span>${label}:</span><input type="number" step="any" value="${cur}"><em>${unit}${cur!==def?'  (default '+def+')':''}</em>`;
-   row.querySelector('input').onchange=e=>{const v=parseFloat(e.target.value);const o=loadOv();o[s.id]=o[s.id]||{};if(!isFinite(v)||v===def)delete o[s.id][k];else o[s.id][k]=v;saveOv(o);render();};
+   row.innerHTML=`<span class="ic" style="color:${c[0]}" title="${c[1]}">${c[2]}</span><span>${label}:</span>${unit==='toggle'?`<input type="checkbox" ${cur?'checked':''}>`:`<input type="number" step="any" value="${cur}">`}<em>${unit==='toggle'?(cur?'ON':'OFF'):unit}${cur!==def?'  (default '+(unit==='toggle'?(def?'ON':'OFF'):def)+')':''}</em>`;
+   row.querySelector('input').onchange=e=>{const v=e.target.type==='checkbox'?(e.target.checked?1:0):parseFloat(e.target.value);const o=loadOv();o[s.id]=o[s.id]||{};if(!isFinite(v)||v===def)delete o[s.id][k];else o[s.id][k]=v;saveOv(o);render();};
    root.append(row);}
  }
  spy();

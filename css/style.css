@@ -60,7 +60,7 @@ canvas#c{max-width:100%;max-height:calc(100vh - 90px);background:#000;border:0}
 code{color:var(--y)}
 @media(max-width:700px){.move{grid-template-columns:28px 1fr}.tag,.md{grid-column:2}}
 
-.dot.rnd{background:linear-gradient(90deg,#ff3b3b,#ffd23f,#3bff6a,#3bd4ff,#6a5cff,#ff3bd4,#ff3b3b);background-size:300% 100%;animation:rb 2.4s linear infinite;border-color:#000;display:inline-flex;align-items:center;justify-content:center;color:#000;font:700 12px "Press Start 2P",monospace;width:26px;height:26px}
+.dot.rnd{background:linear-gradient(90deg,#ff3b3b,#ffd23f,#3bff6a,#3bd4ff,#6a5cff,#ff3bd4,#ff3b3b);background-size:300% 100%;animation:rb 7s linear infinite;border-color:#000;display:inline-flex;align-items:center;justify-content:center;color:#000;font:700 12px "Press Start 2P",monospace;width:26px;height:26px}
 @keyframes rb{to{background-position:300% 0}}
 .bosstag{font-style:normal;color:#000;background:#ff4d4d;padding:2px 6px;font-size:10px;margin-left:6px}
 @media(prefers-reduced-motion:reduce){.dot.rnd{animation:none}}
@@ -152,3 +152,4 @@ nav a.ver{border:0;padding:2px 0;font-size:8px}
 .bar .spdw{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border:3px solid var(--line);background:#000;color:var(--fg);font:10px "Press Start 2P","Courier New",monospace}
 .bar .spdw input{width:150px;margin:0;padding:0;border:0;background:none;accent-color:var(--y);cursor:pointer}
 .bar .spdw b{min-width:5ch;text-align:right;color:var(--y);font-weight:400}
+.dot.rnd.fast{animation-duration:1s}

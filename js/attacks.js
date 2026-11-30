@@ -395,7 +395,7 @@ L.gojo=f=>{const tt=T();
 L.sukuna=f=>{body(f,'#ff9fb0','#4a0a14');jHand(f,'#ffd3da');hpt(f,'#000');};
 function unlockPulse(f,col){ring(f.x,f.y,f.r*3.2,col,.5);ring(f.x,f.y,f.r*1.9,col,.35);burst(f.x,f.y,14,[col,'#fff'],260,4,0,.5);fx({k:'upulse',dur:.6,draw:(g,k)=>{g.save();g.globalAlpha=.45*(1-k);g.fillStyle=col;g.beginPath();g.arc(f.x,f.y,f.r*(1.2+2.4*k),0,7);g.fill();g.restore();}});}   /* cosmetic: moves unlocked */
 E.cond=(f,id)=>{if(id==='domain'&&(f.id==='gojo'||f.id==='sukuna'))return false;   /* the domain only triggers at 1% health (it is only previewable) */
- if(f.id==='gojo'&&(id==='blueMax'||id==='maxRed'||id==='purple200'))return !!f.domActive;return true;};   /* Maximum Output Blue, Maximum Output Red and 200% Purple are only used during Unlimited Void */
+ if(f.id==='gojo'&&(id==='blueMax'||id==='maxRed'||id==='purple200')){const mx=id==='blueMax'||id==='maxRed'||id==='purple200';if(f.domActive)return mx;return mx?f.hp<=f.mx*.5:true;}};   /* in Unlimited Void Gojo only uses Maximum Output Blue, Maximum Output Red and 200% Purple; outside it they unlock below 50% health */
 /* ---- Gojo: Infinity ---- */
 const infUp=f=>f.inf!==undefined&&f.inf>0&&T()>=f.infBrk&&E.mv('gojo','infinity')&&!f.domActive;
 E.infAbsorb=(tg,n)=>{const G=ST.gojo;if(tg.inf===undefined){tg.inf=G.infMax;tg.infBrk=0;}if(!infUp(tg))return n;const a=Math.min(n,tg.inf);tg.inf-=a;ring(tg.x,tg.y,tg.r+G.infR,'#8fdcff',.22);
@@ -446,7 +446,7 @@ E.domStep=dt=>{
  for(const gj of F){if(gj.dead)continue;
   if(gj.id==='sans'&&!gj.unl&&gj.atkN>=Math.min(...(MOVES.sans.filter(m=>m.needAtk).map(m=>m.needAtk))))gj.unl=1,unlockPulse(gj,'#3bd4ff');
   if(gj.id!=='gojo')continue;const G=ST.gojo;if(gj.inf===undefined){gj.inf=G.infMax;gj.infBrk=0;}
-  if(!gj.unl&&gj.domActive){gj.unl=1;unlockPulse(gj,'#3b8cff');}
+  if(!gj.unl&&gj.hp<=gj.mx*.5){gj.unl=1;unlockPulse(gj,'#3b8cff');}
   if(gj.inf<=0&&T()>=gj.infBrk)gj.inf=G.infMax*.4;else if(T()>=gj.infBrk&&gj.inf<G.infMax)gj.inf=Math.min(G.infMax,gj.inf+G.infRegen*dt);
   if(infUp(gj)){const R=gj.r+G.infR;for(const h of H){if(h.life<=0||h.upd||h.vx===undefined||h.src===gj||(h.src&&h.src.tm===gj.tm))continue;const d=Math.hypot(h.x-gj.x,h.y-gj.y);if(d<R+90){const k=cl((d-R)/90,0,1),m=Math.pow(k,dt*14);h.vx*=m;h.vy*=m;}}}}
  const D=E.dom;if(D)domTick(D,dt);};
@@ -515,7 +515,7 @@ function gRed(f){const G=ST.gojo,e=eN(f);if(!e)return;castAt(f,Math.atan2(e.y-f.
   addH({k:'red',src:f,x:f.x+Math.cos(a2)*f.r*1.2,y:f.y+Math.sin(a2)*f.r*1.2,vx:Math.cos(a2)*G.rdSp,vy:Math.sin(a2)*G.rdSp,r:16,dmg:G.rdDmg,life:1.6,die:1,o:{noifr:1,snd:1},
    hit:(h,e3)=>{ring(h.x,h.y,G.rdExpR,'#ff3b3b',.4);ring(h.x,h.y,G.rdExpR*.6,'#fff',.3);spr('spark',h.x,h.y,2.8);burst(h.x,h.y,30,['#ff3b3b','#fff','#ff9a6a'],560,5,0,.6);sh(12);E.thud(1);sFlash('#ff3b3b',.18);
     const m=Math.hypot(h.vx,h.vy)||1;
-    if(!e3.dead&&!e3.minion){e3.kb={n:G.rdWalls,v:1500,src:f,wd:G.rdWd};e3.tw=null;e3.vx=h.vx/m*1500;e3.vy=h.vy/m*1500;}   /* blasted back through several walls */
+    if(!e3.dead&&!e3.minion&&!(e3.id==='sans'&&h.ok===false)){e3.kb={n:G.rdWalls,v:1500,src:f,wd:G.rdWd};e3.tw=null;e3.vx=h.vx/m*1500;e3.vy=h.vy/m*1500;}   /* blasted back through several walls */
     for(const o2 of foes(f)){if(o2===e3||o2.dead||o2.minion||o2.kb)continue;const dx=o2.x-h.x,dy=o2.y-h.y,d=Math.hypot(dx,dy);if(d<G.rdExpR+o2.r){const dd=d||1;o2.kb={n:G.rdWalls,v:1400,src:f,wd:G.rdExpWd};o2.tw=null;o2.vx=dx/dd*1400;o2.vy=dy/dd*1400;}}},   /* the explosion bounces nearby enemies, with far weaker wall damage */
    draw:(g,h)=>{g.save();g.shadowColor='#ff3b3b';g.shadowBlur=22;g.fillStyle='#ff4d3d';g.beginPath();g.arc(h.x,h.y,16,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(h.x,h.y,7,0,7);g.fill();const m=Math.hypot(h.vx,h.vy)||1;g.strokeStyle='rgba(255,80,60,.6)';g.lineWidth=10;g.lineCap='round';g.beginPath();g.moveTo(h.x,h.y);g.lineTo(h.x-h.vx/m*60,h.y-h.vy/m*60);g.stroke();g.restore();}});});}
 function purpleDraw(g,x,y,r,tt,vx,vy){g.save();const m=Math.hypot(vx,vy)||1;g.lineCap='round';g.strokeStyle='rgba(179,107,255,.35)';g.lineWidth=r*1.6;g.beginPath();g.moveTo(x,y);g.lineTo(x-vx/m*r*3.4,y-vy/m*r*3.4);g.stroke();
