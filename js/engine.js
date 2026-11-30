@@ -8,7 +8,8 @@ if(!PV&&(!cfg.roster||cfg.roster.length<2)){location.replace('index.html');retur
 const ST=E.ST=loadStats();
 const BOSS=PV?PVB:cfg.arena==='boss',PLUS=!PV&&cfg.arena==='plus',LONG=PV?(PVL||PVB):cfg.arena!=='short',SC=LONG?1:2,CW=LONG?1600:540,CH0=BOSS?1240:(PLUS?1740:(LONG?960:880)),CH=CH0+((LONG&&!PV)?Math.max(0,Math.ceil(cfg.roster.length/6)-2)*58:0),FFAM=cfg.mode==='ffa'&&!BOSS&&!PV;
 if(CH>CH0)document.body.classList.add('tall');   /* more than 12 fighters: the page scrolls so every bar is reachable */
-const bsOf=E.bsOf=f=>f&&f.boss&&f.id!=='dup'&&f.id!=='sword'&&f.id!=='ssword'&&f.id!=='xbow'?(ST.match.bk||1):1;   /* boss attacks and effects scale with the boss (not Duplicator or the Swords) */
+const isDup=f=>!!f&&(f.id==='dup'||f.id==='mutant');   /* Duplicator and Mutant share the splitting rules */
+const bsOf=E.bsOf=f=>f&&f.boss&&!isDup(f)&&f.id!=='sword'&&f.id!=='ssword'&&f.id!=='xbow'?(ST.match.bk||1):1;   /* boss attacks and effects scale with the boss (not Duplicator or the Swords) */
 const AR=E.AR=BOSS?{x:20,y:20,w:1560,h:1000}:PLUS?{x:20,y:20,w:1560,h:1560}:LONG?{x:20,y:20,w:1560,h:780}:{x:30,y:110,w:480,h:480};
 const OB=E.OB=(LONG&&!BOSS&&!PLUS)?{cx:AR.x+AR.w/2,cy:AR.y+AR.h/2,s:100}:null;   /* square rotated 45 degrees = diamond; s = half side */
 /* Longform (plus), V12.1: the wide arena (1560 x 780) extended up and down by 390 each way, so every arm is 780 wide.
@@ -28,7 +29,7 @@ const CLIP=()=>BOSS?ST.match.clipB:LONG?ST.match.clipL:ST.match.clip,PK=E.PK=[];
 const cv=document.getElementById('c'),g=E.g=cv.getContext('2d');cv.width=CW*SC;cv.height=CH*SC;
 const FONT=E.FONT='"Press Start 2P","Courier New",monospace',DT=1/120,SP=260;
 const F=E.F=[],H=E.H=[],FX=E.FX=[],PT=E.PT=[],Q=E.Q=[],OR=E.OR=[];
-let t=0,seed=1,over=0,win=null,ended=false,acc=0,last=0,speed=1,paused=false,LS={},dupT=0,R0=38;
+let t=0,seed=1,over=0,win=null,ended=false,acc=0,last=0,speed=1,paused=false,LS={},dupT=0,dupTs={},R0=38;
 const cl=E.cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 const rnd=E.rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let x=Math.imul(seed^seed>>>15,1|seed);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};
 /* ---- sprites (the effect sheets from the PVFX pack, same ones the shorts use) ---- */
@@ -56,7 +57,7 @@ const alive=f=>!f.dead;
 E.foes=f=>F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.domOut);
 /* targeting: everyone aims only at the ORIGINAL Duplicator while it lives (clones still take area damage) */
 let oaT=-1;const oa=new Set();
-E.tgts=f=>{if(oaT!==t){oaT=t;oa.clear();for(const o of F)if(o.id==='dup'&&o.orig&&!o.dead)oa.add(o.tm);}return F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.domOut&&!(o.clone&&oa.has(o.tm)));};
+E.tgts=f=>{if(oaT!==t){oaT=t;oa.clear();for(const o of F)if(isDup(o)&&o.orig&&!o.dead)oa.add(o.tm);}return F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.domOut&&!(o.clone&&oa.has(o.tm)));};
 E.nearest=(f,l)=>{let b=null,d=1e12;for(const o of l){const k=(o.x-f.x)**2+(o.y-f.y)**2;if(k<d){d=k;b=o;}}return b;};
 E.segd=(px,py,x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1,u=cl(((px-x1)*dx+(py-y1)*dy)/l2,0,1);return Math.hypot(px-(x1+dx*u),py-(y1+dy*u));};
 E.jump=(b,nx,ny,col,n)=>{nx=cl(nx,AR.x+b.r,AR.x+AR.w-b.r);ny=cl(ny,AR.y+b.r,AR.y+AR.h-b.r);if(PLUS){const q=E.fit(nx,ny,b.r);nx=q[0];ny=q[1];}col=col||b.fill||'#fff';n=n||8;
@@ -66,9 +67,9 @@ let ds=1;
 E.dodge=(b,from,d)=>{const dx=b.x-from.x,dy=b.y-from.y,l=Math.hypot(dx,dy)||1,px=-dy/l,py=dx/l;ds=-ds;let nx=b.x+px*d*ds,ny=b.y+py*d*ds;
  if(nx<AR.x+b.r||nx>AR.x+AR.w-b.r||ny<AR.y+b.r||ny>AR.y+AR.h-b.r){nx=b.x-px*d*ds;ny=b.y-py*d*ds;}E.jump(b,nx,ny);if(b.id==='sans')b.ifr=Math.max(b.ifr,t+ST.sans.dgIfr);};
 /* ---- fighters ---- */
-function mkF(id,tm,ring,x,y,a,rm){const s=ST[id],sec=SECTIONS.find(q=>q.id===id)||{},sp=s.mv||(id==='dup'?190:SP),r=Math.round(R0*(id==='dup'?.684:1)*(rm||1));
+function mkF(id,tm,ring,x,y,a,rm){const s=ST[id],sec=SECTIONS.find(q=>q.id===id)||{},sp=s.mv||(id==='dup'||id==='mutant'?190:SP),r=Math.round(R0*(id==='dup'?.684:id==='mutant'?.75:1)*(rm||1));
  return{id,tm,ring,x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r,hp:s.hp,mx:s.hp,sp,ifrd:s.ifr||0,frz:0,ifr:0,flash:0,dead:0,tw:null,soul:0,sa:0,sw:null,pulse:0,dodges:s.dodges||0,
-  kr:0,kt:0,krEnd:0,wth:0,wk:0,arm:0,ad:0,imm:0,hits:0,wa:0,wtg:0,wt:0,hpTo:0,gen:0,qi:0,next:2.5+rnd()*1.5,n0:0,lab:'',orig:0,minion:0,clone:0,born:-9,at:0,tt:0,tgt:null,owner:null,
+  kr:0,kt:0,dm:1,mut:null,psn:0,pk:0,pSrc:null,krEnd:0,wth:0,wk:0,arm:0,ad:0,imm:0,hits:0,wa:0,wtg:0,wt:0,hpTo:0,gen:0,qi:0,next:2.5+rnd()*1.5,n0:0,lab:'',orig:0,minion:0,clone:0,born:-9,at:0,tt:0,tgt:null,owner:null,
   home:s.turn||0,pool:0,dying:0,deathDone:0,dummy:id==='dummy'?1:0,root:null,boss:0,seen:id==='mah'?new Set():null,atkN:0,dealt:0,adDone:0,fill:sec.fill||'#16161b',line:sec.line||'#9a9aa8',text:sec.text||'#fff',name:sec.name||'Skeleton'};}
 E.mkF=mkF;
 let RNDP=[];   /* random characters stay the same on Rematch; Rematch with new seed rerolls them */
@@ -88,31 +89,32 @@ function reset(){
     f=mkF(r.id,r.tm,BOSS?'#2f6bff':(FFAM?FFA[r.i%FFA.length]:TEAMS[r.team].c),cx+Math.cos(a)*AR.w*fx2,cy+Math.sin(a)*AR.h*fy2,a+3.14+(rnd()-.5)*1.2);if(BOSS){f.hp*=ST.match.bossParty;f.mx=f.hp;}}
    f.orig=1;F.push(f);OR.push(f);});
   for(const f of OR)if(E.onSpawn){E.bk=bsOf(f);E.onSpawn(f);E.bk=1;}}
- dupT=ST.dup.int;E.cloned=0;ds=1;E.MV=loadMv();pkNext=BOSS?0:PLUS?ST.match.pkPInt:ST.match.pkInt;PK.length=0;document.getElementById("pause").textContent='Pause';paused=false;
+ dupT=ST.dup.int;dupTs={dup:ST.dup.int,mutant:ST.mutant.int};E.cloned=0;ds=1;E.MV=loadMv();pkNext=BOSS?0:PLUS?ST.match.pkPInt:ST.match.pkInt;PK.length=0;document.getElementById("pause").textContent='Pause';paused=false;
 }
 function die(f){if(f.dead||f.dying)return;E.sp=f;if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo and Sukuna cannot die while their domain is ready */
  if(f.id==='wither'&&!f.deathDone&&!over&&!f.minion&&E.mv('wither','death')){f.dying=1;f.hp=0;f.gen++;f.frz=t+ST.wither.ddT+.3;f.chg=t;f.chgT=ST.wither.ddT;f.vx=f.vy=0;f.wth=0;E.sfx('wDeath',1,1,'wd');
   E.bk=bsOf(f);sched(ST.wither.ddT,()=>{if(f.dead)return;E.expl(f,f.x,f.y,ST.wither.ddR,ST.wither.ddDmg,1);f.dying=0;f.deathDone=1;die(f);});E.bk=1;return;}
  f.dead=1;f.hp=0;f.gen++;oaT=-1;
  if(f.clone){if(F.length<250){burst(f.x,f.y,6,[f.fill,'#fff'],200,3,200,.4);}}
- else{spr('poof',f.x,f.y,f.orig?3:1.6);E.ring(f.x,f.y,f.orig?120:60,f.ring,.35);burst(f.x,f.y,f.orig?30:10,[f.ring,'#fff'],320,4,200,.7);E.thud(!!f.orig);E.sh=Math.max(E.sh,f.orig?10:3);}
+ else{spr('poof',f.x,f.y,(f.orig&&!f.var)?3:1.6);E.ring(f.x,f.y,(f.orig&&!f.var)?120:60,f.ring,.35);burst(f.x,f.y,(f.orig&&!f.var)?30:10,[f.ring,'#fff'],320,4,200,.7);E.thud(!!(f.orig&&!f.var));E.sh=Math.max(E.sh,(f.orig&&!f.var)?10:3);}
  if(f.id==='wither')for(const o of F)if(o.owner===f)die(o);
- if(f.id==='dup'&&f.orig)for(const o of F)if(o.clone&&!o.dead&&o.root===f)die(o);}   /* killing the original duplicator kills every clone */
+ if(isDup(f)&&f.orig)for(const o of F)if(o.clone&&!o.dead&&o.root===f)die(o);}   /* killing the original duplicator kills every clone */
 E.die=die;
 /* status effects tint the HP number while active: [fill, outline] */
 E.fmt=n=>Math.ceil(n).toLocaleString('en-US');
-E.numCol=f=>{if(f.id==='mah'){if(f.hy>t)return['#ffd84a','#000'];if(f.hr>t)return['#ff2a2a','#000'];}if(f.last)return[Math.sin(t*12)>0?'#ff2a2a':'#8a0000','#000'];if(f.kr)return['#ff00ff','#000'];if(f.wth>t)return['#2a2b30','#fff'];return null;};
+E.numCol=f=>{if(f.id==='mah'){if(f.hy>t)return['#ffd84a','#000'];if(f.hr>t)return['#ff2a2a','#000'];}if(f.last)return[Math.sin(t*12)>0?'#ff2a2a':'#8a0000','#000'];if(f.kr)return['#ff00ff','#000'];if(f.wth>t)return['#2a2b30','#fff'];if(f.psn>t)return['#8dff9a','#000'];return null;};
 /* One entry point for all damage: Sans dodges, Mahoraga adapts, Wither armors, immunity frames. */
+const inVoid=tg=>!!(E.dom&&E.dom.kind==='gojo'&&E.dom.inside.has(tg));   /* Sans cannot dodge inside Unlimited Void */
 E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut)return false;
  if(!o.sure&&(tg.hid||tg.invT>t))return false;   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
- if(tg.id==='sans'&&t<tg.ifr&&!o.sure)return false;   /* immunity frames after a dash */
+ if(tg.id==='sans'&&t<tg.ifr&&!o.sure&&!inVoid(tg))return false;   /* immunity frames after a dash */
  if(tg.id==='gojo'&&!o.sure&&E.infAbsorb){n=E.infAbsorb(tg,n);if(n<=0)return false;}   /* Infinity soaks up damage until it is overloaded; the excess gets through */
- if(tg.id==='sans'&&tg.dodges>0&&E.mv('sans','dodge')&&!o.sure){tg.dodges--;E.dodge(tg,src||tg,130);return false;}
+ if(tg.id==='sans'&&tg.dodges>0&&E.mv('sans','dodge')&&!o.sure&&!inVoid(tg)){tg.dodges--;E.dodge(tg,src||tg,130);return false;}
  const key=o.key||(src&&src.id?src.id+':'+(src.lab||''):'');
  if(tg.id==='opm'&&tg.last)n*=1-ST.opm.lsDR/100;   /* Serious Mode: damage reduction */
  if(!o.noifr&&!o.sure&&t<tg.ifr)return false;tg.ifr=t+tg.ifrd;
  if(tg.id==='mah'&&src&&src.id){tg.hb=tg.hb||{};tg.hb[src.id]=(tg.hb[src.id]||0)+1;}   /* hits taken per attacker type */
- if(tg.seen&&!tg.ad){if(o.karma)tg.seen.add('st:karma');if(o.wither)tg.seen.add('st:wither');}
+ if(tg.seen&&!tg.ad){if(o.karma)tg.seen.add('st:karma');if(o.wither)tg.seen.add('st:wither');if(o.poison)tg.seen.add('st:poison');}
  const adapted=tg.ad&&tg.seen&&tg.seen.has(key);if(tg.seen&&!tg.ad)tg.seen.add(key);
  if(tg.id==='mah'){if(adapted)tg.hy=t+.45;else if(tg.ad)tg.hr=t+.45;}   /* yellow flash = adapted, red = not adapted */   /* Mahoraga remembers what hit him */
  if(tg.arm)n*=ST.wither.arMul;
@@ -121,7 +123,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  tg.hp-=n;{const ow=src&&(src.own||src.root||src.owner||src);if(ow&&ow.dealt!==undefined)ow.dealt+=n;}   /* damage done this match, shown in the HUD */
  if(adapted){tg.pool+=n;spr('spark',tg.x,tg.y,1.2);}tg.flash=t+.12;if(!o.snd)hitSnd();if(!tg.clone)flt('-'+Math.round(n),'#fff',tg);
  if(tg.dummy&&tg.hp<1)tg.hp=1;
- if(o.wither&&E.mv('wither','decay')&&tg.id!=='wither'&&tg.id!=='skel'){tg.wth=t+ST.wfx.dur;tg.wSrc=src&&(src.own||src.root||src.owner||src);}if(0)tg.wth=0;   /* Withers and Wither Skeletons are immune to the Wither effect */
+ if(o.wither&&E.mv('wither','decay')&&tg.id!=='wither'&&tg.id!=='skel'){tg.wth=t+ST.wfx.dur;tg.wSrc=src&&(src.own||src.root||src.owner||src);}if(o.poison&&E.mv('mutant','poison')){tg.psn=t+ST.pfx.dur;tg.pSrc=src&&(src.own||src.root||src.owner||src);}if(0)tg.wth=0;   /* Withers and Wither Skeletons are immune to the Wither effect */
  if(o.karma&&E.mv('sans','karma')){tg.kSrc=src&&(src.own||src.root||src.owner||src);if(!tg.kr)tg.kt=0;tg.kr=Math.min(ST.sans.krMax,tg.kr+1);tg.krEnd=t+ST.sans.krDur;burst(tg.x,tg.y,12,'#ff00ff',220,4,0,.7);E.ring(tg.x,tg.y,40+tg.kr*6,'#ff00ff',.5);}
  if(o.kb&&src){const a=Math.atan2(tg.y-src.y,tg.x-src.x);tg.vx+=Math.cos(a)*o.kb;tg.vy+=Math.sin(a)*o.kb;}
  if(tg.id==='opm'&&!tg.last&&tg.hp<=1&&E.mv('opm','laststand')){tg.hp=Math.max(1,tg.mx*ST.opm.lsHeal);tg.last=1;tg.flash=0;E.ring(tg.x,tg.y,140,'#ff2a2a',.5);burst(tg.x,tg.y,20,['#ff2a2a','#fff'],300,5,0,.7);E.sh=Math.max(E.sh,8);return true;}
@@ -159,6 +161,8 @@ function status(f,dt){
  if(f.id==='mah'&&f.ad&&f.hp>0&&f.hp<f.mx)f.hp=Math.min(f.mx,f.hp+ST.mah.nreg*dt);   /* slow natural regeneration while adapted */
  if(f.kr){if(t>f.krEnd)f.kr=0;else if(f.hp>1){const iv=ST.sans.krInt/(1+ST.sans.krStack*(f.kr-1));f.kt+=dt;if(f.kt>=iv){f.kt-=iv;f.hp=Math.max(1,f.hp-ST.sans.krTick);if(E.domCheck)E.domCheck(f);if(f.kSrc&&f.kSrc.dealt!==undefined)f.kSrc.dealt+=ST.sans.krTick;stMah(f,ST.sans.krTick,'st:karma');tickSnd();if(f.id==='opm'&&f.hp<=1)f.last=1;}}}
  if(f.wth>t&&!f.dying){f.wk+=dt;if(f.wk>=ST.wfx.int){f.wk-=ST.wfx.int;if(!(f.clone||f.minion)||ST.wfx.minions){tickSnd();if(f.last)return;f.hp-=ST.wfx.tick;if(E.domCheck)E.domCheck(f);if(f.wSrc&&f.wSrc.dealt!==undefined)f.wSrc.dealt+=ST.wfx.tick;stMah(f,ST.wfx.tick,'st:wither');if(!f.clone)flt('-'+ST.wfx.tick,'#cfcfd8',f);if(f.id==='opm'&&f.hp<=1){f.hp=1;f.last=1;}else if(f.hp<=0){die(f);return;}}}}
+ if(f.psn>t&&!f.dying){f.pk+=dt;if(f.pk>=ST.pfx.int){f.pk-=ST.pfx.int;if(!(f.clone||f.minion)||ST.pfx.minions){tickSnd();if(f.last)return;f.hp-=ST.pfx.tick;if(E.domCheck)E.domCheck(f);if(f.pSrc&&f.pSrc.dealt!==undefined)f.pSrc.dealt+=ST.pfx.tick;stMah(f,ST.pfx.tick,'st:poison');if(!f.clone)flt('-'+ST.pfx.tick,'#6bff7a',f);if(f.id==='opm'&&f.hp<=1){f.hp=1;f.last=1;}else if(f.hp<=0){die(f);return;}}}}   /* Poison (Mutant) */
+ if(f.mut&&f.mut.regen&&f.hp>0&&f.hp<f.mx)f.hp=Math.min(f.mx,f.hp+ST.mutant.regen*dt);   /* Regen mutation */
  if(f.pool>0){const h=Math.min(f.pool,ST.mah.regen*dt);f.hp=Math.min(f.mx,f.hp+h);f.pool-=h;}   /* Mahoraga regains damage from attacks he adapted to */
  f.wa+=(f.wtg-f.wa)*Math.min(1,dt*14);
  if(!f.clone&&t>=f.tt){f.tt=t+.3;f.tgt=E.nearest(f,E.tgts(f));}
@@ -167,16 +171,27 @@ function status(f,dt){
 }
 function begin(f){const en=E.tgts(f);if(!en.length)return;const tg=E.nearest(f,en),sq=E.seq(f);if(!sq.length){f.next=t+1;return;}const a=sq[f.qi%sq.length];f.qi++;
  f.lab=a[0];f.n0=t;f.atkN++;const ad=f.id==='mah'&&f.ad;f.frz=t+(ad?a[2]*.4:a[2]);const gap=ad?ST.mah.adGap:ST[f.id].gap;f.next=t+(ad?Math.max(gap,a[2]*.5):Math.max(gap,a[2]+.4))*(f.domActive&&ST[f.id].domCd?ST[f.id].domCd:1);E.bk=bsOf(f);a[1](f,tg);E.bk=1;}   /* adapted Mahoraga: faster cooldowns */
-function cloneAll(){E.cloned=1;for(const q of OR)if(q.id==='dup'&&!q.dead)q.atkN++;let cnt=0;for(const f of F)if(f.id==='dup'&&!f.dead)cnt++;const n=F.length,cap=ST.dup.cap;
- for(let i=0;i<n;i++){const p=F[i];if(p.id!=='dup'||p.dead)continue;
-  for(let k=0;k<ST.dup.per&&cnt<cap;k++){cnt++;const c=mkF('dup',p.tm,p.ring,p.x,p.y,0),a=Math.atan2(p.vy,p.vx),j1=p.orig?0:(rnd()-.5)*.35,j2=(rnd()-.5)*.35;
-   c.hp=p.hp;c.mx=p.mx;c.clone=1;c.root=p.orig?p:p.root;p.vx=Math.cos(a+.9+j1)*p.sp;p.vy=Math.sin(a+.9+j1)*p.sp;c.vx=Math.cos(a-.9+j2)*c.sp;c.vy=Math.sin(a-.9+j2)*c.sp;p.born=c.born=t;F.push(c);}
-  if(i<24){E.ring(p.x,p.y,40,'#ff00ff',.35);spr('dust',p.x,p.y,1);}}
+const tintC=(c,to,k)=>c.map((v,i)=>Math.round(v+(to[i]-v)*k));
+function mutate(c,p){const S=ST.mutant,u=(a,b)=>a+(b-a)*rnd(),hm=u(S.hpMin,S.hpMax);   /* each Mutant clone: random health, damage and size relative to its parent, and maybe a mutation */
+ c.mx=p.mx*hm;c.hp=p.hp*hm;c.dm=p.dm*u(S.dmgMin,S.dmgMax);c.r=Math.max(7,Math.min(46,Math.round(p.r*u(S.szMin,S.szMax))));
+ const m=c.mut={leech:E.mv('mutant','leech')&&rnd()<S.pLeech,regen:E.mv('mutant','regen')&&rnd()<S.pRegen,poison:E.mv('mutant','poison')&&rnd()<S.pPoison};
+ let a=[38,197,56],b=[49,154,66];
+ if(m.leech){a=tintC(a,[255,70,70],.28);b=tintC(b,[255,70,70],.28);}
+ if(m.regen){a=tintC(a,[255,225,60],.32);b=tintC(b,[255,225,60],.32);}
+ if(m.poison){a=tintC(a,[0,0,0],.38);b=tintC(b,[0,0,0],.38);}
+ c.cf='rgb('+a+')';c.cl='rgb('+b+')';}
+function dupHit(a,b){if(a.id==='dup'){E.dmg(a,b,ST.dup.contact);return;}if(a.id!=='mutant')return;const S=ST.mutant,m=a.mut||{},n=S.contact*a.dm;
+ const ok=E.dmg(a,b,n,m.poison?{poison:1}:undefined);if(ok&&m.leech&&!a.dead)a.hp=Math.min(a.mx,a.hp+n*S.leech);}   /* Leech heals the clone by a share of the damage it dealt */
+function cloneAll(id){id=id||'dup';E.cloned=1;for(const q of OR)if(q.id===id&&!q.dead)q.atkN++;let cnt=0;for(const f of F)if(f.id===id&&!f.dead)cnt++;const n=F.length,cap=ST[id].cap;
+ for(let i=0;i<n;i++){const p=F[i];if(p.id!==id||p.dead)continue;
+  for(let k=0;k<ST[id].per&&cnt<cap;k++){cnt++;const c=mkF(id,p.tm,p.ring,p.x,p.y,0),a=Math.atan2(p.vy,p.vx),j1=p.orig?0:(rnd()-.5)*.35,j2=(rnd()-.5)*.35;
+   c.hp=p.hp;c.mx=p.mx;c.clone=1;c.root=p.orig?p:p.root;if(id==='mutant'){mutate(c,p);if(c.mut.leech||c.mut.regen||c.mut.poison){c.clone=0;c.orig=1;c.var=1;c.root=null;}}   /* a mutated variant becomes an original of its own (targetable, with its own clones) */p.vx=Math.cos(a+.9+j1)*p.sp;p.vy=Math.sin(a+.9+j1)*p.sp;c.vx=Math.cos(a-.9+j2)*c.sp;c.vy=Math.sin(a-.9+j2)*c.sp;p.born=c.born=t;F.push(c);}
+  if(i<24){E.ring(p.x,p.y,40,id==='mutant'?'#26c538':'#ff00ff',.35);spr('dust',p.x,p.y,1);}}
  cloneSnd();}
 E.mv=(c,id)=>moveOn(c,id,E.MV);
 E.cancelAtk=f=>{f.gen++;f.frz=0;f.chg=0;f.hid=0;f.pulse=0;f.stk=null;f.sw=null;};   /* knocked out of whatever it was doing */
-E.madReq=f=>{const os=OR.filter(o=>o!==f&&!o.dead);if(os.length<=1)return os;const rest=os.filter(o=>o.id!=='sword'&&o.id!=='ssword'&&o.id!=='xbow'&&o.id!=='dup');return rest.length?rest:os;};   /* Sword and Duplicator hit counts only matter in a 1v1 */
-E.mcnt=(f,o)=>{const m=ST.mah,h=f.hb||{};if(o.id==='sword'||o.id==='ssword'||o.id==='xbow')return[h[o.id]||0,m.adSwHit];if(o.id==='dup')return[h.dup||0,m.adDupHit];return[o.atkN,m.adAtk];};   /* [progress, needed] for one opponent */
+E.madReq=f=>{const os=OR.filter(o=>o!==f&&!o.dead);if(os.length<=1)return os;const rest=os.filter(o=>o.id!=='sword'&&o.id!=='ssword'&&o.id!=='xbow'&&!isDup(o));return rest.length?rest:os;};   /* Sword and Duplicator hit counts only matter in a 1v1 */
+E.mcnt=(f,o)=>{const m=ST.mah,h=f.hb||{};if(o.id==='sword'||o.id==='ssword'||o.id==='xbow')return[h[o.id]||0,m.adSwHit];if(isDup(o))return[h[o.id]||0,m.adDupHit];return[o.atkN,m.adAtk];};   /* [progress, needed] for one opponent */
 E.mrd=(f,o)=>{const c=E.mcnt(f,o);return c[0]>=c[1];};   /* has this opponent done enough to be adapted to? */
 function drawPk(k){g.save();g.translate(k.x,k.y);g.fillStyle='#19e619';g.fillRect(-22,-22,44,44);g.lineWidth=3;g.strokeStyle='#000';g.strokeRect(-22,-22,44,44);g.restore();txt('+'+k.v,k.x,k.y+1,10,'#000','center');}
 function pickups(){if(!LONG||PV)return;
@@ -205,19 +220,19 @@ function pvStep(){const h=OR[0],d=F.find(f=>f.dummy);
 function step(dt){
  t+=dt;E.t=t;E.bk=1;E.sp=null;   /* E.sp = where the current sound comes from (Focus Mode volume) */
  for(const e of Q)if(!e.d&&t>=e.t){if(e.o&&e.o.domHold){e.t+=dt;continue;}e.d=1;E.sp=e.o||null;e.f();}   /* time is stopped for fighters held by a domain */prune(Q,e=>!e.d);
- if(!over&&t>=dupT){dupT+=ST.dup.int;if(E.mv('dup','split'))cloneAll();}
+ if(!over)for(const id of ['dup','mutant'])if(OR.some(o=>o.id===id)&&t>=dupTs[id]){dupTs[id]+=ST[id].int;if(E.mv(id,'split'))cloneAll(id);}
  for(const f of F){if(f.dead||f.domHold)continue;E.sp=f;status(f,dt);if(f.dead)continue;move(f,dt);
-  if(!over&&!f.minion&&f.id!=='dup'&&f.id!=='xbow'&&t>=f.next&&f.frz<=t&&!f.tw&&!f.kb)begin(f);}
+  if(!over&&!f.minion&&!isDup(f)&&f.id!=='xbow'&&t>=f.next&&f.frz<=t&&!f.tw&&!f.kb)begin(f);}
  E.sp=null;E.tick&&E.tick(dt);E.sp=null;
  grid();pickups();
  for(const f of OR)if(f.id==='mah'&&!f.dead&&!f.ad&&!f.adDone&&t>1&&!PV&&E.mv('mah','adapt')){const rq=E.madReq(f);if(rq.length&&rq.every(o=>E.mrd(f,o)))E.adapt(f);}
  for(let i=0;i<F.length&&i<4096;i++){const a=F[i];if(a.dead||a.hid||a.domOut)continue;const cx=gx(a.x),cy=gy(a.y);
   for(let y=Math.max(0,cy-1);y<=Math.min(GH-1,cy+1);y++)for(let x=Math.max(0,cx-1);x<=Math.min(GW-1,cx+1);x++)for(let j=head[y*GW+x];j>=0;j=nxt[j]){
-   if(j<=i)continue;const b=F[j];if(b.dead||b.hid||b.domOut)continue;if(a.clone&&b.clone&&(t-a.born<.4||t-b.born<.4))continue;
+   if(j<=i)continue;const b=F[j];if(b.dead||b.hid||b.domOut)continue;if((a.clone||a.var)&&(b.clone||b.var)&&(t-a.born<.4||t-b.born<.4))continue;
    const dx=b.x-a.x,dy=b.y-a.y,m=a.r+b.r,r2=dx*dx+dy*dy;if(r2>=m*m)continue;
    const d=Math.sqrt(r2)||.01,nx=dx/d,ny=dy/d,ov=(m-d)/2;a.x-=nx*ov;a.y-=ny*ov;b.x+=nx*ov;b.y+=ny*ov;
    const p=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(p>0){a.vx-=p*nx;a.vy-=p*ny;b.vx+=p*nx;b.vy+=p*ny;E.sp=a;hitSnd();E.sp=null;}
-   if(a.tm!==b.tm){if(a.id==='dup')E.dmg(a,b,ST.dup.contact);if(b.id==='dup')E.dmg(b,a,ST.dup.contact);}}}
+   if(a.tm!==b.tm){dupHit(a,b);dupHit(b,a);}}}
  if(PLUS)for(const f of F)if(!f.dead&&!f.hid&&!f.domOut)voidPush(f,f.r);   /* plus arena: nobody is left inside a corner notch (collisions can shove frozen balls into one) */
  for(const h of H){if(E.domFrozenH&&E.domFrozenH(h))continue;E.sp=isFinite(h.x)?h:(h.src||null);E.bk=h.bk||1;let ns=1;if(!h.upd){const sp=Math.hypot(h.vx,h.vy);ns=Math.max(1,Math.min(14,Math.ceil(sp*dt/24)));}   /* fast hazards move in sub-steps so they cannot skip over targets */
   for(let q=0;q<ns&&h.life>0;q++){if(h.upd)h.upd(h,dt);else{h.x+=h.vx*dt/ns;h.y+=h.vy*dt/ns;}
@@ -225,7 +240,7 @@ function step(dt){
   h.life-=dt;}
  E.bk=1;E.sp=null;
  if(E.domStep)E.domStep(dt);
- prune(H,h=>h.life>0);prune(F,f=>!f.dead||f.orig);
+ prune(H,h=>h.life>0);prune(F,f=>!f.dead||(f.orig&&!f.var));
  for(const f of FX)if(f.vx!==undefined){f.x+=f.vx*dt;f.y+=f.vy*dt;}
  prune(FX,f=>t-f.t<f.dur);for(const p of PT){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=p.g*dt;p.vx*=.995;}prune(PT,p=>t-p.t<p.l);
  E.sh*=Math.pow(.02,dt);
@@ -243,8 +258,8 @@ function drawFx(f){const k=(t-f.t)/f.dur,a=Math.max(0,1-k);if(k<0)return;g.globa
  g.globalAlpha=1;}
 function drawSpr(f){const s=SPRITES[f.n],ms=(t-f.t)*1000;let i=0,a=0;while(i<s.d.length-1&&a+s.d[i]<=ms){a+=s.d[i];i++;}
  g.save();g.translate(f.x,f.y);g.rotate(f.r);g.scale(f.sc,f.sc);g.drawImage(IM[f.n],(i%s.cols)*s.cw,((i/s.cols)|0)*s.ch,s.cw,s.ch,-s.pv[0],-s.pv[1],s.cw,s.ch);g.restore();}
-function drawClones(){const gr={};for(const f of F)if(f.clone&&!f.dead)(gr[f.ring]=gr[f.ring]||[]).push(f);
- for(const c in gr){const l=gr[c];g.fillStyle='#ff00ff';g.beginPath();for(const d of l){if(t<d.flash)continue;g.moveTo(d.x+d.r,d.y);g.arc(d.x,d.y,d.r,0,7);}g.fill();g.lineWidth=3;g.strokeStyle='#000';g.stroke();
+function drawClones(){const gr={};for(const f of F)if(f.clone&&!f.dead){const k=f.ring+'|'+(f.cf||'#ff00ff')+'|'+(f.cl||'#000');(gr[k]=gr[k]||[]).push(f);}
+ for(const key in gr){const l=gr[key],[c,cf,cl2]=key.split('|');g.fillStyle=cf;g.beginPath();for(const d of l){if(t<d.flash)continue;g.moveTo(d.x+d.r,d.y);g.arc(d.x,d.y,d.r,0,7);}g.fill();g.lineWidth=3;g.strokeStyle=cl2;g.stroke();
   g.fillStyle='#fff';g.beginPath();for(const d of l){if(t>=d.flash)continue;g.moveTo(d.x+d.r,d.y);g.arc(d.x,d.y,d.r,0,7);}g.fill();
   if(!FFAM){g.strokeStyle=c;g.lineWidth=3;g.beginPath();for(const d of l){g.moveTo(d.x+d.r+4,d.y);g.arc(d.x,d.y,d.r+4,0,7);}g.stroke();}
   if(F.length<=70){for(const d of l){const nc=E.numCol(d);txt(String(Math.ceil(d.hp)),d.x,d.y+1,8,nc?nc[0]:'#000','center',nc?nc[1]:0);}}}}
@@ -252,18 +267,18 @@ function drawF(f){if(f.dead||f.clone||f.hid)return;
  if(!FFAM){g.save();g.beginPath();g.arc(f.x,f.y,f.r+6,0,7);g.lineWidth=4;g.strokeStyle=f.ring;g.stroke();g.restore();}   /* team ring (team mode only) */
  E.look[f.id](f);
  if(f.kb)txt('FLYING '+f.kb.n,f.x,f.y-f.r-14,9,'#ff4a4a','center','#000');
- if(!f.minion)txt(f.name.toUpperCase().slice(0,16)+(f.id==='sans'?'  D'+f.dodges:''),f.x,f.y+f.r+16,8,'#fff','center','#000');}
+ if(!f.minion&&!f.var)txt(f.name.toUpperCase().slice(0,16)+(f.id==='sans'?'  D'+f.dodges:''),f.x,f.y+f.r+16,8,'#fff','center','#000');}
 let HOVF=null;const HUDR=[];E.hudr=HUDR;E.focusOn=()=>!!FOC;   /* clickable cooldown bars (Focus Mode) */
 const fmtDmg=v=>v<1000?String(Math.round(v)):(v<10000?(v/1000).toFixed(1).replace(/\.0$/,''):Math.round(v/1000))+'K';
 function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=one?[one]:(over&&LONG)?[...OR].sort((a,b)=>(b.dealt||0)-(a.dealt||0)):OR,cols=LONG?6:2,w=LONG?(AR.w-10*(cols-1))/cols:220,y0=AR.y+AR.h+(LONG?34:30),x0=AR.x;HUDR.length=0;
  ors.forEach((f,i)=>{const x=one?CW/2-w/2:x0+(i%cols)*(w+(LONG?10:20)),y=one?CH-72:y0+((i/cols)|0)*(LONG?58:60);   /* Focus Mode: just the focused fighter's bar, bottom centre */
  
-  const dd=f.id==='dup',cyc=ST.dup.int,crowd=dd?F.filter(o=>o.id==='dup'&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):(f.dead?1:cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
+  const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):(f.dead?1:cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
   g.save();if(gone&&OR.length>2)g.globalAlpha=.3;   /* defeated fighters fade when there are more than 2 */
   rr(x,y,w,28,9);g.fillStyle='#141414';g.fill();g.save();rr(x,y,w,28,9);g.clip();g.fillStyle=gone?'#333':(f.id==='knight'?'#ffffff':f.fill);g.globalAlpha*=.55;g.fillRect(x,y,w*pr,28);g.restore();
   if(HOVF===f&&!FOC&&!gone){g.save();rr(x,y,w,28,9);g.clip();g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x,y,w,28);g.restore();}   /* hover = click to focus */
   rr(x,y,w,28,9);g.lineWidth=2;g.strokeStyle=hc(f);g.stroke();
-  txt(gone?'DEFEATED':(dd?'DUPLICATE':E.nextName(f)),x+w/2,y+15,LONG?8:9,'#fff','center','#000');
+  txt(gone?'DEFEATED':(dd?(f.id==='mutant'?'MULTIPLY':'DUPLICATE'):E.nextName(f)),x+w/2,y+15,LONG?8:9,'#fff','center','#000');
   let cnt='';if(dd)cnt='  x'+crowd;else if(f.id==='sans')cnt='  DODGE '+f.dodges;else if(f.id==='gojo')cnt=f.domActive?'  DOMAIN':'  INF '+Math.round(100*(f.inf===undefined?1:f.inf/ST.gojo.infMax))+'%';else if(f.id==='sukuna'&&f.domActive)cnt='  DOMAIN';else if(f.id==='mah'){let b=null;for(const o of E.madReq(f)){const c=E.mcnt(f,o);if(!b||c[0]/c[1]<b[0]/b[1])b=c;}cnt=f.ad?'  ADAPTED':'  ADAPT '+(b?Math.min(b[0],b[1]):0)+'/'+(b?b[1]:ST.mah.adAtk);}   /* attacks the slowest opponent has made so far */
   const sz=LONG?8:8,segs=[[(f.boss?'BOSS ':'')+f.name.toUpperCase()+'  DMG ','#fff'],[fmtDmg(f.dealt||0),(f.dealt||0)>=1000?'#ff9e90':'#fff'],[cnt,'#fff']];   /* damage done this match; 1000+ gets a redder tint */
   g.font=sz+'px '+FONT;const ws=segs.map(q=>g.measureText(q[0]).width);let tx=x+w/2-ws.reduce((a,b)=>a+b,0)/2;segs.forEach((q,k)=>{if(q[0])txt(q[0],tx,y+46,sz,q[1],'left');tx+=ws[k];});
@@ -282,9 +297,9 @@ function titleDraw(){let segs;
  if(PV)txt('PREVIEW AGAINST A DUMMY',CW/2,88,9,'#aaa','center');}
 /* ---- Focus Mode: click a cooldown bar to follow one fighter; zoom slider, fighter list and an X to leave ---- */
 let FOC=null,FOCBACK=null,ZOOM=2,FUI=null,focKey='';const CAM={x:0,y:0};
-const focAlive=()=>OR.filter(f=>f.id==='dup'?F.some(o=>o.id==='dup'&&!o.dead&&o.tm===f.tm):!f.dead);
-const focTarget=f=>f.id==='dup'&&f.dead?(F.find(o=>o.id==='dup'&&!o.dead&&o.tm===f.tm)||f):f;
-function focCur(){return OR.find(o=>o===FOC||(o.id==='dup'&&FOC&&FOC.id==='dup'&&o.tm===FOC.tm));}
+const focAlive=()=>OR.filter(f=>isDup(f)?F.some(o=>o.id===f.id&&!o.dead&&o.tm===f.tm):!f.dead);
+const focTarget=f=>isDup(f)&&f.dead?(F.find(o=>o.id===f.id&&!o.dead&&o.tm===f.tm)||f):f;
+function focCur(){return OR.find(o=>o===FOC||(isDup(o)&&FOC&&FOC.id===o.id&&o.tm===FOC.tm));}
 function focList(){const al=focAlive(),cur=focCur(),key=al.map(f=>OR.indexOf(f)).join(',')+'|'+OR.indexOf(cur);if(key===focKey||!FUI)return;focKey=key;
  const box=FUI.querySelector('#fl');box.innerHTML='';for(const f of al){const b=document.createElement('button');b.className=f===cur?'on':'';b.innerHTML='<span class="dot" style="background:'+f.fill+';border-color:'+f.line+'"></span> '+f.name;b.onclick=()=>{FOC=focTarget(f);CAM.x=FOC.x;CAM.y=FOC.y;};box.append(b);}}
 function focUI(show){if(!FUI){FUI=document.createElement('div');FUI.id='focusui';

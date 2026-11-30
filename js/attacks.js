@@ -24,7 +24,8 @@ const heart=f=>{const s=f.r/38;g.drawImage(HEART,f.x-38*s,f.y-34*s,76*s,68*s);};
 const L=E.look;
 L.dummy=f=>{body(f,'#E4D96F','#444');g.fillStyle='#444';g.fillRect(f.x-f.r*.45,f.y-f.r*.5,f.r*.9,f.r*.14);hpt(f,'#000');};
 L.sans=f=>{if(T()<f.soul)heart(f);else body(f,'#fff','#777');hpt(f,'#000');};
-L.dup=f=>{body(f,'#ff00ff','#000');hpt(f,'#000');if(E.cloned){const x=f.x,y=f.y-f.r-16;g.beginPath();for(let i=0;i<10;i++){const a=-1.5708+i*.6283,rr=i%2?8.5:17;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}g.closePath();g.fillStyle=g.strokeStyle='#ffd23f';g.lineJoin='round';g.lineWidth=5;g.fill();g.stroke();g.lineJoin='miter';}};
+const dupL=(f,fc,lc)=>{body(f,f.cf||fc,f.cl||lc);hpt(f,'#000');if(E.cloned&&!f.var){const x=f.x,y=f.y-f.r-16;g.beginPath();for(let i=0;i<10;i++){const a=-1.5708+i*.6283,rr=i%2?8.5:17;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}g.closePath();g.fillStyle=g.strokeStyle='#ffd23f';g.lineJoin='round';g.lineWidth=5;g.fill();g.stroke();g.lineJoin='miter';}};
+L.dup=f=>dupL(f,'#ff00ff','#000');L.mutant=f=>dupL(f,'#26c538','#319a42');
 function knightTrail(f){f.tr=f.tr||[];const nowt=T(),sp=Math.hypot(f.vx,f.vy);if(sp>40&&(!f.tr.length||nowt-f.tr[f.tr.length-1].t>.035))f.tr.push({x:f.x,y:f.y,a:aim(f)+swingOff(f,.22)*1.35,t:nowt});
  while(f.tr.length&&nowt-f.tr[0].t>.3)f.tr.shift();
  for(const q of f.tr){const al=.4*(1-(nowt-q.t)/.3);g.save();g.globalAlpha=al;g.beginPath();g.arc(q.x,q.y,f.r,0,7);g.fillStyle='#000';g.fill();g.lineWidth=3;g.strokeStyle='#fff';g.stroke();g.translate(q.x,q.y);g.rotate(q.a);g.translate(f.r*.7,0);spSword(0,0,0,'#fff',85*f.r/38);g.restore();}}   /* afterimage trail while moving */

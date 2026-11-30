@@ -20,8 +20,17 @@ const SECTIONS=[
   ['smDmg','Skeleton Summon blast',8*X,'damage'],['smN','Wither Skeletons summoned',4,'count'],['smR','Skeleton Summon blast (radius)',115,'radius px'],
   ['ddDmg','Death Detonation',10*X,'damage'],['ddR','Death Detonation blast (radius)',330,'radius px'],['ddT','Death Detonation charge time',3,'seconds'],
   ['gap','Time between attacks',4,'seconds']]},
+ {id:'pfx',title:'Poison effect',stats:[['tick','Poison tick',1*X,'damage'],['int','Tick interval',.66,'seconds'],['dur','Duration after a hit',7,'seconds'],['minions','Tick duplicates and minions',1,'0 or 1']]},
  {id:'wfx',title:'Wither effect',stats:[['tick','Decay tick',1*X,'damage'],['int','Tick interval',.66,'seconds'],['dur','Duration after a hit',7,'seconds'],['minions','Tick duplicates and minions',1,'0 or 1']]},
  {id:'skel',title:'Wither Skeleton',stats:[['hp','Health (each)',10*X,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sword','Stone sword',4*X,'damage'],['cd','Sword cooldown',1,'seconds']]},
+ {id:'mutant',title:'Mutant',char:true,name:'Mutant',fill:'#26c538',line:'#319a42',text:'#000',rndBl:1,stats:[
+  ['hp','Health',200*X,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['contact','Contact damage (original; clones scale with their damage multiplier)',2*X,'damage'],
+  ['per','Mutants made per split',1,'count'],['int','Division interval',4,'seconds'],['cap','Swarm cap',600,'clones'],
+  ['hpMin','Clone health: minimum (multiplier of its parent)',.5,'multiplier'],['hpMax','Clone health: maximum (multiplier of its parent)',1.7,'multiplier'],
+  ['dmgMin','Clone damage: minimum (multiplier of its parent)',.5,'multiplier'],['dmgMax','Clone damage: maximum (multiplier of its parent)',2,'multiplier'],
+  ['szMin','Clone size: minimum (multiplier of its parent)',.7,'multiplier'],['szMax','Clone size: maximum (multiplier of its parent)',1.3,'multiplier'],
+  ['pLeech','Chance a clone is a Leech',.15,'fraction'],['pRegen','Chance a clone is a Regen',.15,'fraction'],['pPoison','Chance a clone is a Poison',.15,'fraction'],
+  ['leech','Leech: share of damage dealt that heals the clone',.5,'fraction'],['regen','Regen: health restored per second',2*X,'HP/s']]},
  {id:'dup',title:'Duplicator',char:true,name:'Duplicator',fill:'#ff00ff',line:'#000000',text:'#000',stats:[
   ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['contact','Contact damage',1*X,'damage'],
   ['per','Duplicates made per split',1,'count'],['int','Duplication interval',5,'seconds'],['cap','Swarm cap',600,'clones']]},
@@ -68,7 +77,7 @@ const SECTIONS=[
  {id:'sword',title:'Sword',char:true,name:'Sword',fill:'#ff6666',line:'#000000',text:'#000',stats:[
   ['hp','Health',500,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['dmg0','First hit damage',1*X,'damage'],['dmgInc','Damage added after every hit',1*X,'damage'],
   ['spin','Spin speed',5,'radians/s'],['len','Sword length',100,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s'],['pcd','Parry cooldown (no new parry for this long)',0.8,'seconds']]},
- {id:'ssword',title:'Super Sword',char:true,name:'Super Sword',fill:'#ffffff',line:'#e0202a',text:'#000',stats:[
+ {id:'ssword',title:'Super Sword',char:true,name:'Super Sword',fill:'#ffffff',line:'#e0202a',text:'#000',rndBl:1,stats:[
   ['hp','Health',1000,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['dmg0','First hit damage',1*X,'damage'],['dmgInc','Damage added after every hit',1*X,'damage'],
   ['spin','Base spin speed (scales with damage)',5,'radians/s'],['maxSpin','Max spin speed',30,'radians/s'],['spinGain','Spin speed gained per hit',5,'radians/s'],['tint','Hits for the sword to turn fully red',20,'count'],['len','Sword length',100,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s'],['pcd','Parry cooldown (no new parry for this long)',0.8,'seconds']]},
  {id:'xbow',title:'Crossbow',char:true,name:'Crossbow',fill:'#74a02c',line:'#000000',text:'#000',stats:[
@@ -101,7 +110,7 @@ const SECTIONS=[
   ['domThr','Malevolent Shrine: activates below (fraction of max HP)',.01,'fraction'],['domHeal','Malevolent Shrine: instant heal when it starts (fraction of max HP)',.25,'fraction'],['domR','Malevolent Shrine: domain radius (longform; shortform covers the whole arena)',400,'radius px'],['domDur','Malevolent Shrine: duration',20,'seconds'],['domExp','Malevolent Shrine: expansion time (game time)',.8,'seconds'],['domSlow','Malevolent Shrine: time scale while expanding',.5,'multiplier'],['domRegen','Malevolent Shrine: health regenerated per second (fraction of max HP)',.04,'fraction'],['domDR','Malevolent Shrine: damage reduction while it is up',50,'%'],['domDps','Malevolent Shrine: damage over time inside the domain (per second)',25,'damage'],['domCd','Malevolent Shrine: attack cooldown multiplier for Sukuna while it is up',2,'multiplier'],
   ['gap','Time between attacks',4,'seconds']]},
  {id:'dummy',title:'Training Dummy',hidden:true,name:'Dummy',fill:'#E4D96F',line:'#444444',text:'#000',stats:[['hp','Health',500,'HP'],['ifr','Immunity frames',0,'seconds']]}];
-for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random)',0,'toggle']);   /* for balancing random matchups */
+for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Hidden)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
    its function to IMPL in js/attacks.js. It shows up on the Moves page automatically and joins the character's
@@ -123,6 +132,10 @@ const MOVES={
   {id:'adSword',name:'ADAPTED SWORD OF EXTERMINATION',when:'After adapting',desc:'A huge golden sword slam.'},
   {id:'adRush',name:'ADAPTED SEISMIC RUSH',when:'After adapting',desc:'A huge golden ground slam.'},
   {id:'adapt',kind:P,name:'ADAPTATION',when:'Passive',desc:'Once every other fighter has made 4 attacks (or, in a 1v1 only, hit him 5 times for Swords, 10 for Duplicator; in bigger matches Swords and Duplicators are ignored) he adapts, once per match. Attacks and status effects (KARMA, Wither) he already took flash yellow and are regenerated almost instantly. New ones flash red and hurt for good. He also regenerates slowly. His cooldowns shorten.'}],
+ mutant:[{id:'split',kind:P,name:'DIVISION',when:'Passive',desc:'Divides on a timer up to the swarm cap. Every clone has random health (50% to 170% of its parent), damage (0.5x to 2x) and size (0.7x to 1.3x). Killing an original kills its clones. Enemies only target originals.'},
+  {id:'leech',kind:P,name:'LEECH MUTATION',when:'Passive',desc:'Some clones (slightly red) heal themselves with a share of the damage they deal. A mutated clone becomes an original of its own.'},
+  {id:'regen',kind:P,name:'REGEN MUTATION',when:'Passive',desc:'Some clones (slightly yellow) regenerate health over time. A mutated clone becomes an original of its own.'},
+  {id:'poison',kind:P,name:'POISON MUTATION',when:'Passive',desc:'Some clones (darker) poison what they touch. Poison ticks damage over time, like the Wither effect. A mutated clone becomes an original of its own.'}],
  dup:[{id:'split',kind:P,name:'DUPLICATION',when:'Passive',desc:'Every duplicator splits on a timer up to the swarm cap. Killing the original kills every clone. Enemies only target the original.'}],
  wither:[{id:'birth',name:'BIRTH DETONATION',when:'On spawn',desc:'Charges the moment the fight starts, then blasts everything nearby.'},
   {id:'barrage',name:'SKULL FIRE',when:'Always',desc:'Fires a volley of slow-turning Wither Skulls.'},
@@ -171,11 +184,11 @@ const MOVES={
   {id:'parry',kind:P,name:'PARRY',when:'Passive',desc:'His blade spins around him and hits harder after every hit (n+1). Touching another weapon (or the Stick) parries him and reverses his spin. After a parry he cannot be parried again for the parry cooldown, so he can attack instead of getting stunlocked.'}],
  ssword:[{id:'spin',name:'SPIN ATTACK',when:'Always',desc:'Spins and homes in on its target; every hit adds damage (the Super Sword also spins faster). Preview: it attacks the dummy for 5 seconds, then the dummy dies and it restarts.'},
   {id:'parry',kind:P,name:'PARRY',when:'Passive',desc:'Like Sword, but the spin speeds up with his damage and the blade turns redder with every hit. Touching another weapon (or the Stick) parries him. Shares the parry cooldown stat.'}]};
-const ORDER={sans:{pre:['barrage','blaster','slam','wall']},mah:{pre:['sword','rush','shadow','eslash'],post:['sword','adSword','rush','adRush','shadow','eslash']},dup:{pre:[]},
+const ORDER={sans:{pre:['barrage','blaster','slam','wall']},mah:{pre:['sword','rush','shadow','eslash'],post:['sword','adSword','rush','adRush','shadow','eslash']},dup:{pre:[]},mutant:{pre:[]},
  wither:{pre:['barrage','charged','barrage','charged'],post:['dash','volley','barrage','dash','charged','volley']},
  opm:{pre:['punches','nPunch','hops','jumps'],post:['shops','flip','omni','serious']},
  knight:{pre:['star','orbit','track','rot','tunnel','box']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
-const VERSION='V12.3.1';
+const VERSION='V12.4';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

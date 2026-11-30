@@ -17,7 +17,11 @@ function render(){
  const grid=$('#grid');grid.innerHTML='';
  const rb=document.createElement('button');rb.className='card';rb.innerHTML=`${ball(null)}<span>Random</span>`;rb.title='A different random character each match (skips characters on the Random blacklist)';rb.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add('random');save();render()};grid.append(rb);
  const tb=document.createElement('button');tb.className='card';tb.innerHTML=`${ball('tr')}<span>True Random</span>`;tb.title='Picks from every character, including ones on the Random blacklist';tb.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add('trandom');save();render()};grid.append(tb);
- for(const c of CHARS){if(c.bossOnly&&!bossMode)continue;const b=document.createElement('button');b.className='card';b.innerHTML=`${ball(c)}<span>${c.name}${c.bossOnly?' (Boss only)':''}</span>`;b.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add(c.id);save();render()};grid.append(b);}
+ const SS=loadStats(),hid=c=>!!(SS[c.id]&&SS[c.id].rndBl),mkCard=c=>{const b=document.createElement('button');b.className='card';b.innerHTML=`${ball(c)}<span>${c.name}${c.bossOnly?' (Boss only)':''}</span>`;b.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add(c.id);save();render()};return b;};
+ const hidden=[];for(const c of CHARS){if(c.bossOnly&&!bossMode)continue;if(hid(c)){hidden.push(c);continue;}grid.append(mkCard(c));}
+ {let det=$('#hidbox');if(det)det.remove();if(hidden.length){det=document.createElement('details');det.id='hidbox';det.className='hidbox';det.open=!!window.__hidOpen;det.ontoggle=()=>{window.__hidOpen=det.open;};
+  const sm=document.createElement('summary');sm.textContent='Hidden ('+hidden.length+')';sm.title='Characters on the Normal Random blacklist. They never come up in normal Random; True Random can still pick them.';det.append(sm);
+  const hg=document.createElement('div');hg.className='grid';for(const c of hidden)hg.append(mkCard(c));det.append(hg);grid.after(det);}}
  const r=$('#roster');r.innerHTML='';
  cfg.roster.forEach((e,i)=>{const c=byId(e.id),row=document.createElement('div');row.className='rost';
   const ring=bossMode?(e.boss?TEAMS[0].c:TEAMS[3].c):cfg.mode==='teams'?TEAMS[e.team].c:null;
@@ -31,6 +35,6 @@ function render(){
  $('#msg').textContent=m;$('#go').disabled=!!m;
 }
 $('#clear').onclick=()=>{cfg.roster=[];save();render()};
-$('#fill').onclick=()=>{const l=CHARS.filter(c=>!c.bossOnly);while(cfg.roster.length<8)add(l[(Math.random()*l.length)|0].id);save();render()};
+$('#fill').onclick=()=>{const SS=loadStats(),l=CHARS.filter(c=>!c.bossOnly&&!(SS[c.id]&&SS[c.id].rndBl));while(cfg.roster.length<8)add(l[(Math.random()*l.length)|0].id);save();render()};
 $('#go').onclick=()=>{fixBoss();save();location.href='fight.html'};
 fixBoss();render();
