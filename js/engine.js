@@ -77,7 +77,7 @@ function reset(){
   for(const f of OR)if(E.onSpawn){E.bk=bsOf(f);E.onSpawn(f);E.bk=1;}}
  dupT=ST.dup.int;E.cloned=0;ds=1;E.MV=loadMv();pkNext=BOSS?0:ST.match.pkInt;PK.length=0;document.getElementById("pause").textContent='Pause';paused=false;
 }
-function die(f){if(f.dead||f.dying)return;E.sp=f;
+function die(f){if(f.dead||f.dying)return;E.sp=f;if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo and Sukuna cannot die while their domain is ready */
  if(f.id==='wither'&&!f.deathDone&&!over&&!f.minion&&E.mv('wither','death')){f.dying=1;f.hp=0;f.gen++;f.frz=t+ST.wither.ddT+.3;f.chg=t;f.chgT=ST.wither.ddT;f.vx=f.vy=0;f.wth=0;E.sfx('wDeath',1,1,'wd');
   E.bk=bsOf(f);sched(ST.wither.ddT,()=>{if(f.dead)return;E.expl(f,f.x,f.y,ST.wither.ddR,ST.wither.ddDmg,1);f.dying=0;f.deathDone=1;die(f);});E.bk=1;return;}
  f.dead=1;f.hp=0;f.gen++;oaT=-1;
@@ -238,8 +238,9 @@ function drawF(f){if(f.dead||f.clone||f.hid)return;
  if(!f.minion)txt(f.name.toUpperCase().slice(0,16)+(f.id==='sans'?'  D'+f.dodges:''),f.x,f.y+f.r+16,8,'#fff','center','#000');}
 let HOVF=null;const HUDR=[];E.hudr=HUDR;E.focusOn=()=>!!FOC;   /* clickable cooldown bars (Focus Mode) */
 const fmtDmg=v=>v<1000?String(Math.round(v)):(v<10000?(v/1000).toFixed(1).replace(/\.0$/,''):Math.round(v/1000))+'K';
-function hud(){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=(over&&LONG)?[...OR].sort((a,b)=>(b.dealt||0)-(a.dealt||0)):OR,cols=LONG?6:2,w=LONG?(AR.w-10*(cols-1))/cols:220,y0=AR.y+AR.h+(LONG?34:30),x0=AR.x;HUDR.length=0;
- ors.forEach((f,i)=>{const x=x0+(i%cols)*(w+(LONG?10:20)),y=y0+((i/cols)|0)*(LONG?58:60);
+function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=one?[one]:(over&&LONG)?[...OR].sort((a,b)=>(b.dealt||0)-(a.dealt||0)):OR,cols=LONG?6:2,w=LONG?(AR.w-10*(cols-1))/cols:220,y0=AR.y+AR.h+(LONG?34:30),x0=AR.x;HUDR.length=0;
+ ors.forEach((f,i)=>{const x=one?CW/2-w/2:x0+(i%cols)*(w+(LONG?10:20)),y=one?CH-72:y0+((i/cols)|0)*(LONG?58:60);   /* Focus Mode: just the focused fighter's bar, bottom centre */
+ 
   const dd=f.id==='dup',cyc=ST.dup.int,crowd=dd?F.filter(o=>o.id==='dup'&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):(f.dead?1:cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
   g.save();if(gone&&OR.length>2)g.globalAlpha=.3;   /* defeated fighters fade when there are more than 2 */
   rr(x,y,w,28,9);g.fillStyle='#141414';g.fill();g.save();rr(x,y,w,28,9);g.clip();g.fillStyle=gone?'#333':(f.id==='knight'?'#ffffff':f.fill);g.globalAlpha*=.55;g.fillRect(x,y,w*pr,28);g.restore();
@@ -250,6 +251,7 @@ function hud(){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=(o
   const sz=LONG?8:8,segs=[[(f.boss?'BOSS ':'')+f.name.toUpperCase()+'  DMG ','#fff'],[fmtDmg(f.dealt||0),(f.dealt||0)>=1000?'#ff9e90':'#fff'],[cnt,'#fff']];   /* damage done this match; 1000+ gets a redder tint */
   g.font=sz+'px '+FONT;const ws=segs.map(q=>g.measureText(q[0]).width);let tx=x+w/2-ws.reduce((a,b)=>a+b,0)/2;segs.forEach((q,k)=>{if(q[0])txt(q[0],tx,y+46,sz,q[1],'left');tx+=ws[k];});
   g.restore();HUDR.push({f,x,y,w,h:28});});
+ if(one)return;
  const mm=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');txt(mm(Math.min(t,CLIP()))+' / '+mm(CLIP()),CW-30,AR.y+AR.h+14,9,'#aaa','right');
  if(E.domCdEnd>t){const cdl=E.domCdLen||1;txt('DOMAIN COOLDOWN '+mm(Math.ceil(E.domCdEnd-t))+' / '+mm(cdl),CW-30,AR.y+AR.h+26,8,'#b46bff','right');}}
 function lum(c){const m=/^#([0-9a-f]{6})$/i.exec(c);if(!m)return 255;const n=parseInt(m[1],16);return .299*(n>>16)+.587*((n>>8)&255)+.114*(n&255);}
@@ -302,7 +304,7 @@ function draw(){
  for(const f of FX)if(f.k==='txt')drawFx(f);
  if(E.domMask)E.domMask(g);   /* during a domain everything outside the black circle is hidden */
  g.restore();g.lineWidth=LONG?5:3;g.strokeStyle='#fff';g.strokeRect(AR.x,AR.y,AR.w,AR.h);
- if(foc)g.restore();else hud();
+ if(foc){g.restore();hud(focCur());}else hud();
  if(!Sfx.live())txt('CLICK OR PRESS ANY KEY FOR SOUND',CW/2,14,8,'#777','center');
  if(over&&t>over+.3){g.fillStyle='rgba(0,0,0,.65)';g.fillRect(0,AR.y+AR.h/2-70,CW,140);txt(win.label,CW/2,AR.y+AR.h/2-16,win.label.length>14?(LONG?30:13):(LONG?36:20),win.col,'center','#000');if(win.label!=='DRAW'&&win.label.indexOf('TIME')<0)txt('WINS',CW/2,AR.y+AR.h/2+30,LONG?24:16,'#fff','center');}
 }

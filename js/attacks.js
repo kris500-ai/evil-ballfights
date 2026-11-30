@@ -59,6 +59,7 @@ E.nextName=f=>{if(f.id==='stick'){const e=f.tgt;return 'BOUNCES '+Math.min(ST.st
 /* ---------- shared fx ---------- */
 const cres=(f,a,col)=>fx({k:'cres',dur:.2,x:f.x,y:f.y,draw:(g,k,al)=>{g.save();g.translate(f.x,f.y);g.rotate(a);g.lineCap='round';g.strokeStyle=col||'#bfe9ff';g.lineWidth=18*al;g.beginPath();g.arc(-20+k*70,0,110,-.9+k*.3,.9-k*.3);g.stroke();g.strokeStyle='#fff';g.lineWidth=6*al;g.stroke();g.restore();}});
 const wave=(x,y,a,c,dur)=>{for(let w=0;w<3;w++)fx({k:'wave',dur,t:T()+w*.05,draw:(g,k,al)=>{g.globalAlpha=al*(1-w*.25);g.lineWidth=7-w*2;g.strokeStyle=w%2?'#fff':c;g.beginPath();g.arc(x,y,700*Math.pow(k,.8),a-.5,a+.5);g.stroke();}});};
+const domPt=(f,x,y)=>{const D=E.dom;if(!D||D.ph!=='active'||!D.inside.has(f))return[x,y];const dx=x-D.cx,dy=y-D.cy,d=Math.hypot(dx,dy),lim=D.Rmax-f.r;return d>lim&&d>0?[D.cx+dx/d*lim,D.cy+dy/d*lim]:[x,y];};   /* fighters caught in a domain cannot teleport out of it */
 const wallPos=(e,r)=>({x:cl(e.x,AR.x+r,AR.x+AR.w-r),y:cl(e.y,AR.y+r,AR.y+AR.h-r)});
 /* ===================== SANS ===================== */
 const drawBone=(g,h)=>{const k=(T()-h.t0)/h.life0;g.save();g.globalAlpha=h.fade?Math.max(0,1-(T()-h.t0)/h.life0):1;g.translate(h.x,h.y);if(h.rot)g.rotate(1.5708);g.drawImage(BONE,-6,-18,12,36);g.restore();};
@@ -114,7 +115,7 @@ function mSword(f){for(let i=0;i<ST.mah.swN;i++)schedF(f,i*.45,()=>{const e=eN(f
 const pool=(x,y)=>fx({k:'pool',x,y,dur:.9,draw:(g,k)=>{const sz=k<.2?k/.2:(k>.7?(1-k)/.3:1);g.globalAlpha=.9;g.fillStyle='#16161f';g.strokeStyle='#6a6a88';g.lineWidth=2;g.beginPath();g.ellipse(x,y,E.R0*1.2*sz,E.R0*.42*sz,0,0,7);g.fill();g.stroke();}});
 /* Shadow Emergence: sink into a shadow, rise beside the target and cut */
 function mShadow(f){for(let i=0;i<ST.mah.shN;i++)schedF(f,i*.6,()=>{const e=eN(f);if(!e)return;let ex,ey;pool(f.x,f.y+f.r*.6);f.hid=1;
- schedF(f,.2,()=>{const an=i*1.7+.5;ex=cl(e.x+Math.cos(an)*110,AR.x+f.r,AR.x+AR.w-f.r);ey=cl(e.y+Math.sin(an)*110,AR.y+f.r,AR.y+AR.h-f.r);pool(ex,ey+f.r*.6);});
+ schedF(f,.2,()=>{const an=i*1.7+.5;ex=cl(e.x+Math.cos(an)*110,AR.x+f.r,AR.x+AR.w-f.r);ey=cl(e.y+Math.sin(an)*110,AR.y+f.r,AR.y+AR.h-f.r);{const q=domPt(f,ex,ey);ex=q[0];ey=q[1];}pool(ex,ey+f.r*.6);});
  schedF(f,.45,()=>{f.x=ex;f.y=ey;f.hid=0;burst(ex,ey,18,['#5a5a6e','#8a8a9e','#fff'],320,6,500,.7,-1.57);spr('dust',ex,ey+f.r*.6,1.6);const t2=e.dead?eN(f):e;if(t2)mStrike(f,t2,i%2?1:-1,ST.mah.shDmg);});});}
 function slamAt(f,tx,ty,R,gold,dm,a){f.sw={t0:T(),dir:1};spr('slam',tx,ty+22,gold?4.5:3.2);spr('rock',tx,ty+10,gold?3.4:2.6);ring(tx,ty,R,gold?GOLD:'#fff',.4);if(gold){ring(tx,ty,R*.6,'#fff',.35);spr('ring',tx,ty,3);}
  for(let k=0;k<8;k++){const ca=k*.785+.3,l=110+(k%3)*30;line(tx,ty,tx+Math.cos(ca)*l,ty+Math.sin(ca)*l,3,gold?GOLD:'#aaa',.6);}
@@ -169,7 +170,7 @@ function oPunch(f,ox,oy,e,dm){if(!e||e.dead)return;const tx=e.x,ty=e.y,a=Math.at
 function oReach(f,e){if(Math.hypot(e.x-f.x,e.y-f.y)>190){const a=Math.atan2(f.y-e.y,f.x-e.x);jump(f,e.x+Math.cos(a)*150,e.y+Math.sin(a)*150,YEL);}}
 function oNormal(f){for(let i=0;i<ST.opm.npN;i++)schedF(f,i*.2,()=>{const e=eN(f);if(!e)return;oReach(f,e);oPunch(f,f.x,f.y,e,ST.opm.npDmg);});}
 let hs=1;function oHops(f){for(let i=0;i<ST.opm.hpN;i++)schedF(f,i*.25,()=>{const e=eN(f);if(!e)return;fx({k:'ghost',x:f.x,y:f.y,r:f.r,c:YEL,dur:.4});spr('dust',f.x,f.y+f.r*.6,1.3);
- const a=Math.atan2(f.y-e.y,f.x-e.x)+(hs=-hs)*1.2,p=wallPos({x:e.x+Math.cos(a)*110,y:e.y+Math.sin(a)*110},f.r);f.x=p.x;f.y=p.y;oPunch(f,f.x,f.y,e,ST.opm.hpDmg);});}
+ const a=Math.atan2(f.y-e.y,f.x-e.x)+(hs=-hs)*1.2,p=wallPos({x:e.x+Math.cos(a)*110,y:e.y+Math.sin(a)*110},f.r);const pq=domPt(f,p.x,p.y);f.x=pq[0];f.y=pq[1];oPunch(f,f.x,f.y,e,ST.opm.hpDmg);});}
 /* Serious Table Flip: each volley erupts across one random half of the arena; debris flies as high as the arena is tall */
 function oFlip(f){const o=ST.opm,FL=AR.y+AR.h-6,HH=AR.h,hw=AR.w/2;for(let i=0;i<o.tfN;i++)schedF(f,i*.45,()=>{const left=rnd()<.5,x0=left?AR.x:AR.x+hw;
  fx({k:'half',dur:.3,draw:(g,k,a)=>{g.globalAlpha=a*.2;g.fillStyle=YEL;g.fillRect(x0,AR.y,hw,AR.h);}});
@@ -178,7 +179,7 @@ function oFlip(f){const o=ST.opm,FL=AR.y+AR.h-6,HH=AR.h,hw=AR.w/2;for(let i=0;i<
   const n=Math.max(1,Math.round(o.tfD*hw/240));for(let k=0;k<n;k++){const vy=-Math.sqrt(2*900*HH*(.35+rnd()*.65));
    addH({k:'deb',src:f,x:x0+(k+.5+(rnd()-.5)*.7)/n*hw,y:FL-6,vx:(rnd()-.5)*160,vy,r:10,dmg:o.tfDmg,life:6,
     upd:(h,dt)=>{h.x+=h.vx*dt;h.y+=h.vy*dt;h.vy+=900*dt;if(h.vy>0&&h.y>FL+30)h.life=0;},draw:(g,h)=>{g.fillStyle=['#c9a227','#999','#fff','#6b4a1d'][k%4];g.fillRect(h.x-5,h.y-5,10,10);}});}});});}
-function vanish(f,d,e0){f.hid=1;schedF(f,d,()=>{f.hid=0;const e=e0.dead?eN(f):e0;if(e){const a=rnd()*6.283;jump(f,e.x+Math.cos(a)*150,e.y+Math.sin(a)*150,YEL,10);}});}   /* body invisible and invincible while the afterimages exist, then dodges back in */
+function vanish(f,d,e0){f.hid=1;schedF(f,d,()=>{f.hid=0;const e=e0.dead?eN(f):e0;if(e){const a=rnd()*6.283,q=domPt(f,e.x+Math.cos(a)*150,e.y+Math.sin(a)*150);jump(f,q[0],q[1],YEL,10);}});}   /* body invisible and invincible while the afterimages exist, then dodges back in */
 function oOmni(f){const e0=eN(f);if(!e0)return;oReach(f,e0);vanish(f,.4+ST.opm.omN*.12+.1,e0);
  fx({k:'omni',dur:.4+ST.opm.omN*.12+.3,draw:g=>{const e=e0.dead?null:e0;if(!e)return;g.globalAlpha=.4;g.fillStyle=YEL;for(let j=0;j<5;j++){const a=j*1.2566;g.beginPath();g.arc(e.x+Math.cos(a)*140,e.y+Math.sin(a)*140,f.r,0,7);g.fill();}g.globalAlpha=1;}});
  for(let s=0;s<ST.opm.omN;s++)schedF(f,.4+s*.12,()=>{const e=eN(f)||e0,a=(s%5)*1.2566;if(e&&!e.dead)oPunch(f,e.x+Math.cos(a)*140,e.y+Math.sin(a)*140,e,ST.opm.omDmg);});}
@@ -419,7 +420,7 @@ E.infAbsorb=(tg,n)=>{const G=ST.gojo;if(tg.inf===undefined){tg.inf=G.infMax;tg.i
  if(tg.inf<=0){tg.inf=0;tg.infBrk=T()+G.infBreak;burst(tg.x,tg.y,20,['#8fdcff','#fff'],300,4,0,.6);sh(6);}return n-a;};
 /* ---- Domain Expansion ---- */
 const domRad=f=>LONG?ST[f.id].domR:Math.max(...[[AR.x,AR.y],[AR.x+AR.w,AR.y],[AR.x,AR.y+AR.h],[AR.x+AR.w,AR.y+AR.h]].map(c=>Math.hypot(c[0]-f.x,c[1]-f.y)))+12;   /* shortform: covers the whole arena */
-function startDomain(f){const kind=f.id,Rm=domRad(f),cx=f.x,cy=f.y;f.domActive=1;f.frz=T()+1e6;f.vx=f.vy=0;f.lab='DOMAIN EXPANSION';f.casting=0;
+function startDomain(f){const kind=f.id,Rm=domRad(f),cx=f.x,cy=f.y;{const hl=Math.min(f.mx-f.hp,f.mx*(ST[f.id].domHeal||0));if(hl>0){f.hp+=hl;flt('+'+Math.round(hl),'#22d82e',f);spr('spark',f.x,f.y,1.4);}}f.domActive=1;f.frz=T()+1e6;f.vx=f.vy=0;f.lab='DOMAIN EXPANSION';f.casting=0;
  const vx=LONG?cx:AR.x+AR.w/2,vy=LONG?cy:AR.y+AR.h/2,vr=LONG?Rm:Math.max(AR.w,AR.h)*.62;
  E.dom={f,kind,ph:'expand',t0:T(),R:0,Rmax:Rm,cx,cy,vx,vy,vr,end:0,inside:new Set(),acc:0,sl:[],sk:0,start:0};sh(12);E.thud(1);}
 function addSlash(D){const R=D.Rmax,an=rnd()*6.283,off=(rnd()-.5)*R*1.4,dx=Math.cos(an),dy=Math.sin(an),mx=D.cx-dy*off,my=D.cy+dx*off,hl=Math.sqrt(Math.max(0,R*R-off*off));
@@ -430,8 +431,8 @@ function domTick(D,dt){const f=D.f,S=ST[D.kind];if(f.dead){endDomain(D);return;}
  if(D.ph==='expand'){const u=cl((T()-D.t0)/S.domExp,0,1);D.R=D.Rmax*(1-Math.pow(1-u,2));
   const ez=cl((T()-D.t0)/(S.domExp*.4),0,1);E.ts=1-(1-S.domSlow)*ez*ez*(3-2*ez);   /* time slows with a gentle ease-in */
   if(u>=1){D.R=D.Rmax;D.ph='active';D.start=T();D.end=T()+S.domDur;E.ts=1;sh(18);
-   for(const e of F){if(e===f||e.dead||e.dying)continue;const inC=Math.hypot(e.x-D.cx,e.y-D.cy)<D.Rmax+e.r*.3;   /* hidden fighters (Sans mid-dodge) are inside too, so nothing escapes the domain */
-    if(inC){if(e.tm!==f.tm)D.inside.add(e);}else{e.domOut=1;e.domHold=1;e.frzSave=e.frz;e.frz=T()+1e6;}}   /* outside the circle: time stops */
+   for(const e of F){if(e===f||e.dead||e.dying)continue;const inC=(Math.hypot(e.x-D.cx,e.y-D.cy)<D.Rmax+e.r*.3||e.hid);   /* hidden fighters (Sans mid-dodge) are inside too, so nothing escapes the domain */
+    if(inC){if(e.tm!==f.tm)D.inside.add(e);}   /* hidden fighters (shadow emergence, side hops) are always caught */else{e.domOut=1;e.domHold=1;e.frzSave=e.frz;e.frz=T()+1e6;}}   /* outside the circle: time stops */
    f.frz=T();f.next=T()+.4;
    if(!D.inside.size)endDomain(D,true);}
   return;}
@@ -454,7 +455,8 @@ function endDomain(D,empty){const f=D.f;D.ph='done';shatter(D);const el=T()-(D.s
  for(const e of F){if(e.domOut){e.domOut=0;e.next+=el;e.n0+=el;}if(e.domHold){e.domHold=0;e.frz=T();}}   /* everything outside carries on exactly where it stopped */
  f.domActive=0;f.domUsed=1;E.domCdLen=LONG?ST.match.domCdL:ST.match.domCd;E.domCdEnd=T()+E.domCdLen;f.frz=T();f.n0=T();f.next=T()+ST[f.id].gap;f.lab='';E.ts=1;E.dom=null;
  if(empty){f.hp=0;E.dmg(f,f,1e9,{sure:1,noifr:1});}}   /* nobody inside: the domain shatters and the caster dies */
-E.domCheck=f=>{if((f.id!=='gojo'&&f.id!=='sukuna')||f.domUsed||f.domActive||f.dead||f.dying)return false;if(!E.mv(f.id,'domain'))return false;if(f.hp>ST[f.id].domThr*f.mx)return false;
+E.domReady=f=>!!(f&&(f.id==='gojo'||f.id==='sukuna')&&!f.domUsed&&!f.domActive&&!f.dead&&!f.dying&&E.mv(f.id,'domain')&&!E.dom&&T()>=E.domCdEnd);   /* a domain can be started right now */
+E.domCheck=(f,force)=>{if((f.id!=='gojo'&&f.id!=='sukuna')||f.domUsed||f.domActive||f.dead||f.dying)return false;if(!E.mv(f.id,'domain'))return false;if(!force&&f.hp>ST[f.id].domThr*f.mx)return false;
  if(E.dom||T()<E.domCdEnd)return false;   /* domain cooldown: nobody can start a domain until it is over */
  f.hp=1;E.domFirst=f;startDomain(f);return true;};
 E.domFrozenH=h=>{const D=E.dom;if(!D||D.ph!=='active')return false;if(h.src===D.f)return false;if(h.src&&h.src.domHold)return true;return Math.hypot(h.x-D.cx,h.y-D.cy)>D.Rmax;};
