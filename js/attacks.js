@@ -339,21 +339,24 @@ function gBats(f,e0){const S=ST[f.id],sp=S.batSp*(LONG?1.5:1),L2=Math.hypot(AR.w
  for(let i=0;i<S.batN;i++){let tx=0,ty=0;
   schedF(f,.2+i*S.batInt,()=>{const t=eN(f)||e0;tx=t.x;ty=cl(t.y+(i%2?1:-1)*S.batGap/2,AR.y+34,AR.y+AR.h-34);const a=Math.atan2(ty-f.y,tx-f.x);E.line(f.x,f.y,f.x+Math.cos(a)*L2,f.y+Math.sin(a)*L2,12,'rgba(232,90,92,.35)',.35);});
   schedF(f,.55+i*S.batInt,()=>{E.whoosh();burst(f.x,f.y,8,'#e85a5c',300,4,0,.4);const a=Math.atan2(ty-f.y,tx-f.x);addH({k:'gbat',src:f,x:f.x,y:f.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:26,dmg:S.batDmg,life:L2/sp+.2,ang:a,draw:batDraw});});}}
-function gDive(f,e0){const S=ST[f.id],NG=f.id==='ngrimm',side=rnd()<.5?-1:1,FL=AR.y+AR.h-36,sx=cl(e0.x+side*240,AR.x+44,AR.x+AR.w-44),sy=cl(e0.y-320,AR.y+36,AR.y+AR.h*.45);
+function gDive(f,e0){const S=ST[f.id],side=rnd()<.5?-1:1,m=36,SD=S.dvSp;   /* two dashes that form an acute angle, both leaving flame trails */
+ const ray=(x,y,a,len)=>{let t=len;const c=Math.cos(a),s2=Math.sin(a);if(c>1e-3)t=Math.min(t,(AR.x+AR.w-m-x)/c);if(c<-1e-3)t=Math.min(t,(AR.x+m-x)/c);if(s2>1e-3)t=Math.min(t,(AR.y+AR.h-m-y)/s2);if(s2<-1e-3)t=Math.min(t,(AR.y+m-y)/s2);return Math.max(60,t);};
+ const tg0=eN(f)||e0,sx=cl(tg0.x+side*260,AR.x+m,AR.x+AR.w-m),sy=cl(tg0.y-200+rnd()*400,AR.y+m,AR.y+AR.h-m);
  gsm(f.x,f.y);f.gh=T()+.3;
- schedF(f,.3,()=>{f.x=sx;f.y=sy;f.vx=f.vy=0;gsm(sx,sy);f.gh=0;const tg=eN(f)||e0;let a=Math.atan2(tg.y-sy,tg.x-sx);if(Math.sin(a)<.25)a=Math.atan2(FL-sy,tg.x-sx);
-  const len=(FL-sy)/Math.sin(a),px=sx+Math.cos(a)*len,SD=S.dvSp,sd=Math.cos(a)>=0?1:-1,se=sd>0?AR.x+AR.w-30:AR.x+30,sl=Math.abs(se-px);
-  E.line(sx,sy,px,FL,16,'rgba(232,90,92,.4)',S.dvTel);E.ring(px,FL,50,'#e85a5c',S.dvTel);E.line(px,FL,se,FL,16,'rgba(232,90,92,.25)',S.dvTel);
-  schedF(f,S.dvTel,()=>{E.whoosh();let ph=0,s=0,acc=0;const hit=new Set();
-   addH({k:'gdash',src:f,x:sx,y:sy,r:0,life:(len+sl)/SD*1.4+1,upd:(h,dt)=>{f.frz=Math.max(f.frz,T()+.15);const v=ph?SD*.8:SD;s+=v*dt;
-    if(!ph){if(s>=len){s=0;ph=1;f.x=px;f.y=FL;hit.clear();sh(8);E.thud(1);burst(px,FL,20,['#e0303c','#ff8a80'],340,5,0,.5);ring(px,FL,90,'#e85a5c',.3);}else{f.x=sx+Math.cos(a)*s;f.y=sy+Math.sin(a)*s;}}
-    else if(s>=sl){h.life=0;f.x=se;f.frz=T()+.05;const b=rnd()*6.283;f.vx=Math.cos(b)*f.sp;f.vy=Math.sin(b)*f.sp;gsm(f.x,f.y,12);}else{f.x=px+sd*s;f.y=FL;}
-    f.vx=f.vy=h.life?0:f.vx;if(NG||ph){acc+=v*dt;while(acc>=34){acc-=34;gZone(f,f.x,f.y,24,S.dvTrLife,S.dvTrDmg,.3);}}   /* Nightmare: the trail follows the whole dash */
-    for(const o of foes(f))if(!hit.has(o)&&Math.hypot(o.x-f.x,o.y-f.y)<f.r+o.r*.8){hit.add(o);dmg(f,o,S.dvDmg);}}});});});}
+ schedF(f,.3,()=>{f.x=sx;f.y=sy;f.vx=f.vy=0;gsm(sx,sy);f.gh=0;const tg=eN(f)||e0,a1=Math.atan2(tg.y-sy,tg.x-sx),l1=ray(sx,sy,a1,Math.min(S.dvLen,Math.hypot(tg.x-sx,tg.y-sy)+240)),px=sx+Math.cos(a1)*l1,py=sy+Math.sin(a1)*l1;
+  const ang=S.dvAng*Math.PI/180,a2=a1+Math.PI+(rnd()<.5?-1:1)*ang,l2=ray(px,py,a2,S.dvLen),qx=px+Math.cos(a2)*l2,qy=py+Math.sin(a2)*l2;
+  E.line(sx,sy,px,py,16,'rgba(232,90,92,.4)',S.dvTel);E.ring(px,py,50,'#e85a5c',S.dvTel);E.line(px,py,qx,qy,16,'rgba(232,90,92,.3)',S.dvTel);E.ring(qx,qy,40,'#e85a5c',S.dvTel);
+  schedF(f,S.dvTel,()=>{E.whoosh();let leg=0,s3=0,acc=0,pause=0,last=0;const hit=new Set();
+   addH({k:'gdash',src:f,x:sx,y:sy,r:0,life:(l1+l2)/SD+1.2,upd:(h,dt)=>{f.frz=Math.max(f.frz,T()+.15);f.vx=f.vy=0;
+    if(pause>0){pause-=dt;if(pause<=0){leg=1;s3=0;hit.clear();E.whoosh();}}
+    else{const L=leg?l2:l1,ox=leg?px:sx,oy=leg?py:sy,a=leg?a2:a1;s3+=SD*dt;const q=Math.min(s3,L);f.x=ox+Math.cos(a)*q;f.y=oy+Math.sin(a)*q;
+     acc+=SD*dt;while(acc>=34){acc-=34;gZone(f,f.x,f.y,24,S.dvTrLife,S.dvTrDmg,.3);}
+     for(const o of foes(f))if(!hit.has(o)&&Math.hypot(o.x-f.x,o.y-f.y)<f.r+o.r*.8){hit.add(o);dmg(f,o,S.dvDmg);}
+     if(s3>=L){if(!leg){pause=.12;sh(8);E.thud(1);burst(px,py,20,['#e0303c','#ff8a80'],340,5,0,.5);ring(px,py,90,'#e85a5c',.3);}else{h.life=0;const b=rnd()*6.283;f.vx=Math.cos(b)*f.sp;f.vy=Math.sin(b)*f.sp;gsm(f.x,f.y,12);}}}}});});});}
 function gSpikes(f,e0){const S=ST[f.id],per=S.spW+S.spGap,x0=AR.x+rnd()*per;ring(f.x,f.y,90,'#7a1226',.4);burst(f.x,f.y,16,['#e85a5c','#2a2d33'],260,5,0,.5);sh(4);
  for(let w=0;w<S.spWaves;w++){const t0=.5+w*(S.spTel+.9),xs=[];for(let x=x0+(w%2)*per/2;x<AR.x+AR.w+per;x+=per)xs.push(x);
   schedF(f,t0,()=>{fx({k:'gspt',dur:S.spTel,draw:arClip((g,k)=>{g.save();g.globalAlpha=.16+.12*Math.sin(k*40);g.fillStyle='#e85a5c';for(const x of xs)g.fillRect(x-S.spW/2,AR.y,S.spW,AR.h);g.restore();})});});
-  schedF(f,t0+S.spTel,()=>{E.thud(1);sh(10);addH({k:'gspc',src:f,x:0,y:0,r:0,life:.52,cd:new Map(),upd:h=>{const n=T();for(const o of foes(f))if(n>=(h.cd.get(o)||0))for(const x of xs)if(Math.abs(o.x-x)<S.spW/2+o.r*.55){h.cd.set(o,n+.35);dmg(f,o,S.spContact,{noifr:1});break;}}});fx({k:'gsp',dur:.8,draw:arClip((g,k)=>{const hh=Math.min(1,k*7),al=k>.65?1-(k-.65)/.35:1;g.save();g.globalAlpha=al;g.fillStyle='#2a2d33';g.strokeStyle='#e85a5c';g.lineWidth=2;for(const x of xs)for(let y=AR.y;y<AR.y+AR.h;y+=46){g.beginPath();g.moveTo(x-S.spW/2,y+46);g.lineTo(x,y+46-58*hh);g.lineTo(x+S.spW/2,y+46);g.closePath();g.fill();g.stroke();}g.restore();})});
+  schedF(f,t0+S.spTel,()=>{E.thud(1);sh(10);addH({k:'gspc',src:f,x:0,y:0,r:0,life:.52,cd:new Map(),upd:h=>{const n=T();for(const o of foes(f))if(n>=(h.cd.get(o)||0))for(const x of xs)if(Math.abs(o.x-x)<S.spW/2+o.r*.55){h.cd.set(o,n+.35);dmg(f,o,S.spContact,{noifr:1});break;}}});fx({k:'gsp',dur:.8,draw:arClip((g,k)=>{const hh=Math.min(1,k*7),al=k>.65?1-(k-.65)/.35:1;g.save();g.globalAlpha=al;g.fillStyle=f.id==='ngrimm'?'#7b1231':'#2a2d33';g.strokeStyle='#e85a5c';g.lineWidth=2;for(const x of xs)for(let y=AR.y;y<AR.y+AR.h;y+=46){g.beginPath();g.moveTo(x-S.spW/2,y+46);g.lineTo(x,y+46-58*hh);g.lineTo(x+S.spW/2,y+46);g.closePath();g.fill();g.stroke();}g.restore();})});
    for(const o of foes(f))for(const x of xs)if(Math.abs(o.x-x)<S.spW/2+o.r*.55){dmg(f,o,S.spDmg);break;}});}}
 function gUpper(f,e0){const S=ST[f.id],dx=e0.x-f.x,dy=e0.y-f.y,d=Math.hypot(dx,dy)||1,st=Math.max(0,d-80),tx=f.x+dx/d*st,ty=f.y+dy/d*st;
  E.line(f.x,f.y,tx,ty,20,'rgba(232,90,92,.4)',.5);
@@ -371,7 +374,7 @@ function gPillars(f,e0){const S=ST[f.id],N=S.flN,tot=.5+N*S.flInt+.9,fl=f.x>AR.x
    fx({k:'gpil',dur:.6,draw:(g,k)=>{const hh=Math.min(1,k*5)*(AR.h*.8),al=1-k*k;g.save();g.globalAlpha=al*.75;const gr=g.createLinearGradient(0,py-hh,0,py);gr.addColorStop(0,'rgba(255,210,122,0)');gr.addColorStop(.5,'#e0303c');gr.addColorStop(1,'#e85a5c');g.fillStyle=gr;g.fillRect(px-S.flR*.8,py-hh,S.flR*1.6,hh);g.restore();}});});});}
 function gPuffer(f,e0){const S=ST[f.id],cx=AR.x+AR.w/2,cy=AR.y+AR.h/2,sp=S.pfSp*(LONG?1.4:1),L2=Math.hypot(AR.w,AR.h);
  gsm(f.x,f.y);f.gh=T()+.3;
- schedF(f,.3,()=>{f.x=cx;f.y=cy;f.vx=f.vy=0;f.gh=0;gsm(cx,cy);f.scA=1;f.scB=2.3;f.scT=T();f.scD=.6;f.spk=1;});
+ schedF(f,.3,()=>{f.x=cx;f.y=cy;f.vx=f.vy=0;f.gh=0;gsm(cx,cy);f.scA=1;f.scB=2.3;f.scT=T();f.scD=.6;f.spk=1;f.pdr=T()+.95+S.pfRings*S.pfInt+.7;});
  for(let k=0;k<S.pfRings;k++)schedF(f,.95+k*S.pfInt,()=>{const off=(k%2)*3.1416/S.pfN+k*.15;for(let j=0;j<S.pfN;j++){const a=off+j*6.2832/S.pfN;gFire(f,cx+Math.cos(a)*f.r*1.8,cy+Math.sin(a)*f.r*1.8,a,sp,S.pfDmg,L2/sp*(S.pfCurve?1.6:1),14,S.pfCurve?(k%2?-1:1)*S.pfCurve:0);}E.whoosh();ring(cx,cy,f.r*2.4,'#e85a5c',.25);});
  schedF(f,.95+S.pfRings*S.pfInt+.3,()=>{f.scA=2.3;f.scB=1;f.scT=T();f.scD=.4;schedF(f,.4,()=>{f.spk=0;});});}
 function gTele(f,e0){const S=ST[f.id];
@@ -398,7 +401,7 @@ const IMPL={
  knight:{star:[kStar,()=>LONG?3.6:2.8],orbit:[kOrbit,s=>1.1+s.swN*.22+.6],track:[kTrack,s=>s.trN*s.trInt+1.6],rot:[kRot,s=>s.rsN*1.05+.5],
   tunnel:[kTunnel,s=>.3+AR.w/(LONG?s.tnVL:s.tnV)+1.9],box:[kBox,s=>s.bxN*.8+1.3]}};
 IMPL.kaizo=IMPL.knight;
-IMPL.grimm={bats:[gBats,s=>.55+s.batN*s.batInt+.5],dive:[gDive,s=>.3+s.dvTel+(AR.h+AR.w)/(s.dvSp*.8)+.5],spikes:[gSpikes,s=>.5+s.spWaves*(s.spTel+.9)+.2],upper:[gUpper,s=>1.2+.6+(s.upRain>0?1.4:0)],pillars:[gPillars,s=>.5+s.flN*s.flInt+1],puffer:[gPuffer,s=>.95+s.pfRings*s.pfInt+.8],tele:[gTele,s=>s.tpN*s.tpInt+.5],swarm:[gSwarm,()=>1]};
+IMPL.grimm={bats:[gBats,s=>.55+s.batN*s.batInt+.5],dive:[gDive,s=>.3+s.dvTel+2*s.dvLen/s.dvSp+.7],spikes:[gSpikes,s=>.5+s.spWaves*(s.spTel+.9)+.2],upper:[gUpper,s=>1.2+.6+(s.upRain>0?1.4:0)],pillars:[gPillars,s=>.5+s.flN*s.flInt+1],puffer:[gPuffer,s=>.95+s.pfRings*s.pfInt+.8],tele:[gTele,s=>s.tpN*s.tpInt+.5],swarm:[gSwarm,()=>1]};
 IMPL.ngrimm={...IMPL.grimm,raze:[gRaze,s=>.5+(Math.floor(AR.w/(4*s.rzR))+1)*s.rzInt+s.rzTel+.8]};
 E.IMPL=IMPL;
 /* ===================== SWORD / SUPER SWORD ===================== */
