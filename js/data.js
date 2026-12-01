@@ -87,16 +87,16 @@ const SECTIONS=[
   ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dmg','Stick hit damage (the sweep itself)',4*X,'damage'],['wallDmg','Damage on every wall hit while flying',10,'damage'],['chg','Charge time',2,'seconds'],['sw','Swing time',.3,'seconds'],
   ['crawl','Creep speed toward the target while charging',330,'px/s'],['kbV','Knockback speed',1800,'px/s'],['bnc0','Bounces on the first hit',1,'count'],['bncInc','Extra bounces added by every further hit',1,'count'],['kbMax','Max bounces one launch can last',100,'count'],['len','Stick length',100,'px'],['gap','Time between attacks',4,'seconds']]},
  {id:'grimm',title:'Grimm',char:true,name:'Grimm',fill:'#2a2d33',line:'#e85a5c',text:'#fff',stats:[
-  ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
-  ['batN','Fire Bats: bats in the wave',4,'count'],['batInt','Fire Bats: time between bats',.35,'seconds'],['batDmg','Fire Bats: damage each',4*X,'damage'],['batSp','Fire Bats: bat speed',700,'px/s'],['batGap','Fire Bats: height difference between alternating rows',90,'px'],
+  ['hp','Health',120*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['batN','Fire Bats: bats in the wave',4,'count'],['batInt','Fire Bats: time between bats',.35,'seconds'],['batDmg','Fire Bats: damage each',5*X,'damage'],['batSp','Fire Bats: bat speed',700,'px/s'],['batGap','Fire Bats: height difference between alternating rows',90,'px'],
   ['dvTel','Dive Dash: warning time',.6,'seconds'],['dvSp','Dive Dash: dash speed',1700,'px/s'],['dvDmg','Dive Dash: damage',7*X,'damage'],['dvTrDmg','Dive Dash: flame trail damage per tick',1*X,'damage'],['dvTrLife','Dive Dash: flame trail lifetime',1.2,'seconds'],
-  ['spW','Cloak Spikes: spike width',46,'px'],['spGap','Cloak Spikes: gap between spikes',120,'px'],['spWaves','Cloak Spikes: waves',2,'count'],['spTel','Cloak Spikes: warning time',1,'seconds'],['spDmg','Cloak Spikes: damage',6*X,'damage'],
+  ['spW','Cloak Spikes: spike width',46,'px'],['spGap','Cloak Spikes: gap between spikes',120,'px'],['spWaves','Cloak Spikes: waves',2,'count'],['spTel','Cloak Spikes: warning time',1,'seconds'],['spDmg','Cloak Spikes: damage',6*X,'damage'],['spContact','Cloak Spikes: contact damage while the spikes are out (per tick)',2*X,'damage'],
   ['upDmg','Dash Uppercut: claw slash damage',7*X,'damage'],['upDmg2','Dash Uppercut: uppercut damage',6*X,'damage'],['upRain','Dash Uppercut: fireballs raining down afterwards',0,'count'],['upRainDmg','Dash Uppercut: fireball damage',3*X,'damage'],
-  ['flN','Flame Pillars: pillars',4,'count'],['flInt','Flame Pillars: time between pillars',.6,'seconds'],['flR','Flame Pillars: pillar radius',60,'radius px'],['flDmg','Flame Pillars: eruption damage',6*X,'damage'],['flLinger','Flame Pillars: how long the fire lingers',1,'seconds'],['flTick','Flame Pillars: lingering damage per tick',1.5*X,'damage'],
-  ['pfRings','Pufferfish Bullet Hell: rings',7,'count'],['pfN','Pufferfish Bullet Hell: fireballs per ring',18,'count'],['pfInt','Pufferfish Bullet Hell: time between rings',.55,'seconds'],['pfDmg','Pufferfish Bullet Hell: damage each',3*X,'damage'],['pfSp','Pufferfish Bullet Hell: fireball speed',300,'px/s'],
-  ['tpN','Scarlet Teleportation: strikes',5,'count'],['tpInt','Scarlet Teleportation: time per strike',.95,'seconds'],['tpMelee','Scarlet Teleportation: claw damage',5*X,'damage'],['tpFire','Scarlet Teleportation: fireball damage',3*X,'damage'],
+  ['flN','Flame Pillars: pillars',4,'count'],['flInt','Flame Pillars: time between pillars',.6,'seconds'],['flR','Flame Pillars: pillar radius',60,'radius px'],['flDmg','Flame Pillars: eruption damage',7*X,'damage'],['flLinger','Flame Pillars: how long the fire lingers',1,'seconds'],['flTick','Flame Pillars: lingering damage per tick',1.5*X,'damage'],
+  ['pfRings','Pufferfish Bullet Hell: rings',7,'count'],['pfN','Pufferfish Bullet Hell: fireballs per ring',18,'count'],['pfInt','Pufferfish Bullet Hell: time between rings',.55,'seconds'],['pfDmg','Pufferfish Bullet Hell: damage each',3.5*X,'damage'],['pfSp','Pufferfish Bullet Hell: fireball speed',300,'px/s'],['pfCurve','Pufferfish Bullet Hell: fireball curve (each ring curves the opposite way; 0 = straight)',0,'rad/s'],
+  ['tpN','Scarlet Teleportation: strikes',5,'count'],['tpInt','Scarlet Teleportation: time per strike',.95,'seconds'],['tpMelee','Scarlet Teleportation: claw damage',6*X,'damage'],['tpFire','Scarlet Teleportation: fireball damage',3*X,'damage'],
   ['gcN','Grimmchild Swarm: Grimmkin summoned',4,'count'],['gcDur','Grimmchild Swarm: how long they stay',6,'seconds'],['gcInt','Grimmchild Swarm: time between bursts',1.2,'seconds'],['gcBurst','Grimmchild Swarm: fireballs per burst',3,'count'],['gcDmg','Grimmchild Swarm: fireball damage',2.5*X,'damage'],
-  ['gap','Time between attacks',4,'seconds']],rndBl:0},
+  ['gap','Time between attacks',3.5,'seconds']],rndBl:0},
  {id:'gojo',title:'Satoru Gojo',char:true,name:'Gojo',fill:'#cfe9ff',line:'#2a5bff',text:'#000',stats:[
   ['hp','Health',80*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
   ['infMax','Infinity Barrier: damage it can absorb',12*X,'damage'],['infRegen','Infinity Barrier: recharge',8,'HP/s'],['infBreak','Infinity Barrier: down time once broken',5,'seconds'],['infR','Infinity Barrier: radius beyond his body',26,'px'],
@@ -133,8 +133,8 @@ const SECTIONS=[
  SECTIONS.splice(SECTIONS.indexOf(k)+1,0,z);}
  {const k=SECTIONS.find(s=>s.id==='grimm'),z=JSON.parse(JSON.stringify(k));   /* Nightmare Grimm: a stronger Grimm with its own copy of every Grimm stat */
  z.id='ngrimm';z.title=z.name='Nightmare Grimm';z.fill='#7b1231';z.line='#e85a5c';z.rndBl=1;
- const set=(key,v)=>{z.stats.find(a=>a[0]===key)[2]=v;};set('hp',150*X);set('gap',3);set('upRain',10);
- z.stats.splice(z.stats.findIndex(a=>a[0]==='gap'),0,['dmul','Damage multiplier (applies to everything he deals)',2,'multiplier'],
+ const set=(key,v)=>{z.stats.find(a=>a[0]===key)[2]=v;};set('hp',210*X);set('gap',2);set('upRain',10);set('pfCurve',1);
+ z.stats.splice(z.stats.findIndex(a=>a[0]==='gap'),0,['dmul','Damage multiplier (applies to everything he deals)',2.5,'multiplier'],
   ['rzR','Raze: pillar radius (gaps between pillars are the same size)',60,'radius px'],['rzInt','Raze: time between columns',.3,'seconds'],['rzTel','Raze: warning time',.8,'seconds'],['rzDmg','Raze: eruption damage',6*X,'damage'],['rzLinger','Raze: how long the fire lingers',1,'seconds'],['rzTick','Raze: lingering damage per tick',1.5*X,'damage']);
  SECTIONS.splice(SECTIONS.indexOf(k)+1,0,z);}
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
@@ -226,7 +226,7 @@ MOVES.grimm=[{id:'bats',name:'FIRE BATS',when:'Always',desc:'Opens his cloak and
 MOVES.kaizo=[...MOVES.knight.map(m=>({...m})),{id:'desp',dom:1,name:'STARFALL',when:'On death (domain)',desc:'When killed he teleports to the arena centre and opens a domain (time slows, everything outside freezes and fades to black). Inside, the Star Storm stars spiral into his body (absorbed stars hurt on contact), he pauses, roars and fires stars out one by one that slow down gradually, then they drift back and explode into fragments that only vanish when they hit an enemy. He then marks a thin slash across the whole arena and slashes for massive damage. The domain ends a second later: if every enemy inside is dead he lives on 1 health, otherwise he dies. He cannot be moved and takes no damage throughout.'}];
 MOVES.ngrimm=[...MOVES.grimm.map(m=>({...m})),{id:'raze',name:'RAZE',when:'Always',desc:'Like Flame Pillars but untargeted: columns of fire geysers sweep across the whole arena, with gaps between the pillars the same size as the pillars.'}];
 MOVES.ngrimm.find(m=>m.id==='dive').desc+=' Nightmare Grimm also leaves a fire trail behind the dive itself.';MOVES.ngrimm.find(m=>m.id==='upper').desc='Dashes at the target with a flaming claw slash, launches into a fiery uppercut, then fireballs rain down across the arena.';
-const VERSION='V13.3';
+const VERSION='V13.4';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
