@@ -18,7 +18,7 @@ function render(){
   box.append(h);
   const act=mvSort(c.id,ms.filter(m=>m.kind!=='passive')),ord=[...act,...ms.filter(m=>m.kind==='passive')];
   if((loadMvOrder()[c.id]||[]).length){const rs=document.createElement('button');rs.textContent='Reset order';rs.title='Back to the default attack order';rs.onclick=()=>{const o=loadMvOrder();delete o[c.id];saveMvOrder(o);render();};h.append(rs);}
-  for(const m of ord){const on=moveOn(c.id,m.id,mv),pas=m.kind==='passive',row=document.createElement('label'),dn=mvName(c.id,m.id,m.name);row.className='move'+(on?'':' off')+(pas?' passive':'');
+  for(const m of ord){const on=moveOn(c.id,m.id,mv),pas=m.kind==='passive',dm=!!m.dom,row=document.createElement('label'),dn=mvName(c.id,m.id,m.name);row.className='move'+(on?'':' off')+(pas?' passive':'')+(dm?' domain':'');
    row.innerHTML=`<input type="checkbox" ${on?'checked':''}>${pas?'<span class="grip off"></span>':'<span class="grip" title="Drag to change the attack order"><i></i><i></i><i></i></span>'}<span class="mn"><span class="nm">${esc(dn)}</span><button type="button" class="pen" title="${dn!==m.name?'Rename (default: '+esc(m.name)+')':'Rename this move'}" aria-label="Rename ${esc(dn)}">${PEN}</button></span><span class="tag">${pas?'PASSIVE':(m.when||'Always')}</span><span class="md">${m.desc||''}</span>`;
    row.querySelector('input').onchange=e=>{const o=loadMv();o[c.id]=o[c.id]||{};if(e.target.checked)delete o[c.id][m.id];else o[c.id][m.id]=false;saveMv(o);render();};
    row.querySelector('.pen').onclick=e=>{e.preventDefault();e.stopPropagation();rename(row,c,m,dn);};

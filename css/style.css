@@ -72,6 +72,8 @@ code{color:var(--y)}
 html{scroll-behavior:smooth}
 .sec{scroll-margin-top:12px}
 .move.passive{border-left:4px solid var(--y);background:#15130a;padding-left:10px}
+.move.domain{border-left:4px solid #4da3ff;background:#0a1220;padding-left:10px}
+.move.domain .tag{color:#000;background:#4da3ff;padding:2px 6px;justify-self:start;font-weight:700}
 .move.passive .tag{color:#000;background:var(--y);padding:2px 6px;justify-self:start;font-weight:700}
 .move{grid-template-columns:28px minmax(200px,1.1fr) 130px 2fr 90px}
 .pv{font-size:9px;padding:6px 8px;text-decoration:none;color:var(--fg);border:3px solid var(--line);text-align:center;font-family:"Press Start 2P","Courier New",monospace}

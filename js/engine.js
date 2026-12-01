@@ -2,11 +2,11 @@
 const E=window.E={t:0,sh:0,look:{},bk:1};
 (function(){
 const PVP=new URLSearchParams(location.search).get('preview'),PV=PVP?{ch:PVP.split(':')[0],mv:PVP.split(':')[1]}:null;   /* ?preview=character:move = Moves page demo */
-const QS=new URLSearchParams(location.search),PVL=QS.get('long')==='1',PVB=QS.get('boss')==='1';
+const QS=new URLSearchParams(location.search),PVL=QS.get('long')==='1',PVB=QS.get('boss')==='1',PVX=QS.get('plus')==='1';
 const cfg=loadCfg()||{arena:'short',mode:'ffa',roster:[]};
 if(!PV&&(!cfg.roster||cfg.roster.length<2)){location.replace('index.html');return;}
 const ST=E.ST=loadStats();
-const BOSS=PV?PVB:cfg.arena==='boss',PLUS=!PV&&cfg.arena==='plus',LONG=PV?(PVL||PVB):cfg.arena!=='short',SC=LONG?1:2,CW=LONG?1600:540,CH0=BOSS?1240:(PLUS?1740:(LONG?960:880)),CH=CH0+((LONG&&!PV)?Math.max(0,Math.ceil(cfg.roster.length/6)-2)*58:0),FFAM=cfg.mode==='ffa'&&!BOSS&&!PV;
+const BOSS=PV?PVB:cfg.arena==='boss',PLUS=PV?PVX:cfg.arena==='plus',LONG=PV?(PVL||PVB||PVX):cfg.arena!=='short',SC=LONG?1:2,CW=LONG?1600:540,CH0=BOSS?1240:(PLUS?1740:(LONG?960:880)),CH=CH0+((LONG&&!PV)?Math.max(0,Math.ceil(cfg.roster.length/6)-2)*58:0),FFAM=cfg.mode==='ffa'&&!BOSS&&!PV;
 if(CH>CH0)document.body.classList.add('tall');   /* more than 12 fighters: the page scrolls so every bar is reachable */
 const isDup=f=>!!f&&(f.id==='dup'||f.id==='mutant');   /* Duplicator and Mutant share the splitting rules */
 const bsOf=E.bsOf=f=>f&&f.boss&&!isDup(f)&&f.id!=='sword'&&f.id!=='ssword'&&f.id!=='xbow'?(ST.match.bk||1):1;   /* boss attacks and effects scale with the boss (not Duplicator or the Swords) */
@@ -57,7 +57,7 @@ const alive=f=>!f.dead;
 E.foes=f=>F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.domOut);
 /* targeting: everyone aims only at the ORIGINAL Duplicator while it lives (clones still take area damage) */
 let oaT=-1;const oa=new Set();
-E.tgts=f=>{if(oaT!==t){oaT=t;oa.clear();for(const o of F)if(isDup(o)&&o.orig&&!o.dead)oa.add(o.tm);}return F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.domOut&&!(o.clone&&oa.has(o.tm)));};
+E.tgts=f=>{if(oaT!==t){oaT=t;oa.clear();for(const o of F)if(isDup(o)&&o.orig&&!o.dead)oa.add(o.tm);}return F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.domOut&&!(o.clone&&(o.id==='mutant'||oa.has(o.tm))));};
 E.nearest=(f,l)=>{let b=null,d=1e12;for(const o of l){const k=(o.x-f.x)**2+(o.y-f.y)**2;if(k<d){d=k;b=o;}}return b;};
 E.segd=(px,py,x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1,u=cl(((px-x1)*dx+(py-y1)*dy)/l2,0,1);return Math.hypot(px-(x1+dx*u),py-(y1+dy*u));};
 E.jump=(b,nx,ny,col,n)=>{nx=cl(nx,AR.x+b.r,AR.x+AR.w-b.r);ny=cl(ny,AR.y+b.r,AR.y+AR.h-b.r);if(PLUS){const q=E.fit(nx,ny,b.r);nx=q[0];ny=q[1];}col=col||b.fill||'#fff';n=n||8;
@@ -92,7 +92,7 @@ function reset(){
  dupT=ST.dup.int;dupTs={dup:ST.dup.int,mutant:ST.mutant.int};E.cloned=0;ds=1;E.MV=loadMv();pkNext=BOSS?0:PLUS?ST.match.pkPInt:ST.match.pkInt;PK.length=0;document.getElementById("pause").textContent='Pause';paused=false;
 }
 function die(f){if(f.dead||f.dying)return;E.sp=f;if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo and Sukuna cannot die while their domain is ready */
- if(f.id==='kaizo'&&!f.deathDone&&!over&&!f.minion&&E.mv('kaizo','desp')&&E.kDesp){E.kDesp(f);return;}   /* Kaizo Knight: desperation attack before dying */
+ if(f.id==='kaizo'&&!f.deathDone&&!over&&!f.minion&&E.mv('kaizo','desp')&&!E.dom&&t>=E.domCdEnd&&E.kDomain){E.kDomain(f);return;}   /* Kaizo Knight: Starfall (a domain) opens when he is killed */
  if(f.id==='wither'&&!f.deathDone&&!over&&!f.minion&&E.mv('wither','death')){f.dying=1;f.hp=0;f.gen++;f.frz=t+ST.wither.ddT+.3;f.chg=t;f.chgT=ST.wither.ddT;f.vx=f.vy=0;f.wth=0;E.sfx('wDeath',1,1,'wd');
   E.bk=bsOf(f);sched(ST.wither.ddT,()=>{if(f.dead)return;E.expl(f,f.x,f.y,ST.wither.ddR,ST.wither.ddDmg,1);f.dying=0;f.deathDone=1;die(f);});E.bk=1;return;}
  f.dead=1;f.hp=0;f.gen++;oaT=-1;
@@ -121,9 +121,12 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(tg.arm)n*=ST.wither.arMul;
  {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&sf.id==='kaizo'&&ST.kaizo)n*=ST.kaizo.dmul;}   /* Kaizo Knight: configurable damage multiplier */
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;   /* innate damage reduction (Knight) */
+ let kzb=0;if(tg.id==='kaizo'&&!tg.dying&&ST.kaizo.blkN>0){const K=ST.kaizo;   /* Kaizo Knight block: some hits normally, then the next few at a high damage reduction */
+  if(tg.blk>0){kzb=1;n*=1-K.blkDR/100;tg.blk--;tg.bhit=t+.3;E.ring(tg.x,tg.y,tg.r+22,'#cfe0ff',.3);burst(tg.x,tg.y,10,['#fff','#85a2fd'],260,3,0,.4);E.sfx('kzBlock',1,.92+Math.random()*.16);if(tg.blk<=0){tg.bbrk=t;E.sh=Math.max(E.sh,4);}}
+  else{tg.bc=(tg.bc||0)+1;if(tg.bc>=K.blkAfter){tg.bc=0;tg.blk=Math.round(K.blkN);tg.bup=t;E.ring(tg.x,tg.y,tg.r+30,'#85a2fd',.4);}}}
  if(tg.domActive&&ST[tg.id]&&ST[tg.id].domDR)n*=1-ST[tg.id].domDR/100;   /* domain casters take reduced damage instead of being invulnerable */
  tg.hp-=n;{const ow=src&&(src.own||src.root||src.owner||src);if(ow&&ow.dealt!==undefined)ow.dealt+=n;}   /* damage done this match, shown in the HUD */
- if(adapted){tg.pool+=n;spr('spark',tg.x,tg.y,1.2);}tg.flash=t+.12;if(!o.snd)hitSnd();if(!tg.clone)flt('-'+Math.round(n),'#fff',tg);
+ if(adapted){tg.pool+=n;spr('spark',tg.x,tg.y,1.2);}tg.flash=t+.12;if(!o.snd&&!kzb)hitSnd();if(!tg.clone)flt('-'+Math.round(n),'#fff',tg);
  if(tg.dummy&&tg.hp<1)tg.hp=1;
  if(o.wither&&E.mv('wither','decay')&&tg.id!=='wither'&&tg.id!=='skel'){tg.wth=t+ST.wfx.dur;tg.wSrc=src&&(src.own||src.root||src.owner||src);}if(o.poison&&E.mv('mutant','poison')){tg.psn=t+ST.pfx.dur;tg.pSrc=src&&(src.own||src.root||src.owner||src);}if(0)tg.wth=0;   /* Withers and Wither Skeletons are immune to the Wither effect */
  if(o.karma&&E.mv('sans','karma')){tg.kSrc=src&&(src.own||src.root||src.owner||src);if(!tg.kr)tg.kt=0;tg.kr=Math.min(ST.sans.krMax,tg.kr+1);tg.krEnd=t+ST.sans.krDur;burst(tg.x,tg.y,12,'#ff00ff',220,4,0,.7);E.ring(tg.x,tg.y,40+tg.kr*6,'#ff00ff',.5);}
@@ -216,7 +219,7 @@ function pvStep(){const h=OR[0],d=F.find(f=>f.dummy);
  if(PV.ch==='sword'||PV.ch==='ssword'||PV.ch==='xbow'||PV.ch==='stick'||h.dead)return;   /* weapon previews simply keep fighting; only Restart resets */
  if(pv.ph===0&&t>=pv.t0){pv.ph=1;pv.at=t;const mi=(MOVES[PV.ch]||[]).find(m=>m.id===PV.mv)||{},im=E.IMPL[PV.ch]&&E.IMPL[PV.ch][PV.mv],w=mi.when||'';
   if(/armor/.test(w))h.arm=1;if(/serious mode/i.test(w))h.last=1;if(/adapting/.test(w)){h.ad=t;h.adDone=1;}if(mi.needAtk)h.atkN=mi.needAtk;
-  if(PV.mv==='desp'){const K=ST.kaizo;h.deathDone=0;h.pvd=1;h.hp=1;pv.dur=.45+K.dsAbs+K.dsPause+Math.max(.2,K.dsRel)+.75+K.dsGrav+.5+K.dsMark+1.1;E.die(h);}else if(PV.mv==='death'){E.die(h);pv.dur=ST.wither.ddT+1;}else if(im){pv.dur=im[1](ST[PV.ch]);h.lab=mi.name;h.frz=t+pv.dur;E.bk=bsOf(h);im[0](h,d);E.bk=1;}}
+  if(PV.mv==='desp'){if(LONG&&d){d.x=AR.x+AR.w/2+300;d.y=AR.y+AR.h/2;}h.deathDone=0;h.pvd=1;h.hp=1;E.dom=null;E.domCdEnd=0;pv.dur=E.kdTotal()+ST.kaizo.domExp+1.5;E.die(h);}else if(PV.mv==='death'){E.die(h);pv.dur=ST.wither.ddT+1;}else if(im){pv.dur=im[1](ST[PV.ch]);h.lab=mi.name;h.frz=t+pv.dur;E.bk=bsOf(h);im[0](h,d);E.bk=1;}}
  else if(pv.ph===1&&t>pv.at+pv.dur+.4&&!E.dom&&((H.length===0&&Q.length===0)||t>pv.at+pv.dur+9)){pv.ph=0;pv.t0=t+1.2;E.ts=1;}   /* it just keeps repeating the move */
 }
 function step(dt){
@@ -281,7 +284,7 @@ function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors
   if(HOVF===f&&!FOC&&!gone){g.save();rr(x,y,w,28,9);g.clip();g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x,y,w,28);g.restore();}   /* hover = click to focus */
   rr(x,y,w,28,9);g.lineWidth=2;g.strokeStyle=hc(f);g.stroke();
   txt(gone?'DEFEATED':(dd?(f.id==='mutant'?'MULTIPLY':'DUPLICATE'):E.nextName(f)),x+w/2,y+15,LONG?8:9,'#fff','center','#000');
-  let cnt='';if(dd)cnt='  x'+crowd;else if(f.id==='sans')cnt='  DODGE '+f.dodges;else if(f.id==='gojo')cnt=f.domActive?'  DOMAIN':'  INF '+Math.round(100*(f.inf===undefined?1:f.inf/ST.gojo.infMax))+'%';else if(f.id==='sukuna'&&f.domActive)cnt='  DOMAIN';else if(f.id==='mah'){let b=null;for(const o of E.madReq(f)){const c=E.mcnt(f,o);if(!b||c[0]/c[1]<b[0]/b[1])b=c;}cnt=f.ad?'  ADAPTED':'  ADAPT '+(b?Math.min(b[0],b[1]):0)+'/'+(b?b[1]:ST.mah.adAtk);}   /* attacks the slowest opponent has made so far */
+  let cnt='';if(dd)cnt='  x'+crowd;else if(f.id==='sans')cnt='  DODGE '+f.dodges;else if(f.id==='kaizo'&&f.blk>0)cnt='  BLOCK x'+f.blk;else if(f.id==='gojo')cnt=f.domActive?'  DOMAIN':'  INF '+Math.round(100*(f.inf===undefined?1:f.inf/ST.gojo.infMax))+'%';else if(f.id==='sukuna'&&f.domActive)cnt='  DOMAIN';else if(f.id==='mah'){let b=null;for(const o of E.madReq(f)){const c=E.mcnt(f,o);if(!b||c[0]/c[1]<b[0]/b[1])b=c;}cnt=f.ad?'  ADAPTED':'  ADAPT '+(b?Math.min(b[0],b[1]):0)+'/'+(b?b[1]:ST.mah.adAtk);}   /* attacks the slowest opponent has made so far */
   const sz=LONG?8:8,segs=[[(f.boss?'BOSS ':'')+f.name.toUpperCase()+'  DMG ','#fff'],[fmtDmg(f.dealt||0),(f.dealt||0)>=1000?'#ff9e90':'#fff'],[cnt,'#fff']];   /* damage done this match; 1000+ gets a redder tint */
   g.font=sz+'px '+FONT;const ws=segs.map(q=>g.measureText(q[0]).width);let tx=x+w/2-ws.reduce((a,b)=>a+b,0)/2;segs.forEach((q,k)=>{if(q[0])txt(q[0],tx,y+46,sz,q[1],'left');tx+=ws[k];});
   g.restore();HUDR.push({f,x,y,w,h:28});});
@@ -359,8 +362,8 @@ document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent
  sl.min=0;sl.max=SPDS.length-1;sl.step=1;sl.value=SPDS.indexOf(speed);rd.textContent=speed+'x';
  sl.oninput=()=>{speed=SPDS[+sl.value]||1;rd.textContent=speed+'x';};}
 if(PV){const bar=document.querySelector('.bar'),bk=bar.querySelector('a');for(const id of ['rematch','newseed','pause'])document.getElementById(id).style.display='none';bk.href='moves.html';bk.firstChild.textContent='Back to Moves';
- const mk=(txt,cls,fn)=>{const b=document.createElement('button');b.textContent=txt;b.className=cls;b.onclick=fn;bar.append(b);return b;},tog=(k,v)=>{const q=new URLSearchParams(location.search);if(v)q.set(k,'1');else q.delete(k);if(k==='long'&&!v)q.delete('boss');location.search=q.toString();};
- bar.append(bk);mk('Longform (small)',PVL||PVB?'on':'',()=>tog('long',!(PVL||PVB)));mk('Boss',PVB?'on':'',()=>tog('boss',!PVB));
+ const mk=(txt,cls,fn)=>{const b=document.createElement('button');b.textContent=txt;b.className=cls;b.onclick=fn;bar.append(b);return b;},tog=k=>{const q=new URLSearchParams(location.search),on=q.get(k)==='1';for(const x of ['long','plus','boss'])q.delete(x);if(!on)q.set(k,'1');location.search=q.toString();};
+ bar.append(bk);mk('Longform (small)',PVL?'on':'',()=>tog('long'));mk('Longform',PVX?'on':'',()=>tog('plus'));mk('Boss',PVB?'on':'',()=>tog('boss'));
  const pp=mk('Pause','pvo',()=>{paused=!paused;sync();}),sync=()=>{pp.textContent=paused?'Play':'Pause';pp.className=paused?'pvg':'pvo';};mk('Restart','pvr',()=>{reset();sync();});bar.append(document.getElementById('spdw'));
  /* arrows to step through every move, in the same order as the Moves page */
  const stage=document.querySelector('.stage'),cv=document.getElementById('c'),list=[];for(const c of CHARS)for(const m of (MOVES[c.id]||[]))if(m.kind!=='passive')list.push([c.id,m.id,c.name+': '+mvName(c.id,m.id,m.name)]);
