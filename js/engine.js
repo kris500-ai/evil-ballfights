@@ -57,7 +57,7 @@ const alive=f=>!f.dead;
 E.foes=f=>F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.domOut);
 /* targeting: everyone aims only at the ORIGINAL Duplicator while it lives (clones still take area damage) */
 let oaT=-1;const oa=new Set();
-E.tgts=f=>{if(oaT!==t){oaT=t;oa.clear();for(const o of F)if(isDup(o)&&o.orig&&!o.dead)oa.add(o.tm);}return F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.domOut&&!(o.clone&&(o.id==='mutant'||oa.has(o.tm))));};
+E.tgts=f=>{if(oaT!==t){oaT=t;oa.clear();for(const o of F)if(isDup(o)&&o.orig&&!o.dead)oa.add(o.tm);}return F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.untg&&!o.domOut&&!(o.clone&&(o.id==='mutant'||oa.has(o.tm))));};
 E.nearest=(f,l)=>{let b=null,d=1e12;for(const o of l){const k=(o.x-f.x)**2+(o.y-f.y)**2;if(k<d){d=k;b=o;}}return b;};
 E.segd=(px,py,x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1,u=cl(((px-x1)*dx+(py-y1)*dy)/l2,0,1);return Math.hypot(px-(x1+dx*u),py-(y1+dy*u));};
 E.jump=(b,nx,ny,col,n)=>{nx=cl(nx,AR.x+b.r,AR.x+AR.w-b.r);ny=cl(ny,AR.y+b.r,AR.y+AR.h-b.r);if(PLUS){const q=E.fit(nx,ny,b.r);nx=q[0];ny=q[1];}col=col||b.fill||'#fff';n=n||8;
@@ -106,20 +106,21 @@ E.fmt=n=>Math.ceil(n).toLocaleString('en-US');
 E.numCol=f=>{if(f.id==='mah'){if(f.hy>t)return['#ffd84a','#000'];if(f.hr>t)return['#ff2a2a','#000'];}if(f.last)return[Math.sin(t*12)>0?'#ff2a2a':'#8a0000','#000'];if(f.kr)return['#ff00ff','#000'];if(f.wth>t)return['#2a2b30','#fff'];if(f.psn>t)return['#8dff9a','#000'];return null;};
 /* One entry point for all damage: Sans dodges, Mahoraga adapts, Wither armors, immunity frames. */
 const inVoid=tg=>!!(E.dom&&E.dom.kind==='gojo'&&E.dom.inside.has(tg));   /* Sans cannot dodge inside Unlimited Void */
-E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut)return false;
+E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut||tg.untg)return false;
  if(!o.sure&&(tg.hid||tg.invT>t))return false;   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
  if(tg.id==='sans'&&t<tg.ifr&&!o.sure&&!inVoid(tg))return false;   /* immunity frames after a dash */
  if(tg.id==='gojo'&&!o.sure&&E.infAbsorb){n=E.infAbsorb(tg,n);if(n<=0)return false;}   /* Infinity soaks up damage until it is overloaded; the excess gets through */
  if(tg.id==='sans'&&tg.dodges>0&&E.mv('sans','dodge')&&!o.sure&&!inVoid(tg)){tg.dodges--;E.dodge(tg,src||tg,130);return false;}
  const key=o.key||(src&&src.id?src.id+':'+(src.lab||''):'');
  if(tg.id==='opm'&&tg.last)n*=1-ST.opm.lsDR/100;   /* Serious Mode: damage reduction */
+ if(tg.pry>t&&!o.sure&&src&&src.id!==tg.id&&E.hkRiposte){E.hkRiposte(tg,src);return false;}   /* Hollow Knight / Pure Vessel: parry */
  if(!o.noifr&&!o.sure&&t<tg.ifr)return false;tg.ifr=t+tg.ifrd;
  if(tg.id==='mah'&&src&&src.id){tg.hb=tg.hb||{};tg.hb[src.id]=(tg.hb[src.id]||0)+1;}   /* hits taken per attacker type */
  if(tg.seen&&!tg.ad){if(o.karma)tg.seen.add('st:karma');if(o.wither)tg.seen.add('st:wither');if(o.poison)tg.seen.add('st:poison');}
  const adapted=tg.ad&&tg.seen&&tg.seen.has(key);if(tg.seen&&!tg.ad)tg.seen.add(key);
  if(tg.id==='mah'){if(adapted)tg.hy=t+.45;else if(tg.ad)tg.hr=t+.45;}   /* yellow flash = adapted, red = not adapted */   /* Mahoraga remembers what hit him */
  if(tg.arm)n*=ST.wither.arMul;
- {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&(sf.id==='kaizo'||sf.id==='ngrimm')&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;}   /* Kaizo Knight: configurable damage multiplier */
+ {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;}   /* Kaizo Knight: configurable damage multiplier */
  if(tg.pdr&&t<tg.pdr&&ST[tg.id]&&ST[tg.id].pfDR)n*=1-ST[tg.id].pfDR/100;   /* Grimm: damage reduction while puffed up */
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;   /* innate damage reduction (Knight) */
  let kzb=0;if(tg.id==='kaizo'&&!tg.dying&&ST.kaizo.blkN>0){const K=ST.kaizo;   /* Kaizo Knight block: some hits normally, then the next few at a high damage reduction */

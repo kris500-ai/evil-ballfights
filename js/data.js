@@ -137,6 +137,31 @@ const SECTIONS=[
  z.stats.splice(z.stats.findIndex(a=>a[0]==='gap'),0,['dmul','Damage multiplier (applies to everything he deals)',2.5,'multiplier'],
   ['rzR','Raze: pillar radius (gaps between pillars are the same size)',60,'radius px'],['rzInt','Raze: time between columns',.3,'seconds'],['rzTel','Raze: warning time',.8,'seconds'],['rzDmg','Raze: eruption damage',6*X,'damage'],['rzLinger','Raze: how long the fire lingers',1,'seconds'],['rzTick','Raze: lingering damage per tick',1.5*X,'damage']);
  SECTIONS.splice(SECTIONS.indexOf(k)+1,0,z);}
+
+const PVON=0;   /* Pure Vessel is released in V14.3 */
+/* ===== Hollow Knight / Pure Vessel ===== */
+{const hk={id:'hk',title:'Hollow Knight',char:true,name:'Hollow Knight',fill:'#2b332e',line:'#e37d40',text:'#fff',stats:[
+  ['hp','Health',80*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['roar','Roar duration after the chains break (frozen)',1.6,'seconds'],
+  ['tsN','Triple Slash: slashes',3,'count'],['tsTel','Triple Slash: warning time per slash',.3,'seconds'],['tsGap','Triple Slash: pause between slashes',.12,'seconds'],['tsR','Triple Slash: reach',210,'px'],['tsAng','Triple Slash: arc width',120,'degrees'],['tsDmg','Triple Slash: damage per slash',48,'damage'],['tsStep','Triple Slash: lunge distance per slash',110,'px'],['tsPush','Triple Slash: knockback speed',1100,'px/s'],
+  ['ldTel','Lunge Dash: warning time',.7,'seconds'],['ldSp','Lunge Dash: speed',2200,'px/s'],['ldDmg','Lunge Dash: damage',84,'damage'],['ldW','Lunge Dash: width',80,'px'],
+  ['pyDur','Parry & Counter: guard duration',1.6,'seconds'],['pyDmg','Parry & Counter: counter damage',96,'damage'],['pyL','Parry & Counter: counter reach',1100,'px'],['pyW','Parry & Counter: counter width',90,'px'],
+  ['plTel','Pillar Slam: warning time',.7,'seconds'],['plSR','Pillar Slam: slam radius',110,'radius px'],['plSDmg','Pillar Slam: slam damage',72,'damage'],['plW','Flame Geysers: pillar width',70,'px'],['plGap','Flame Geysers: gap between pillars',55,'px'],['plDmg','Flame Geysers: damage',84,'damage'],['plDel','Flame Geysers: delay between pillars',.08,'seconds'],['plWaves','Flame Geysers: waves (each wave shifts the gaps)',1,'count'],
+  ['spN','Infection Spit: blobs',16,'count'],['spInt','Infection Spit: time between blobs',.07,'seconds'],['spDmg','Infection Spit: damage',48,'damage'],['spR','Infection Spit: splash radius',48,'radius px'],['spW','Infection Spit: spread over the arena',.55,'fraction'],['spFlight','Infection Spit: flight time',.9,'seconds'],
+  ['vlN','Infection Shot Volley: streams',4,'count'],['vlPer','Infection Shot Volley: orbs per stream',6,'count'],['vlInt','Infection Shot Volley: time between orbs',.08,'seconds'],['vlGapT','Infection Shot Volley: pause between streams',.3,'seconds'],['vlAng','Infection Shot Volley: alternating angle',22,'degrees'],['vlSp','Infection Shot Volley: orb speed',640,'px/s'],['vlDmg','Infection Shot Volley: damage',36,'damage'],
+  ['bsN','Bouncing Slam: slams',4,'count'],['bsInt','Bouncing Slam: time between slams',.8,'seconds'],['bsDmg','Bouncing Slam: slam damage',72,'damage'],['bsR','Bouncing Slam: slam radius',105,'radius px'],['bsGlobs','Bouncing Slam: globs per slam',5,'count'],['bsGDmg','Bouncing Slam: glob damage',36,'damage'],['bsGSp','Bouncing Slam: glob speed',420,'px/s'],['bsLife','Bouncing Slam: glob lifetime',2.4,'seconds'],
+  ['gap','Time between attacks',2.5,'seconds']]};
+ const ar={id:'anchor',title:'Chain Anchor',stats:[['hp','Health (each)',8*X,'HP'],['ifr','Immunity frames after a hit',.2,'seconds']]};
+ const k=SECTIONS.find(s=>s.id==='ngrimm'),i=SECTIONS.indexOf(k)+1;SECTIONS.splice(i,0,hk,ar);
+ const z=JSON.parse(JSON.stringify(hk)),set=(key,v)=>{z.stats.find(a=>a[0]===key)[2]=v;};
+ z.id='pv';z.title=z.name='Pure Vessel';z.fill='#f8f9fa';z.line='#8d929a';z.text='#000';z.rndBl=1;
+ z.stats=z.stats.filter(a=>!/^(sp|vl|bs)[A-Z]/.test(a[0])&&a[0]!=='roar');
+ set('hp',160*X);set('gap',2.4);set('tsR',420);set('tsAng',100);set('tsTel',.2);set('tsGap',.06);set('tsStep',170);set('tsDmg',4*X);set('ldTel',.25);set('ldSp',4200);set('ldW',90);set('pyDur',1.2);set('pyW',150);set('pyDmg',8*X);set('plDmg',6*X);set('plWaves',2);set('plW',62);set('plGap',48);
+ z.stats.splice(z.stats.findIndex(a=>a[0]==='gap'),0,['dmul','Damage multiplier (applies to everything it deals)',2.5,'multiplier'],
+  ['sdFans','Soul Daggers: fans',3,'count'],['sdN','Soul Daggers: daggers per fan',9,'count'],['sdInt','Soul Daggers: time between daggers',.035,'seconds'],['sdAng','Soul Daggers: fan width',55,'degrees'],['sdSp','Soul Daggers: speed',950,'px/s'],['sdDmg','Soul Daggers: damage',3*X,'damage'],['sdPause','Soul Daggers: pause between fans',.35,'seconds'],
+  ['feCh','Focus Explosion: channel time',1.3,'seconds'],['feR','Focus Explosion: sphere radius',250,'radius px'],['feDmg','Focus Explosion: damage',9*X,'damage'],['feN','Focus Explosion: secondary spheres',7,'count'],['feSR','Focus Explosion: secondary radius',85,'radius px'],['feSDmg','Focus Explosion: secondary damage',5*X,'damage'],['feDel','Focus Explosion: time between secondary spheres',.16,'seconds'],
+  ['vtHp','Void Tendrils: only used at or below this health',50,'% of max'],['vtTel','Void Tendrils: warning time',.6,'seconds'],['vtSweep','Void Tendrils: sweep time',1.1,'seconds'],['vtW','Void Tendrils: tendril width',44,'px'],['vtH','Void Tendrils: height (fraction of the arena)',.55,'fraction'],['vtDmg','Void Tendrils: damage',8*X,'damage'],['vtHalf','Void Tendrils: arena fraction covered',.5,'fraction'],
+  ['blN','Teleportation Blitz: chained attacks',5,'count'],['blGap','Teleportation Blitz: pause between attacks',.1,'seconds'],['blDmg','Teleportation Blitz: aerial dive damage',6*X,'damage'],['blR','Teleportation Blitz: aerial dive radius',110,'radius px']);
+ if(PVON)SECTIONS.splice(SECTIONS.indexOf(hk)+2,0,z);}
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
@@ -226,7 +251,25 @@ MOVES.grimm=[{id:'bats',name:'FIRE BATS',when:'Always',desc:'Opens his cloak and
 MOVES.kaizo=[...MOVES.knight.map(m=>({...m})),{id:'desp',dom:1,name:'STARFALL',when:'On death (domain)',desc:'When killed he teleports to the arena centre and opens a domain (time slows, everything outside freezes and fades to black). Inside, the Star Storm stars spiral into his body (absorbed stars hurt on contact), he pauses, roars and fires stars out one by one that slow down gradually, then they drift back and explode into fragments that only vanish when they hit an enemy. He then marks a thin slash across the whole arena and slashes for massive damage. The domain ends a second later: if every enemy inside is dead he lives on 1 health, otherwise he dies. He cannot be moved and takes no damage throughout.'}];
 MOVES.ngrimm=[...MOVES.grimm.map(m=>({...m})),{id:'raze',name:'RAZE',when:'Always',desc:'Like Flame Pillars but untargeted: columns of fire geysers sweep across the whole arena, with gaps between the pillars the same size as the pillars.'}];
 MOVES.ngrimm.find(m=>m.id==='dive').desc+='';MOVES.ngrimm.find(m=>m.id==='upper').desc='Dashes at the target with a flaming claw slash, launches into a fiery uppercut, then fireballs rain down across the arena.';
-const VERSION='V14.1';
+
+ORDER.hk={pre:['triple','lunge','parry','pillars','spit','volley','slam']};ORDER.pv={pre:['triple','lunge','parry','daggers','pillars','focus','tendril','blitz']};
+MOVES.hk=[{id:'chains',kind:P,name:'ANCHORED CHAINS',when:'On spawn',desc:'Spawns invulnerable, immovable and untargetable, bound by translucent chains held by two small anchors at the arena sides. The enemy must destroy the anchors to break the chains. He then roars and his attacks begin.'},
+ {id:'triple',name:'TRIPLE SLASH',when:'Always',desc:'Lunges forward with three sweeping, wide-arcing nail strikes that push the target backward.'},
+ {id:'lunge',name:'LUNGE DASH',when:'Always',desc:'Lowers his nail and charges horizontally across the entire length of the battlefield in a rapid, grounded thrust.'},
+ {id:'parry',name:'PARRY & COUNTER',when:'Always',desc:'Holds his nail up in a defensive stance. Striking him negates the hit and triggers an immediate, blindingly fast horizontal counter-slash.'},
+ {id:'pillars',name:'PILLAR SLAM & FLAME GEYSERS',when:'Always',desc:'Leaps into the air and slams his nail into the floor, erupting towering pillars of orange Infection flame across the arena with narrow gaps between them.'},
+ {id:'spit',name:'INFECTION SPIT BARRAGE',when:'Always',desc:'Tilts his head back and spews a chaotic, arcing fountain of glowing orange Infection blobs across the centre of the arena.'},
+ {id:'volley',name:'INFECTION SHOT VOLLEY',when:'Always',desc:'Hovers mid-air and fires rapid, straight streams of orange orbs at the target, alternating the angle each stream.'},
+ {id:'slam',name:'BOUNCING INFECTION SLAM',when:'Always',desc:'Floats above the battlefield and slams repeatedly onto the ground like a heavy weight, scattering bouncing Infection globs on every impact.'}];
+MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sweeps forward with three massive, lightning-fast nail arcs covering half the arena with extended soul-blade range.'},
+ {id:'lunge',name:'LUNGE THRUST',when:'Always',desc:'Teleports into position and rockets across the arena floor in a near-instantaneous horizontal nail thrust.'},
+ {id:'parry',name:'PARRY & RIPOSTE',when:'Always',desc:'Raises its nail in a brief, silent guard stance. Hitting it negates the hit and unleashes an immediate, sweeping soul-enhanced counter-slash.'},
+ {id:'daggers',name:'SOUL DAGGERS',when:'Always',desc:'Fans out a wide spread of glowing white soul daggers from its cloak, firing them rapidly in a tight, fan-shaped barrage across the screen.'},
+ {id:'pillars',name:'PILLAR SLAM & SOUL SWORDS',when:'Always',desc:'Plunges down from midair to slam its nail into the floor, summoning rows of towering white soul blades that erupt vertically from the ground.'},
+ {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
+ {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
+ {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
+const VERSION='V14.2';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
