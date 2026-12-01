@@ -195,8 +195,8 @@ const ORDER={sans:{pre:['barrage','blaster','slam','wall']},mah:{pre:['sword','r
  wither:{pre:['barrage','charged','barrage','charged'],post:['dash','volley','barrage','dash','charged','volley']},
  opm:{pre:['punches','nPunch','hops','jumps'],post:['shops','flip','omni','serious']},
  knight:{pre:['star','orbit','track','rot','tunnel','box']},kaizo:{pre:['star','orbit','track','rot','tunnel','box']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
-MOVES.kaizo=[...MOVES.knight.map(m=>({...m})),{id:'desp',kind:P,name:'DESPERATION: STARFALL',when:'On death',desc:'When killed he turns invincible, teleports to the arena centre and pulls the Star Storm stars into his body in a spiral. After a short pause he roars and fires them all out one by one; they drift back and explode into fragments that only vanish when they hit an enemy. Then he marks one huge slash across the whole arena, slashes for massive damage and finally dies. If everyone else is gone by then, he survives on 1 health.'}];
-const VERSION='V12.5';
+MOVES.kaizo=[...MOVES.knight.map(m=>({...m})),{id:'desp',name:'DESPERATION: STARFALL',when:'On death',desc:'When killed he turns invincible, teleports to the arena centre and pulls the Star Storm stars into his body in a spiral. After a short pause he roars and fires them all out one by one; they drift back and explode into fragments that only vanish when they hit an enemy. Then he marks one huge slash across the whole arena, slashes for massive damage and finally dies. If everyone else is gone by then, he survives on 1 health.'}];
+const VERSION='V12.5.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

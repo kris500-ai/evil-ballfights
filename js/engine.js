@@ -216,7 +216,7 @@ function pvStep(){const h=OR[0],d=F.find(f=>f.dummy);
  if(PV.ch==='sword'||PV.ch==='ssword'||PV.ch==='xbow'||PV.ch==='stick'||h.dead)return;   /* weapon previews simply keep fighting; only Restart resets */
  if(pv.ph===0&&t>=pv.t0){pv.ph=1;pv.at=t;const mi=(MOVES[PV.ch]||[]).find(m=>m.id===PV.mv)||{},im=E.IMPL[PV.ch]&&E.IMPL[PV.ch][PV.mv],w=mi.when||'';
   if(/armor/.test(w))h.arm=1;if(/serious mode/i.test(w))h.last=1;if(/adapting/.test(w)){h.ad=t;h.adDone=1;}if(mi.needAtk)h.atkN=mi.needAtk;
-  if(PV.mv==='death'){E.die(h);pv.dur=ST.wither.ddT+1;}else if(im){pv.dur=im[1](ST[PV.ch]);h.lab=mi.name;h.frz=t+pv.dur;E.bk=bsOf(h);im[0](h,d);E.bk=1;}}
+  if(PV.mv==='desp'){const K=ST.kaizo;h.deathDone=0;h.pvd=1;h.hp=1;pv.dur=.45+K.dsAbs+K.dsPause+Math.max(.2,K.dsRel)+.75+K.dsGrav+.5+K.dsMark+1.1;E.die(h);}else if(PV.mv==='death'){E.die(h);pv.dur=ST.wither.ddT+1;}else if(im){pv.dur=im[1](ST[PV.ch]);h.lab=mi.name;h.frz=t+pv.dur;E.bk=bsOf(h);im[0](h,d);E.bk=1;}}
  else if(pv.ph===1&&t>pv.at+pv.dur+.4&&!E.dom&&((H.length===0&&Q.length===0)||t>pv.at+pv.dur+9)){pv.ph=0;pv.t0=t+1.2;E.ts=1;}   /* it just keeps repeating the move */
 }
 function step(dt){
