@@ -120,7 +120,7 @@ const SECTIONS=[
   ['dsStarDmg','Starfall: star contact damage (absorbed and released stars)',20,'damage'],['dsGrav','Starfall: time the stars drift back before exploding',1,'seconds'],['dsFragN','Starfall: fragments per star',6,'count'],['dsFragDmg','Starfall: fragment damage',5,'damage'],['dsFragV','Starfall: fragment speed',260,'px/s'],
   ['dsMark','Starfall: time the final slash is marked before it lands',1.6,'seconds'],['dsW','Starfall: final slash width',40,'px'],['dsDmg','Starfall: final slash damage',300,'damage']);
  SECTIONS.splice(SECTIONS.indexOf(k)+1,0,z);}
-for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Hidden)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
+for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
    its function to IMPL in js/attacks.js. It shows up on the Moves page automatically and joins the character's
@@ -199,7 +199,7 @@ const ORDER={sans:{pre:['barrage','blaster','slam','wall']},mah:{pre:['sword','r
  opm:{pre:['punches','nPunch','hops','jumps'],post:['shops','flip','omni','serious']},
  knight:{pre:['star','orbit','track','rot','tunnel','box']},kaizo:{pre:['star','orbit','track','rot','tunnel','box']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
 MOVES.kaizo=[...MOVES.knight.map(m=>({...m})),{id:'desp',dom:1,name:'STARFALL',when:'On death (domain)',desc:'When killed he teleports to the arena centre and opens a domain (time slows, everything outside freezes and fades to black). Inside, the Star Storm stars spiral into his body (absorbed stars hurt on contact), he pauses, roars and fires stars out one by one that slow down gradually, then they drift back and explode into fragments that only vanish when they hit an enemy. He then marks a thin slash across the whole arena and slashes for massive damage. The domain ends a second later: if every enemy inside is dead he lives on 1 health, otherwise he dies. He cannot be moved and takes no damage throughout.'}];
-const VERSION='V12.6';
+const VERSION='V13.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

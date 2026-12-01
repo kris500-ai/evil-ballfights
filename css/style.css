@@ -159,3 +159,13 @@ nav a.ver{border:0;padding:2px 0;font-size:8px}
 .hidbox{margin-top:12px;border:3px solid #fff;background:#0a0a0a}.hidbox summary{cursor:pointer;padding:10px 12px;font:700 10px "Press Start 2P","Courier New",monospace;list-style:none}
 .hidbox summary::-webkit-details-marker{display:none}.hidbox summary::before{content:"\25B8  "}.hidbox[open] summary::before{content:"\25BE  "}
 .hidbox summary:hover,.hidbox summary:focus-visible{background:#fff;color:#000;outline:none}.hidbox .grid{padding:10px 12px 12px}
+
+/* V13.1: selection multiplier tints, separate contents tables */
+#rndn button[data-k="1"]{color:#fff}
+#rndn button[data-k="2"]{color:#ffe566;border-color:#ffe566}
+#rndn button[data-k="4"]{color:#ffa23a;border-color:#ffa23a}
+#rndn button[data-k="8"]{color:#ff4d4d;border-color:#ff4d4d}
+#rndn button[data-k="2"].on{background:#ffe566;color:#000}
+#rndn button[data-k="4"].on{background:#ffa23a;color:#000}
+#rndn button[data-k="8"].on{background:#ff4d4d;color:#000}
+.toc h3.toc2{margin-top:14px;padding-top:10px;border-top:3px solid var(--line)}

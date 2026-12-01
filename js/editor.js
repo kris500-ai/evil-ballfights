@@ -22,9 +22,9 @@ function spy(){const links=[...document.querySelectorAll('#toc a')];if(!links.le
  links.forEach(a=>a.classList.toggle('cur',a===cur));}
 addEventListener('scroll',spy,{passive:true});
 function render(){
- const ov=loadOv(),root=$('#sheet');root.innerHTML='';const tc=$('#toc');tc.innerHTML='<h3>Contents</h3>';
+ const ov=loadOv(),root=$('#sheet');root.innerHTML='';const tc=$('#toc'),UN=[],SS0=loadStats();tc.innerHTML='<h3>Contents</h3>';
  for(const s of SECTIONS){if(s.hidden)continue;
-  const a=document.createElement('a');a.href='#sec-'+s.id;a.innerHTML=(ball(s)?ball(s)+' ':'')+s.title;tc.append(a);
+  const a=document.createElement('a');a.href='#sec-'+s.id;a.innerHTML=(ball(s)?ball(s)+' ':'')+s.title;if(s.char&&SS0[s.id]&&SS0[s.id].rndBl)UN.push(a);else tc.append(a);
   const h=document.createElement('div');h.className='sech sec';h.id='sec-'+s.id;
   h.innerHTML=`<h2>${ball(s)?ball(s)+' ':''}${s.title}</h2>`;
   const rs=document.createElement('button');rs.textContent='Reset';rs.onclick=()=>{const o=loadOv();delete o[s.id];saveOv(o);render();};h.append(rs);root.append(h);
@@ -35,6 +35,7 @@ function render(){
    row.querySelector('input').onchange=e=>{const v=e.target.type==='checkbox'?(e.target.checked?1:0):parseFloat(e.target.value);const o=loadOv();o[s.id]=o[s.id]||{};if(!isFinite(v)||v===def)delete o[s.id][k];else o[s.id][k]=v;saveOv(o);render();};
    root.append(row);}
  }
+ if(UN.length){const h=document.createElement('h3');h.className='toc2';h.textContent='Unbalanced';tc.append(h);for(const a of UN)tc.append(a);}   /* V13.1: separate contents table */
  spy();
 }
 function legend(){const el=$('#legend');el.innerHTML=Object.values(IC).map(c=>`<span class="lg"><span class="ic" style="color:${c[0]}">${c[2]}</span>${c[1]}</span>`).join('');}

@@ -5,7 +5,7 @@ const ARENAS={short:['Shortform','The 480 x 480 arena from the shorts. Best for 
  plus:['Longform','The wide arena extended up and down into a plus sign, with no diamond block. Four health pickups appear at each end of the plus, and the clock runs 10 minutes. Built for 8 or more fighters.'],
  boss:['Boss','A huge arena: one Boss with 100x health against a whole party. Health packs appear in all four corners.']};
 function fixBoss(){if(cfg.arena!=='boss')return;const b=cfg.roster.filter(e=>e.boss);if(b.length>1)b.slice(1).forEach(e=>e.boss=false);if(!b.length&&cfg.roster.length)cfg.roster[0].boss=true;}
-function seg(el,opts,cur,fn){el.innerHTML='';for(const [k,l] of opts){const b=document.createElement('button');b.textContent=l;b.className=k===cur?'on':'';b.onclick=()=>{fn(k);fixBoss();save();render()};el.append(b);}}
+function seg(el,opts,cur,fn){el.innerHTML='';for(const [k,l] of opts){const b=document.createElement('button');b.textContent=l;b.dataset.k=k;b.className=k===cur?'on':'';b.onclick=()=>{fn(k);fixBoss();save();render()};el.append(b);}}
 const ball=c=>c==='tr'?'<span class="dot rnd fast">!</span>':c?`<span class="dot" style="background:${c.fill};border-color:${c.line}"></span>`:'<span class="dot rnd">?</span>';
 function add(id){const c=byId(id),boss=cfg.arena==='boss'&&(c&&c.bossOnly||!cfg.roster.some(e=>e.boss));
  if(boss)cfg.roster.forEach(e=>e.boss=false);cfg.roster.push({id,team:cfg.roster.length%2,boss:!!boss});}
@@ -20,7 +20,7 @@ function render(){
  const SS=loadStats(),hid=c=>!!(SS[c.id]&&SS[c.id].rndBl),mkCard=c=>{const b=document.createElement('button');b.className='card';b.innerHTML=`${ball(c)}<span>${c.name}${c.bossOnly?' (Boss only)':''}</span>`;b.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add(c.id);save();render()};return b;};
  const hidden=[];for(const c of CHARS){if(c.bossOnly&&!bossMode)continue;if(hid(c)){hidden.push(c);continue;}grid.append(mkCard(c));}
  {let det=$('#hidbox');if(det)det.remove();if(hidden.length){det=document.createElement('details');det.id='hidbox';det.className='hidbox';det.open=!!window.__hidOpen;det.ontoggle=()=>{window.__hidOpen=det.open;};
-  const sm=document.createElement('summary');sm.textContent='Hidden ('+hidden.length+')';sm.title='Characters on the Normal Random blacklist. They never come up in normal Random; True Random can still pick them.';det.append(sm);
+  const sm=document.createElement('summary');sm.textContent='Unbalanced ('+hidden.length+')';sm.title='Characters on the Normal Random blacklist. They never come up in normal Random; True Random can still pick them.';det.append(sm);
   const hg=document.createElement('div');hg.className='grid';for(const c of hidden)hg.append(mkCard(c));det.append(hg);grid.after(det);}}
  const r=$('#roster');r.innerHTML='';
  cfg.roster.forEach((e,i)=>{const c=byId(e.id),row=document.createElement('div');row.className='rost';
