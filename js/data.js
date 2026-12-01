@@ -45,14 +45,14 @@ const SECTIONS=[
   ['gap','Time between attacks',5,'seconds']]},
  {id:'mah',title:'Mahoraga',char:true,name:'Mahoraga',fill:'#cfcfcf',line:'#777777',text:'#fff',stats:[
   ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
-  ['adAtk','Attacks every other fighter must make before he adapts',4,'count'],['regen','Regeneration of damage from attacks he adapted to',150,'HP/s'],['nreg','Natural regeneration while adapted',5,'HP/s'],['adSwHit','Hits from Sword or Super Sword before he adapts',5,'count'],['adDupHit','Hits from Duplicator before he adapts',10,'count'],
+  ['adAtk','Attacks every other fighter must make before he adapts',4,'count'],['nreg','Base regeneration once adapted (constant)',5,'HP/s'],['regen','Regeneration after taking an adapted attack (heals the damage back)',150,'HP/s'],['dr','Damage reduction (overall, always on)',15,'%'],['adSwHit','Hits from Sword or Super Sword before he adapts',5,'count'],['adDupHit','Hits from Duplicator before he adapts',10,'count'],
   ['swDmg','Sword of Extermination',4*X,'damage'],['swN','Sword of Extermination: slashes per use',3,'count'],['spDmg','Sword of Extermination: splash damage',2*X,'damage'],['spR','Sword of Extermination: splash radius (radius)',70,'radius px'],
   ['rsDmg','Seismic Rush',6*X,'damage'],['rsN','Seismic Rush: rushes per use',2,'count'],['rsR','Seismic Rush: radius (radius)',100,'radius px'],
   ['esDmg','Energy-Transmuted Slash',4*X,'damage'],['esN','Energy-Transmuted Slash: slashes per use',3,'count'],['esAng','Energy-Transmuted Slash: cone angle',60,'degrees'],['esLen','Energy-Transmuted Slash: reach',1100,'px'],
   ['shDmg','Shadow Emergence',4*X,'damage'],['shN','Shadow Emergence: ambushes per use',4,'count'],
   ['adSw','Adapted Sword of Extermination',50,'damage'],['adSwR','Adapted Sword: radius (radius)',150,'radius px'],
   ['adRs','Adapted Seismic Rush',70,'damage'],['adRsR','Adapted Rush: radius (radius)',240,'radius px'],['adGap','Adapted attack interval',1,'seconds'],
-  ['gap','Time between attacks',5,'seconds']]},
+  ['gap','Time between attacks before adapting',5,'seconds']]},
  {id:'sans',title:'Sans',char:true,name:'Sans',fill:'#ffffff',line:'#777777',text:'#000',stats:[
   ['hp','Health',1,'HP'],['dodges','Dodges',30,'dodges'],['dgIfr','Immunity frames after each dash',0.25,'seconds'],
   ['bbN','Bone Barrage: waves',8,'count'],['bbDmg','Bone Barrage: damage per wave hit',3*X,'damage'],
@@ -226,7 +226,7 @@ MOVES.grimm=[{id:'bats',name:'FIRE BATS',when:'Always',desc:'Opens his cloak and
 MOVES.kaizo=[...MOVES.knight.map(m=>({...m})),{id:'desp',dom:1,name:'STARFALL',when:'On death (domain)',desc:'When killed he teleports to the arena centre and opens a domain (time slows, everything outside freezes and fades to black). Inside, the Star Storm stars spiral into his body (absorbed stars hurt on contact), he pauses, roars and fires stars out one by one that slow down gradually, then they drift back and explode into fragments that only vanish when they hit an enemy. He then marks a thin slash across the whole arena and slashes for massive damage. The domain ends a second later: if every enemy inside is dead he lives on 1 health, otherwise he dies. He cannot be moved and takes no damage throughout.'}];
 MOVES.ngrimm=[...MOVES.grimm.map(m=>({...m})),{id:'raze',name:'RAZE',when:'Always',desc:'Like Flame Pillars but untargeted: columns of fire geysers sweep across the whole arena, with gaps between the pillars the same size as the pillars.'}];
 MOVES.ngrimm.find(m=>m.id==='dive').desc+='';MOVES.ngrimm.find(m=>m.id==='upper').desc='Dashes at the target with a flaming claw slash, launches into a fiery uppercut, then fireballs rain down across the arena.';
-const VERSION='V13.5';
+const VERSION='V14.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
