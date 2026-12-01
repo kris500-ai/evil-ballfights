@@ -131,6 +131,12 @@ const SECTIONS=[
   ['dsStarDmg','Starfall: star contact damage (absorbed and released stars)',20,'damage'],['dsGrav','Starfall: time the stars drift back before exploding',1,'seconds'],['dsFragN','Starfall: fragments per star',6,'count'],['dsFragDmg','Starfall: fragment damage',5,'damage'],['dsFragV','Starfall: fragment speed',260,'px/s'],
   ['dsMark','Starfall: time the final slash is marked before it lands',1.6,'seconds'],['dsW','Starfall: final slash width',40,'px'],['dsDmg','Starfall: final slash damage',300,'damage']);
  SECTIONS.splice(SECTIONS.indexOf(k)+1,0,z);}
+ {const k=SECTIONS.find(s=>s.id==='grimm'),z=JSON.parse(JSON.stringify(k));   /* Nightmare Grimm: a stronger Grimm with its own copy of every Grimm stat */
+ z.id='ngrimm';z.title=z.name='Nightmare Grimm';z.fill='#7b1231';z.line='#e85a5c';z.rndBl=1;
+ const set=(key,v)=>{z.stats.find(a=>a[0]===key)[2]=v;};set('hp',150*X);set('gap',3);set('upRain',10);
+ z.stats.splice(z.stats.findIndex(a=>a[0]==='gap'),0,['dmul','Damage multiplier (applies to everything he deals)',2,'multiplier'],
+  ['rzR','Raze: pillar radius (gaps between pillars are the same size)',60,'radius px'],['rzInt','Raze: time between columns',.3,'seconds'],['rzTel','Raze: warning time',.8,'seconds'],['rzDmg','Raze: eruption damage',6*X,'damage'],['rzLinger','Raze: how long the fire lingers',1,'seconds'],['rzTick','Raze: lingering damage per tick',1.5*X,'damage']);
+ SECTIONS.splice(SECTIONS.indexOf(k)+1,0,z);}
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
@@ -208,7 +214,7 @@ const MOVES={
 const ORDER={sans:{pre:['barrage','blaster','slam','wall']},mah:{pre:['sword','rush','shadow','eslash'],post:['sword','adSword','rush','adRush','shadow','eslash']},dup:{pre:[]},mutant:{pre:[]},
  wither:{pre:['barrage','charged','barrage','charged'],post:['dash','volley','barrage','dash','charged','volley']},
  opm:{pre:['punches','nPunch','hops','jumps'],post:['shops','flip','omni','serious']},
- knight:{pre:['star','orbit','track','rot','tunnel','box']},kaizo:{pre:['star','orbit','track','rot','tunnel','box']},grimm:{pre:['bats','dive','spikes','upper','pillars','puffer','tele','swarm']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
+ knight:{pre:['star','orbit','track','rot','tunnel','box']},kaizo:{pre:['star','orbit','track','rot','tunnel','box']},grimm:{pre:['bats','dive','spikes','upper','pillars','puffer','tele','swarm']},ngrimm:{pre:['bats','dive','spikes','upper','pillars','puffer','tele','swarm','raze']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
 MOVES.grimm=[{id:'bats',name:'FIRE BATS',when:'Always',desc:'Opens his cloak and launches a horizontal wave of flaming bats across the arena, one after another, at alternating heights around the target.'},
  {id:'dive',name:'DIVE DASH',when:'Always',desc:'Teleports above the target and dives diagonally down at high speed, then slides along the arena floor in a trail of scarlet flames.'},
  {id:'spikes',name:'CLOAK SPIKES',when:'Always',desc:'Plunges his cloak into the ground and thorny spikes erupt in columns across the whole arena, leaving narrow gaps to stand in. A second wave shifts the gaps.'},
@@ -218,7 +224,9 @@ MOVES.grimm=[{id:'bats',name:'FIRE BATS',when:'Always',desc:'Opens his cloak and
  {id:'tele',name:'SCARLET TELEPORTATION',when:'Always',desc:'Vanishes in crimson smoke between every strike, reappearing around the target to chain claw slashes and fireballs.'},
  {id:'swarm',name:'GRIMMCHILD SWARM',when:'Always',desc:'Summons winged Grimmkin around the edge of the arena that fire angled bursts of flame towards the centre.'}];
 MOVES.kaizo=[...MOVES.knight.map(m=>({...m})),{id:'desp',dom:1,name:'STARFALL',when:'On death (domain)',desc:'When killed he teleports to the arena centre and opens a domain (time slows, everything outside freezes and fades to black). Inside, the Star Storm stars spiral into his body (absorbed stars hurt on contact), he pauses, roars and fires stars out one by one that slow down gradually, then they drift back and explode into fragments that only vanish when they hit an enemy. He then marks a thin slash across the whole arena and slashes for massive damage. The domain ends a second later: if every enemy inside is dead he lives on 1 health, otherwise he dies. He cannot be moved and takes no damage throughout.'}];
-const VERSION='V13.2';
+MOVES.ngrimm=[...MOVES.grimm.map(m=>({...m})),{id:'raze',name:'RAZE',when:'Always',desc:'Like Flame Pillars but untargeted: columns of fire geysers sweep across the whole arena, with gaps between the pillars the same size as the pillars.'}];
+MOVES.ngrimm.find(m=>m.id==='dive').desc+=' Nightmare Grimm also leaves a fire trail behind the dive itself.';MOVES.ngrimm.find(m=>m.id==='upper').desc='Dashes at the target with a flaming claw slash, launches into a fiery uppercut, then fireballs rain down across the arena.';
+const VERSION='V13.3';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

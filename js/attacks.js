@@ -380,6 +380,12 @@ function gTele(f,e0){const S=ST[f.id];
    const a=Math.atan2(t2.y-f.y,t2.x-f.x);E.line(f.x,f.y,f.x+Math.cos(a)*(melee?150:500),f.y+Math.sin(a)*(melee?150:500),melee?30:10,'rgba(232,90,92,.35)',.3);
    schedF(f,.3,()=>{const t3=eN(f)||t2,a3=Math.atan2(t3.y-f.y,t3.x-f.x);if(melee){cres(f,a3,'#e85a5c');E.slash(.6);for(const o of foes(f))if(Math.hypot(o.x-f.x,o.y-f.y)<150+o.r*.4&&adf(Math.atan2(o.y-f.y,o.x-f.x),a3)<1.1)dmg(f,o,S.tpMelee);}
     else{for(let j=-1;j<=1;j++)gFire(f,f.x,f.y,a3+j*.22,650,S.tpFire,1.8,13);E.whoosh();}});});});}
+function gRaze(f,e0){const S=ST[f.id],R=S.rzR,sp=4*R,cols=Math.floor(AR.w/sp)+1,fl=rnd()<.5,x0=AR.x+(AR.w-(cols-1)*sp)/2,tot=.5+cols*S.rzInt+S.rzTel+.6;   /* untargeted pillars over the whole arena, gaps as wide as the pillars */
+ gsm(f.x,f.y);f.gh=T()+.25;schedF(f,.25,()=>{f.x=fl?AR.x+60:AR.x+AR.w-60;f.y=AR.y+44;f.gh=0;gsm(f.x,f.y);gMove(f,fl?AR.x+AR.w-60:AR.x+60,AR.y+44,tot-.3);});
+ for(let c=0;c<cols;c++){const xc=x0+(fl?c:cols-1-c)*sp,ys=[];for(let y=AR.y+R+(c%2)*2*R;y<AR.y+AR.h-R*.4;y+=sp)ys.push(y);const t0=.5+c*S.rzInt;
+  schedF(f,t0,()=>{fx({k:'grzt',dur:S.rzTel,draw:(g,k)=>{g.save();g.strokeStyle='#e85a5c';g.fillStyle='#e85a5c';g.lineWidth=3;for(const y of ys){g.globalAlpha=.3+.3*k;g.beginPath();g.arc(xc,y,R*(1-.2*k),0,7);g.stroke();g.globalAlpha=.1+.15*k;g.fill();}g.restore();}});});
+  schedF(f,t0+S.rzTel,()=>{E.thud(1);sh(5);for(const y of ys){blast(f,xc,y,R,S.rzDmg);gZone(f,xc,y,R,S.rzLinger,S.rzTick,.25);burst(xc,y,10,['#ff6a4a','#ffd27a','#e85a5c'],300,5,0,.5);}
+   fx({k:'grzp',dur:.6,draw:(g,k)=>{const hh=Math.min(1,k*5)*(AR.h*.6),al=1-k*k;g.save();g.globalAlpha=al*.75;for(const y of ys){const gr=g.createLinearGradient(0,y-hh,0,y);gr.addColorStop(0,'rgba(255,210,122,0)');gr.addColorStop(.5,'#ff6a4a');gr.addColorStop(1,'#e85a5c');g.fillStyle=gr;g.fillRect(xc-R*.8,y-hh,R*1.6,hh);}g.restore();}});});}}
 const kinDraw=(g,h)=>{const fl=Math.sin(T()*14+h.x)*.5+.5,by=Math.sin(T()*3+h.x)*5;g.save();g.translate(h.x,h.y+by);g.fillStyle='#7a1226';for(const q of[-1,1]){g.beginPath();g.moveTo(q*6,-2);g.lineTo(q*(26+8*fl),-14-8*fl);g.lineTo(q*14,8);g.closePath();g.fill();}g.fillStyle='#e85a5c';g.beginPath();g.arc(0,0,12,0,7);g.fill();g.fillStyle='#2a2d33';g.beginPath();g.arc(0,2,8,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(-3,1,1.8,0,7);g.arc(3,1,1.8,0,7);g.fill();g.fillStyle='#ff6a4a';g.beginPath();g.moveTo(-5,-10);g.lineTo(0,-20-4*fl);g.lineTo(5,-10);g.closePath();g.fill();g.restore();};
 function gSwarm(f,e0){const S=ST[f.id],cx=AR.x+AR.w/2,cy=AR.y+AR.h/2,rx=AR.w*.44,ry=AR.h*.44,off=rnd()*6.283;E.whoosh();ring(f.x,f.y,80,'#7a1226',.4);
  for(let i=0;i<S.gcN;i++){const an=off+i*6.2832/S.gcN,kx=cx+Math.cos(an)*rx,ky=cy+Math.sin(an)*ry;gsm(kx,ky,10);
@@ -393,6 +399,7 @@ const IMPL={
   tunnel:[kTunnel,s=>.3+AR.w/(LONG?s.tnVL:s.tnV)+1.9],box:[kBox,s=>s.bxN*.8+1.3]}};
 IMPL.kaizo=IMPL.knight;
 IMPL.grimm={bats:[gBats,s=>.55+s.batN*s.batInt+.5],dive:[gDive,s=>.3+s.dvTel+(AR.h+AR.w)/(s.dvSp*.8)+.5],spikes:[gSpikes,s=>.5+s.spWaves*(s.spTel+.9)+.2],upper:[gUpper,s=>1.2+.6+(s.upRain>0?1.4:0)],pillars:[gPillars,s=>.5+s.flN*s.flInt+1],puffer:[gPuffer,s=>.95+s.pfRings*s.pfInt+.8],tele:[gTele,s=>s.tpN*s.tpInt+.5],swarm:[gSwarm,()=>1]};
+IMPL.ngrimm={...IMPL.grimm,raze:[gRaze,s=>.5+(Math.floor(AR.w/(4*s.rzR))+1)*s.rzInt+s.rzTel+.8]};
 E.IMPL=IMPL;
 /* ===================== SWORD / SUPER SWORD ===================== */
 /* pixel-art sword (20x20 grid, built in code): black outline, white blade with a light-blue edge, yellow guard, brown handle */

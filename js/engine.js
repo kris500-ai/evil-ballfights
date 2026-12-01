@@ -119,7 +119,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  const adapted=tg.ad&&tg.seen&&tg.seen.has(key);if(tg.seen&&!tg.ad)tg.seen.add(key);
  if(tg.id==='mah'){if(adapted)tg.hy=t+.45;else if(tg.ad)tg.hr=t+.45;}   /* yellow flash = adapted, red = not adapted */   /* Mahoraga remembers what hit him */
  if(tg.arm)n*=ST.wither.arMul;
- {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&sf.id==='kaizo'&&ST.kaizo)n*=ST.kaizo.dmul;}   /* Kaizo Knight: configurable damage multiplier */
+ {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&(sf.id==='kaizo'||sf.id==='ngrimm')&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;}   /* Kaizo Knight: configurable damage multiplier */
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;   /* innate damage reduction (Knight) */
  let kzb=0;if(tg.id==='kaizo'&&!tg.dying&&ST.kaizo.blkN>0){const K=ST.kaizo;   /* Kaizo Knight block: some hits normally, then the next few at a high damage reduction */
   if(tg.blk>0){kzb=1;n*=1-K.blkDR/100;tg.blk--;tg.bhit=t+.3;E.ring(tg.x,tg.y,tg.r+22,'#cfe0ff',.3);burst(tg.x,tg.y,10,['#fff','#85a2fd'],260,3,0,.4);E.sfx('kzBlock',1,.92+Math.random()*.16);if(tg.blk<=0){tg.bbrk=t;E.sh=Math.max(E.sh,4);}}
