@@ -138,7 +138,7 @@ const SECTIONS=[
   ['rzR','Raze: pillar radius (gaps between pillars are the same size)',60,'radius px'],['rzInt','Raze: time between columns',.3,'seconds'],['rzTel','Raze: warning time',.8,'seconds'],['rzDmg','Raze: eruption damage',6*X,'damage'],['rzLinger','Raze: how long the fire lingers',1,'seconds'],['rzTick','Raze: lingering damage per tick',1.5*X,'damage']);
  SECTIONS.splice(SECTIONS.indexOf(k)+1,0,z);}
 
-const PVON=0;   /* Pure Vessel is released in V14.3 */
+const PVON=1;
 /* ===== Hollow Knight / Pure Vessel ===== */
 {const hk={id:'hk',title:'Hollow Knight',char:true,name:'Hollow Knight',fill:'#2b332e',line:'#e37d40',text:'#fff',stats:[
   ['hp','Health',80*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['roar','Roar duration after the chains break (frozen)',1.6,'seconds'],
@@ -155,8 +155,8 @@ const PVON=0;   /* Pure Vessel is released in V14.3 */
  const z=JSON.parse(JSON.stringify(hk)),set=(key,v)=>{z.stats.find(a=>a[0]===key)[2]=v;};
  z.id='pv';z.title=z.name='Pure Vessel';z.fill='#f8f9fa';z.line='#8d929a';z.text='#000';z.rndBl=1;
  z.stats=z.stats.filter(a=>!/^(sp|vl|bs)[A-Z]/.test(a[0])&&a[0]!=='roar');
- set('hp',160*X);set('gap',2.4);set('tsR',420);set('tsAng',100);set('tsTel',.2);set('tsGap',.06);set('tsStep',170);set('tsDmg',4*X);set('ldTel',.25);set('ldSp',4200);set('ldW',90);set('pyDur',1.2);set('pyW',150);set('pyDmg',8*X);set('plDmg',6*X);set('plWaves',2);set('plW',62);set('plGap',48);
- z.stats.splice(z.stats.findIndex(a=>a[0]==='gap'),0,['dmul','Damage multiplier (applies to everything it deals)',2.5,'multiplier'],
+ set('hp',160*X);set('gap',1.5);set('tsR',420);set('tsAng',100);set('tsTel',.2);set('tsGap',.06);set('tsStep',170);set('tsDmg',4*X);set('ldTel',.25);set('ldSp',4200);set('ldW',90);set('pyDur',1.2);set('pyW',150);set('pyDmg',8*X);set('plDmg',6*X);set('plWaves',2);set('plW',62);set('plGap',48);
+ z.stats.splice(z.stats.findIndex(a=>a[0]==='gap'),0,['dmul','Damage multiplier (applies to everything it deals)',3.1,'multiplier'],
   ['sdFans','Soul Daggers: fans',3,'count'],['sdN','Soul Daggers: daggers per fan',9,'count'],['sdInt','Soul Daggers: time between daggers',.035,'seconds'],['sdAng','Soul Daggers: fan width',55,'degrees'],['sdSp','Soul Daggers: speed',950,'px/s'],['sdDmg','Soul Daggers: damage',3*X,'damage'],['sdPause','Soul Daggers: pause between fans',.35,'seconds'],
   ['feCh','Focus Explosion: channel time',1.3,'seconds'],['feR','Focus Explosion: sphere radius',250,'radius px'],['feDmg','Focus Explosion: damage',9*X,'damage'],['feN','Focus Explosion: secondary spheres',7,'count'],['feSR','Focus Explosion: secondary radius',85,'radius px'],['feSDmg','Focus Explosion: secondary damage',5*X,'damage'],['feDel','Focus Explosion: time between secondary spheres',.16,'seconds'],
   ['vtHp','Void Tendrils: only used at or below this health',50,'% of max'],['vtTel','Void Tendrils: warning time',.6,'seconds'],['vtSweep','Void Tendrils: sweep time',1.1,'seconds'],['vtW','Void Tendrils: tendril width',44,'px'],['vtH','Void Tendrils: height (fraction of the arena)',.55,'fraction'],['vtDmg','Void Tendrils: damage',8*X,'damage'],['vtHalf','Void Tendrils: arena fraction covered',.5,'fraction'],
@@ -269,7 +269,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V14.2';
+const VERSION='V14.3';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
