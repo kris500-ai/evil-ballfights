@@ -165,7 +165,7 @@ function move(f,dt){
  const sp=Math.hypot(f.vx,f.vy)||1,ns=sp+(f.sp-sp)*Math.min(1,dt*6);f.vx*=ns/sp;f.vy*=ns/sp;f.x+=f.vx*dt;f.y+=f.vy*dt;wall(f);}
 function stMah(f,n,key){if(f.id!=='mah')return;if(f.ad&&f.seen&&f.seen.has(key)){f.pool+=n;f.hy=t+.3;}else if(f.ad)f.hr=t+.3;}   /* status ticks: adapted ones are regenerated */
 function status(f,dt){
- if(f.id==='mah'&&f.ad&&f.hp>0&&f.hp<f.mx)f.hp=Math.min(f.mx,f.hp+ST.mah.nreg*dt);   /* slow natural regeneration while adapted */
+ if(f.id==='mah'&&f.ad&&f.hp>0&&f.hp<f.mx)f.hp=Math.min(f.mx,f.hp+(LONG?ST.mah.nregL:ST.mah.nreg)*dt);   /* slow natural regeneration while adapted */
  if(f.kr){if(t>f.krEnd)f.kr=0;else if(f.hp>1){const iv=ST.sans.krInt/(1+ST.sans.krStack*(f.kr-1));f.kt+=dt;if(f.kt>=iv){f.kt-=iv;f.hp=Math.max(1,f.hp-ST.sans.krTick);if(E.domCheck)E.domCheck(f);if(f.kSrc&&f.kSrc.dealt!==undefined)f.kSrc.dealt+=ST.sans.krTick;stMah(f,ST.sans.krTick,'st:karma');tickSnd();if(f.id==='opm'&&f.hp<=1)f.last=1;}}}
  if(f.wth>t&&!f.dying){f.wk+=dt;if(f.wk>=ST.wfx.int){f.wk-=ST.wfx.int;if(!(f.clone||f.minion)||ST.wfx.minions){tickSnd();if(f.last)return;f.hp-=ST.wfx.tick;if(E.domCheck)E.domCheck(f);if(f.wSrc&&f.wSrc.dealt!==undefined)f.wSrc.dealt+=ST.wfx.tick;stMah(f,ST.wfx.tick,'st:wither');if(!f.clone)flt('-'+ST.wfx.tick,'#cfcfd8',f);if(f.id==='opm'&&f.hp<=1){f.hp=1;f.last=1;}else if(f.hp<=0){die(f);return;}}}}
  if(f.psn>t&&!f.dying){f.pk+=dt;if(f.pk>=ST.pfx.int){f.pk-=ST.pfx.int;if(!(f.clone||f.minion)||ST.pfx.minions){tickSnd();if(f.last)return;f.hp-=ST.pfx.tick;if(E.domCheck)E.domCheck(f);if(f.pSrc&&f.pSrc.dealt!==undefined)f.pSrc.dealt+=ST.pfx.tick;stMah(f,ST.pfx.tick,'st:poison');if(!f.clone)flt('-'+ST.pfx.tick,'#6bff7a',f);if(f.id==='opm'&&f.hp<=1){f.hp=1;f.last=1;}else if(f.hp<=0){die(f);return;}}}}   /* Poison (Mutant) */
@@ -173,7 +173,7 @@ function status(f,dt){
  if(f.pool>0){const h=Math.min(f.pool,ST.mah.regen*dt);f.hp=Math.min(f.mx,f.hp+h);f.pool-=h;}   /* Mahoraga regains damage from attacks he adapted to */
  f.wa+=(f.wtg-f.wa)*Math.min(1,dt*14);
  if(!f.clone&&t>=f.tt){f.tt=t+.3;f.tgt=E.nearest(f,E.tgts(f));}
- if(f.minion){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
+ if(f.minion&&f.id!=='anchor'){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
   if(d<f.r+tg.r+8&&t>=f.at){f.at=t+ST.skel.cd;f.sw=t;E.dmg(f,tg,ST.skel.sword,{wither:1});burst(tg.x,tg.y,5,['#555','#fff'],200,3,0,.4);E.thud();}}}
 }
 function begin(f){const en=E.tgts(f);if(!en.length)return;const tg=E.nearest(f,en),sq=E.seq(f);if(!sq.length){f.next=t+1;return;}const a=sq[f.qi%sq.length];f.qi++;
@@ -198,7 +198,7 @@ function cloneAll(id){id=id||'dup';E.cloned=1;for(const q of OR)if(q.id===id&&!q
 E.mv=(c,id)=>moveOn(c,id,E.MV);
 E.cancelAtk=f=>{f.gen++;f.frz=0;f.chg=0;f.hid=0;f.pulse=0;f.stk=null;f.sw=null;};   /* knocked out of whatever it was doing */
 E.madReq=f=>{const os=OR.filter(o=>o!==f&&!o.dead);if(os.length<=1)return os;const rest=os.filter(o=>o.id!=='sword'&&o.id!=='ssword'&&o.id!=='xbow'&&!isDup(o));return rest.length?rest:os;};   /* Sword and Duplicator hit counts only matter in a 1v1 */
-E.mcnt=(f,o)=>{const m=ST.mah,h=f.hb||{};if(o.id==='sword'||o.id==='ssword'||o.id==='xbow')return[h[o.id]||0,m.adSwHit];if(isDup(o))return[h[o.id]||0,m.adDupHit];return[o.atkN,m.adAtk];};   /* [progress, needed] for one opponent */
+E.mcnt=(f,o)=>{const m=ST.mah,h=f.hb||{};if(o.id==='sword'||o.id==='ssword'||o.id==='xbow')return[h[o.id]||0,m.adSwHit];if(isDup(o))return[h[o.id]||0,m.adDupHit];return[o.atkN,LONG?m.adAtkL:m.adAtk];};   /* [progress, needed] for one opponent */
 E.mrd=(f,o)=>{const c=E.mcnt(f,o);return c[0]>=c[1];};   /* has this opponent done enough to be adapted to? */
 function drawPk(k){g.save();g.translate(k.x,k.y);g.fillStyle='#19e619';g.fillRect(-22,-22,44,44);g.lineWidth=3;g.strokeStyle='#000';g.strokeRect(-22,-22,44,44);g.restore();txt('+'+k.v,k.x,k.y+1,10,'#000','center');}
 function pickups(){if(!LONG||PV)return;
@@ -237,8 +237,10 @@ function step(dt){
   for(let y=Math.max(0,cy-1);y<=Math.min(GH-1,cy+1);y++)for(let x=Math.max(0,cx-1);x<=Math.min(GW-1,cx+1);x++)for(let j=head[y*GW+x];j>=0;j=nxt[j]){
    if(j<=i)continue;const b=F[j];if(b.dead||b.hid||b.domOut)continue;if((a.clone||a.var)&&(b.clone||b.var)&&(t-a.born<.4||t-b.born<.4))continue;
    const dx=b.x-a.x,dy=b.y-a.y,m=a.r+b.r,r2=dx*dx+dy*dy;if(r2>=m*m)continue;
-   const d=Math.sqrt(r2)||.01,nx=dx/d,ny=dy/d,ov=(m-d)/2;a.x-=nx*ov;a.y-=ny*ov;b.x+=nx*ov;b.y+=ny*ov;
-   const p=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(p>0){a.vx-=p*nx;a.vy-=p*ny;b.vx+=p*nx;b.vy+=p*ny;E.sp=a;hitSnd();E.sp=null;}
+   const d=Math.sqrt(r2)||.01,nx=dx/d,ny=dy/d,ov=(m-d)/2,za=a.domHold&&E.dom&&E.dom.kind==='gojo',zb=b.domHold&&E.dom&&E.dom.kind==='gojo';   /* Gojo's domain: frozen fighters (and clones) are never pushed around */
+   if(za&&zb){if(a.tm!==b.tm){dupHit(a,b);dupHit(b,a);}continue;}
+   const ma=za?0:zb?2:1,mb=zb?0:za?2:1;a.x-=nx*ov*ma;a.y-=ny*ov*ma;b.x+=nx*ov*mb;b.y+=ny*ov*mb;
+   const p=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(p>0){if(!za){a.vx-=p*nx;a.vy-=p*ny;}if(!zb){b.vx+=p*nx;b.vy+=p*ny;}E.sp=a;hitSnd();E.sp=null;}
    if(a.tm!==b.tm){dupHit(a,b);dupHit(b,a);}}}
  if(PLUS)for(const f of F)if(!f.dead&&!f.hid&&!f.domOut)voidPush(f,f.r);   /* plus arena: nobody is left inside a corner notch (collisions can shove frozen balls into one) */
  for(const h of H){if(E.domFrozenH&&E.domFrozenH(h))continue;E.sp=isFinite(h.x)?h:(h.src||null);E.bk=h.bk||1;let ns=1;if(!h.upd){const sp=Math.hypot(h.vx,h.vy);ns=Math.max(1,Math.min(14,Math.ceil(sp*dt/24)));}   /* fast hazards move in sub-steps so they cannot skip over targets */
@@ -303,7 +305,7 @@ function titleDraw(){let segs;
  segs.forEach((s,i)=>{txt(s[0],x,60,sz,s[1],'left',lum(s[1])<110?'#fff':0);x+=ws[i];});   /* name colour follows the body colour; dark ones get a white outline */
  if(PV)txt('PREVIEW AGAINST A DUMMY',CW/2,88,9,'#aaa','center');}
 /* ---- Focus Mode: click a cooldown bar to follow one fighter; zoom slider, fighter list and an X to leave ---- */
-let FOC=null,FOCBACK=null,ZOOM=2,FUI=null,focKey='';const CAM={x:0,y:0};
+let FOC=null,FOCBACK=null,ZOOM=1,FUI=null,focKey='';const CAM={x:0,y:0};
 const focAlive=()=>OR.filter(f=>isDup(f)?F.some(o=>o.id===f.id&&!o.dead&&o.tm===f.tm):!f.dead);
 const focTarget=f=>isDup(f)&&f.dead?(F.find(o=>o.id===f.id&&!o.dead&&o.tm===f.tm)||f):f;
 function focCur(){return OR.find(o=>o===FOC||(isDup(o)&&FOC&&FOC.id===o.id&&o.tm===FOC.tm));}

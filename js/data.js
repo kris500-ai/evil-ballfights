@@ -45,7 +45,7 @@ const SECTIONS=[
   ['gap','Time between attacks',5,'seconds']]},
  {id:'mah',title:'Mahoraga',char:true,name:'Mahoraga',fill:'#cfcfcf',line:'#777777',text:'#fff',stats:[
   ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
-  ['adAtk','Attacks every other fighter must make before he adapts',4,'count'],['nreg','Base regeneration once adapted (constant)',5,'HP/s'],['regen','Regeneration after taking an adapted attack (heals the damage back)',150,'HP/s'],['dr','Damage reduction (overall, always on)',15,'%'],['adSwHit','Hits from Sword or Super Sword before he adapts',5,'count'],['adDupHit','Hits from Duplicator before he adapts',10,'count'],
+  ['adAtk','Attacks every other fighter must make before he adapts (shortform)',4,'count'],['adAtkL','Attacks every other fighter must make before he adapts (longform)',4,'count'],['nreg','Base regeneration once adapted (shortform)',5,'HP/s'],['nregL','Base regeneration once adapted (longform)',5,'HP/s'],['regen','Regeneration after taking an adapted attack (heals the damage back)',150,'HP/s'],['dr','Damage reduction (overall, always on)',15,'%'],['adSwHit','Hits from Sword or Super Sword before he adapts',5,'count'],['adDupHit','Hits from Duplicator before he adapts',10,'count'],
   ['swDmg','Sword of Extermination',4*X,'damage'],['swN','Sword of Extermination: slashes per use',3,'count'],['spDmg','Sword of Extermination: splash damage',2*X,'damage'],['spR','Sword of Extermination: splash radius (radius)',70,'radius px'],
   ['rsDmg','Seismic Rush',6*X,'damage'],['rsN','Seismic Rush: rushes per use',2,'count'],['rsR','Seismic Rush: radius (radius)',100,'radius px'],
   ['esDmg','Energy-Transmuted Slash',4*X,'damage'],['esN','Energy-Transmuted Slash: slashes per use',3,'count'],['esAng','Energy-Transmuted Slash: cone angle',60,'degrees'],['esLen','Energy-Transmuted Slash: reach',1100,'px'],
@@ -150,7 +150,7 @@ const PVON=1;
   ['vlN','Infection Shot Volley: streams',4,'count'],['vlPer','Infection Shot Volley: orbs per stream',6,'count'],['vlInt','Infection Shot Volley: time between orbs',.08,'seconds'],['vlGapT','Infection Shot Volley: pause between streams',.3,'seconds'],['vlAng','Infection Shot Volley: alternating angle',22,'degrees'],['vlSp','Infection Shot Volley: orb speed',640,'px/s'],['vlDmg','Infection Shot Volley: damage',36,'damage'],
   ['bsN','Bouncing Slam: slams',4,'count'],['bsInt','Bouncing Slam: time between slams',.8,'seconds'],['bsDmg','Bouncing Slam: slam damage',72,'damage'],['bsR','Bouncing Slam: slam radius',105,'radius px'],['bsGlobs','Bouncing Slam: globs per slam',5,'count'],['bsGDmg','Bouncing Slam: glob damage',36,'damage'],['bsGSp','Bouncing Slam: glob speed',420,'px/s'],['bsLife','Bouncing Slam: glob lifetime',2.4,'seconds'],
   ['gap','Time between attacks',2.5,'seconds']]};
- const ar={id:'anchor',title:'Chain Anchor',stats:[['hp','Health (each)',8*X,'HP'],['ifr','Immunity frames after a hit',.2,'seconds']]};
+ const ar={id:'anchor',title:'Chain Anchor',stats:[['hp','Health (each)',8*X,'HP'],['ifr','Immunity frames after a hit',.2,'seconds'],['decay','Natural health decay while the chains hold',1,'HP/s']]};
  const k=SECTIONS.find(s=>s.id==='ngrimm'),i=SECTIONS.indexOf(k)+1;SECTIONS.splice(i,0,hk,ar);
  const z=JSON.parse(JSON.stringify(hk)),set=(key,v)=>{z.stats.find(a=>a[0]===key)[2]=v;};
  z.id='pv';z.title=z.name='Pure Vessel';z.fill='#8d929a';z.line='#f8f9fa';z.text='#fff';z.rndBl=1;
@@ -163,7 +163,7 @@ const PVON=1;
   ['blN','Teleportation Blitz: chained attacks',5,'count'],['blGap','Teleportation Blitz: pause between attacks',.1,'seconds'],['blDmg','Teleportation Blitz: aerial dive damage',6*X,'damage'],['blR','Teleportation Blitz: aerial dive radius',110,'radius px']);
  if(PVON)SECTIONS.splice(SECTIONS.indexOf(hk)+2,0,z);}
 /* V14.4: base values normalised to the shared stats text */
-{const NORM={"match":{"seed":992418926},"knight":{"dr":30},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":1,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"adAtk":2,"nreg":20,"regen":300},"sans":{"dodges":24,"bbDmg":10,"gbDmg":30,"gsDmg":20,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":1.5},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":18},"pv":{"dmul":2},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
+{const NORM={"match":{"seed":992418926},"knight":{"dr":30},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":1,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"adAtk":2,"adAtkL":2,"nreg":20,"nregL":20,"regen":300},"sans":{"dodges":24,"bbDmg":10,"gbDmg":30,"gsDmg":20,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":1.5},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":18},"pv":{"dmul":2},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
@@ -271,7 +271,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V14.4';
+const VERSION='V14.5';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
