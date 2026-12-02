@@ -169,3 +169,6 @@ nav a.ver{border:0;padding:2px 0;font-size:8px}
 #rndn button[data-k="4"].on{background:#ffa23a;color:#000}
 #rndn button[data-k="8"].on{background:#ff4d4d;color:#000}
 .toc h3.toc2{margin-top:14px;padding-top:10px;border-top:3px solid var(--line)}
+
+/* V14.4: the selected 1x multiplier button is black, not white */
+#rndn button[data-k="1"].on{background:#000;color:#fff;border-color:#fff}
