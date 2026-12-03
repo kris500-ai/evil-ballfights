@@ -174,3 +174,12 @@ nav a.ver{border:0;padding:2px 0;font-size:8px}
 #rndn button[data-k="1"].on{background:#fff;color:#000;border-color:#000}
 #totop{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border:3px solid var(--line);background:#000;color:#fff;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;z-index:50}
 #totop.on{display:flex}#totop:hover,#totop:focus-visible{background:#fff;color:#000;outline:none}#totop svg{width:24px;height:24px;fill:currentColor}
+/* V17: SOUL on-screen controls */
+#soului{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:space-between;align-items:flex-end;padding:0 18px 18px;pointer-events:none;z-index:40}
+.sdisc{position:relative;width:clamp(120px,26vmin,190px);height:clamp(120px,26vmin,190px);border-radius:50%;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.sdisc .knob{position:absolute;left:50%;top:50%;width:34%;height:34%;border-radius:50%;background:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.55);transform:translate(-50%,-50%);pointer-events:none}
+#saim .knob{background:rgba(255,40,40,.35);border-color:rgba(255,120,120,.7)}
+.sdisc .sa{position:absolute;font-style:normal;color:rgba(255,255,255,.55);font-size:15px;line-height:1;pointer-events:none}
+.sdisc .u{left:50%;top:7%;transform:translateX(-50%)}.sdisc .d{left:50%;bottom:7%;transform:translateX(-50%)}.sdisc .l{left:7%;top:50%;transform:translateY(-50%)}.sdisc .r{right:7%;top:50%;transform:translateY(-50%)}
+.sdisc .lab{position:absolute;left:50%;top:8%;transform:translateX(-50%);font:700 9px "Press Start 2P","Courier New",monospace;color:rgba(255,255,255,.55);pointer-events:none}
+body.soulmode #focusui .fl,body.soulmode #focusui .fxb{display:none}

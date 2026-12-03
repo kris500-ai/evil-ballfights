@@ -1,6 +1,7 @@
 const $=s=>document.querySelector(s);
-function toc(items){const t=$('#toc'),SS=loadStats(),un=[];t.innerHTML='<h3>Contents</h3>';for(const [id,name,c] of items){const a=document.createElement('a');a.href='#sec-'+id;a.innerHTML='<span class="dot" style="background:'+c.fill+';border-color:'+c.line+'"></span> '+name;if(SS[id]&&SS[id].rndBl)un.push(a);else t.append(a);}
- if(un.length){const h=document.createElement('h3');h.className='toc2';h.textContent='Unbalanced';t.append(h);for(const a of un)t.append(a);}}   /* V13.1: normal and unbalanced characters get separate contents tables */
+function toc(items){const t=$('#toc'),SS=loadStats(),un=[],sp=[];t.innerHTML='<h3>Contents</h3>';for(const [id,name,c] of items){const a=document.createElement('a');a.href='#sec-'+id;a.innerHTML='<span class="dot" style="background:'+c.fill+';border-color:'+c.line+'"></span> '+name;if(c.special)sp.push(a);else if(SS[id]&&SS[id].rndBl)un.push(a);else t.append(a);}
+ if(un.length){const h=document.createElement('h3');h.className='toc2';h.textContent='Unbalanced';t.append(h);for(const a of un)t.append(a);}
+ if(sp.length){const h=document.createElement('h3');h.className='toc2';h.textContent='Special';t.append(h);for(const a of sp)t.append(a);}}   /* V13.1: normal and unbalanced characters get separate contents tables */
 function spy(){const links=[...document.querySelectorAll('#toc a')];if(!links.length)return;   /* V14.5: the contents links are split into two tables, so pick the section by its position on the page, not by link order */
  const pos=links.map(a=>{const el=document.querySelector(a.getAttribute('href'));return[a,el?el.getBoundingClientRect().top:1e9];});
  let cur=pos.reduce((m,q)=>q[1]<m[1]?q:m,pos[0])[0],best=-1e9;

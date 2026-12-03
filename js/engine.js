@@ -73,7 +73,7 @@ function mkF(id,tm,ring,x,y,a,rm){const s=ST[id],sec=SECTIONS.find(q=>q.id===id)
   home:s.turn||0,pool:0,dying:0,deathDone:0,dummy:id==='dummy'?1:0,root:null,boss:0,seen:id==='mah'?new Set():null,atkN:0,dealt:0,adDone:0,fill:sec.fill||'#16161b',line:sec.line||'#9a9aa8',text:sec.text||'#fff',name:sec.name||'Skeleton'};}
 E.mkF=mkF;
 let RNDP=[];   /* random characters stay the same on Rematch; Rematch with new seed rerolls them */
-const pickRandom=all=>{let l=CHARS.filter(c=>!c.bossOnly);if(!all){const k=l.filter(c=>!(ST[c.id]&&ST[c.id].rndBl));if(k.length)l=k;}return l[(Math.random()*l.length)|0].id;};   /* normal Random skips characters with the blacklist toggle on; True Random picks from everyone */
+const pickRandom=all=>{let l=CHARS.filter(c=>!c.bossOnly&&!c.special);if(!all){const k=l.filter(c=>!(ST[c.id]&&ST[c.id].rndBl));if(k.length)l=k;}return l[(Math.random()*l.length)|0].id;};   /* normal Random skips characters with the blacklist toggle on; True Random picks from everyone */
 function reset(){
  t=0;E.t=0;E.sh=0;E.ts=1;E.dom=null;E.domFirst=null;E.domCdEnd=0;E.domCdLen=0;oaT=-1;for(const a of [F,H,FX,PT,Q,OR])a.length=0;over=0;win=null;ended=false;acc=0;LS={};seed=ST.match.seed|0;
  const cx=AR.x+AR.w/2,cy=AR.y+AR.h/2;
@@ -88,7 +88,8 @@ function reset(){
    else{const pn=BOSS?n-1:n,pk=BOSS?k-1:k,a=6.283*pk/pn-1.57,fx2=BOSS?.42:PLUS?.3:.36,fy2=BOSS?.42:PLUS?.3:.36;
     f=mkF(r.id,r.tm,BOSS?'#2f6bff':(FFAM?FFA[r.i%FFA.length]:TEAMS[r.team].c),cx+Math.cos(a)*AR.w*fx2,cy+Math.sin(a)*AR.h*fy2,a+3.14+(rnd()-.5)*1.2);if(BOSS){f.hp*=ST.match.bossParty;f.mx=f.hp;}}
    f.orig=1;F.push(f);OR.push(f);});
-  for(const f of OR)if(E.onSpawn){E.bk=bsOf(f);E.onSpawn(f);E.bk=1;}}
+  for(const f of OR)if(E.onSpawn){E.bk=bsOf(f);E.onSpawn(f);E.bk=1;}
+  if(E.soulInit)E.soulInit(OR);}
  dupT=ST.dup.int;dupTs={dup:ST.dup.int,mutant:ST.mutant.int};E.cloned=0;ds=1;E.MV=loadMv();pkNext=BOSS?0:PLUS?ST.match.pkPInt:ST.match.pkInt;PK.length=0;document.getElementById("pause").textContent='Pause';paused=false;
 }
 function die(f){if(f.dead||f.dying)return;E.sp=f;if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo and Sukuna cannot die while their domain is ready */
@@ -163,6 +164,7 @@ function move(f,dt){
  if(f.tw){let k=(t-f.tw.t0)/f.tw.d;if(k>=1){f.x=f.tw.x1;f.y=f.tw.y1;f.tw=null;}else{k*=k;f.x=f.tw.x0+(f.tw.x1-f.tw.x0)*k;f.y=f.tw.y0+(f.tw.y1-f.tw.y0)*k;}return;}
  if(f.kb&&!f.minion){const s0=Math.hypot(f.vx,f.vy)||1;f.vx*=f.kb.v/s0;f.vy*=f.kb.v/s0;f.x+=f.vx*dt;f.y+=f.vy*dt;wall(f);return;}   /* Stick launch: constant speed until the wall count runs out */
  if(f.frz>t||f.minion)return;
+ if(f.pl&&E.soulIn){const [ix,iy,v]=E.soulIn(f),k=Math.exp(-dt*7);f.vx*=k;f.vy*=k;const kx=f.vx,ky=f.vy;f.x+=(kx+ix*v)*dt;f.y+=(ky+iy*v)*dt;wall(f);f.vx=kx;f.vy=ky;return;}   /* SOUL: moved by the player */
  if(f.sp>0&&!(Math.hypot(f.vx,f.vy)>1)){const a0=rnd()*6.2832;f.vx=Math.cos(a0)*f.sp;f.vy=Math.sin(a0)*f.sp;}   /* never get stuck at zero velocity after a dead-on collision */
  if(f.home&&f.tgt&&!f.tgt.dead){let d=Math.atan2(f.tgt.y-f.y,f.tgt.x-f.x)-Math.atan2(f.vy,f.vx);d=Math.atan2(Math.sin(d),Math.cos(d));const m=f.home*dt,rot=Math.max(-m,Math.min(m,d)),c=Math.cos(rot),s2=Math.sin(rot),ux=f.vx*c-f.vy*s2,uy=f.vx*s2+f.vy*c;f.vx=ux;f.vy=uy;}
  const sp=Math.hypot(f.vx,f.vy)||1,ns=sp+(f.sp-sp)*Math.min(1,dt*6);f.vx*=ns/sp;f.vy*=ns/sp;f.x+=f.vx*dt;f.y+=f.vy*dt;wall(f);}
@@ -179,7 +181,7 @@ function status(f,dt){
  if(f.minion&&f.id!=='anchor'&&f.id!=='crystal'){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
   if(d<f.r+tg.r+8&&t>=f.at){f.at=t+ST.skel.cd;f.sw=t;E.dmg(f,tg,ST.skel.sword,{wither:1});burst(tg.x,tg.y,5,['#555','#fff'],200,3,0,.4);E.thud();}}}
 }
-function begin(f){const en=f.id==='warden'&&E.wdEn?E.wdEn(f):E.tgts(f);if(!en.length)return;const tg=f.lock&&!f.lock.dead&&!f.lock.dying&&en.includes(f.lock)?f.lock:E.nearest(f,en),sq=E.seq(f);if(!sq.length){f.next=t+1;return;}const a=sq[f.qi%sq.length];f.qi++;
+function begin(f){if(f.id==='soul')return;const en=f.id==='warden'&&E.wdEn?E.wdEn(f):E.tgts(f);if(!en.length)return;const tg=f.lock&&!f.lock.dead&&!f.lock.dying&&en.includes(f.lock)?f.lock:E.nearest(f,en),sq=E.seq(f);if(!sq.length){f.next=t+1;return;}const a=sq[f.qi%sq.length];f.qi++;
  f.lab=a[0];f.n0=t;f.atkN++;const ad=f.id==='mah'&&f.ad;f.frz=t+(ad?a[2]*.4:a[2]);const gap=ad?ST.mah.adGap:(f.id==='warden'&&f.rage?ST.warden.rgap||ST.warden.rgGap:ST[f.id].gap);f.next=t+(ad?Math.max(gap,a[2]*.5):Math.max(gap,a[2]+.4))*(f.domActive&&ST[f.id].domCd?ST[f.id].domCd:1);E.bk=bsOf(f);a[1](f,tg);E.bk=1;}   /* adapted Mahoraga: faster cooldowns */
 const tintC=(c,to,k)=>c.map((v,i)=>Math.round(v+(to[i]-v)*k));
 function mutate(c,p){const S=ST.mutant,u=(a,b)=>a+(b-a)*rnd(),hm=u(S.hpMin,S.hpMax);   /* each Mutant clone: random health, damage and size relative to its parent, and maybe a mutation */
@@ -276,7 +278,7 @@ function drawClones(){const gr={};for(const f of F)if(f.clone&&!f.dead){const k=
   if(!FFAM){g.strokeStyle=c;g.lineWidth=3;g.beginPath();for(const d of l){g.moveTo(d.x+d.r+4,d.y);g.arc(d.x,d.y,d.r+4,0,7);}g.stroke();}
   if(F.length<=70){for(const d of l){const nc=E.numCol(d);txt(String(Math.ceil(d.hp)),d.x,d.y+1,8,nc?nc[0]:'#000','center',nc?nc[1]:0);}}}}
 function drawF(f){if(f.dead||f.clone||f.hid)return;
- if(!FFAM){g.save();g.beginPath();g.arc(f.x,f.y,f.r+6,0,7);g.lineWidth=4;g.strokeStyle=f.ring;g.stroke();g.restore();}   /* team ring (team mode only) */
+ if(!FFAM&&f.id!=='soul'){g.save();g.beginPath();g.arc(f.x,f.y,f.r+6,0,7);g.lineWidth=4;g.strokeStyle=f.ring;g.stroke();g.restore();}   /* team ring (team mode only) */
  E.look[f.id](f);
  if(f.kb)txt('FLYING '+f.kb.n,f.x,f.y-f.r-14,9,'#ff4a4a','center','#000');
  if(!f.minion&&!f.var)txt(f.name.toUpperCase().slice(0,16)+(f.id==='sans'?'  D'+f.dodges:''),f.x,f.y+f.r+16,8,'#fff','center','#000');}
@@ -383,5 +385,5 @@ if(PV){const bar=document.querySelector('.bar'),bk=bar.querySelector('a');for(co
    r.oninput=()=>{o.textContent=r.value;};r.onchange=()=>{const v=+r.value;try{const all=JSON.parse(localStorage.getItem(PVOV)||'{}');all[PV.ch]=Object.assign(all[PV.ch]||{},{[k]:v});localStorage.setItem(PVOV,JSON.stringify(all));}catch(e){}ST[PV.ch][k]=v;reset();};
    w.append(lab+': ',o,r);box.append(w);}cv.after(box);}}
 E.start=()=>{reset();(document.fonts&&document.fonts.load?document.fonts.load('12px "Press Start 2P"'):Promise.resolve()).catch(()=>{}).then(()=>requestAnimationFrame(frame));};
-E.focus=()=>FOC;E.enterFocus=enterFocus;E.reset=reset;E.step=step;E.draw=draw;E.state=()=>({F,H,over,win,t});
+E.focus=()=>FOC;E.enterFocus=enterFocus;E.exitFocus=exitFocus;E.reset=reset;E.step=step;E.draw=draw;E.state=()=>({F,H,over,win,t});
 })();

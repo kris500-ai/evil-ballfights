@@ -7,7 +7,8 @@ const ARENAS={short:['Shortform','The 480 x 480 arena from the shorts. Best for 
 function fixBoss(){if(cfg.arena!=='boss')return;const b=cfg.roster.filter(e=>e.boss);if(b.length>1)b.slice(1).forEach(e=>e.boss=false);if(!b.length&&cfg.roster.length)cfg.roster[0].boss=true;}
 function seg(el,opts,cur,fn){el.innerHTML='';for(const [k,l] of opts){const b=document.createElement('button');b.textContent=l;b.dataset.k=k;b.className=k===cur?'on':'';b.onclick=()=>{fn(k);fixBoss();save();render()};el.append(b);}}
 const ball=c=>c==='tr'?'<span class="dot rnd fast">!</span>':c?`<span class="dot" style="background:${c.fill};border-color:${c.line}"></span>`:'<span class="dot rnd">?</span>';
-function add(id){const c=byId(id),boss=cfg.arena==='boss'&&(c&&c.bossOnly||!cfg.roster.some(e=>e.boss));
+function add(id){if(id==='soul'&&cfg.roster.some(e=>e.id==='soul'))return;   /* only one Soul: there is only one player */
+ const c=byId(id),boss=cfg.arena==='boss'&&(c&&c.bossOnly||!cfg.roster.some(e=>e.boss));
  if(boss)cfg.roster.forEach(e=>e.boss=false);cfg.roster.push({id,team:cfg.roster.length%2,boss:!!boss});}
 function render(){
  seg($('#arena'),Object.entries(ARENAS).map(([k,v])=>[k,v[0]]),cfg.arena,k=>cfg.arena=k);$('#arenaNote').textContent=ARENAS[cfg.arena][1];
@@ -18,10 +19,13 @@ function render(){
  const rb=document.createElement('button');rb.className='card';rb.innerHTML=`${ball(null)}<span>Random</span>`;rb.title='A different random character each match (skips characters on the Random blacklist)';rb.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add('random');save();render()};grid.append(rb);
  const tb=document.createElement('button');tb.className='card';tb.innerHTML=`${ball('tr')}<span>True Random</span>`;tb.title='Picks from every character, including ones on the Random blacklist';tb.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add('trandom');save();render()};grid.append(tb);
  const SS=loadStats(),hid=c=>!!(SS[c.id]&&SS[c.id].rndBl),mkCard=c=>{const b=document.createElement('button');b.className='card';b.innerHTML=`${ball(c)}<span>${c.name}${c.bossOnly?' (Boss only)':''}</span>`;b.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add(c.id);save();render()};return b;};
- const hidden=[];for(const c of CHARS){if(c.bossOnly&&!bossMode)continue;if(hid(c)){hidden.push(c);continue;}grid.append(mkCard(c));}
+ const hidden=[],special=[];for(const c of CHARS){if(c.bossOnly&&!bossMode)continue;if(c.special){special.push(c);continue;}if(hid(c)){hidden.push(c);continue;}grid.append(mkCard(c));}
  {let det=$('#hidbox');if(det)det.remove();if(hidden.length){det=document.createElement('details');det.id='hidbox';det.className='hidbox';det.open=!!window.__hidOpen;det.ontoggle=()=>{window.__hidOpen=det.open;};
   const sm=document.createElement('summary');sm.textContent='Unbalanced ('+hidden.length+')';sm.title='Characters on the Normal Random blacklist. They never come up in normal Random; True Random can still pick them.';det.append(sm);
   const hg=document.createElement('div');hg.className='grid';for(const c of hidden)hg.append(mkCard(c));det.append(hg);grid.after(det);}}
+ {let sp=$('#spbox');if(sp)sp.remove();if(special.length){sp=document.createElement('details');sp.id='spbox';sp.className='hidbox';sp.open=!!window.__spOpen;sp.ontoggle=()=>{window.__spOpen=sp.open;};
+  const sm=document.createElement('summary');sm.textContent='Special ('+special.length+')';sm.title='Special characters are controlled by the player. They are never picked by Random or True Random.';sp.append(sm);
+  const sg=document.createElement('div');sg.className='grid';for(const c of special)sg.append(mkCard(c));sp.append(sg);($('#hidbox')||grid).after(sp);}}
  const r=$('#roster');r.innerHTML='';
  cfg.roster.forEach((e,i)=>{const c=byId(e.id),row=document.createElement('div');row.className='rost';
   const ring=bossMode?(e.boss?TEAMS[0].c:TEAMS[3].c):cfg.mode==='teams'?TEAMS[e.team].c:null;
@@ -35,6 +39,6 @@ function render(){
  $('#msg').textContent=m;$('#go').disabled=!!m;
 }
 $('#clear').onclick=()=>{cfg.roster=[];save();render()};
-$('#fill').onclick=()=>{const SS=loadStats(),l=CHARS.filter(c=>!c.bossOnly&&!(SS[c.id]&&SS[c.id].rndBl));while(cfg.roster.length<8)add(l[(Math.random()*l.length)|0].id);save();render()};
+$('#fill').onclick=()=>{const SS=loadStats(),l=CHARS.filter(c=>!c.bossOnly&&!c.special&&!(SS[c.id]&&SS[c.id].rndBl));while(cfg.roster.length<8)add(l[(Math.random()*l.length)|0].id);save();render()};
 $('#go').onclick=()=>{fixBoss();save();location.href='fight.html'};
 fixBoss();render();

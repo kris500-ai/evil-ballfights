@@ -186,6 +186,11 @@ const PVON=1;
   ['gap','Time between attacks',3.5,'seconds']]};
  const cr={id:'crystal',title:'End Crystal',stats:[['hp','Health (each)',1,'HP'],['ifr','Immunity frames after a hit',0,'seconds']]};
  SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='warden'))+1,0,d,cr);}
+/* ===== SOUL (V17): the player-controlled Special character ===== */
+{const so={id:'soul',title:'SOUL',char:true,special:true,name:'SOUL',fill:'#ff0000',line:'#ff0000',text:'#fff',stats:[
+  ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.5,'seconds'],['sz','Size (compared to a normal ball)',.5,'multiplier'],['mv','Movement speed',260,'px/s'],
+  ['slDmg','Slash: damage',20,'damage'],['slCd','Slash: cooldown',.45,'seconds'],['slReach','Slash: reach',150,'px'],['slAng','Slash: arc width',100,'degrees'],['slTime','Slash: swing time',.16,'seconds']]};
+ SECTIONS.push(so);}
 /* V14.4: base values normalised to the shared stats text */
 {const NORM={"match":{"seed":52472625},"knight":{"dr":30},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":2,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"adAtk":2,"adAtkL":4,"nreg":5,"nregL":10,"regen":300},"sans":{"dodges":24,"bbDmg":10,"gbDmg":30,"gsDmg":20,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":1.5},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":8,"bsLife":1.2},"pv":{"dmul":2,"hp":1000,"vtDmg":20},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200},"wither":{"arMul":0.6},"warden":{"dr":0,"rgHits":6,"rgGap":2.8,"bmDmg":100,"slDmg":80}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
@@ -295,6 +300,8 @@ MOVES.edragon=[{id:'crystals',kind:P,name:'END CRYSTALS',when:'On spawn & at hal
  {id:'breath',name:'DRAGON\'S BREATH (PERCH)',when:'Always',desc:'Lands at the centre of the arena and sweeps its head side to side, spewing a wide, sustained cone of purple acid clouds.'},
  {id:'buffet',name:'WING BUFFET & KNOCKBACK',when:'Always',desc:'Slams its massive wings downward, launching nearby targets high into the air for heavy fall damage.'},
  {id:'dive',name:'AERIAL DIVE CHARGE',when:'Always',desc:'Swoops across the arena in a fast, sweeping pass, ramming targets and scattering them to the sides.'}];
+MOVES.soul=[{id:'ctrl',kind:P,name:'PLAYER CONTROL',when:'Passive',desc:'Entirely controlled by you. The camera is locked on the Soul in Focus Mode. Move with WASD (or the arrow keys), or with the translucent disc dpad at the bottom left. Special characters are never picked by Random or True Random.'},
+ {id:'slash',kind:P,name:'SLASH',when:'Click or aim',desc:'Click (or tap) in a direction to swing a slash in an arc that way, or drag the aim joystick at the bottom right to aim and slash. Damage, cooldown, reach and arc width are set in Stats.'}];
 ORDER.hk={pre:['triple','lunge','parry','pillars','spit','volley','slam']};ORDER.pv={pre:['triple','lunge','parry','daggers','pillars','focus','tendril','blitz']};
 MOVES.hk=[{id:'chains',kind:P,name:'ANCHORED CHAINS',when:'On spawn',desc:'Spawns invulnerable, immovable and untargetable, bound by translucent chains held by two small anchors at the arena sides. The enemy must destroy the anchors to break the chains. He then roars and his attacks begin.'},
  {id:'triple',name:'TRIPLE SLASH',when:'Always',desc:'Lunges forward with three sweeping, wide-arcing nail strikes that push the target backward.'},
@@ -312,7 +319,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V16.2';
+const VERSION='V17';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
