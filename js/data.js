@@ -175,6 +175,17 @@ const PVON=1;
   ['snInt','Vibration Tracking: time between sniffs',1.8,'seconds'],
   ['gap','Time between attacks (calm)',4.5,'seconds']]};
  SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='pv'))+1,0,w);}
+/* ===== Ender Dragon (V16.2) ===== */
+{const d={id:'edragon',title:'Ender Dragon',char:true,name:'Ender Dragon',fill:'#17121f',line:'#a64dff',text:'#fff',stats:[
+  ['hp','Health',160*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1.5,'multiplier'],['mv','Movement speed',200,'px/s'],
+  ['cN','End Crystals: crystals summoned on spawn',2,'count'],['cNh','End Crystals: crystals summoned at half health',4,'count'],['cFrac','End Crystals: the second group appears at or below (fraction of max HP)',.5,'fraction'],['cTime','End Crystals: explode by themselves after',15,'seconds'],['cExpR','End Crystals: explosion radius',170,'radius px'],['cExpDmg','End Crystals: explosion damage',50,'damage'],['cRegen','End Crystals: health regenerated per second while the half-health crystals are active',15,'HP/s'],
+  ['efN','Dragon Fireball: fireballs',3,'count'],['efInt','Dragon Fireball: time between fireballs',.45,'seconds'],['efSp','Dragon Fireball: speed',760,'px/s'],['efDmg','Dragon Fireball: impact damage',30,'damage'],['efR','Dragon Fireball: detonation radius',90,'radius px'],['efCR','Dragon Fireball: Dragon\'s Breath cloud radius',100,'radius px'],['efLife','Dragon Fireball: cloud lifetime',5,'seconds'],['efTick','Dragon Fireball: cloud damage per tick',4,'damage'],['efTI','Dragon Fireball: cloud tick interval',.5,'seconds'],
+  ['bpDur','Dragon\'s Breath (Perch): sweep duration',3,'seconds'],['bpAng','Dragon\'s Breath (Perch): cone half-angle',40,'degrees'],['bpRange','Dragon\'s Breath (Perch): range',560,'px'],['bpCR','Dragon\'s Breath (Perch): cloud radius',70,'radius px'],['bpLife','Dragon\'s Breath (Perch): cloud lifetime',2.5,'seconds'],['bpRate','Dragon\'s Breath (Perch): clouds per second',10,'count'],['bpDmg','Dragon\'s Breath (Perch): cloud damage per tick',4,'damage'],['bpTick','Dragon\'s Breath (Perch): cloud tick interval',.5,'seconds'],
+  ['bfTel','Wing Buffet: warning time',.8,'seconds'],['bfR','Wing Buffet: radius',340,'radius px'],['bfDmg','Wing Buffet: impact damage',25,'damage'],['bfPush','Wing Buffet: launch speed',1500,'px/s'],['bfAir','Wing Buffet: time in the air',1.1,'seconds'],['bfFall','Wing Buffet: fall damage on landing',70,'damage'],
+  ['dvTel','Aerial Dive Charge: warning time',.9,'seconds'],['dvSp','Aerial Dive Charge: speed',2800,'px/s'],['dvW','Aerial Dive Charge: width',130,'px'],['dvDmg','Aerial Dive Charge: damage',60,'damage'],['dvPush','Aerial Dive Charge: scatter speed',1200,'px/s'],
+  ['gap','Time between attacks',3.5,'seconds']]};
+ const cr={id:'crystal',title:'End Crystal',stats:[['hp','Health (each)',1,'HP'],['ifr','Immunity frames after a hit',0,'seconds']]};
+ SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='warden'))+1,0,d,cr);}
 /* V14.4: base values normalised to the shared stats text */
 {const NORM={"match":{"seed":52472625},"knight":{"dr":30},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":2,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"adAtk":2,"adAtkL":4,"nreg":5,"nregL":10,"regen":300},"sans":{"dodges":24,"bbDmg":10,"gbDmg":30,"gsDmg":20,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":1.5},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":8,"bsLife":1.2},"pv":{"dmul":2,"hp":1000,"vtDmg":20},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200},"wither":{"arMul":0.6},"warden":{"dr":0,"rgHits":6,"rgGap":2.8,"bmDmg":100,"slDmg":80}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
@@ -275,6 +286,15 @@ MOVES.warden=[{id:'rage',kind:P,name:'ANGER & LOCK-ON',when:'Passive',desc:'Neut
  {id:'boom',name:'SONIC BOOM',when:'Always',desc:'Charges energy in its glowing ribcage, then fires a piercing blue shockwave beam straight at its target. The beam passes through walls and hits everything along its line, but shields, armor, dodges and other defenses still work against it.'},
  {id:'slam',name:'MELEE SLAM',when:'Always',desc:'Lunges close and swings its massive arms downward in a devastating close-range blow that launches targets backward.'},
  {id:'pulse',name:'DARKNESS PULSE',when:'Always',desc:'Emits waves of pitch-black vibration that damage nearby enemies and blind them. Blinded enemies cannot target the Warden.'}];
+ORDER.edragon={pre:['fireball','breath','dive','buffet']};
+MOVES.edragon=[{id:'crystals',kind:P,name:'END CRYSTALS',when:'On spawn & at half health',desc:'Summons End Crystals when it spawns and again at half health. Each crystal has 1 health and explodes when attacked, or on its own after a set time. While any crystal is active the Ender Dragon is invulnerable and untargetable, but it can still attack.'},
+ {id:'regen',kind:P,name:'END CRYSTAL REGENERATION',when:'Passive',desc:'The half-health crystals tether to it with glowing healing beams, rapidly restoring its health until they are destroyed.'},
+ {id:'shield',kind:P,name:'PERCH IMMUNITY SHIELD',when:'Passive',desc:'While perched it is completely immune to arrows and other ranged projectiles, deflecting them back in flames and forcing melee combat.'},
+ {id:'terrain',kind:P,name:'TERRAIN DESTRUCTION',when:'Passive',desc:'Plows straight through hazards and cover in its way during its dive, obliterating enemy projectiles and zones on contact.'},
+ {id:'fireball',name:'DRAGON FIREBALL',when:'Always',desc:'Spits volatile purple fireballs that detonate on impact, spreading a lingering cloud of toxic Dragon\'s Breath across the ground.'},
+ {id:'breath',name:'DRAGON\'S BREATH (PERCH)',when:'Always',desc:'Lands at the centre of the arena and sweeps its head side to side, spewing a wide, sustained cone of purple acid clouds.'},
+ {id:'buffet',name:'WING BUFFET & KNOCKBACK',when:'Always',desc:'Slams its massive wings downward, launching nearby targets high into the air for heavy fall damage.'},
+ {id:'dive',name:'AERIAL DIVE CHARGE',when:'Always',desc:'Swoops across the arena in a fast, sweeping pass, ramming targets and scattering them to the sides.'}];
 ORDER.hk={pre:['triple','lunge','parry','pillars','spit','volley','slam']};ORDER.pv={pre:['triple','lunge','parry','daggers','pillars','focus','tendril','blitz']};
 MOVES.hk=[{id:'chains',kind:P,name:'ANCHORED CHAINS',when:'On spawn',desc:'Spawns invulnerable, immovable and untargetable, bound by translucent chains held by two small anchors at the arena sides. The enemy must destroy the anchors to break the chains. He then roars and his attacks begin.'},
  {id:'triple',name:'TRIPLE SLASH',when:'Always',desc:'Lunges forward with three sweeping, wide-arcing nail strikes that push the target backward.'},
@@ -292,7 +312,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V16.1';
+const VERSION='V16.2';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
