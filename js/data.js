@@ -162,6 +162,19 @@ const PVON=1;
   ['vtHp','Void Tendrils: only used at or below this health',50,'% of max'],['vtTel','Void Tendrils: warning time',.6,'seconds'],['vtSweep','Void Tendrils: sweep time',1.1,'seconds'],['vtW','Void Tendrils: tendril width',44,'px'],['vtN','Void Tendrils: whips',8,'count'],['vtRange','Void Tendrils: whip reach',480,'px'],['vtMin','Void Tendrils: closest range targeted (mid-range)',120,'px'],['vtDmg','Void Tendrils: damage',8*X,'damage'],
   ['blN','Teleportation Blitz: chained attacks',5,'count'],['blGap','Teleportation Blitz: pause between attacks',.1,'seconds'],['blDmg','Teleportation Blitz: aerial dive damage',6*X,'damage'],['blR','Teleportation Blitz: aerial dive radius',110,'radius px']);
  if(PVON)SECTIONS.splice(SECTIONS.indexOf(hk)+2,0,z);}
+/* ===== Warden (V15) ===== */
+{const w={id:'warden',title:'Warden',char:true,name:'Warden',fill:'#0c4151',line:'#089e92',text:'#fff',stats:[
+  ['hp','Health',150*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dr','Damage reduction',30,'%'],['sz','Size (compared to a normal ball)',1.3,'multiplier'],['mv','Calm movement speed',170,'px/s'],
+  ['rgHits','Hits from one enemy before it enrages and locks on',5,'count'],['rgMv','Enraged sprint speed (multiplier of the calm speed)',2.4,'multiplier'],['rgGap','Time between attacks while enraged',2.6,'seconds'],
+  ['emT','Sculk Emergence: time spent underground before erupting',.55,'seconds'],['emR','Sculk Emergence: eruption radius',300,'radius px'],['emDmg','Sculk Emergence: eruption damage',25,'damage'],['emPush','Sculk Emergence: push speed',1500,'px/s'],
+  ['rrDur','Enraged Roar: duration (frozen)',1.1,'seconds'],
+  ['bwDelay','Burrowing: silence before it burrows once the locked enemy is dead',1.2,'seconds'],['bwDur','Burrowing: time spent underground',1.6,'seconds'],
+  ['bmCh','Sonic Boom: charge time',1.2,'seconds'],['bmDmg','Sonic Boom: damage (ignores walls, shields, armor and dodges)',90,'damage'],['bmW','Sonic Boom: beam width',64,'px'],['bmN','Sonic Boom: shots',1,'count'],
+  ['slTel','Melee Slam: warning time',.55,'seconds'],['slR','Melee Slam: reach',190,'px'],['slAng','Melee Slam: arc width',110,'degrees'],['slDmg','Melee Slam: damage',110,'damage'],['slPush','Melee Slam: knockback speed',1700,'px/s'],['slLunge','Melee Slam: closing lunge distance',280,'px'],
+  ['dpR','Darkness Pulse: radius',440,'radius px'],['dpWaves','Darkness Pulse: waves',3,'count'],['dpInt','Darkness Pulse: time between waves',.6,'seconds'],['dpDmg','Darkness Pulse: damage per wave',6,'damage'],['dpBlind','Darkness Pulse: blindness duration (blinded enemies cannot target the Warden)',3,'seconds'],
+  ['snInt','Vibration Tracking: time between sniffs',1.8,'seconds'],
+  ['gap','Time between attacks (calm)',4.5,'seconds']]};
+ SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='pv'))+1,0,w);}
 /* V14.4: base values normalised to the shared stats text */
 {const NORM={"match":{"seed":992418926},"knight":{"dr":30},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":1,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"adAtk":2,"adAtkL":2,"nreg":20,"nregL":20,"regen":300},"sans":{"dodges":24,"bbDmg":10,"gbDmg":30,"gsDmg":20,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":1.5},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":18},"pv":{"dmul":2},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
@@ -254,6 +267,14 @@ MOVES.kaizo=[...MOVES.knight.map(m=>({...m})),{id:'desp',dom:1,name:'STARFALL',w
 MOVES.ngrimm=[...MOVES.grimm.map(m=>({...m})),{id:'raze',name:'RAZE',when:'Always',desc:'Like Flame Pillars but untargeted: columns of fire geysers sweep across the whole arena, with gaps between the pillars the same size as the pillars.'}];
 MOVES.ngrimm.find(m=>m.id==='dive').desc+='';MOVES.ngrimm.find(m=>m.id==='upper').desc='Dashes at the target with a flaming claw slash, launches into a fiery uppercut, then fireballs rain down across the arena.';
 
+ORDER.warden={pre:['pulse','slam','boom'],post:['boom','slam','boom','pulse']};
+MOVES.warden=[{id:'rage',kind:P,name:'ANGER & LOCK-ON',when:'Passive',desc:'Neutral and slow at first, attacking only now and then. Once one enemy has hit it enough times it enrages, locks on to that enemy until they die and attacks far more often. It takes reduced damage throughout.'},
+ {id:'emerge',kind:P,name:'SCULK EMERGENCE & BURROWING',when:'Passive',desc:'On reaching maximum anger it sinks into the floor and erupts violently, pushing nearby entities aside. Once its target is dead and the threat goes silent, it burrows back beneath the floor, calms down and later resurfaces.'},
+ {id:'roar',kind:P,name:'ENRAGED ROAR',when:'Passive',desc:'Lets out a deafening, chest-rattling roar after erupting, then enters a frenzied sprint with dramatically increased movement speed.'},
+ {id:'sniff',kind:P,name:'VIBRATION TRACKING & SNIFF',when:'Passive',desc:'Its head tendrils sense footsteps and movement while it sniffs the air. It can target and hit enemies hidden or untouchable to others, such as those hiding underground or in afterimages.'},
+ {id:'boom',name:'SONIC BOOM',when:'Always',desc:'Charges energy in its glowing ribcage, then fires a piercing blue shockwave beam straight at its target. The beam passes through walls, shields, armor and dodges.'},
+ {id:'slam',name:'MELEE SLAM',when:'Always',desc:'Lunges close and swings its massive arms downward in a devastating close-range blow that launches targets backward.'},
+ {id:'pulse',name:'DARKNESS PULSE',when:'Always',desc:'Emits waves of pitch-black vibration that damage nearby enemies and blind them. Blinded enemies cannot target the Warden.'}];
 ORDER.hk={pre:['triple','lunge','parry','pillars','spit','volley','slam']};ORDER.pv={pre:['triple','lunge','parry','daggers','pillars','focus','tendril','blitz']};
 MOVES.hk=[{id:'chains',kind:P,name:'ANCHORED CHAINS',when:'On spawn',desc:'Spawns invulnerable, immovable and untargetable, bound by translucent chains held by two small anchors at the arena sides. The enemy must destroy the anchors to break the chains. He then roars and his attacks begin.'},
  {id:'triple',name:'TRIPLE SLASH',when:'Always',desc:'Lunges forward with three sweeping, wide-arcing nail strikes that push the target backward.'},
@@ -271,7 +292,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V14.5';
+const VERSION='V15';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

@@ -57,7 +57,7 @@ const alive=f=>!f.dead;
 E.foes=f=>F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.domOut);
 /* targeting: everyone aims only at the ORIGINAL Duplicator while it lives (clones still take area damage) */
 let oaT=-1;const oa=new Set();
-E.tgts=f=>{if(oaT!==t){oaT=t;oa.clear();for(const o of F)if(isDup(o)&&o.orig&&!o.dead)oa.add(o.tm);}return F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.untg&&!o.domOut&&!(o.clone&&(o.id==='mutant'||oa.has(o.tm))));};
+E.tgts=f=>{if(oaT!==t){oaT=t;oa.clear();for(const o of F)if(isDup(o)&&o.orig&&!o.dead)oa.add(o.tm);}return F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.untg&&!o.domOut&&!(o.id==='warden'&&f.blind>t)&&!(o.clone&&(o.id==='mutant'||oa.has(o.tm))));};
 E.nearest=(f,l)=>{let b=null,d=1e12;for(const o of l){const k=(o.x-f.x)**2+(o.y-f.y)**2;if(k<d){d=k;b=o;}}return b;};
 E.segd=(px,py,x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1,u=cl(((px-x1)*dx+(py-y1)*dy)/l2,0,1);return Math.hypot(px-(x1+dx*u),py-(y1+dy*u));};
 E.jump=(b,nx,ny,col,n)=>{nx=cl(nx,AR.x+b.r,AR.x+AR.w-b.r);ny=cl(ny,AR.y+b.r,AR.y+AR.h-b.r);if(PLUS){const q=E.fit(nx,ny,b.r);nx=q[0];ny=q[1];}col=col||b.fill||'#fff';n=n||8;
@@ -67,7 +67,7 @@ let ds=1;
 E.dodge=(b,from,d)=>{const dx=b.x-from.x,dy=b.y-from.y,l=Math.hypot(dx,dy)||1,px=-dy/l,py=dx/l;ds=-ds;let nx=b.x+px*d*ds,ny=b.y+py*d*ds;
  if(nx<AR.x+b.r||nx>AR.x+AR.w-b.r||ny<AR.y+b.r||ny>AR.y+AR.h-b.r){nx=b.x-px*d*ds;ny=b.y-py*d*ds;}E.jump(b,nx,ny);if(b.id==='sans')b.ifr=Math.max(b.ifr,t+ST.sans.dgIfr);};
 /* ---- fighters ---- */
-function mkF(id,tm,ring,x,y,a,rm){const s=ST[id],sec=SECTIONS.find(q=>q.id===id)||{},sp=s.mv||(id==='dup'||id==='mutant'?190:SP),r=Math.round(R0*(id==='dup'?.684:id==='mutant'?.75:1)*(rm||1));
+function mkF(id,tm,ring,x,y,a,rm){const s=ST[id],sec=SECTIONS.find(q=>q.id===id)||{},sp=s.mv||(id==='dup'||id==='mutant'?190:SP),r=Math.round(R0*(id==='dup'?.684:id==='mutant'?.75:1)*(rm||1)*(s.sz||1));
  return{id,tm,ring,x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r,hp:s.hp,mx:s.hp,sp,ifrd:s.ifr||0,frz:0,ifr:0,flash:0,dead:0,tw:null,soul:0,sa:0,sw:null,pulse:0,dodges:s.dodges||0,
   kr:0,kt:0,dm:1,mut:null,psn:0,pk:0,pSrc:null,krEnd:0,wth:0,wk:0,arm:0,ad:0,imm:0,hits:0,wa:0,wtg:0,wt:0,hpTo:0,gen:0,qi:0,next:2.5+rnd()*1.5,n0:0,lab:'',orig:0,minion:0,clone:0,born:-9,at:0,tt:0,tgt:null,owner:null,
   home:s.turn||0,pool:0,dying:0,deathDone:0,dummy:id==='dummy'?1:0,root:null,boss:0,seen:id==='mah'?new Set():null,atkN:0,dealt:0,adDone:0,fill:sec.fill||'#16161b',line:sec.line||'#9a9aa8',text:sec.text||'#fff',name:sec.name||'Skeleton'};}
@@ -115,11 +115,12 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(tg.id==='opm'&&tg.last)n*=1-ST.opm.lsDR/100;   /* Serious Mode: damage reduction */
  if(tg.pry>t&&!o.sure&&src&&src.id!==tg.id&&E.hkRiposte){E.hkRiposte(tg,src);return false;}   /* Hollow Knight / Pure Vessel: parry */
  if(!o.noifr&&!o.sure&&t<tg.ifr)return false;tg.ifr=t+tg.ifrd;
+ if(tg.id==='warden'&&E.wdHit)E.wdHit(tg,src);   /* Warden: counts hits per enemy until it enrages */
  if(tg.id==='mah'&&src&&src.id){tg.hb=tg.hb||{};tg.hb[src.id]=(tg.hb[src.id]||0)+1;}   /* hits taken per attacker type */
  if(tg.seen&&!tg.ad){if(o.karma)tg.seen.add('st:karma');if(o.wither)tg.seen.add('st:wither');if(o.poison)tg.seen.add('st:poison');}
  const adapted=tg.ad&&tg.seen&&tg.seen.has(key);if(tg.seen&&!tg.ad)tg.seen.add(key);
  if(tg.id==='mah'){if(adapted)tg.hy=t+.45;else if(tg.ad)tg.hr=t+.45;}   /* yellow flash = adapted, red = not adapted */   /* Mahoraga remembers what hit him */
- if(tg.arm)n*=ST.wither.arMul;
+ if(tg.arm&&!o.pierce)n*=ST.wither.arMul;
  {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;}   /* Kaizo Knight: configurable damage multiplier */
  if(tg.pdr&&t<tg.pdr&&ST[tg.id]&&ST[tg.id].pfDR)n*=1-ST[tg.id].pfDR/100;   /* Grimm: damage reduction while puffed up */
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;   /* innate damage reduction (Knight) */
@@ -172,12 +173,12 @@ function status(f,dt){
  if(f.mut&&f.mut.regen&&f.hp>0&&f.hp<f.mx)f.hp=Math.min(f.mx,f.hp+ST.mutant.regen*dt);   /* Regen mutation */
  if(f.pool>0){const h=Math.min(f.pool,ST.mah.regen*dt);f.hp=Math.min(f.mx,f.hp+h);f.pool-=h;}   /* Mahoraga regains damage from attacks he adapted to */
  f.wa+=(f.wtg-f.wa)*Math.min(1,dt*14);
- if(!f.clone&&t>=f.tt){f.tt=t+.3;f.tgt=E.nearest(f,E.tgts(f));}
+ if(!f.clone&&t>=f.tt){f.tt=t+.3;f.tgt=(f.lock&&!f.lock.dead&&!f.lock.dying)?f.lock:E.nearest(f,E.tgts(f));}
  if(f.minion&&f.id!=='anchor'){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
   if(d<f.r+tg.r+8&&t>=f.at){f.at=t+ST.skel.cd;f.sw=t;E.dmg(f,tg,ST.skel.sword,{wither:1});burst(tg.x,tg.y,5,['#555','#fff'],200,3,0,.4);E.thud();}}}
 }
-function begin(f){const en=E.tgts(f);if(!en.length)return;const tg=E.nearest(f,en),sq=E.seq(f);if(!sq.length){f.next=t+1;return;}const a=sq[f.qi%sq.length];f.qi++;
- f.lab=a[0];f.n0=t;f.atkN++;const ad=f.id==='mah'&&f.ad;f.frz=t+(ad?a[2]*.4:a[2]);const gap=ad?ST.mah.adGap:ST[f.id].gap;f.next=t+(ad?Math.max(gap,a[2]*.5):Math.max(gap,a[2]+.4))*(f.domActive&&ST[f.id].domCd?ST[f.id].domCd:1);E.bk=bsOf(f);a[1](f,tg);E.bk=1;}   /* adapted Mahoraga: faster cooldowns */
+function begin(f){const en=f.id==='warden'&&E.wdEn?E.wdEn(f):E.tgts(f);if(!en.length)return;const tg=f.lock&&!f.lock.dead&&!f.lock.dying&&en.includes(f.lock)?f.lock:E.nearest(f,en),sq=E.seq(f);if(!sq.length){f.next=t+1;return;}const a=sq[f.qi%sq.length];f.qi++;
+ f.lab=a[0];f.n0=t;f.atkN++;const ad=f.id==='mah'&&f.ad;f.frz=t+(ad?a[2]*.4:a[2]);const gap=ad?ST.mah.adGap:(f.id==='warden'&&f.rage?ST.warden.rgap||ST.warden.rgGap:ST[f.id].gap);f.next=t+(ad?Math.max(gap,a[2]*.5):Math.max(gap,a[2]+.4))*(f.domActive&&ST[f.id].domCd?ST[f.id].domCd:1);E.bk=bsOf(f);a[1](f,tg);E.bk=1;}   /* adapted Mahoraga: faster cooldowns */
 const tintC=(c,to,k)=>c.map((v,i)=>Math.round(v+(to[i]-v)*k));
 function mutate(c,p){const S=ST.mutant,u=(a,b)=>a+(b-a)*rnd(),hm=u(S.hpMin,S.hpMax);   /* each Mutant clone: random health, damage and size relative to its parent, and maybe a mutation */
  c.mx=p.mx*hm;c.hp=p.hp*hm;c.dm=p.dm*u(S.dmgMin,S.dmgMax);c.r=Math.max(7,Math.min(46,Math.round(p.r*u(S.szMin,S.szMax))));
