@@ -44,7 +44,7 @@ const SECTIONS=[
   ['bxN','Box Splitter: cuts',4,'count'],['bxDmg','Box Splitter: cut damage',10*X,'damage'],['bxPN','Box Splitter: projectiles per side',8,'count'],['bxPNL','Box Splitter: projectiles per side (longform)',20,'count'],['bxPDmg','Box Splitter: projectile damage',10,'damage'],
   ['gap','Time between attacks',5,'seconds']]},
  {id:'mah',title:'Mahoraga',char:true,name:'Mahoraga',fill:'#cfcfcf',line:'#777777',text:'#fff',stats:[
-  ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],
   ['adAtk','Attacks every other fighter must make before he adapts (shortform)',4,'count'],['adAtkL','Attacks every other fighter must make before he adapts (longform)',4,'count'],['nreg','Base regeneration once adapted (shortform)',5,'HP/s'],['nregL','Base regeneration once adapted (longform)',5,'HP/s'],['regen','Regeneration after taking an adapted attack (heals the damage back)',150,'HP/s'],['dr','Damage reduction (overall, always on)',15,'%'],['adSwHit','Hits from Sword or Super Sword before he adapts',5,'count'],['adDupHit','Hits from Duplicator before he adapts',10,'count'],
   ['swDmg','Sword of Extermination',4*X,'damage'],['swN','Sword of Extermination: slashes per use',3,'count'],['spDmg','Sword of Extermination: splash damage',2*X,'damage'],['spR','Sword of Extermination: splash radius (radius)',70,'radius px'],
   ['rsDmg','Seismic Rush',6*X,'damage'],['rsN','Seismic Rush: rushes per use',2,'count'],['rsR','Seismic Rush: radius (radius)',100,'radius px'],
@@ -169,14 +169,14 @@ const PVON=1;
   ['emT','Sculk Emergence: time spent underground before erupting',.55,'seconds'],['emR','Sculk Emergence: eruption radius',300,'radius px'],['emDmg','Sculk Emergence: eruption damage',25,'damage'],['emPush','Sculk Emergence: push speed',1500,'px/s'],
   ['rrDur','Enraged Roar: duration (frozen)',1.1,'seconds'],
   ['bwDelay','Burrowing: silence before it burrows once the locked enemy is dead',1.2,'seconds'],['bwDur','Burrowing: time spent underground',1.6,'seconds'],
-  ['bmCh','Sonic Boom: charge time',1.2,'seconds'],['bmDmg','Sonic Boom: damage (ignores walls, shields, armor and dodges)',90,'damage'],['bmW','Sonic Boom: beam width',64,'px'],['bmN','Sonic Boom: shots',1,'count'],
+  ['bmCh','Sonic Boom: charge time',1.2,'seconds'],['bmDmg','Sonic Boom: damage',90,'damage'],['bmW','Sonic Boom: beam width',64,'px'],['bmN','Sonic Boom: shots',1,'count'],
   ['slTel','Melee Slam: warning time',.55,'seconds'],['slR','Melee Slam: reach',190,'px'],['slAng','Melee Slam: arc width',110,'degrees'],['slDmg','Melee Slam: damage',110,'damage'],['slPush','Melee Slam: knockback speed',1700,'px/s'],['slLunge','Melee Slam: closing lunge distance',280,'px'],
   ['dpR','Darkness Pulse: radius',440,'radius px'],['dpWaves','Darkness Pulse: waves',3,'count'],['dpInt','Darkness Pulse: time between waves',.6,'seconds'],['dpDmg','Darkness Pulse: damage per wave',6,'damage'],['dpBlind','Darkness Pulse: blindness duration (blinded enemies cannot target the Warden)',3,'seconds'],
   ['snInt','Vibration Tracking: time between sniffs',1.8,'seconds'],
   ['gap','Time between attacks (calm)',4.5,'seconds']]};
  SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='pv'))+1,0,w);}
 /* V14.4: base values normalised to the shared stats text */
-{const NORM={"match":{"seed":992418926},"knight":{"dr":30},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":1,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"adAtk":2,"adAtkL":2,"nreg":20,"nregL":20,"regen":300},"sans":{"dodges":24,"bbDmg":10,"gbDmg":30,"gsDmg":20,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":1.5},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":18},"pv":{"dmul":2},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
+{const NORM={"match":{"seed":52472625},"knight":{"dr":30},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":2,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"adAtk":2,"adAtkL":4,"nreg":5,"nregL":10,"regen":300},"sans":{"dodges":24,"bbDmg":10,"gbDmg":30,"gsDmg":20,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":1.5},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":8,"bsLife":1.2},"pv":{"dmul":2,"hp":1000,"vtDmg":20},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200},"wither":{"arMul":0.6},"warden":{"dr":0,"rgHits":6,"rgGap":2.8,"bmDmg":100,"slDmg":80}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
@@ -272,7 +272,7 @@ MOVES.warden=[{id:'rage',kind:P,name:'ANGER & LOCK-ON',when:'Passive',desc:'Neut
  {id:'emerge',kind:P,name:'SCULK EMERGENCE & BURROWING',when:'Passive',desc:'On reaching maximum anger it sinks into the floor and erupts violently, pushing nearby entities aside. Once its target is dead and the threat goes silent, it burrows back beneath the floor, calms down and later resurfaces.'},
  {id:'roar',kind:P,name:'ENRAGED ROAR',when:'Passive',desc:'Lets out a deafening, chest-rattling roar after erupting, then enters a frenzied sprint with dramatically increased movement speed.'},
  {id:'sniff',kind:P,name:'VIBRATION TRACKING & SNIFF',when:'Passive',desc:'Its head tendrils sense footsteps and movement while it sniffs the air. It can target and hit enemies hidden or untouchable to others, such as those hiding underground or in afterimages.'},
- {id:'boom',name:'SONIC BOOM',when:'Always',desc:'Charges energy in its glowing ribcage, then fires a piercing blue shockwave beam straight at its target. The beam passes through walls, shields, armor and dodges.'},
+ {id:'boom',name:'SONIC BOOM',when:'Always',desc:'Charges energy in its glowing ribcage, then fires a piercing blue shockwave beam straight at its target. The beam passes through walls and hits everything along its line, but shields, armor, dodges and other defenses still work against it.'},
  {id:'slam',name:'MELEE SLAM',when:'Always',desc:'Lunges close and swings its massive arms downward in a devastating close-range blow that launches targets backward.'},
  {id:'pulse',name:'DARKNESS PULSE',when:'Always',desc:'Emits waves of pitch-black vibration that damage nearby enemies and blind them. Blinded enemies cannot target the Warden.'}];
 ORDER.hk={pre:['triple','lunge','parry','pillars','spit','volley','slam']};ORDER.pv={pre:['triple','lunge','parry','daggers','pillars','focus','tendril','blitz']};
@@ -292,7 +292,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V15';
+const VERSION='V16.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

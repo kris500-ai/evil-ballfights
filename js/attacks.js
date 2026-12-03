@@ -654,7 +654,7 @@ function wBoom(f,e0){const S=ST.warden;
   fx({k:'wbt',dur:S.bmCh,draw:(g,k)=>{if(f.dead)return;if(k<.8&&!t0.dead)st.a=wdAng(f,t0);f.fa=st.a;g.save();g.globalAlpha=.1+.35*k;g.strokeStyle=WD.b;g.lineWidth=2+k*6;g.setLineDash([14,10]);g.beginPath();g.moveTo(f.x,f.y);g.lineTo(f.x+Math.cos(st.a)*2400,f.y+Math.sin(st.a)*2400);g.stroke();g.setLineDash([]);g.globalAlpha=.5*k;g.beginPath();g.arc(f.x,f.y,f.r*(1.1+(1-k)*.9),0,7);g.stroke();g.restore();}});
   schedF(f,S.bmCh,()=>{const a=st.a,dx=Math.cos(a),dy=Math.sin(a),x0=f.x,y0=f.y;let s=1e9;if(dx>1e-6)s=Math.min(s,(AR.x+AR.w-x0)/dx);if(dx<-1e-6)s=Math.min(s,(AR.x-x0)/dx);if(dy>1e-6)s=Math.min(s,(AR.y+AR.h-y0)/dy);if(dy<-1e-6)s=Math.min(s,(AR.y-y0)/dy);const x1=x0+dx*s,y1=y0+dy*s;
    sh(16);thud(1);whoosh();f.glow0=T()-S.bmCh;f.glowD=S.bmCh;f.vx-=dx*500;f.vy-=dy*500;
-   for(const o of wdAll(f))if(segd(o.x,o.y,x0,y0,x1,y1)<S.bmW/2+o.r){if(wdD(f,o,S.bmDmg,{sure:1,pierce:1,noifr:1})!==false){wdPush(f,o,a,900);burst(o.x,o.y,14,[WD.b,'#fff'],320,4,0,.5);}}
+   for(const o of wdAll(f))if(segd(o.x,o.y,x0,y0,x1,y1)<S.bmW/2+o.r){if(wdD(f,o,S.bmDmg,{noifr:1})!==false){wdPush(f,o,a,900);burst(o.x,o.y,14,[WD.b,'#fff'],320,4,0,.5);}}
    fx({k:'wbm',dur:.55,draw:(g,k)=>{const q=k,w=S.bmW*(1-q*.7);g.save();g.lineCap='round';g.globalAlpha=.35*(1-q);g.strokeStyle=WD.a;g.lineWidth=w*1.8;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.globalAlpha=.9*(1-q);g.strokeStyle=WD.b;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.strokeStyle='#fff';g.lineWidth=w*.3;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
     g.strokeStyle=WD.d;g.lineWidth=3;g.globalAlpha=.8*(1-q);for(let i=0;i<14;i++){const d=((i*.07+q*1.4)%1)*s,cx=x0+dx*d,cy=y0+dy*d,hw=S.bmW*(.7+d/s*.5);g.beginPath();g.arc(cx,cy,hw,a-1.1,a+1.1);g.stroke();}g.restore();}});
    for(let i=0;i<=10;i++)burst(x0+(x1-x0)*i/10,y0+(y1-y0)*i/10,3,[WD.b,WD.d,'#fff'],260,4,0,.5);});});}
@@ -672,18 +672,15 @@ function wPulse(f){const S=ST.warden;
 function wdTick(dt){for(const f of F){if(f.id!=='warden'||f.dead)continue;const S=ST.warden;
  if(!f.wdI){f.wdI=1;f.hc=new Map();f.sp0=f.sp;f.snT=T()+1;}
  if(f.rage&&!f.hid){const L=f.lock;if(!L||L.dead||L.dying||L.domOut){if(!f.silT)f.silT=T();else if(T()-f.silT>=S.bwDelay)wdBurrow(f);}else f.silT=0;}
+ if(f.frz<=T()&&!f.hid&&!f.kb&&Math.hypot(f.vx,f.vy)>20){const ta=Math.atan2(f.vy,f.vx);let d=ta-(f.fa||0);d=Math.atan2(Math.sin(d),Math.cos(d));f.fa=(f.fa||0)+d*Math.min(1,dt*10);}   /* arms point the way he is going (while attacking they aim at the target) */
  if(!f.hid&&!f.dying&&T()>=f.snT&&wdOn(f)){f.snT=T()+S.snInt;const tg=f.rage?f.lock:null,r=f.r;fx({k:'wsn',dur:.7,draw:(g,k)=>{if(f.dead)return;g.save();g.globalAlpha=.4*(1-k);g.strokeStyle=WD.b;g.lineWidth=2;g.beginPath();g.arc(f.x,f.y,r*(1.1+k*2.2),0,7);g.stroke();if(tg&&!tg.dead){g.globalAlpha=.35*(1-k);g.setLineDash([6,8]);g.beginPath();g.moveTo(f.x,f.y);g.lineTo(tg.x,tg.y);g.stroke();g.setLineDash([]);}g.restore();}});}}}
 const _tkW=E.tick;E.tick=dt=>{_tkW(dt);wdTick(dt);};
 L.warden=f=>{if(T()<f.gh)return;const r=f.r,fa=f.fa!==undefined?f.fa:Math.atan2(f.vy,f.vx),rg=f.rage?1:0,pul=.5+.5*Math.sin(T()*(rg?14:3.2)),S=ST.warden;
- let gl=0;if(f.glowD){const q=T()-f.glow0;gl=q<f.glowD?q/f.glowD:Math.max(0,1-(q-f.glowD)/.3);}
- g.save();if(rg){g.globalAlpha=.25+.25*pul;g.strokeStyle=WD.b;g.lineWidth=4;g.beginPath();g.arc(f.x,f.y,r+8+pul*5,0,7);g.stroke();g.globalAlpha=1;}
+  g.save();if(rg){g.globalAlpha=.25+.25*pul;g.strokeStyle=WD.b;g.lineWidth=4;g.beginPath();g.arc(f.x,f.y,r+8+pul*5,0,7);g.stroke();g.globalAlpha=1;}
  body(f,WD.c,WD.a,3.5);g.translate(f.x,f.y);g.rotate(fa);g.lineCap='round';
  const sl=T()<f.slD?1:(T()<f.slD+.3?2:0),ex=sl===1?1.35:1;g.fillStyle=WD.c;g.strokeStyle=WD.a;g.lineWidth=3;
  for(const m of[-1,1]){g.beginPath();g.ellipse(sl===2?r*1.15:r*.15,m*r*(sl===2?.55:.95*ex),r*(sl===2?.55:.4),r*.26,0,0,7);g.fill();g.stroke();}
- g.fillStyle='#031e26';g.beginPath();g.arc(r*.62,0,r*.3,0,7);g.fill();
- for(const m of[-1,1]){g.strokeStyle=WD.b;g.lineWidth=2;g.globalAlpha=.5+.4*pul*rg;g.beginPath();g.moveTo(r*.58,m*r*.22);g.quadraticCurveTo(r*.9,m*r*.45,r*.8,m*r*.7);g.stroke();}g.globalAlpha=1;
- for(let k=-2;k<=2;k++){g.strokeStyle='rgba(45,227,209,'+(.28+.72*Math.max(gl,rg*.25*pul))+')';g.lineWidth=2+gl*3;g.beginPath();g.moveTo(-r*.3,k*r*.19);g.quadraticCurveTo(r*.15,k*r*.19-k*r*.06,r*.46*(1-Math.abs(k)*.1),k*r*.22);g.stroke();}
- g.strokeStyle='rgba(45,227,209,'+(.3+.5*gl)+')';g.lineWidth=2;g.beginPath();g.moveTo(-r*.38,0);g.lineTo(r*.3,0);g.stroke();g.restore();
+ g.restore();
  if(!rg&&f.hc&&f.hc.size){let m=0;for(const v of f.hc.values())m=Math.max(m,v);const w=r*1.4,q=Math.min(1,m/S.rgHits);g.save();g.fillStyle='#000';g.fillRect(f.x-w/2-1,f.y+r+6,w+2,6);g.fillStyle=q>.7?'#ff4a3a':WD.b;g.fillRect(f.x-w/2,f.y+r+7,w*q,4);g.restore();}
  hpt(f,'#fff','#000');};
 /* ===================== GOJO & SUKUNA (Jujutsu Kaisen) ===================== */
