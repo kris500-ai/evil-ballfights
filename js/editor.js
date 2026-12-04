@@ -15,7 +15,7 @@ function catOf(label,unit){const l=String(label).toLowerCase(),u=String(unit||''
  if(u==='seconds')return'time';if(u==='count'||u==='dodges'||u==='clones')return'amt';
  if(u==='px'||u==='radius px'||u==='px/s')return'dist';if(u==='radians/s'||u==='degrees')return'rot';
  if(u==='multiplier'||u==='fraction'||u==='%')return'ratio';return'other';}
-const ball=s=>s.fill?`<span class="dot${s.id==='soul'||s.id==='psoul'?' heart':''}" style="background:${s.fill};border-color:${s.line||'#fff'}"></span>`:'';
+const ball=s=>s.fill?`<span class="dot${s.id==='soul'?' heart':s.id==='psoul'?' heart grey':''}" style="background:${s.fill};border-color:${s.line||'#fff'}"></span>`:'';
 function spy(){const links=[...document.querySelectorAll('#toc a')];if(!links.length)return;   /* V14.5: the contents links are split into two tables, so pick the section by its position on the page, not by link order */
  const pos=links.map(a=>{const el=document.querySelector(a.getAttribute('href'));return[a,el?el.getBoundingClientRect().top:1e9];});
  let cur=pos.reduce((m,q)=>q[1]<m[1]?q:m,pos[0])[0],best=-1e9;

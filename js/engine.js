@@ -113,7 +113,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(tg.perch>t&&E.hh&&E.hh.r>0&&!o.sure&&E.dShield&&E.dShield(tg,E.hh))return false;   /* Ender Dragon: perched, ranged projectiles are deflected */
  if(!o.sure&&(tg.hid||tg.invT>t))return false;   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
  if(tg.id==='sans'&&t<tg.ifr&&!o.sure&&!inVoid(tg))return false;   /* immunity frames after a dash */
- if(tg.id==='gojo'&&!o.sure&&E.infAbsorb){n=E.infAbsorb(tg,n);if(n<=0)return false;}   /* Infinity soaks up damage until it is overloaded; the excess gets through */
+ if(tg.id==='gojo'&&!o.sure&&!o.noinf&&E.infAbsorb){n=E.infAbsorb(tg,n);if(n<=0)return false;}   /* Infinity soaks up damage until it is overloaded; the excess gets through */
  if(tg.id==='sans'&&tg.dodges>0&&E.mv('sans','dodge')&&!o.sure&&!inVoid(tg)){tg.dodges--;E.dodge(tg,src||tg,130);return false;}
  const key=o.key||(src&&src.id?src.id+':'+(src.lab||''):'');
  if(tg.id==='opm'&&tg.last)n*=1-ST.opm.lsDR/100;   /* Serious Mode: damage reduction */
@@ -251,7 +251,7 @@ function step(dt){
    if(a.tm!==b.tm){dupHit(a,b);dupHit(b,a);}}}
  if(PLUS)for(const f of F)if(!f.dead&&!f.hid&&!f.domOut)voidPush(f,f.r);   /* plus arena: nobody is left inside a corner notch (collisions can shove frozen balls into one) */
  for(const h of H){if(E.domFrozenH&&E.domFrozenH(h))continue;E.sp=isFinite(h.x)?h:(h.src||null);E.bk=h.bk||1;let ns=1;if(!h.upd){const sp=Math.hypot(h.vx,h.vy);ns=Math.max(1,Math.min(14,Math.ceil(sp*dt/24)));}   /* fast hazards move in sub-steps so they cannot skip over targets */
-  for(let q=0;q<ns&&h.life>0;q++){if(h.upd)h.upd(h,dt);else{h.x+=h.vx*dt/ns;h.y+=h.vy*dt/ns;}
+  for(let q=0;q<ns&&h.life>0;q++){if(h.upd){E.hu=h;h.upd(h,dt);E.hu=null;}else{h.x+=h.vx*dt/ns;h.y+=h.vy*dt/ns;}
    if(h.r>0&&!h.off&&h.life>0)near(h.x,h.y,h.r,e=>{if(e.dead||e.hid||e.tm===h.tm||h.grp.has(e)||h.life<=0)return;if(Math.hypot(e.x-h.x,e.y-h.y)<e.r+h.r){h.grp.add(e);E.hh=h;h.ok=E.dmg(h.src,e,h.dmg,h.o);E.hh=null;if(h.hit)h.hit(h,e);if(h.die)h.life=0;}});}
   h.life-=dt;}
  E.bk=1;E.sp=null;
@@ -319,7 +319,7 @@ const focAlive=()=>OR.filter(f=>isDup(f)?F.some(o=>o.id===f.id&&!o.dead&&o.tm===
 const focTarget=f=>isDup(f)&&f.dead?(F.find(o=>o.id===f.id&&!o.dead&&o.tm===f.tm)||f):f;
 function focCur(){return OR.find(o=>o===FOC||(isDup(o)&&FOC&&FOC.id===o.id&&o.tm===FOC.tm));}
 function focList(){const al=focAlive(),cur=focCur(),key=al.map(f=>OR.indexOf(f)).join(',')+'|'+OR.indexOf(cur);if(key===focKey||!FUI)return;focKey=key;
- const box=FUI.querySelector('#fl');box.innerHTML='';for(const f of al){const b=document.createElement('button');b.className=f===cur?'on':'';b.innerHTML='<span class="dot'+(f.id==='soul'||f.id==='psoul'?' heart':'')+'" style="background:'+f.fill+';border-color:'+f.line+'"></span> '+f.name;b.onclick=()=>{FOC=focTarget(f);CAM.x=FOC.x;CAM.y=FOC.y;};box.append(b);}}
+ const box=FUI.querySelector('#fl');box.innerHTML='';for(const f of al){const b=document.createElement('button');b.className=f===cur?'on':'';b.innerHTML='<span class="dot'+(f.id==='soul'?' heart':f.id==='psoul'?' heart grey':'')+'" style="background:'+f.fill+';border-color:'+f.line+'"></span> '+f.name;b.onclick=()=>{FOC=focTarget(f);CAM.x=FOC.x;CAM.y=FOC.y;};box.append(b);}}
 function focUI(show){if(!FUI){FUI=document.createElement('div');FUI.id='focusui';
   FUI.innerHTML='<div class="fz"><span>ZOOM</span><input type="range" class="v" min="0.5" max="5" step="0.05" value="'+ZOOM+'" aria-label="Camera zoom"><b>'+ZOOM+'x</b></div><div class="fl"><h3>Fighters</h3><div id="fl"></div></div><button class="fxb" aria-label="Exit Focus Mode" title="Exit Focus Mode (Esc)">X</button>';
   document.body.append(FUI);const sl=FUI.querySelector('input'),ou=FUI.querySelector('.fz b');sl.oninput=()=>{ZOOM=+sl.value;ou.textContent=ZOOM.toFixed(1).replace(/\.0$/,'')+'x';};FUI.querySelector('.fxb').onclick=exitFocus;
