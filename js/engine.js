@@ -109,6 +109,7 @@ E.numCol=f=>{if(f.id==='mah'){if(f.hy>t)return['#ffd84a','#000'];if(f.hr>t)retur
 /* One entry point for all damage: Sans dodges, Mahoraga adapts, Wither armors, immunity frames. */
 const inVoid=tg=>!!(E.dom&&E.dom.kind==='gojo'&&E.dom.inside.has(tg));   /* Sans cannot dodge inside Unlimited Void */
 E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut||tg.untg)return false;
+ if(tg.pl&&E.soulParry&&E.soulParry(tg,src,n,o))return false;   /* the Soul's parry */
  if(tg.perch>t&&E.hh&&E.hh.r>0&&!o.sure&&E.dShield&&E.dShield(tg,E.hh))return false;   /* Ender Dragon: perched, ranged projectiles are deflected */
  if(!o.sure&&(tg.hid||tg.invT>t))return false;   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
  if(tg.id==='sans'&&t<tg.ifr&&!o.sure&&!inVoid(tg))return false;   /* immunity frames after a dash */
@@ -283,7 +284,7 @@ function drawF(f){if(f.dead||f.clone||f.hid)return;
  E.look[f.id](f);
  if(f.kb)txt('FLYING '+f.kb.n,f.x,f.y-f.r-14,9,'#ff4a4a','center','#000');
  if(!f.minion&&!f.var)txt(f.name.toUpperCase().slice(0,16)+(f.id==='sans'?'  D'+f.dodges:''),f.x,f.y+f.r+16,8,'#fff','center','#000');
- if(f.id==='soul'){const w=Math.max(30,f.r*2.4),x=f.x-w/2,y=f.y+f.r+24,q=cl(f.hp/f.mx,0,1);g.save();g.fillStyle='#000';g.fillRect(x-2,y-2,w+4,9);g.fillStyle='#c0001a';g.fillRect(x,y,w,5);g.fillStyle='#ffe600';g.fillRect(x,y,w*q,5);g.restore();}   /* the Soul's little health bar */
+ if(f.id==='soul'){const w=Math.max(30,f.r*2.4),x=f.x-w/2,y=f.y+f.r+24,q=cl(f.hp/f.mx,0,1);g.save();g.fillStyle='#000';g.fillRect(x-2,y-2,w+4,9);g.fillStyle='#c0001a';g.fillRect(x,y,w,5);g.fillStyle='#ffe600';g.fillRect(x,y,w*q,5);if(f.pOn){const pq=cl(1-(f.pN-t)/f.pL,0,1);g.fillStyle='rgba(0,0,0,.6)';g.fillRect(x,y+7,w,2);g.fillStyle='#fff';g.fillRect(x,y+7,w*pq,2);}g.restore();}   /* the Soul's little health bar */
 }
 let HOVF=null;const HUDR=[];E.hudr=HUDR;E.focusOn=()=>!!FOC;   /* clickable cooldown bars (Focus Mode) */
 const fmtDmg=v=>v<1000?String(Math.round(v)):(v<10000?(v/1000).toFixed(1).replace(/\.0$/,''):Math.round(v/1000))+'K';
@@ -363,7 +364,7 @@ function draw(){
  if(!Sfx.live())txt('CLICK OR PRESS ANY KEY FOR SOUND',CW/2,14,8,'#777','center');
  if(over&&t>over+.3){g.fillStyle='rgba(0,0,0,.65)';g.fillRect(0,AR.y+AR.h/2-70,CW,140);txt(win.label,CW/2,AR.y+AR.h/2-16,win.label.length>14?(LONG?30:13):(LONG?36:20),win.col,'center','#000');if(win.label!=='DRAW'&&win.label.indexOf('TIME')<0)txt('WINS',CW/2,AR.y+AR.h/2+30,LONG?24:16,'#fff','center');}
 }
-function frame(now){if(!Sfx.live())Sfx.unlock();const d=Math.min(now-last,100)/1000;last=now;if(!paused&&!ended){acc+=d*speed*E.ts;let n=0;while(acc>=DT&&n++<90){step(DT);acc-=DT;}}draw();requestAnimationFrame(frame);}
+function frame(now){if(!Sfx.live())Sfx.unlock();const d=Math.min(now-last,100)/1000;last=now;if(!paused&&!ended&&!(E.hsT>now)){acc+=d*speed*E.ts;let n=0;while(acc>=DT&&n++<90){step(DT);acc-=DT;}}draw();requestAnimationFrame(frame);}
 document.getElementById('rematch').onclick=reset;
 cv.addEventListener('click',e=>{if(FOC||over)return;const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*CW,py=(e.clientY-r.top)/r.height*CH;for(const q of HUDR)if(px>=q.x&&px<=q.x+q.w&&py>=q.y&&py<=q.y+q.h){enterFocus(q.f);break;}});
 cv.addEventListener('mousemove',e=>{if(FOC){cv.style.cursor='';return;}const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*CW,py=(e.clientY-r.top)/r.height*CH;const hq=HUDR.find(q=>px>=q.x&&px<=q.x+q.w&&py>=q.y&&py<=q.y+q.h);HOVF=hq?hq.f:null;cv.style.cursor=hq?'pointer':'';});

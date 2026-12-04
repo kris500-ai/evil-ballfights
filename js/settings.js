@@ -32,7 +32,8 @@ function audio(root){
   for(const q of Sfx.SOUNDS)if(q.cat===c.id)det.append(row('snd:'+q.id,q.label,{play:q.id,note:q.note?'('+q.note+')':''}));}
  root.append(det);}
 const LOG=[
- ['V17.4',['Yellow Soul is manually aimed again: hold the mouse to shoot toward the cursor, drag the aim stick to shoot the way you aim (with the live reticle), or hold Space to shoot the way it last aimed','Nearest-enemy auto-aim removed']],
+ ['V17.5',['Yellow Soul now points at the mouse cursor at all times','New Parry (disabled by default, enable it in Settings > Keybinds; default key Q): the Soul turns white for half a second with a pulse, and a hit in that window is negated with hitstop and flashes, all damage is negated for the next half second, and a slash is made at the attacker dealing normal slash damage','Parry has a 10 second cooldown (adjustable in the Soul stats) shown by a thin white bar under the Soul health bar']],
+['V17.4',['Yellow Soul is manually aimed again: hold the mouse to shoot toward the cursor, drag the aim stick to shoot the way you aim (with the live reticle), or hold Space to shoot the way it last aimed','Nearest-enemy auto-aim removed']],
 ['V17.3',['Yellow Soul bullets are fired manually again: click or tap, hold the aim stick (it reads FIRE in yellow mode) or hold Space. The heart still points at the nearest enemy and shoots that way.','The Yellow Soul\'s cooldown is a limit on how many of its bullets can be on screen at once (stat, default 3).','Switching Soul colours gives a bigger pulse in the colour you switch to.','The Soul turns green for half a second when it heals from a health pickup.','The yellow bullet is flipped so the round end leads.','New stat: damage taken multiplier while yellow (default 1, no change).','The Soul\'s bottom bar now shows its health like the small health bar under it.','New sounds: Yellow Soul shots use heartshot (50% quieter), taking damage uses hurt1, slashes use laz (50% quieter) and pickup heals use heal_c. They have their own Soul section in Settings > Audio.','Version is now V17.3.']],
  ['V17.2',['Yellow Soul Mode: press Tab (rebindable in Settings > Keybinds) or the YELLOW button beside the aim joystick to switch. The Yellow Soul turns yellow, points its tip at the nearest enemy automatically and shoots rapid-fire, low-damage yellow teardrop bullets. Press again to switch back.','Yellow Soul damage, fire rate, bullet speed and lifetime are in Stats.','Version is now V17.2.']],
  ['V17.1',['The Soul\'s icon in character selection, the contents tables and the Stats/Moves titles is now the heart itself.','Sans\' gravity attacks turn the Soul blue.','Every status effect tick flashes the Soul its colour: pink for karma, green for poison, grey for wither, orange for burn.','A small health bar sits under the Soul\'s name.','Aiming with the joystick shows a live reticle with a dashed aim line and the slash arc.','The joystick now slashes when you release it, not while you hold it, for more accurate aiming on mobile.']],
@@ -82,7 +83,14 @@ function keys(root){const KEY='ballfights.keys',load=()=>{try{return JSON.parse(
  const show=()=>{b.textContent=nice(load().yellow||'Tab');};
  b.onclick=()=>{b.textContent='Press a key...';b.className='on';const fn=e=>{e.preventDefault();e.stopPropagation();removeEventListener('keydown',fn,true);b.className='';if(e.code!=='Escape'){const o=load();o.yellow=e.code;try{localStorage.setItem(KEY,JSON.stringify(o));}catch(_){}}show();};addEventListener('keydown',fn,true);};
  rs.onclick=()=>{const o=load();delete o.yellow;try{localStorage.setItem(KEY,JSON.stringify(o));}catch(_){}show();};
- show();r.append(nm,b,rs);root.append(r);}
+ show();r.append(nm,b,rs);root.append(r);
+ const r2=document.createElement('div');r2.className='srow';const n2=document.createElement('span');n2.className='sn';n2.textContent='Parry (disabled by default)';
+ const on=document.createElement('button'),b2=document.createElement('button'),rs2=document.createElement('button');rs2.textContent='Default (Q)';
+ const show2=()=>{const o=load();on.textContent=o.parryOn?'Enabled':'Disabled';b2.textContent=nice(o.parry||'KeyQ');};
+ on.onclick=()=>{const o=load();o.parryOn=!o.parryOn;try{localStorage.setItem(KEY,JSON.stringify(o));}catch(_){}show2();};
+ b2.onclick=()=>{b2.textContent='Press a key...';b2.className='on';const fn=e=>{e.preventDefault();e.stopPropagation();removeEventListener('keydown',fn,true);b2.className='';if(e.code!=='Escape'){const o=load();o.parry=e.code;try{localStorage.setItem(KEY,JSON.stringify(o));}catch(_){}}show2();};addEventListener('keydown',fn,true);};
+ rs2.onclick=()=>{const o=load();delete o.parry;try{localStorage.setItem(KEY,JSON.stringify(o));}catch(_){}show2();};
+ show2();r2.append(n2,on,b2,rs2);root.append(r2);}
 function render(){
  const tabs=$('#tabs');tabs.innerHTML='';
  for(const [id,name,col] of TABS){const b=document.createElement('button');b.textContent=name;b.className='tab'+(id===tab?' on':'');b.style.setProperty('--tc',col);b.onclick=()=>{tab=id;render();};tabs.append(b);}

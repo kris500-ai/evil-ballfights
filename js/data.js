@@ -190,7 +190,8 @@ const PVON=1;
 {const so={id:'soul',title:'SOUL',char:true,special:true,name:'SOUL',fill:'#ff0000',line:'#ff0000',text:'#fff',stats:[
   ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.5,'seconds'],['sz','Size (compared to a normal ball)',.5,'multiplier'],['mv','Movement speed',260,'px/s'],
   ['slDmg','Slash: damage',20,'damage'],['slCd','Slash: cooldown',.45,'seconds'],['slReach','Slash: reach',150,'px'],['slAng','Slash: arc width',100,'degrees'],['slTime','Slash: swing time',.16,'seconds'],
-  ['yDmg','Yellow Soul: bullet damage',3,'damage'],['yMax','Yellow Soul: bullets allowed on screen at once (this is its cooldown)',3,'count'],['yRate','Yellow Soul: minimum time between shots',.08,'seconds'],['yVuln','Yellow Soul: damage taken multiplier while yellow (1 = no change)',1,'multiplier'],['ySp','Yellow Soul: bullet speed',1100,'px/s'],['yLife','Yellow Soul: bullet lifetime',1,'seconds']]};
+  ['yDmg','Yellow Soul: bullet damage',3,'damage'],['yMax','Yellow Soul: bullets allowed on screen at once (this is its cooldown)',3,'count'],['yRate','Yellow Soul: minimum time between shots',.08,'seconds'],['yVuln','Yellow Soul: damage taken multiplier while yellow (1 = no change)',1,'multiplier'],['ySp','Yellow Soul: bullet speed',1100,'px/s'],['yLife','Yellow Soul: bullet lifetime',1,'seconds'],
+  ['pCd','Parry: cooldown',10,'seconds'],['pWin','Parry: window after pressing',.5,'seconds'],['pNeg','Parry: all damage negated for this long after a successful parry',.5,'seconds']]};
  SECTIONS.push(so);}
 /* V14.4: base values normalised to the shared stats text */
 {const NORM={"match":{"seed":52472625},"knight":{"dr":30},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":2,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"adAtk":2,"adAtkL":4,"nreg":5,"nregL":10,"regen":300},"sans":{"dodges":24,"bbDmg":10,"gbDmg":30,"gsDmg":20,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":1.5},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":8,"bsLife":1.2},"pv":{"dmul":2,"hp":1000,"vtDmg":20},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200},"wither":{"arMul":0.6},"warden":{"dr":0,"rgHits":6,"rgGap":2.8,"bmDmg":100,"slDmg":80}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
@@ -321,7 +322,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V17.4';
+const VERSION='V17.5';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
