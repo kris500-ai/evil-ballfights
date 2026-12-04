@@ -6,7 +6,7 @@ const ARENAS={short:['Shortform','The 480 x 480 arena from the shorts. Best for 
  boss:['Boss','A huge arena: one Boss with 100x health against a whole party. Health packs appear in all four corners.']};
 function fixBoss(){if(cfg.arena!=='boss')return;const b=cfg.roster.filter(e=>e.boss);if(b.length>1)b.slice(1).forEach(e=>e.boss=false);if(!b.length&&cfg.roster.length)cfg.roster[0].boss=true;}
 function seg(el,opts,cur,fn){el.innerHTML='';for(const [k,l] of opts){const b=document.createElement('button');b.textContent=l;b.dataset.k=k;b.className=k===cur?'on':'';b.onclick=()=>{fn(k);fixBoss();save();render()};el.append(b);}}
-const ball=c=>c==='tr'?'<span class="dot rnd fast">!</span>':c?`<span class="dot" style="background:${c.fill};border-color:${c.line}"></span>`:'<span class="dot rnd">?</span>';
+const ball=c=>c==='tr'?'<span class="dot rnd fast">!</span>':c?`<span class="dot${c.id==='soul'?' heart':''}" style="background:${c.fill};border-color:${c.line}"></span>`:'<span class="dot rnd">?</span>';
 function add(id){if(id==='soul'&&cfg.roster.some(e=>e.id==='soul'))return;   /* only one Soul: there is only one player */
  const c=byId(id),boss=cfg.arena==='boss'&&(c&&c.bossOnly||!cfg.roster.some(e=>e.boss));
  if(boss)cfg.roster.forEach(e=>e.boss=false);cfg.roster.push({id,team:cfg.roster.length%2,boss:!!boss});}

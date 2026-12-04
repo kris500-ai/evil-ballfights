@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);
-function toc(items){const t=$('#toc'),SS=loadStats(),un=[],sp=[];t.innerHTML='<h3>Contents</h3>';for(const [id,name,c] of items){const a=document.createElement('a');a.href='#sec-'+id;a.innerHTML='<span class="dot" style="background:'+c.fill+';border-color:'+c.line+'"></span> '+name;if(c.special)sp.push(a);else if(SS[id]&&SS[id].rndBl)un.push(a);else t.append(a);}
+function toc(items){const t=$('#toc'),SS=loadStats(),un=[],sp=[];t.innerHTML='<h3>Contents</h3>';for(const [id,name,c] of items){const a=document.createElement('a');a.href='#sec-'+id;a.innerHTML='<span class="dot'+(id==='soul'?' heart':'')+'" style="background:'+c.fill+';border-color:'+c.line+'"></span> '+name;if(c.special)sp.push(a);else if(SS[id]&&SS[id].rndBl)un.push(a);else t.append(a);}
  if(un.length){const h=document.createElement('h3');h.className='toc2';h.textContent='Unbalanced';t.append(h);for(const a of un)t.append(a);}
  if(sp.length){const h=document.createElement('h3');h.className='toc2';h.textContent='Special';t.append(h);for(const a of sp)t.append(a);}}   /* V13.1: normal and unbalanced characters get separate contents tables */
 function spy(){const links=[...document.querySelectorAll('#toc a')];if(!links.length)return;   /* V14.5: the contents links are split into two tables, so pick the section by its position on the page, not by link order */
@@ -18,7 +18,7 @@ function rename(row,c,m,cur){const nm=row.querySelector('.nm'),inp=document.crea
 function render(){
  const mv=loadMv(),root=$('#list');root.innerHTML='';toc(CHARS.map(c=>[c.id,c.name,c]));
  for(const c of CHARS){const ms=MOVES[c.id]||[],box=document.createElement('div');box.className='movebox sec';box.id='sec-'+c.id;
-  const h=document.createElement('div');h.className='sech';h.innerHTML=`<h2><span class="dot" style="background:${c.fill};border-color:${c.line}"></span> ${c.name}</h2>`;
+  const h=document.createElement('div');h.className='sech';h.innerHTML=`<h2><span class="dot${c.id==='soul'?' heart':''}" style="background:${c.fill};border-color:${c.line}"></span> ${c.name}</h2>`;
   box.append(h);
   const act=mvSort(c.id,ms.filter(m=>m.kind!=='passive')),ord=[...act,...ms.filter(m=>m.kind==='passive')];
   if((loadMvOrder()[c.id]||[]).length){const rs=document.createElement('button');rs.textContent='Reset order';rs.title='Back to the default attack order';rs.onclick=()=>{const o=loadMvOrder();delete o[c.id];saveMvOrder(o);render();};h.append(rs);}

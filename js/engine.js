@@ -171,9 +171,9 @@ function move(f,dt){
 function stMah(f,n,key){if(f.id!=='mah')return;if(f.ad&&f.seen&&f.seen.has(key)){f.pool+=n;f.hy=t+.3;}else if(f.ad)f.hr=t+.3;}   /* status ticks: adapted ones are regenerated */
 function status(f,dt){
  if(f.id==='mah'&&f.ad&&f.hp>0&&f.hp<f.mx)f.hp=Math.min(f.mx,f.hp+(LONG?ST.mah.nregL:ST.mah.nreg)*dt);   /* slow natural regeneration while adapted */
- if(f.kr){if(t>f.krEnd)f.kr=0;else if(f.hp>1){const iv=ST.sans.krInt/(1+ST.sans.krStack*(f.kr-1));f.kt+=dt;if(f.kt>=iv){f.kt-=iv;f.hp=Math.max(1,f.hp-ST.sans.krTick);if(E.domCheck)E.domCheck(f);if(f.kSrc&&f.kSrc.dealt!==undefined)f.kSrc.dealt+=ST.sans.krTick;stMah(f,ST.sans.krTick,'st:karma');tickSnd();if(f.id==='opm'&&f.hp<=1)f.last=1;}}}
- if(f.wth>t&&!f.dying){f.wk+=dt;if(f.wk>=ST.wfx.int){f.wk-=ST.wfx.int;if(!(f.clone||f.minion)||ST.wfx.minions){tickSnd();if(f.last)return;f.hp-=ST.wfx.tick;if(E.domCheck)E.domCheck(f);if(f.wSrc&&f.wSrc.dealt!==undefined)f.wSrc.dealt+=ST.wfx.tick;stMah(f,ST.wfx.tick,'st:wither');if(!f.clone)flt('-'+ST.wfx.tick,'#cfcfd8',f);if(f.id==='opm'&&f.hp<=1){f.hp=1;f.last=1;}else if(f.hp<=0){die(f);return;}}}}
- if(f.psn>t&&!f.dying){f.pk+=dt;if(f.pk>=ST.pfx.int){f.pk-=ST.pfx.int;if(!(f.clone||f.minion)||ST.pfx.minions){tickSnd();if(f.last)return;f.hp-=ST.pfx.tick;if(E.domCheck)E.domCheck(f);if(f.pSrc&&f.pSrc.dealt!==undefined)f.pSrc.dealt+=ST.pfx.tick;stMah(f,ST.pfx.tick,'st:poison');if(!f.clone)flt('-'+ST.pfx.tick,'#6bff7a',f);if(f.id==='opm'&&f.hp<=1){f.hp=1;f.last=1;}else if(f.hp<=0){die(f);return;}}}}   /* Poison (Mutant) */
+ if(f.kr){if(t>f.krEnd)f.kr=0;else if(f.hp>1){const iv=ST.sans.krInt/(1+ST.sans.krStack*(f.kr-1));f.kt+=dt;if(f.kt>=iv){f.kt-=iv;f.hp=Math.max(1,f.hp-ST.sans.krTick);if(E.soulTint)E.soulTint(f,'#ff3bd4');if(E.domCheck)E.domCheck(f);if(f.kSrc&&f.kSrc.dealt!==undefined)f.kSrc.dealt+=ST.sans.krTick;stMah(f,ST.sans.krTick,'st:karma');tickSnd();if(f.id==='opm'&&f.hp<=1)f.last=1;}}}
+ if(f.wth>t&&!f.dying){f.wk+=dt;if(f.wk>=ST.wfx.int){f.wk-=ST.wfx.int;if(!(f.clone||f.minion)||ST.wfx.minions){tickSnd();if(f.last)return;f.hp-=ST.wfx.tick;if(E.soulTint)E.soulTint(f,'#9a9aa8');if(E.domCheck)E.domCheck(f);if(f.wSrc&&f.wSrc.dealt!==undefined)f.wSrc.dealt+=ST.wfx.tick;stMah(f,ST.wfx.tick,'st:wither');if(!f.clone)flt('-'+ST.wfx.tick,'#cfcfd8',f);if(f.id==='opm'&&f.hp<=1){f.hp=1;f.last=1;}else if(f.hp<=0){die(f);return;}}}}
+ if(f.psn>t&&!f.dying){f.pk+=dt;if(f.pk>=ST.pfx.int){f.pk-=ST.pfx.int;if(!(f.clone||f.minion)||ST.pfx.minions){tickSnd();if(f.last)return;f.hp-=ST.pfx.tick;if(E.soulTint)E.soulTint(f,'#6bff7a');if(E.domCheck)E.domCheck(f);if(f.pSrc&&f.pSrc.dealt!==undefined)f.pSrc.dealt+=ST.pfx.tick;stMah(f,ST.pfx.tick,'st:poison');if(!f.clone)flt('-'+ST.pfx.tick,'#6bff7a',f);if(f.id==='opm'&&f.hp<=1){f.hp=1;f.last=1;}else if(f.hp<=0){die(f);return;}}}}   /* Poison (Mutant) */
  if(f.mut&&f.mut.regen&&f.hp>0&&f.hp<f.mx)f.hp=Math.min(f.mx,f.hp+ST.mutant.regen*dt);   /* Regen mutation */
  if(f.pool>0){const h=Math.min(f.pool,ST.mah.regen*dt);f.hp=Math.min(f.mx,f.hp+h);f.pool-=h;}   /* Mahoraga regains damage from attacks he adapted to */
  f.wa+=(f.wtg-f.wa)*Math.min(1,dt*14);
@@ -281,7 +281,9 @@ function drawF(f){if(f.dead||f.clone||f.hid)return;
  if(!FFAM&&f.id!=='soul'){g.save();g.beginPath();g.arc(f.x,f.y,f.r+6,0,7);g.lineWidth=4;g.strokeStyle=f.ring;g.stroke();g.restore();}   /* team ring (team mode only) */
  E.look[f.id](f);
  if(f.kb)txt('FLYING '+f.kb.n,f.x,f.y-f.r-14,9,'#ff4a4a','center','#000');
- if(!f.minion&&!f.var)txt(f.name.toUpperCase().slice(0,16)+(f.id==='sans'?'  D'+f.dodges:''),f.x,f.y+f.r+16,8,'#fff','center','#000');}
+ if(!f.minion&&!f.var)txt(f.name.toUpperCase().slice(0,16)+(f.id==='sans'?'  D'+f.dodges:''),f.x,f.y+f.r+16,8,'#fff','center','#000');
+ if(f.id==='soul'){const w=Math.max(30,f.r*2.4),x=f.x-w/2,y=f.y+f.r+24,q=cl(f.hp/f.mx,0,1);g.save();g.fillStyle='#000';g.fillRect(x-2,y-2,w+4,9);g.fillStyle='#c0001a';g.fillRect(x,y,w,5);g.fillStyle='#ffe600';g.fillRect(x,y,w*q,5);g.restore();}   /* the Soul's little health bar */
+}
 let HOVF=null;const HUDR=[];E.hudr=HUDR;E.focusOn=()=>!!FOC;   /* clickable cooldown bars (Focus Mode) */
 const fmtDmg=v=>v<1000?String(Math.round(v)):(v<10000?(v/1000).toFixed(1).replace(/\.0$/,''):Math.round(v/1000))+'K';
 function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=one?[one]:(over&&LONG)?[...OR].sort((a,b)=>(b.dealt||0)-(a.dealt||0)):OR,cols=LONG?6:2,w=LONG?(AR.w-10*(cols-1))/cols:220,y0=AR.y+AR.h+(LONG?34:30),x0=AR.x;HUDR.length=0;
@@ -315,7 +317,7 @@ const focAlive=()=>OR.filter(f=>isDup(f)?F.some(o=>o.id===f.id&&!o.dead&&o.tm===
 const focTarget=f=>isDup(f)&&f.dead?(F.find(o=>o.id===f.id&&!o.dead&&o.tm===f.tm)||f):f;
 function focCur(){return OR.find(o=>o===FOC||(isDup(o)&&FOC&&FOC.id===o.id&&o.tm===FOC.tm));}
 function focList(){const al=focAlive(),cur=focCur(),key=al.map(f=>OR.indexOf(f)).join(',')+'|'+OR.indexOf(cur);if(key===focKey||!FUI)return;focKey=key;
- const box=FUI.querySelector('#fl');box.innerHTML='';for(const f of al){const b=document.createElement('button');b.className=f===cur?'on':'';b.innerHTML='<span class="dot" style="background:'+f.fill+';border-color:'+f.line+'"></span> '+f.name;b.onclick=()=>{FOC=focTarget(f);CAM.x=FOC.x;CAM.y=FOC.y;};box.append(b);}}
+ const box=FUI.querySelector('#fl');box.innerHTML='';for(const f of al){const b=document.createElement('button');b.className=f===cur?'on':'';b.innerHTML='<span class="dot'+(f.id==='soul'?' heart':'')+'" style="background:'+f.fill+';border-color:'+f.line+'"></span> '+f.name;b.onclick=()=>{FOC=focTarget(f);CAM.x=FOC.x;CAM.y=FOC.y;};box.append(b);}}
 function focUI(show){if(!FUI){FUI=document.createElement('div');FUI.id='focusui';
   FUI.innerHTML='<div class="fz"><span>ZOOM</span><input type="range" class="v" min="0.5" max="5" step="0.05" value="'+ZOOM+'" aria-label="Camera zoom"><b>'+ZOOM+'x</b></div><div class="fl"><h3>Fighters</h3><div id="fl"></div></div><button class="fxb" aria-label="Exit Focus Mode" title="Exit Focus Mode (Esc)">X</button>';
   document.body.append(FUI);const sl=FUI.querySelector('input'),ou=FUI.querySelector('.fz b');sl.oninput=()=>{ZOOM=+sl.value;ou.textContent=ZOOM.toFixed(1).replace(/\.0$/,'')+'x';};FUI.querySelector('.fxb').onclick=exitFocus;

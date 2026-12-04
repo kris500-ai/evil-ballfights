@@ -183,3 +183,10 @@ nav a.ver{border:0;padding:2px 0;font-size:8px}
 .sdisc .u{left:50%;top:7%;transform:translateX(-50%)}.sdisc .d{left:50%;bottom:7%;transform:translateX(-50%)}.sdisc .l{left:7%;top:50%;transform:translateY(-50%)}.sdisc .r{right:7%;top:50%;transform:translateY(-50%)}
 .sdisc .lab{position:absolute;left:50%;top:8%;transform:translateX(-50%);font:700 9px "Press Start 2P","Courier New",monospace;color:rgba(255,255,255,.55);pointer-events:none}
 body.soulmode #focusui .fl,body.soulmode #focusui .fxb{display:none}
+/* V17.1: the Soul's icon is the heart itself */
+.dot.heart,.rost .dot.heart{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23f00' d='M2 0h2v1h-2zM12 0h2v1h-2zM1 1h5v1h-5zM10 1h5v1h-5zM0 2h7v1h-7zM9 2h7v1h-7zM0 3h7v1h-7zM9 3h7v1h-7zM0 4h16v1h-16zM0 5h16v1h-16zM0 6h16v1h-16zM0 7h16v1h-16zM0 8h16v1h-16zM0 9h16v1h-16zM2 10h12v1h-12zM2 11h12v1h-12zM4 12h8v1h-8zM4 13h8v1h-8zM6 14h4v1h-4zM6 15h4v1h-4z'/%3E%3C/svg%3E") center/contain no-repeat !important;border:0 !important;border-radius:0;outline:0;image-rendering:pixelated}
+/* V17.2: Yellow Soul mode button */
+#sright{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#sym{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;padding:9px 12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.35);color:rgba(255,255,255,.8);font:700 9px "Press Start 2P","Courier New",monospace;cursor:pointer;touch-action:manipulation}
+#sym i{display:inline-block;width:14px;height:14px;background:#ffee00;clip-path:polygon(12% 0,38% 0,50% 18%,62% 0,88% 0,100% 30%,100% 55%,50% 100%,0 55%,0 30%)}
+#soului.ymode #sym{background:rgba(255,238,0,.25);border-color:#ffee00;color:#ffee00}#soului.ymode #saim{opacity:.35}
