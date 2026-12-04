@@ -759,7 +759,7 @@ function soUI(on){let u=SO.ui;if(!u&&on){u=SO.ui=document.createElement('div');u
   const vec=(el,e)=>{const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,R=r.width/2;let dx=(e.clientX-cx)/R,dy=(e.clientY-cy)/R;const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m;}return[dx,dy,m];};
   const bind=(el,fn,end)=>{el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId);}catch(_){}el._on=1;fn(e);});el.addEventListener('pointermove',e=>{if(el._on)fn(e);});for(const ev of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,()=>{el._on=0;end();});};
   bind(pad,e=>{const [dx,dy,m]=vec(pad,e);if(m<.2){SO.px=SO.py=0;pk.style.transform='translate(-50%,-50%)';return;}const q=Math.round(Math.atan2(dy,dx)/.7854)*.7854;SO.px=Math.cos(q);SO.py=Math.sin(q);if(Math.abs(SO.px)<.01)SO.px=0;if(Math.abs(SO.py)<.01)SO.py=0;pk.style.transform='translate(calc(-50% + '+SO.px*38+'%),calc(-50% + '+SO.py*38+'%))';},()=>{SO.px=SO.py=0;pk.style.transform='translate(-50%,-50%)';});
-  bind(aim,e=>{const pp=soulP();if(pp&&pp.ym){SO.fireJ=1;return;}const [dx,dy,m]=vec(aim,e);ak.style.transform='translate(calc(-50% + '+dx*38+'%),calc(-50% + '+dy*38+'%))';if(m>.25){SO.aimA=Math.atan2(dy,dx);SO.aimOn=1;}else SO.aimOn=0;},()=>{SO.fireJ=0;if(SO.aimOn){const p=soulP();if(p&&!p.ym)soSlash(p,SO.aimA);}SO.aimOn=0;ak.style.transform='translate(-50%,-50%)';});
+  bind(aim,e=>{const [dx,dy,m]=vec(aim,e);ak.style.transform='translate(calc(-50% + '+dx*38+'%),calc(-50% + '+dy*38+'%))';if(m>.25){SO.aimA=Math.atan2(dy,dx);SO.aimOn=1;}else SO.aimOn=0;},()=>{if(SO.aimOn){const p=soulP();if(p&&!p.ym)soSlash(p,SO.aimA);}SO.aimOn=0;ak.style.transform='translate(-50%,-50%)';});
   const KM={w:'up',a:'lf',s:'dn',d:'rt',arrowup:'up',arrowleft:'lf',arrowdown:'dn',arrowright:'rt'};
   addEventListener('keydown',e=>{if(!SO.act)return;if(e.code===soKey()){e.preventDefault();if(!e.repeat)soMode(soulP());return;}if(e.code==='Space'){SO.kfire=1;e.preventDefault();return;}const k=KM[e.key.toLowerCase()];if(k){SO[k]=1;e.preventDefault();}});addEventListener('keyup',e=>{if(e.code==='Space')SO.kfire=0;const k=KM[e.key.toLowerCase()];if(k)SO[k]=0;});addEventListener('blur',()=>{SO.up=SO.dn=SO.lf=SO.rt=0;});
   u.querySelector('#sym').onclick=()=>soMode(soulP());
@@ -769,9 +769,9 @@ function soUI(on){let u=SO.ui;if(!u&&on){u=SO.ui=document.createElement('div');u
 E.soulInit=OR=>{const s=OR.find(f=>f.id==='soul');if(!s){soUI(false);document.body.classList.remove('soulmode');return;}s.pl=1;s.slN=0;s.n0=0;s.next=0;s.fa=-1.5708;SO.up=SO.dn=SO.lf=SO.rt=SO.px=SO.py=0;soUI(true);document.body.classList.add('soulmode');E.enterFocus(s);};
 const _tkS=E.tick;E.tick=dt=>{_tkS(dt);const p=soulP(),ov=E.state().over;if(!p||ov){if(SO.act)soUI(false);if(!p)document.body.classList.remove('soulmode');return;}if(!SO.act)soUI(true);
  if(E.focus()!==p)E.enterFocus(p);   /* the camera stays on the Soul */
- if(p.ym)soYellow(p,SO.msA!==null||SO.fireJ||SO.kfire);else if(SO.msA!==null)soSlash(p,SO.msA);};
+ if(p.ym){const a=SO.msA!==null?SO.msA:SO.aimOn?SO.aimA:null;if(a!==null)p.ya=a;soYellow(p,a!==null||SO.kfire);}else if(SO.msA!==null)soSlash(p,SO.msA);};
 L.soul=f=>{const r=f.r,c=r*2/16,n=T();let col=n<f.tT?f.tcol:(n<f.soul?BLU:(f.ym?'#ffee00':'#ff0000'));if(n<f.flash)col='#fff';
- if(f.pl&&SO.aimOn&&!f.ym){const S=ST.soul,R=S.slReach*.92,a=SO.aimA,half=S.slAng*Math.PI/360;g.save();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;g.setLineDash([6,6]);g.beginPath();g.moveTo(f.x+Math.cos(a)*(r+4),f.y+Math.sin(a)*(r+4));g.lineTo(f.x+Math.cos(a)*R,f.y+Math.sin(a)*R);g.stroke();g.setLineDash([]);g.globalAlpha=.3;g.beginPath();g.arc(f.x,f.y,R,a-half,a+half);g.stroke();
+ if(f.pl&&SO.aimOn){const S=ST.soul,R=f.ym?240:S.slReach*.92,a=SO.aimA,half=S.slAng*Math.PI/360;g.save();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=2;g.setLineDash([6,6]);g.beginPath();g.moveTo(f.x+Math.cos(a)*(r+4),f.y+Math.sin(a)*(r+4));g.lineTo(f.x+Math.cos(a)*R,f.y+Math.sin(a)*R);g.stroke();g.setLineDash([]);if(!f.ym){g.globalAlpha=.3;g.beginPath();g.arc(f.x,f.y,R,a-half,a+half);g.stroke();}
   const rx=f.x+Math.cos(a)*R,ry=f.y+Math.sin(a)*R;g.globalAlpha=.95;g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(rx,ry,9,0,7);g.moveTo(rx-15,ry);g.lineTo(rx-5,ry);g.moveTo(rx+5,ry);g.lineTo(rx+15,ry);g.moveTo(rx,ry-15);g.lineTo(rx,ry-5);g.moveTo(rx,ry+5);g.lineTo(rx,ry+15);g.stroke();g.restore();}
  g.save();g.fillStyle=col;
  if(f.ym){const ta=f.ya===undefined?-1.5708:f.ya;if(f.yr===undefined)f.yr=ta;let d=ta-f.yr;d=Math.atan2(Math.sin(d),Math.cos(d));f.yr+=d*.25;g.translate(f.x,f.y);g.rotate(f.yr-1.5708);   /* the Yellow Soul points its tip at its target */
@@ -780,12 +780,12 @@ L.soul=f=>{const r=f.r,c=r*2/16,n=T();let col=n<f.tT?f.tcol:(n<f.soul?BLU:(f.ym?
  g.restore();};
 function ybDraw(g,h){g.save();g.translate(h.x,h.y);g.rotate(h.ang+Math.PI);const L=15,W=7,gr=g.createRadialGradient(0,0,0,0,0,L*1.5);gr.addColorStop(0,'rgba(255,240,0,.5)');gr.addColorStop(1,'rgba(255,240,0,0)');g.fillStyle=gr;g.beginPath();g.arc(0,0,L*1.5,0,7);g.fill();
  g.fillStyle='#ffee00';g.beginPath();g.moveTo(L,0);g.bezierCurveTo(L*.35,-W*1.05,-L*.75,-W*1.15,-L*.75,0);g.bezierCurveTo(-L*.75,W*1.15,L*.35,W*1.05,L,0);g.fill();g.fillStyle='#fffbb0';g.beginPath();g.ellipse(-L*.1,0,L*.45,W*.4,0,0,7);g.fill();g.restore();}
-function soYellow(p,fire){const S=ST.soul,n=T(),en=nearest(p,foes(p));let a=p.ya;if(en){a=Math.atan2(en.y-p.y,en.x-p.x);p.ya=a;}   /* the heart always points at the nearest enemy */
- if(!fire||a===undefined||n<(p.yN||0))return;let live=0;for(const h of H)if(h.k==='ybul'&&h.src===p&&h.life>0)live++;if(live>=S.yMax)return;   /* cooldown: only a few bullets on screen at a time */
+function soYellow(p,fire){const S=ST.soul,n=T();let a=p.ya;if(a===undefined)a=p.fa||0;   /* manually aimed with the mouse or the aim stick; the heart points the way it last aimed */
+ if(!fire||n<(p.yN||0))return;
  p.yN=n+S.yRate;p.n0=n;E.sfx('soulShot',.5);
  addH({k:'ybul',src:p,x:p.x+Math.cos(a)*p.r,y:p.y+Math.sin(a)*p.r,vx:Math.cos(a)*S.ySp,vy:Math.sin(a)*S.ySp,r:7,dmg:S.yDmg,o:{noifr:1},life:S.yLife,die:1,ang:a,hit:h=>{burst(h.x,h.y,4,['#ffee00','#fff'],200,3,0,.3);},upd:(h,d)=>{h.x+=h.vx*d;h.y+=h.vy*d;},draw:ybDraw});}
 function soPulse(p,col){ring(p.x,p.y,p.r*3,col,.35);ring(p.x,p.y,p.r*6,col,.5);ring(p.x,p.y,p.r*10,col,.7);burst(p.x,p.y,30,[col,'#fff'],420,4,0,.6);sh(5);}
-function soMode(p){if(!p)return;p.ym=!p.ym;p.yr=undefined;soPulse(p,p.ym?'#ffee00':'#ff0000');const u=SO.ui;if(u){u.classList.toggle('ymode',!!p.ym);const l=u.querySelector('#saim .lab');if(l)l.textContent=p.ym?'FIRE':'AIM';}}
+function soMode(p){if(!p)return;p.ym=!p.ym;p.yr=undefined;soPulse(p,p.ym?'#ffee00':'#ff0000');const u=SO.ui;if(u){u.classList.toggle('ymode',!!p.ym);const l=u.querySelector('#saim .lab');if(l)l.textContent='AIM';}}
 const soKey=()=>{try{return JSON.parse(localStorage.getItem('ballfights.keys')||'{}').yellow||'Tab';}catch(e){return'Tab';}};
 /* ===================== GOJO & SUKUNA (Jujutsu Kaisen) ===================== */
 /* Domain Expansion (E.dom): below 1% health the caster cannot die. A black circle expands while time slows and everything outside fades to black and stops;
