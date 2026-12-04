@@ -183,7 +183,7 @@ function status(f,dt){
  if(f.minion&&f.id!=='anchor'&&f.id!=='crystal'){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
   if(d<f.r+tg.r+8&&t>=f.at){f.at=t+ST.skel.cd;f.sw=t;E.dmg(f,tg,ST.skel.sword,{wither:1});burst(tg.x,tg.y,5,['#555','#fff'],200,3,0,.4);E.thud();}}}
 }
-function begin(f){if(f.id==='soul')return;const en=f.id==='warden'&&E.wdEn?E.wdEn(f):E.tgts(f);if(!en.length)return;const tg=f.lock&&!f.lock.dead&&!f.lock.dying&&en.includes(f.lock)?f.lock:E.nearest(f,en),sq=E.seq(f);if(!sq.length){f.next=t+1;return;}const a=sq[f.qi%sq.length];f.qi++;
+function begin(f){if(f.id==='soul'||f.id==='psoul')return;const en=f.id==='warden'&&E.wdEn?E.wdEn(f):E.tgts(f);if(!en.length)return;const tg=f.lock&&!f.lock.dead&&!f.lock.dying&&en.includes(f.lock)?f.lock:E.nearest(f,en),sq=E.seq(f);if(!sq.length){f.next=t+1;return;}const a=sq[f.qi%sq.length];f.qi++;
  f.lab=a[0];f.n0=t;f.atkN++;const ad=f.id==='mah'&&f.ad;f.frz=t+(ad?a[2]*.4:a[2]);const gap=ad?ST.mah.adGap:(f.id==='warden'&&f.rage?ST.warden.rgap||ST.warden.rgGap:ST[f.id].gap);f.next=t+(ad?Math.max(gap,a[2]*.5):Math.max(gap,a[2]+.4))*(f.domActive&&ST[f.id].domCd?ST[f.id].domCd:1);E.bk=bsOf(f);a[1](f,tg);E.bk=1;}   /* adapted Mahoraga: faster cooldowns */
 const tintC=(c,to,k)=>c.map((v,i)=>Math.round(v+(to[i]-v)*k));
 function mutate(c,p){const S=ST.mutant,u=(a,b)=>a+(b-a)*rnd(),hm=u(S.hpMin,S.hpMax);   /* each Mutant clone: random health, damage and size relative to its parent, and maybe a mutation */
@@ -280,20 +280,20 @@ function drawClones(){const gr={};for(const f of F)if(f.clone&&!f.dead){const k=
   if(!FFAM){g.strokeStyle=c;g.lineWidth=3;g.beginPath();for(const d of l){g.moveTo(d.x+d.r+4,d.y);g.arc(d.x,d.y,d.r+4,0,7);}g.stroke();}
   if(F.length<=70){for(const d of l){const nc=E.numCol(d);txt(String(Math.ceil(d.hp)),d.x,d.y+1,8,nc?nc[0]:'#000','center',nc?nc[1]:0);}}}}
 function drawF(f){if(f.dead||f.clone||f.hid)return;
- if(!FFAM&&f.id!=='soul'){g.save();g.beginPath();g.arc(f.x,f.y,f.r+6,0,7);g.lineWidth=4;g.strokeStyle=f.ring;g.stroke();g.restore();}   /* team ring (team mode only) */
+ if(!FFAM&&f.id!=='soul'&&f.id!=='psoul'){g.save();g.beginPath();g.arc(f.x,f.y,f.r+6,0,7);g.lineWidth=4;g.strokeStyle=f.ring;g.stroke();g.restore();}   /* team ring (team mode only) */
  E.look[f.id](f);
  if(f.kb)txt('FLYING '+f.kb.n,f.x,f.y-f.r-14,9,'#ff4a4a','center','#000');
  if(!f.minion&&!f.var)txt(f.name.toUpperCase().slice(0,16)+(f.id==='sans'?'  D'+f.dodges:''),f.x,f.y+f.r+16,8,'#fff','center','#000');
- if(f.id==='soul'){const w=Math.max(30,f.r*2.4),x=f.x-w/2,y=f.y+f.r+24,q=cl(f.hp/f.mx,0,1);g.save();g.fillStyle='#000';g.fillRect(x-2,y-2,w+4,9);g.fillStyle='#c0001a';g.fillRect(x,y,w,5);g.fillStyle='#ffe600';g.fillRect(x,y,w*q,5);if(f.pOn){const pq=cl(1-(f.pN-t)/f.pL,0,1);g.fillStyle='rgba(0,0,0,.6)';g.fillRect(x,y+7,w,2);g.fillStyle='#fff';g.fillRect(x,y+7,w*pq,2);}g.restore();}   /* the Soul's little health bar */
+ if(f.id==='soul'||f.id==='psoul'){const w=Math.max(30,f.r*2.4),x=f.x-w/2,y=f.y+f.r+24,q=cl(f.hp/f.mx,0,1);g.save();g.fillStyle='#000';g.fillRect(x-2,y-2,w+4,9);g.fillStyle=f.id==='psoul'?'#2e2e36':'#c0001a';g.fillRect(x,y,w,5);g.fillStyle=f.id==='psoul'?'#e4e4ee':'#ffe600';g.fillRect(x,y,w*q,5);if(f.pOn){const pq=cl(1-(f.pN-t)/f.pL,0,1);g.fillStyle='rgba(0,0,0,.6)';g.fillRect(x,y+7,w,2);g.fillStyle='#fff';g.fillRect(x,y+7,w*pq,2);}g.restore();}   /* the Soul's little health bar */
 }
 let HOVF=null;const HUDR=[];E.hudr=HUDR;E.focusOn=()=>!!FOC;   /* clickable cooldown bars (Focus Mode) */
 const fmtDmg=v=>v<1000?String(Math.round(v)):(v<10000?(v/1000).toFixed(1).replace(/\.0$/,''):Math.round(v/1000))+'K';
 function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=one?[one]:(over&&LONG)?[...OR].sort((a,b)=>(b.dealt||0)-(a.dealt||0)):OR,cols=LONG?6:2,w=LONG?(AR.w-10*(cols-1))/cols:220,y0=AR.y+AR.h+(LONG?34:30),x0=AR.x;HUDR.length=0;
  ors.forEach((f,i)=>{const x=one?CW/2-w/2:x0+(i%cols)*(w+(LONG?10:20)),y=one?CH-72:y0+((i/cols)|0)*(LONG?58:60);   /* Focus Mode: just the focused fighter's bar, bottom centre */
  
-  const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):(f.id==='soul'?cl(f.hp/f.mx,0,1):f.dead?1:cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
+  const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):((f.id==='soul'||f.id==='psoul')?cl(f.hp/f.mx,0,1):f.dead?1:cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
   g.save();if(gone&&OR.length>2)g.globalAlpha=.3;   /* defeated fighters fade when there are more than 2 */
-  rr(x,y,w,28,9);g.fillStyle=f.id==='soul'?'#5a000d':'#141414';g.fill();g.save();rr(x,y,w,28,9);g.clip();g.fillStyle=gone?'#333':(f.id==='soul'?'#ffe600':f.id==='knight'?'#ffffff':f.fill);g.globalAlpha*=.55;g.fillRect(x,y,w*pr,28);g.restore();
+  rr(x,y,w,28,9);g.fillStyle=f.id==='soul'?'#5a000d':f.id==='psoul'?'#2a2a30':'#141414';g.fill();g.save();rr(x,y,w,28,9);g.clip();g.fillStyle=gone?'#333':(f.id==='soul'?'#ffe600':f.id==='psoul'?'#e4e4ee':f.id==='knight'?'#ffffff':f.fill);g.globalAlpha*=.55;g.fillRect(x,y,w*pr,28);g.restore();
   if(HOVF===f&&!FOC&&!gone){g.save();rr(x,y,w,28,9);g.clip();g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x,y,w,28);g.restore();}   /* hover = click to focus */
   rr(x,y,w,28,9);g.lineWidth=2;g.strokeStyle=hc(f);g.stroke();
   txt(gone?'DEFEATED':(dd?(f.id==='mutant'?'MULTIPLY':'DUPLICATE'):E.nextName(f)),x+w/2,y+15,LONG?8:9,'#fff','center','#000');
@@ -319,7 +319,7 @@ const focAlive=()=>OR.filter(f=>isDup(f)?F.some(o=>o.id===f.id&&!o.dead&&o.tm===
 const focTarget=f=>isDup(f)&&f.dead?(F.find(o=>o.id===f.id&&!o.dead&&o.tm===f.tm)||f):f;
 function focCur(){return OR.find(o=>o===FOC||(isDup(o)&&FOC&&FOC.id===o.id&&o.tm===FOC.tm));}
 function focList(){const al=focAlive(),cur=focCur(),key=al.map(f=>OR.indexOf(f)).join(',')+'|'+OR.indexOf(cur);if(key===focKey||!FUI)return;focKey=key;
- const box=FUI.querySelector('#fl');box.innerHTML='';for(const f of al){const b=document.createElement('button');b.className=f===cur?'on':'';b.innerHTML='<span class="dot'+(f.id==='soul'?' heart':'')+'" style="background:'+f.fill+';border-color:'+f.line+'"></span> '+f.name;b.onclick=()=>{FOC=focTarget(f);CAM.x=FOC.x;CAM.y=FOC.y;};box.append(b);}}
+ const box=FUI.querySelector('#fl');box.innerHTML='';for(const f of al){const b=document.createElement('button');b.className=f===cur?'on':'';b.innerHTML='<span class="dot'+(f.id==='soul'||f.id==='psoul'?' heart':'')+'" style="background:'+f.fill+';border-color:'+f.line+'"></span> '+f.name;b.onclick=()=>{FOC=focTarget(f);CAM.x=FOC.x;CAM.y=FOC.y;};box.append(b);}}
 function focUI(show){if(!FUI){FUI=document.createElement('div');FUI.id='focusui';
   FUI.innerHTML='<div class="fz"><span>ZOOM</span><input type="range" class="v" min="0.5" max="5" step="0.05" value="'+ZOOM+'" aria-label="Camera zoom"><b>'+ZOOM+'x</b></div><div class="fl"><h3>Fighters</h3><div id="fl"></div></div><button class="fxb" aria-label="Exit Focus Mode" title="Exit Focus Mode (Esc)">X</button>';
   document.body.append(FUI);const sl=FUI.querySelector('input'),ou=FUI.querySelector('.fz b');sl.oninput=()=>{ZOOM=+sl.value;ou.textContent=ZOOM.toFixed(1).replace(/\.0$/,'')+'x';};FUI.querySelector('.fxb').onclick=exitFocus;

@@ -18,7 +18,7 @@ function rename(row,c,m,cur){const nm=row.querySelector('.nm'),inp=document.crea
 function render(){
  const mv=loadMv(),root=$('#list');root.innerHTML='';toc(CHARS.map(c=>[c.id,c.name,c]));
  for(const c of CHARS){const ms=MOVES[c.id]||[],box=document.createElement('div');box.className='movebox sec';box.id='sec-'+c.id;
-  const h=document.createElement('div');h.className='sech';h.innerHTML=`<h2><span class="dot${c.id==='soul'?' heart':''}" style="background:${c.fill};border-color:${c.line}"></span> ${c.name}</h2>`;
+  const h=document.createElement('div');h.className='sech';h.innerHTML=`<h2><span class="dot${c.id==='soul'||c.id==='psoul'?' heart':''}" style="background:${c.fill};border-color:${c.line}"></span> ${c.name}</h2>`;
   box.append(h);
   const act=mvSort(c.id,ms.filter(m=>m.kind!=='passive')),ord=[...act,...ms.filter(m=>m.kind==='passive')];
   if((loadMvOrder()[c.id]||[]).length){const rs=document.createElement('button');rs.textContent='Reset order';rs.title='Back to the default attack order';rs.onclick=()=>{const o=loadMvOrder();delete o[c.id];saveMvOrder(o);render();};h.append(rs);}
