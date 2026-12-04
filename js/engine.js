@@ -126,12 +126,13 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(tg.arm&&!o.pierce)n*=ST.wither.arMul;
  {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;}   /* Kaizo Knight: configurable damage multiplier */
  if(tg.pdr&&t<tg.pdr&&ST[tg.id]&&ST[tg.id].pfDR)n*=1-ST[tg.id].pfDR/100;   /* Grimm: damage reduction while puffed up */
+ if(tg.id==='soul'&&tg.ym&&ST.soul.yVuln)n*=ST.soul.yVuln;   /* Yellow Soul: optional extra damage taken */
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;   /* innate damage reduction (Knight) */
  let kzb=0;if(tg.id==='kaizo'&&!tg.dying&&ST.kaizo.blkN>0){const K=ST.kaizo;   /* Kaizo Knight block: some hits normally, then the next few at a high damage reduction */
   if(tg.blk>0){kzb=1;n*=1-K.blkDR/100;tg.blk--;tg.bhit=t+.3;E.ring(tg.x,tg.y,tg.r+22,'#cfe0ff',.3);burst(tg.x,tg.y,10,['#fff','#85a2fd'],260,3,0,.4);E.sfx('kzBlock',1,.92+Math.random()*.16);if(tg.blk<=0){tg.bbrk=t;E.sh=Math.max(E.sh,4);}}
   else{tg.bc=(tg.bc||0)+1;if(tg.bc>=K.blkAfter){tg.bc=0;tg.blk=Math.round(K.blkN);tg.bup=t;E.ring(tg.x,tg.y,tg.r+30,'#85a2fd',.4);}}}
  if(tg.domActive&&ST[tg.id]&&ST[tg.id].domDR)n*=1-ST[tg.id].domDR/100;   /* domain casters take reduced damage instead of being invulnerable */
- tg.hp-=n;{const ow=src&&(src.own||src.root||src.owner||src);if(ow&&ow.dealt!==undefined)ow.dealt+=n;}   /* damage done this match, shown in the HUD */
+ tg.hp-=n;if(tg.pl&&E.soulHurt)E.soulHurt(tg);{const ow=src&&(src.own||src.root||src.owner||src);if(ow&&ow.dealt!==undefined)ow.dealt+=n;}   /* damage done this match, shown in the HUD */
  if(adapted){tg.pool+=n;spr('spark',tg.x,tg.y,1.2);}tg.flash=t+.12;if(!o.snd&&!kzb)hitSnd();if(!tg.clone)flt('-'+Math.round(n),'#fff',tg);
  if(tg.dummy&&tg.hp<1)tg.hp=1;
  if(o.wither&&E.mv('wither','decay')&&tg.id!=='wither'&&tg.id!=='skel'){tg.wth=t+ST.wfx.dur;tg.wSrc=src&&(src.own||src.root||src.owner||src);}if(o.poison&&E.mv('mutant','poison')){tg.psn=t+ST.pfx.dur;tg.pSrc=src&&(src.own||src.root||src.owner||src);}if(0)tg.wth=0;   /* Withers and Wither Skeletons are immune to the Wither effect */
@@ -211,7 +212,7 @@ function pickups(){if(!LONG||PV)return;
  else if(PLUS){if(t>=pkNext){pkNext+=Math.max(.5,ST.match.pkPInt);const N=Math.max(0,Math.round(ST.match.pkP)),arm=PHT*2-120;   /* pickups per end of the plus, spread across the end of each arm */
   for(const [ax,ay,vert] of [[PCX,AR.y+60,0],[PCX,AR.y+AR.h-60,0],[AR.x+60,PCY,1],[AR.x+AR.w-60,PCY,1]])for(let i=0;i<N;i++){const o=N>1?(i/(N-1)-.5)*arm:0,px=vert?ax:ax+o,py=vert?ay+o:ay;if(!PK.some(k=>Math.abs(k.x-px)<30&&Math.abs(k.y-py)<30))PK.push({x:px,y:py,v:ST.match.pk});}}}
  else if(t>=pkNext){pkNext+=ST.match.pkInt;for(let i=0;i<30;i++){const x=AR.x+60+rnd()*(AR.w-120),y=AR.y+60+rnd()*(AR.h-120),dx=x-OB.cx,dy=y-OB.cy;if(Math.abs(dx+dy)*.7071>OB.s+40||Math.abs(dy-dx)*.7071>OB.s+40){PK.push({x,y,v:ST.match.pk});break;}}}
- for(let i=PK.length-1;i>=0;i--){const k=PK[i];for(const f of F){if(f.dead||f.clone||f.minion||f.last)continue;if(Math.abs(f.x-k.x)<f.r+22&&Math.abs(f.y-k.y)<f.r+22&&Math.hypot(f.x-cl(f.x,k.x-22,k.x+22),f.y-cl(f.y,k.y-22,k.y+22))<f.r){f.hp=Math.min(f.mx,f.hp+k.v);flt('+'+k.v,'#19e619',f);spr('spark',k.x,k.y,1.5);burst(k.x,k.y,12,['#19e619','#fff'],260,4,0,.6);PK.splice(i,1);break;}}}}
+ for(let i=PK.length-1;i>=0;i--){const k=PK[i];for(const f of F){if(f.dead||f.clone||f.minion||f.last)continue;if(Math.abs(f.x-k.x)<f.r+22&&Math.abs(f.y-k.y)<f.r+22&&Math.hypot(f.x-cl(f.x,k.x-22,k.x+22),f.y-cl(f.y,k.y-22,k.y+22))<f.r){f.hp=Math.min(f.mx,f.hp+k.v);if(f.pl&&E.soulHeal)E.soulHeal(f);flt('+'+k.v,'#19e619',f);spr('spark',k.x,k.y,1.5);burst(k.x,k.y,12,['#19e619','#fff'],260,4,0,.6);PK.splice(i,1);break;}}}}
 function winCheck(){const al=new Set();for(const f of F)if(!f.dead&&!f.minion)al.add(f.tm);
  const nm=f=>BOSS?(f.tm===0?'THE BOSS':'THE PARTY'):(FFAM?f.name.toUpperCase():TEAMS[f.tm].n.toUpperCase()+' TEAM');
  if(al.size===0){over=t;win={label:'DRAW',col:'#ffffff'};return;}
@@ -289,9 +290,9 @@ const fmtDmg=v=>v<1000?String(Math.round(v)):(v<10000?(v/1000).toFixed(1).replac
 function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=one?[one]:(over&&LONG)?[...OR].sort((a,b)=>(b.dealt||0)-(a.dealt||0)):OR,cols=LONG?6:2,w=LONG?(AR.w-10*(cols-1))/cols:220,y0=AR.y+AR.h+(LONG?34:30),x0=AR.x;HUDR.length=0;
  ors.forEach((f,i)=>{const x=one?CW/2-w/2:x0+(i%cols)*(w+(LONG?10:20)),y=one?CH-72:y0+((i/cols)|0)*(LONG?58:60);   /* Focus Mode: just the focused fighter's bar, bottom centre */
  
-  const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):(f.dead?1:cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
+  const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):(f.id==='soul'?cl(f.hp/f.mx,0,1):f.dead?1:cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
   g.save();if(gone&&OR.length>2)g.globalAlpha=.3;   /* defeated fighters fade when there are more than 2 */
-  rr(x,y,w,28,9);g.fillStyle='#141414';g.fill();g.save();rr(x,y,w,28,9);g.clip();g.fillStyle=gone?'#333':(f.id==='knight'?'#ffffff':f.fill);g.globalAlpha*=.55;g.fillRect(x,y,w*pr,28);g.restore();
+  rr(x,y,w,28,9);g.fillStyle=f.id==='soul'?'#5a000d':'#141414';g.fill();g.save();rr(x,y,w,28,9);g.clip();g.fillStyle=gone?'#333':(f.id==='soul'?'#ffe600':f.id==='knight'?'#ffffff':f.fill);g.globalAlpha*=.55;g.fillRect(x,y,w*pr,28);g.restore();
   if(HOVF===f&&!FOC&&!gone){g.save();rr(x,y,w,28,9);g.clip();g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x,y,w,28);g.restore();}   /* hover = click to focus */
   rr(x,y,w,28,9);g.lineWidth=2;g.strokeStyle=hc(f);g.stroke();
   txt(gone?'DEFEATED':(dd?(f.id==='mutant'?'MULTIPLY':'DUPLICATE'):E.nextName(f)),x+w/2,y+15,LONG?8:9,'#fff','center','#000');
