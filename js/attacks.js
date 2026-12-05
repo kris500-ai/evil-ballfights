@@ -757,6 +757,11 @@ E.soulParry=(f,src,n,o)=>{const t=T();if(t<(f.pOk||0))return true;   /* negates 
  ring(f.x,f.y,f.r*4,'#fff',.3);ring(f.x,f.y,f.r*9,'#fff',.5);burst(f.x,f.y,34,['#fff','#cfe8ff'],520,4,0,.6);
  let e=src&&(src.own||src.root||src.owner)||src;if(!e||e.hp===undefined||e===f)e=nearest(f)||e;const ex=e&&e.x!==undefined?e.x:f.x+Math.cos(f.fa||0)*80,ey=e&&e.y!==undefined?e.y:f.y+Math.sin(f.fa||0)*80;
  burst(ex,ey,18,['#fff','#ff4a4a'],420,4,0,.5);ring(ex,ey,60,'#fff',.3);soSlash(f,Math.atan2(ey-f.y,ex-f.x),ex,ey,1);return true;};
+let WC=null;
+/* draws the attacker's own projectile art (its draw function) onto a scratch canvas, turns every pixel white, and stamps it back at the reflected position */
+function whiteCopy(g,hh,h0,od,a){try{const B=cl((h0.r||h0.rr||20)*5,90,320),W=B*2;if(!WC)WC=document.createElement('canvas');if(WC.width!==W){WC.width=W;WC.height=W;}const c=WC.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,W);c.save();c.translate(B-hh.x,B-hh.y);
+ const px=Object.create(h0);px.x=hh.x;px.y=hh.y;px.vx=hh.vx;px.vy=hh.vy;px.ang=a;px.a=a;px.life=hh.life;px.t0=h0.t0;od(c,px);c.restore();c.globalCompositeOperation='source-in';c.fillStyle='#fff';c.fillRect(0,0,W,W);c.globalCompositeOperation='source-over';
+ g.save();g.shadowColor='#fff';g.shadowBlur=16;g.drawImage(WC,hh.x-B,hh.y-B);g.restore();return true;}catch(e){return false;}}
 function pureParry(f,src,n,o){const S=ST.psoul,t=T(),h=E.hh||E.hu;f.pT=0;f.pOk=t+S.pIfr;f.pN=Math.min(f.pN,t+S.pCdOk);f.pL=S.pCdOk;f.flash=t+.25;E.sfx('soulSlash',1);E.hsT=performance.now()+S.pHs*1000;sh(10);
  ring(f.x,f.y,f.r*4,'#fff',.3);ring(f.x,f.y,f.r*9,'#fff',.5);burst(f.x,f.y,40,['#fff','#d8d8e8'],560,4,0,.7);
  let e=src&&(src.own||src.root||src.owner)||src;if(!e||e.hp===undefined||e===f)e=nearest(f)||e;const ex=e&&e.x!==undefined?e.x:f.x+80,ey=e&&e.y!==undefined?e.y:f.y;
@@ -764,12 +769,13 @@ function pureParry(f,src,n,o){const S=ST.psoul,t=T(),h=E.hh||E.hu;f.pT=0;f.pOk=t
  if(h&&spd>60&&!h.refl)kind='proj';
  else if(!src||src.hp===undefined)kind='haz';   /* explosions and other plain-source hazards */
  else kind=Math.hypot(ex-f.x,ey-f.y)<(e.r||0)+f.r+140?'melee':'haz';   /* far away and not a projectile: a beam or hazard */
- if(kind==='proj'){const a=Math.atan2(ey-f.y,ex-f.x),sp=Math.max(520,spd*S.pRSp),R=cl(h.r||h.rr||18,10,60),dm=n*S.pRDmg;
-  addH({k:'reflect',src:f,x:f.x+Math.cos(a)*(f.r+R),y:f.y+Math.sin(a)*(f.r+R),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:R,dmg:dm,o:{noifr:1,snd:1},life:3,die:1,refl:1,
+ if(kind==='proj'){const a=Math.atan2(ey-f.y,ex-f.x),sp=Math.max(520,spd*S.pRSp),R=cl(h.r||h.rr||18,10,60),dm=n*S.pRDmg,od=h.draw,h0=h;
+  if(!h.refl)h.life=0;ring(f.x,f.y,f.r*6,'#fff',.4);
+  sched(.03,()=>addH({k:'reflect',src:f,x:f.x+Math.cos(a)*(f.r+R),y:f.y+Math.sin(a)*(f.r+R),vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:R,dmg:dm,o:{noifr:1,snd:1},life:3,die:1,refl:1,
    upd:(hh,d)=>{hh.x+=hh.vx*d;hh.y+=hh.vy*d;if(rnd()<d*70)burst(hh.x,hh.y,1,['#fff','#cfcfe0'],120,4,0,.4);if(hh.x<AR.x-200||hh.x>AR.x+AR.w+200||hh.y<AR.y-200||hh.y>AR.y+AR.h+200)hh.life=0;},
    hit:hh=>{burst(hh.x,hh.y,12,['#fff','#e8e8f4'],360,4,0,.45);ring(hh.x,hh.y,hh.r*2.4,'#fff',.3);sh(5);},
-   draw:(g,hh)=>{const m=Math.hypot(hh.vx,hh.vy)||1;g.save();g.lineCap='round';g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=hh.r*1.5;g.beginPath();g.moveTo(hh.x,hh.y);g.lineTo(hh.x-hh.vx/m*hh.r*3,hh.y-hh.vy/m*hh.r*3);g.stroke();g.shadowColor='#fff';g.shadowBlur=22;g.fillStyle='#fff';g.beginPath();g.arc(hh.x,hh.y,hh.r,0,7);g.fill();g.restore();}});
-  if(h&&!h.refl)h.life=0;ring(f.x,f.y,f.r*6,'#fff',.4);return true;}
+   draw:(g,hh)=>{if(od&&whiteCopy(g,hh,h0,od,a))return;const m=Math.hypot(hh.vx,hh.vy)||1;g.save();g.lineCap='round';g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=hh.r*1.5;g.beginPath();g.moveTo(hh.x,hh.y);g.lineTo(hh.x-hh.vx/m*hh.r*3,hh.y-hh.vy/m*hh.r*3);g.stroke();g.shadowColor='#fff';g.shadowBlur=22;g.fillStyle='#fff';g.beginPath();g.arc(hh.x,hh.y,hh.r,0,7);g.fill();g.restore();}}));
+  return true;}
  if(kind==='haz'){f.hp=Math.min(f.mx,f.hp+S.pHeal);E.soulHeal(f);return true;}
  const N=S.csN;for(let i=0;i<N;i++)sched(i*S.csGap+.02,()=>{if(f.dead||f.dying)return;const ox=e&&e.x!==undefined&&!e.dead?e.x:ex,oy=e&&e.y!==undefined&&!e.dead?e.y:ey,sg=i%2?-1:1,an=sg*(rnd()-.5)*.9+(i%2?Math.PI:0)+(rnd()-.5)*.25,L=S.csLen;
   if(e&&e.hp!==undefined&&!e.dead)dmg(f,e,S.csDmg,{noifr:1,snd:1,noinf:1});E.sfx('soulSlash',.6);sh(4);burst(ox,oy,8,['#fff','#e8e8f4'],360,3,0,.35);
