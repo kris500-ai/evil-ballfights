@@ -186,6 +186,25 @@ const PVON=1;
   ['gap','Time between attacks',3.5,'seconds']]};
  const cr={id:'crystal',title:'End Crystal',stats:[['hp','Health (each)',1,'HP'],['ifr','Immunity frames after a hit',0,'seconds']]};
  SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='warden'))+1,0,d,cr);}
+/* ===== FRIEREN (V18) ===== */
+{const fr={id:'frieren',title:'Frieren',char:true,name:'Frieren',fill:'#EDE9F3',line:'#DCBB7B',text:'#3a3350',stats:[
+  ['hp','Health',90*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['mana','Mana: maximum (it does not regenerate on its own; it is refilled once at half health)',100,'mana'],['hfFrac','Awakening: she refills all mana and unlocks her new attacks at or below (fraction of max HP)',.5,'fraction'],
+  ['shProj','Mana Shield: mana spent per projectile blocked',6,'mana'],['shMelee','Mana Shield: mana spent per melee attack blocked',10,'mana'],['dgD','Dodge: distance (lasers and hazards, infinite dodges)',130,'px'],
+  ['magN','Ordinary Magic: light beams',7,'count'],['magInt','Ordinary Magic: time between beams',.08,'seconds'],['magDmg','Ordinary Magic: damage per beam',7,'damage'],['magSp','Ordinary Magic: speed',560,'px/s'],['magTurn','Ordinary Magic: homing turn rate',6,'rad/s'],['magLife','Ordinary Magic: lifetime',3,'seconds'],['magR','Ordinary Magic: size',8,'radius px'],
+  ['zCh','Zoltraak: chant time',1,'seconds'],['zW','Zoltraak: width',150,'radius px'],['zDmg','Zoltraak: damage',140,'damage'],
+  ['jdCh','Judradjim: charge time',1.2,'seconds'],['jdR','Judradjim: orb size',48,'radius px'],['jdN','Judradjim: lightning volleys',4,'count'],['jdInt','Judradjim: time between volleys',.35,'seconds'],['jdDmg','Judradjim: damage per arc',18,'damage'],
+  ['vzTel','Vollzanbel: warning time',.9,'seconds'],['vzW','Vollzanbel: geyser width',150,'px'],['vzH','Vollzanbel: geyser height',700,'px'],['vzDur','Vollzanbel: duration',1.5,'seconds'],['vzDmg','Vollzanbel: eruption damage',35,'damage'],['vzTick','Vollzanbel: burn tick interval',.25,'seconds'],['vzTickDmg','Vollzanbel: burn damage per tick',10,'damage'],
+  ['dmDur','Doom: pulling time',3.5,'seconds'],['dmR','Doom: pull range',760,'radius px'],['dmPull','Doom: pull speed',320,'px/s'],['dmCore','Doom: black hole size',40,'radius px'],['dmTick','Doom: core contact damage per tick',8,'damage'],['dmRate','Doom: rocks pulled in per second',11,'count'],['dmRockDmg','Doom: damage of an incoming rock',8,'damage'],['dmCap','Doom: most rocks it can hold',40,'count'],['dmShell','Doom: time it holds its rock shell before exploding',1.4,'seconds'],['dmEsp','Doom: speed of the rocks it shoots out',1200,'px/s'],['dmERock','Doom: damage of each shot rock',14,'damage'],['dmExpR','Doom: explosion radius',170,'radius px'],['dmExpDmg','Doom: explosion damage',35,'damage'],
+  ['prCh','Plasma Ray: charge time',.8,'seconds'],['prW','Plasma Ray: thickness',30,'radius px'],['prDmg','Plasma Ray: damage',70,'damage'],
+  ['gnCh','Stone Construct: summoning time',1.2,'seconds'],
+  ['zpCh','Zoltraak Prime: chant time',1.5,'seconds'],['zpW','Zoltraak Prime: width',190,'radius px'],['zpDur','Zoltraak Prime: duration',2,'seconds'],['zpTick','Zoltraak Prime: damage tick interval',.2,'seconds'],['zpDmg','Zoltraak Prime: damage per tick',22,'damage'],['zpTrack','Zoltraak Prime: how fast the beam turns to follow',.7,'rad/s'],
+  ['dnT','Final Glance: time before the pressure is released',1.6,'seconds'],['dnDmg','Final Glance: damage',25,'damage'],['dnWalls','Final Glance: walls an enemy is blasted through',3,'count'],['dnV','Final Glance: launch speed',1500,'px/s'],['dnWd','Final Glance: damage per wall',25,'damage'],
+  ['gap','Time between attacks',3,'seconds']]};
+ const gl={id:'golem',title:'Stone Golem',name:'Stone Golem',fill:'#8b6c47',line:'#3f2e1c',text:'#fff',stats:[['hp','Health (each)',60*X,'HP'],['ifr','Immunity frames after a hit',.2,'seconds'],['sz','Size (compared to a normal ball)',1.3,'multiplier'],['mv','Movement speed',150,'px/s'],['gMax','Most golems alive at once',3,'count'],
+  ['gR','Ground Slam: radius',170,'radius px'],['gTel','Ground Slam: wind-up',.7,'seconds'],['gDmg','Ground Slam: damage',40,'damage'],['gCd','Ground Slam: cooldown',3,'seconds'],['gPush','Ground Slam: knockback',900,'px/s'],
+  ['tDmg','Boulder Throw: damage',28,'damage'],['tCd','Boulder Throw: cooldown',5,'seconds'],['tSp','Boulder Throw: speed',650,'px/s']]};
+ SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='crystal'))+1,0,fr,gl);}
 /* ===== SOUL (V17): the player-controlled Special character ===== */
 {const so={id:'soul',title:'SOUL',char:true,special:true,name:'SOUL',fill:'#ff0000',line:'#ff0000',text:'#fff',stats:[
   ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.5,'seconds'],['sz','Size (compared to a normal ball)',.5,'multiplier'],['mv','Movement speed',260,'px/s'],
@@ -291,6 +310,19 @@ MOVES.ngrimm=[...MOVES.grimm.map(m=>({...m})),{id:'raze',name:'RAZE',when:'Alway
 MOVES.ngrimm.find(m=>m.id==='dive').desc+='';MOVES.ngrimm.find(m=>m.id==='upper').desc='Dashes at the target with a flaming claw slash, launches into a fiery uppercut, then fireballs rain down across the arena.';
 
 ORDER.warden={pre:['pulse','slam','boom'],post:['boom','slam','boom','pulse']};
+ORDER.frieren={pre:['magic','zoltraak'],post:['magic','zoltraak','judradjim','vollzanbel','doom','plasma','golem','zprime']};
+MOVES.frieren=[{id:'mana',kind:P,name:'MANA SHIELDS',when:'Passive',desc:'Projectiles and melee attacks are completely blocked by hexagonal tiling mana shields, each block spending mana. Her mana bar sits below her and turns redder as it runs low. She does not regenerate mana by herself, and with none left the shields fail.'},
+ {id:'dodge',kind:P,name:'ENDLESS DODGES',when:'Passive',desc:'Lasers and environmental hazards are never shielded: she dodges them like Sans does, and has infinitely many dodges.'},
+ {id:'awaken',kind:P,name:'AWAKENING',when:'Below half health',desc:'At half health all of her mana is restored at once and she gains Judradjim, Vollzanbel, Doom, Plasma Ray, Stone Construct and Zoltraak Prime.'},
+ {id:'magic',name:'ORDINARY MAGIC',when:'Always',desc:'Summons curving beams of light around her that home in on enemies.'},
+ {id:'zoltraak',name:'ZOLTRAAK',when:'Always',desc:'A spell sigil appears and casts a large white beam for heavy damage, like a slightly thinner 200% Hollow Purple.'},
+ {id:'judradjim',name:'JUDRADJIM',when:'Below half health',desc:'Raises a large ball of purple electricity above her, which fires arcs of purple lightning at every enemy in the arena.'},
+ {id:'vollzanbel',name:'VOLLZANBEL',when:'Below half health',desc:'A large geyser of crimson fire erupts from the bottom of the arena beneath an enemy.'},
+ {id:'doom',name:'DOOM',when:'Below half health',desc:'A stationary miniature black hole with a very wide pull absorbs damaging rocks and debris from outside the arena. It then stops pulling, holds a shell of rocks, and explodes, firing the rocks everywhere at high speed.'},
+ {id:'plasma',name:'PLASMA RAY',when:'Below half health',desc:'Fires a lone, thick thunderbolt of purple lightning at an enemy.'},
+ {id:'golem',name:'STONE CONSTRUCT',when:'Below half health',desc:'Summons a brown Stone Golem (300 health, 1.3x size) that chases enemies, slams the ground and hurls boulders. At most 3 at a time.'},
+ {id:'zprime',name:'ZOLTRAAK PRIME',when:'Below half health',desc:'A stronger Zoltraak: as wide as the 200% Hollow Purple, black with white borders and streaks, lasting 2 seconds while it slowly follows the target.'},
+ {id:'death',name:'FINAL GLANCE',when:'On death',desc:'Before dying she drops her staff and, with a mere glance, unleashes raw telekinetic mana pressure with no spell or gesture, blasting every enemy backward through the stone walls. Then she dies.'}];
 MOVES.warden=[{id:'rage',kind:P,name:'ANGER & LOCK-ON',when:'Passive',desc:'Neutral and slow at first, attacking only now and then. Once one enemy has hit it enough times it enrages, locks on to that enemy until they die and attacks far more often. It takes reduced damage throughout.'},
  {id:'emerge',kind:P,name:'SCULK EMERGENCE & BURROWING',when:'Passive',desc:'On reaching maximum anger it sinks into the floor and erupts violently, pushing nearby entities aside. Once its target is dead and the threat goes silent, it burrows back beneath the floor, calms down and later resurfaces.'},
  {id:'roar',kind:P,name:'ENRAGED ROAR',when:'Passive',desc:'Lets out a deafening, chest-rattling roar after erupting, then enters a frenzied sprint with dramatically increased movement speed.'},
@@ -329,7 +361,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V17.8';
+const VERSION='V18';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

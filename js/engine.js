@@ -96,6 +96,7 @@ function die(f){if(f.dead||f.dying)return;E.sp=f;if(E.domReady&&E.domReady(f)){f
  if(f.id==='kaizo'&&!f.deathDone&&!over&&!f.minion&&E.mv('kaizo','desp')&&!E.dom&&t>=E.domCdEnd&&E.kDomain){E.kDomain(f);return;}   /* Kaizo Knight: Starfall (a domain) opens when he is killed */
  if(f.id==='wither'&&!f.deathDone&&!over&&!f.minion&&E.mv('wither','death')){f.dying=1;f.hp=0;f.gen++;f.frz=t+ST.wither.ddT+.3;f.chg=t;f.chgT=ST.wither.ddT;f.vx=f.vy=0;f.wth=0;E.sfx('wDeath',1,1,'wd');
   E.bk=bsOf(f);sched(ST.wither.ddT,()=>{if(f.dead)return;E.expl(f,f.x,f.y,ST.wither.ddR,ST.wither.ddDmg,1);f.dying=0;f.deathDone=1;die(f);});E.bk=1;return;}
+ if(f.id==='frieren'&&!f.deathDone&&!over&&!f.minion&&E.frDeath&&E.mv('frieren','death')){E.frDeath(f);return;}
  f.dead=1;f.hp=0;f.gen++;oaT=-1;
  if(f.clone){if(F.length<250){burst(f.x,f.y,6,[f.fill,'#fff'],200,3,200,.4);}}
  else{spr('poof',f.x,f.y,(f.orig&&!f.var)?3:1.6);E.ring(f.x,f.y,(f.orig&&!f.var)?120:60,f.ring,.35);burst(f.x,f.y,(f.orig&&!f.var)?30:10,[f.ring,'#fff'],320,4,200,.7);E.thud(!!(f.orig&&!f.var));E.sh=Math.max(E.sh,(f.orig&&!f.var)?10:3);}
@@ -113,6 +114,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(tg.perch>t&&E.hh&&E.hh.r>0&&!o.sure&&E.dShield&&E.dShield(tg,E.hh))return false;   /* Ender Dragon: perched, ranged projectiles are deflected */
  if(!o.sure&&(tg.hid||tg.invT>t))return false;   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
  if(tg.id==='sans'&&t<tg.ifr&&!o.sure&&!inVoid(tg))return false;   /* immunity frames after a dash */
+ if(tg.id==='frieren'&&!o.sure&&E.frDef&&E.frDef(tg,src,n,o))return false;   /* Frieren: dodges hazards, shields everything else */
  if(tg.id==='gojo'&&!o.sure&&!o.noinf&&E.infAbsorb){n=E.infAbsorb(tg,n);if(n<=0)return false;}   /* Infinity soaks up damage until it is overloaded; the excess gets through */
  if(tg.id==='sans'&&tg.dodges>0&&E.mv('sans','dodge')&&!o.sure&&!inVoid(tg)){tg.dodges--;E.dodge(tg,src||tg,130);return false;}
  const key=o.key||(src&&src.id?src.id+':'+(src.lab||''):'');
@@ -180,7 +182,7 @@ function status(f,dt){
  if(f.pool>0){const h=Math.min(f.pool,ST.mah.regen*dt);f.hp=Math.min(f.mx,f.hp+h);f.pool-=h;}   /* Mahoraga regains damage from attacks he adapted to */
  f.wa+=(f.wtg-f.wa)*Math.min(1,dt*14);
  if(!f.clone&&t>=f.tt){f.tt=t+.3;f.tgt=(f.lock&&!f.lock.dead&&!f.lock.dying)?f.lock:E.nearest(f,E.tgts(f));}
- if(f.minion&&f.id!=='anchor'&&f.id!=='crystal'){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
+ if(f.minion&&f.id!=='anchor'&&f.id!=='crystal'&&f.id!=='golem'){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
   if(d<f.r+tg.r+8&&t>=f.at){f.at=t+ST.skel.cd;f.sw=t;E.dmg(f,tg,ST.skel.sword,{wither:1});burst(tg.x,tg.y,5,['#555','#fff'],200,3,0,.4);E.thud();}}}
 }
 function begin(f){if(f.id==='soul'||f.id==='psoul')return;const en=f.id==='warden'&&E.wdEn?E.wdEn(f):E.tgts(f);if(!en.length)return;const tg=f.lock&&!f.lock.dead&&!f.lock.dying&&en.includes(f.lock)?f.lock:E.nearest(f,en),sq=E.seq(f);if(!sq.length){f.next=t+1;return;}const a=sq[f.qi%sq.length];f.qi++;
@@ -297,7 +299,7 @@ function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors
   if(HOVF===f&&!FOC&&!gone){g.save();rr(x,y,w,28,9);g.clip();g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x,y,w,28);g.restore();}   /* hover = click to focus */
   rr(x,y,w,28,9);g.lineWidth=2;g.strokeStyle=hc(f);g.stroke();
   txt(gone?'DEFEATED':(dd?(f.id==='mutant'?'MULTIPLY':'DUPLICATE'):E.nextName(f)),x+w/2,y+15,LONG?8:9,'#fff','center','#000');
-  let cnt='';if(dd)cnt='  x'+crowd;else if(f.id==='sans')cnt='  DODGE '+f.dodges;else if(f.id==='kaizo'&&f.blk>0)cnt='  BLOCK x'+f.blk;else if(f.id==='gojo')cnt=f.domActive?'  DOMAIN':'  INF '+Math.round(100*(f.inf===undefined?1:f.inf/ST.gojo.infMax))+'%';else if(f.id==='sukuna'&&f.domActive)cnt='  DOMAIN';else if(f.id==='mah'){let b=null;for(const o of E.madReq(f)){const c=E.mcnt(f,o);if(!b||c[0]/c[1]<b[0]/b[1])b=c;}cnt=f.ad?'  ADAPTED':'  ADAPT '+(b?Math.min(b[0],b[1]):0)+'/'+(b?b[1]:ST.mah.adAtk);}   /* attacks the slowest opponent has made so far */
+  let cnt='';if(dd)cnt='  x'+crowd;else if(f.id==='sans')cnt='  DODGE '+f.dodges;else if(f.id==='frieren')cnt='  MANA '+Math.round(f.mana===undefined?0:f.mana);else if(f.id==='kaizo'&&f.blk>0)cnt='  BLOCK x'+f.blk;else if(f.id==='gojo')cnt=f.domActive?'  DOMAIN':'  INF '+Math.round(100*(f.inf===undefined?1:f.inf/ST.gojo.infMax))+'%';else if(f.id==='sukuna'&&f.domActive)cnt='  DOMAIN';else if(f.id==='mah'){let b=null;for(const o of E.madReq(f)){const c=E.mcnt(f,o);if(!b||c[0]/c[1]<b[0]/b[1])b=c;}cnt=f.ad?'  ADAPTED':'  ADAPT '+(b?Math.min(b[0],b[1]):0)+'/'+(b?b[1]:ST.mah.adAtk);}   /* attacks the slowest opponent has made so far */
   const sz=LONG?8:8,segs=[[(f.boss?'BOSS ':'')+f.name.toUpperCase()+'  DMG ','#fff'],[fmtDmg(f.dealt||0),(f.dealt||0)>=1000?'#ff9e90':'#fff'],[cnt,'#fff']];   /* damage done this match; 1000+ gets a redder tint */
   g.font=sz+'px '+FONT;const ws=segs.map(q=>g.measureText(q[0]).width);let tx=x+w/2-ws.reduce((a,b)=>a+b,0)/2;segs.forEach((q,k)=>{if(q[0])txt(q[0],tx,y+46,sz,q[1],'left');tx+=ws[k];});
   g.restore();HUDR.push({f,x,y,w,h:28});});
