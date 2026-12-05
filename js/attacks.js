@@ -1110,9 +1110,8 @@ function frShield(f,I,broken){const ang=I.h&&I.h.x!==undefined?Math.atan2(I.h.y-
 function dmgInfo(f,src){const h=E.hh||E.hu,spd=h?(Math.hypot(h.vx||0,h.vy||0)||h.sp||0):0;let e=src&&(src.own||src.root||src.owner)||src;if(!e||e.hp===undefined||e===f)e=nearest(f)||e;let kind;
  if(h&&spd>60&&!h.refl)kind='proj';else if(!src||src.hp===undefined)kind='haz';else kind=e&&e.x!==undefined&&Math.hypot(e.x-f.x,e.y-f.y)<(e.r||0)+f.r+140?'melee':'haz';return{kind,h,e,spd};}
 E.frDef=(f,src,n,o)=>{if(f.dying||f.dead)return false;const S=ST.frieren,t=T();if(f.mana===undefined)f.mana=S.mana;const I=dmgInfo(f,src);
- if(!o.sure&&I.kind==='haz')return false;   /* lasers and hazards are not blocked (no dodging any more) */
- const c=I.kind==='proj'?S.shProj:S.shMelee;
- if(f.mana>=c){f.mana-=c;frShield(f,I);if(I.kind==='proj'&&I.h)I.h.life=0;if(!o.sure)f.invT=t+.08;return true;}   /* the shield also holds against sure-hit damage such as Gojo's Unlimited Void */
+ const base=I.kind==='proj'?S.shProj:I.kind==='haz'&&!o.sure?S.shHaz:S.shMelee,c=cl(base*n/Math.max(1,S.shRef),S.shMin,S.shMax);   /* weak attacks cost little mana, strong ones a lot */
+ if(f.mana>=c){f.mana-=c;frShield(f,I);if(I.kind==='proj'&&I.h)I.h.life=0;if(!o.sure)f.invT=t+.08;return true;}   /* projectiles, melee, lasers, hazards and sure-hit damage are all blocked */
  f.mana=0;frShield(f,I,true);return false;};
 const eFace=f=>{const e=eN(f);return e?Math.atan2(e.y-f.y,e.x-f.x):(f.fa||0);};
 function fMagic(f){const S=ST.frieren;castAt(f,eFace(f),'#bfeaf0',S.magN*S.magInt+.3);
