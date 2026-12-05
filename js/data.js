@@ -205,6 +205,19 @@ const PVON=1;
   ['gR','Ground Slam: radius',170,'radius px'],['gTel','Ground Slam: wind-up',.7,'seconds'],['gDmg','Ground Slam: damage',40,'damage'],['gCd','Ground Slam: cooldown',3,'seconds'],['gPush','Ground Slam: knockback',900,'px/s'],
   ['tDmg','Boulder Throw: damage',28,'damage'],['tCd','Boulder Throw: cooldown',5,'seconds'],['tSp','Boulder Throw: speed',650,'px/s']]};
  SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='crystal'))+1,0,fr,gl);}
+/* ===== LACE (V19) ===== */
+{SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='golem'))+1,0,{id:'lace',title:'Lace',char:true,name:'Lace',fill:'#17151d',line:'#f4efe6',text:'#fff',stats:[
+  ['hp','Health',80*X,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['p2','Phase 2 begins at or below (fraction of max HP)',.66,'fraction'],['p3','Phase 3 begins at or below (fraction of max HP)',.33,'fraction'],
+  ['tcN','Triple Cut: slashes',3,'count'],['tcTel','Triple Cut: warning time per slash',.3,'seconds'],['tcGap','Triple Cut: pause between slashes',.1,'seconds'],['tcR','Triple Cut: reach',210,'px'],['tcAng','Triple Cut: arc width',130,'degrees'],['tcDmg','Triple Cut: damage per slash',40,'damage'],['tcStep','Triple Cut: step forward per slash',110,'px'],['tcPush','Triple Cut: knockback speed',1000,'px/s'],['tcBehind','Triple Cut: she cancels the third slash if the target is behind her by more than',110,'degrees'],
+  ['lgTel','Lunge: warning time',.45,'seconds'],['lgSp','Lunge: speed',3200,'px/s'],['lgDmg','Lunge: damage',60,'damage'],['lgW','Lunge: width',70,'px'],['lgGap','Lunge: pause between chained lunges',.25,'seconds'],['lgOver','Lunge: how far past the target it runs',260,'px'],['lgN2','Lunge: lunges in phase 2',2,'count'],['lgN3','Lunge: lunges in phase 3',3,'count'],
+  ['bsLeap','Balestra Dive: leap distance',320,'px'],['bsAir','Balestra Dive: time in the air before the dive',.55,'seconds'],['bsR','Balestra Dive: spinning slash radius',150,'px'],['bsSpin','Balestra Dive: spinning slash damage',35,'damage'],['bsDive','Balestra Dive: dive warning time',.35,'seconds'],['bsSp','Balestra Dive: dive speed',3000,'px/s'],['bsDmg','Balestra Dive: dive damage',60,'damage'],['bsSkid','Balestra Dive: how far it skids past the target',280,'px'],['bsCirc','Balestra Dive: slash circles left behind (phase 2 and 3)',3,'count'],['bsCircR','Balestra Dive: circle radius',110,'radius px'],['bsDelay','Balestra Dive: circles detonate after',1,'seconds'],['bsCircDmg','Balestra Dive: circle damage',50,'damage'],
+  ['pyDur','Parry: guard duration',1.1,'seconds'],['pyN','Parry: forward flurry slashes',4,'count'],['pyDmg','Parry: flurry damage per slash',28,'damage'],['pyR','Parry: flurry reach',240,'px'],['pyBack','Parry: aerial riposte damage',70,'damage'],
+  ['mlCh','Double Moulinet: charge time',.8,'seconds'],['mlN','Double Moulinet: target circles',2,'count'],['mlTel','Double Moulinet: circle warning time',.8,'seconds'],['mlGap','Double Moulinet: pause between circles',.4,'seconds'],['mlR','Double Moulinet: circle radius',130,'radius px'],['mlSl','Double Moulinet: slashes in the storm',10,'count'],['mlDmg','Double Moulinet: damage per storm slash',10,'damage'],['mlSlam','Double Moulinet: final slam damage',60,'damage'],
+  ['spNear','Wall-Chase Spiral: used when the target is this close to an arena wall',110,'px'],['spTel','Wall-Chase Spiral: warning time',.3,'seconds'],['spSp','Wall-Chase Spiral: speed',2600,'px/s'],['spDmg','Wall-Chase Spiral: dash damage',30,'damage'],['spN','Wall-Chase Spiral: circular swings',8,'count'],['spR','Wall-Chase Spiral: swing radius',150,'px'],['spSw','Wall-Chase Spiral: damage per swing',15,'damage'],
+  ['flR','Flourish: reach',200,'px'],['flDmg','Flourish: damage',25,'damage'],['flKnock','Flourish: knockback speed',700,'px/s'],
+  ['rtDist','Evasive Retreat: distance',280,'px'],['lrCd','Ledge Recovery: cooldown',6,'seconds'],
+  ['gap','Time between attacks',3,'seconds']]});}
 /* ===== SOUL (V17): the player-controlled Special character ===== */
 {const so={id:'soul',title:'SOUL',char:true,special:true,name:'SOUL',fill:'#ff0000',line:'#ff0000',text:'#fff',stats:[
   ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.5,'seconds'],['sz','Size (compared to a normal ball)',.5,'multiplier'],['mv','Movement speed',260,'px/s'],
@@ -322,6 +335,15 @@ MOVES.frieren=[{id:'mana',kind:P,name:'MANA SHIELDS',when:'Passive',desc:'Projec
  {id:'golem',name:'STONE CONSTRUCT',when:'Below half health',desc:'Summons a brown Stone Golem (300 health, 1.3x size) that chases enemies, slams the ground and hurls boulders. At most 3 at a time.'},
  {id:'zprime',name:'ZOLTRAAK PRIME',when:'Below half health',desc:'A stronger Zoltraak: the same width as Zoltraak, black with white borders and streaks, shot from a matching sigil and lasting 2 seconds while it slowly follows the target.'},
  {id:'death',name:'FINAL GLANCE',when:'On death',desc:'Before dying she drops her staff and, with a mere glance, unleashes raw telekinetic mana pressure with no spell or gesture, blasting every enemy backward through the stone walls. Then she dies.'}];
+ORDER.lace={pre:['triple','lunge','balestra','parry','spiral'],post:['triple','lunge','balestra','parry','spiral','moulinet']};
+MOVES.lace=[{id:'triple',name:'TRIPLE CUT',when:'Always',desc:'Steps forward with three sweeping overhead pin slashes. If the target slips behind her she cancels the third swing into a parry or a backstep. Ends with a Flourish and a retreat.'},
+ {id:'lunge',name:'DOUBLE & TRIPLE LUNGE',when:'Always',desc:'Levels her gilded pin and dashes across the arena in rapid thrusts: a single lunge in phase 1, double in phase 2 and triple in phase 3.'},
+ {id:'balestra',name:'BALESTRA DIVE & SLASH CIRCLES',when:'Always',desc:'Leaps diagonally into the air with a spinning slash, then dives and skids across the floor. From phase 2 the skid leaves three large circles that detonate into white slashes.'},
+ {id:'parry',name:'PARRY & AERIAL RIPOSTE',when:'Always',desc:'Raises her pin to deflect any incoming strike, then retaliates with a forward ground flurry or by teleporting behind the attacker for a downward-angled riposte.'},
+ {id:'spiral',name:'WALL-CHASE SPIRAL',when:'Target near a wall',desc:'Dashes at a target that is hugging an arena wall, swinging her pin in circles all the way.'},
+ {id:'moulinet',name:'DOUBLE MOULINET',when:'Phase 3',desc:'Charges, then summons two white target circles one after the other on the target. Anyone caught is trapped in a storm of pin slashes and slammed down.'},
+ {id:'flourish',kind:P,name:'FLOURISH & TOOL DEFLECT',when:'Finishes combos',desc:'Combos end with a fast pin flick that damages nearby targets and knocks thrown tools and other projectiles out of the air.'},
+ {id:'retreat',kind:P,name:'EVASIVE RETREAT & LEDGE RECOVERY',when:'Between strikes',desc:'Glides backward after strikes to bait overextension, and when a blow sends her flying she quickly leaps back to the opposite side of the arena.'}];
 MOVES.warden=[{id:'rage',kind:P,name:'ANGER & LOCK-ON',when:'Passive',desc:'Neutral and slow at first, attacking only now and then. Once one enemy has hit it enough times it enrages, locks on to that enemy until they die and attacks far more often. It takes reduced damage throughout.'},
  {id:'emerge',kind:P,name:'SCULK EMERGENCE & BURROWING',when:'Passive',desc:'On reaching maximum anger it sinks into the floor and erupts violently, pushing nearby entities aside. Once its target is dead and the threat goes silent, it burrows back beneath the floor, calms down and later resurfaces.'},
  {id:'roar',kind:P,name:'ENRAGED ROAR',when:'Passive',desc:'Lets out a deafening, chest-rattling roar after erupting, then enters a frenzied sprint with dramatically increased movement speed.'},
@@ -360,7 +382,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V18.3';
+const VERSION='V19';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
