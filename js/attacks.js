@@ -1214,15 +1214,14 @@ IMPL.frieren={magic:[fMagic,s=>s.magN*s.magInt+.9],zoltraak:[fZoltraak,s=>s.zCh+
 
 /* ===================== LACE (V19) ===================== */
 const lacePh=f=>f.hp<=f.mx*ST.lace.p3?3:f.hp<=f.mx*ST.lace.p2?2:1;
-function drawPin(g,hx,hy,ang,L,r){g.save();g.translate(hx,hy);g.rotate(ang);g.lineCap='round';
- g.strokeStyle='#4a2f16';g.lineWidth=5;g.beginPath();g.moveTo(-r*.55,0);g.lineTo(r*.3,0);g.stroke();
- g.fillStyle='#d8b25c';g.strokeStyle='#5a4310';g.lineWidth=1.5;g.beginPath();g.arc(-r*.6,0,r*.13,0,7);g.fill();g.stroke();
- g.strokeStyle='#d8b25c';g.lineWidth=3;g.beginPath();g.moveTo(r*.3,-r*.42);g.quadraticCurveTo(r*.45,0,r*.3,r*.42);g.stroke();
- g.strokeStyle='#8e98a0';g.lineWidth=4.4;g.beginPath();g.moveTo(r*.35,0);g.lineTo(L,0);g.stroke();g.strokeStyle='#f3f6f8';g.lineWidth=2.6;g.beginPath();g.moveTo(r*.35,0);g.lineTo(L,0);g.stroke();
- g.strokeStyle='#d8b25c';g.lineWidth=1.2;g.beginPath();g.moveTo(r*.5,0);g.lineTo(L*.55,0);g.stroke();g.restore();}
+function drawPin(g,hx,hy,ang,L,r){g.save();g.translate(hx,hy);g.rotate(ang);g.lineCap='round';g.lineJoin='round';   /* a long, thin brown pin with a small hooked grip */
+ g.strokeStyle='#241a12';g.lineWidth=4.6;g.beginPath();g.moveTo(-r*.25,0);g.lineTo(L*.96,0);g.stroke();g.lineWidth=2.4;g.beginPath();g.moveTo(L*.96,0);g.lineTo(L,0);g.stroke();
+ g.strokeStyle='#8d6b44';g.lineWidth=2.6;g.beginPath();g.moveTo(-r*.25,0);g.lineTo(L*.96,0);g.stroke();g.strokeStyle='#c9a46c';g.lineWidth=1;g.beginPath();g.moveTo(r*.4,-.6);g.lineTo(L*.9,-.6);g.stroke();
+ g.strokeStyle='#241a12';g.lineWidth=5;g.beginPath();g.arc(-r*.18,r*.3,r*.3,-1.9,1.5);g.stroke();g.strokeStyle='#dcd6cb';g.lineWidth=2.8;g.beginPath();g.arc(-r*.18,r*.3,r*.3,-1.9,1.5);g.stroke();
+ g.restore();}
 L.lace=f=>{const t=T(),r=f.r,up=f.pry>t,a=up?-1.5708:(f.fa||0);
  body(f,t<f.flash?'#fff':'#17151d','#f4efe6',3);
- drawPin(g,f.x+Math.cos(a+1.15)*r*.9,f.y+Math.sin(a+1.15)*r*.9,a,r*3.1,r);
+ drawPin(g,f.x+Math.cos(a+.9)*r*.92,f.y+Math.sin(a+.9)*r*.92,a,r*5.4,r);
  if(up){g.save();g.globalAlpha=.55+.25*Math.sin(t*40);g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(f.x,f.y,r+8,0,7);g.stroke();g.restore();}
  hpt(f,'#fff','#000');};
 function slashLine(f,x1,y1,x2,y2,w,dm,dur){for(const o of foes(f))if(!o.hid&&segd(o.x,o.y,x1,y1,x2,y2)<w+o.r*.6)dmg(f,o,dm,{noifr:1,snd:1});whoosh();
