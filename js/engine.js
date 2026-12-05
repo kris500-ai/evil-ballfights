@@ -114,7 +114,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(tg.perch>t&&E.hh&&E.hh.r>0&&!o.sure&&E.dShield&&E.dShield(tg,E.hh))return false;   /* Ender Dragon: perched, ranged projectiles are deflected */
  if(!o.sure&&(tg.hid||tg.invT>t))return false;   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
  if(tg.id==='sans'&&t<tg.ifr&&!o.sure&&!inVoid(tg))return false;   /* immunity frames after a dash */
- if(tg.id==='frieren'&&!o.sure&&E.frDef&&E.frDef(tg,src,n,o))return false;   /* Frieren: dodges hazards, shields everything else */
+ if(tg.id==='frieren'&&E.frDef&&E.frDef(tg,src,n,o))return false;   /* Frieren: dodges hazards, shields everything else */
  if(tg.id==='gojo'&&!o.sure&&!o.noinf&&E.infAbsorb){n=E.infAbsorb(tg,n);if(n<=0)return false;}   /* Infinity soaks up damage until it is overloaded; the excess gets through */
  if(tg.id==='sans'&&tg.dodges>0&&E.mv('sans','dodge')&&!o.sure&&!inVoid(tg)){tg.dodges--;E.dodge(tg,src||tg,130);return false;}
  const key=o.key||(src&&src.id?src.id+':'+(src.lab||''):'');
