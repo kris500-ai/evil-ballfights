@@ -1702,6 +1702,20 @@ const fwJ=s=>s.jaWind+.55+s.jaGap,fwSt=(n,s)=>n*s.stInt+(AR.w+s.stW*3)/s.stSp+.6
 IMPL.flowery={stalks:fwT((f,fin)=>fwStalks(f,ST.flowery.stN,1,fin),s=>fwSt(s.stN,s)),jarona:fwT((f,fin)=>fwJarona(f,ST.flowery.jaN,0,fin),s=>s.jaN*fwJ(s)+.6),prism:fwT(fwPrism,s=>s.pbTel+s.pbDur+.8),jaronab:fwT((f,fin)=>fwJarona(f,ST.flowery.jaN,1,fin),s=>s.jaN*fwJ(s)+.6),
  wind:fwT(fwWind,s=>s.mwCh+1.2),jaronad:fwT(fwDelta,s=>s.clOrb+4*fwJ(s)+1.4),thicket:fwT(fwVines,s=>s.vnN*s.vnInt+s.vnTel+1)};
 
+/* ===================== ASSASSIN BEAR / CYBEAR (V22) ===================== */
+const bearClaw=(f,a,cy,reach,ang)=>fx({k:'bclaw',dur:cy?.28:.2,x:f.x,y:f.y,draw:(g,k,al)=>{g.save();g.translate(f.x,f.y);g.rotate(a);g.lineCap='round';const sw=-ang/2+ang*Math.min(1,k*2.2);
+  if(cy){const R=reach*(.55+.45*Math.min(1,k*3));g.globalAlpha=al;g.strokeStyle='#00e5ff';g.lineWidth=46*al;g.beginPath();g.arc(0,0,R,-ang/2,sw);g.stroke();g.strokeStyle='#e8fdff';g.lineWidth=14*al;g.stroke();
+   g.strokeStyle='#8a9099';g.lineWidth=7;for(let i=-1;i<=1;i++){g.beginPath();g.moveTo(f.r*.7,i*f.r*.5);g.quadraticCurveTo(f.r+reach*.35,i*f.r*.9,f.r+reach*.5,i*f.r*1.3);g.stroke();}}
+  else{g.globalAlpha=al;for(let i=-1;i<=1;i++){const o=i*f.r*.7;g.beginPath();g.moveTo(f.r*.5,o);g.quadraticCurveTo(reach*.6,o+i*reach*.12,reach,o+i*reach*.3);g.strokeStyle='#ff1a1a';g.lineWidth=16*al+3;g.stroke();g.strokeStyle='#000';g.lineWidth=9*al;g.stroke();}}
+  g.restore();}});
+function bearSwing(f,e){const S=ST[f.id],cy=f.id==='cybear',a=Math.atan2(e.y-f.y,e.x-f.x),ha=S.arc*Math.PI/360;f.sa=a;f.cswing=T()+.2;bearClaw(f,a,cy,S.reach,S.arc*Math.PI/180);whoosh&&whoosh();
+ for(const o of foes(f)){if(o.hid||o.dead||o.dying)continue;const d=Math.hypot(o.x-f.x,o.y-f.y);if(d>S.reach+o.r)continue;let da=Math.atan2(o.y-f.y,o.x-f.x)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>ha+Math.asin(Math.min(1,o.r/Math.max(d,1))))continue;dmg(f,o,S.dmg,{snd:1});}}
+const bearBody=f=>{const cy=f.id==='cybear';body(f,T()<f.flash?'#fff':(cy?'#c9ccd1':'#000'),cy?'#00e5ff':'#ff1a1a',3);hpt(f,cy?'#000':'#fff',cy?'#fff':'#000');};
+L.assbear=L.cybear=f=>{bearBody(f);};
+const _tkBr=E.tick;E.tick=dt=>{_tkBr(dt);const t=T();for(const f of F){if((f.id!=='assbear'&&f.id!=='cybear')||f.dead||f.dying||f.minion)continue;const S=ST[f.id],e=eN(f);if(!e)continue;
+  if(!f.kb&&f.frz<=t){const a=Math.atan2(e.y-f.y,e.x-f.x);f.vx=Math.cos(a)*S.mv;f.vy=Math.sin(a)*S.mv;f.sp=S.mv;}
+  if(!(f.bcd>t)&&Math.hypot(e.x-f.x,e.y-f.y)<S.reach*.9+e.r){f.bcd=t+S.cd;bearSwing(f,e);}}};
+IMPL.assbear=IMPL.cybear={};
 /* ---------- hooks ---------- */
 E.adapt=f=>adapt(f);
 E.onHit=tg=>{if(tg.id==='mah'&&!tg.ad){tg.hits++;tg.wtg+=.7854;E.ratchet();if(tg.hits===1)tg.wt=T();spr('spark',tg.x,tg.y,1.2);}

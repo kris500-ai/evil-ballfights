@@ -461,7 +461,7 @@ const PVON=1;
   ['omDel','Omega Flowery: explosion delay',.55,'seconds'],
   ['omWind','Omega Flowery: wind-up before the final dash',.7,'seconds'],
   ['omFinSp','Omega Flowery: final dash speed',2300,'px/s'],
-  ['omFinDmg','Omega Flowery: final dash damage',250,'damage'],
+  ['omFinDmg','Omega Flowery: final dash damage',50,'damage'],
   ['gap','Time between attacks',2.5,'seconds']]},
 {id:'fwaqua',title:'Aqua (Flowery ally)',name:'Aqua',fill:'#4fd1e0',line:'#fff',text:'#000',stats:[
   ['hp','Health',60,'HP'],
@@ -540,6 +540,13 @@ const PVON=1;
   ['yeSp','Burst shots: speed',330,'px/s'],
   ['yeLife','Burst shots: lifetime',.7,'seconds'],
   ['yePDmg','Burst shots: damage',9,'damage']]});}
+/* ===== ASSASSIN BEAR + CYBEAR (V22) ===== */
+SECTIONS.push({id:'assbear',title:'Assassin Bear',char:true,special:true,name:'Assassin Bear',fill:'#000000',line:'#ff1a1a',text:'#fff',stats:[
+  ['hp','Health',10,'HP'],['ifr','Immunity frames after a hit',.05,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',1400,'px/s'],['dr','Damage resistance',99,'%'],
+  ['dmg','Claw: damage',999,'damage'],['cd','Claw: time between swings',0.12,'seconds'],['reach','Claw: reach',190,'px'],['arc','Claw: arc width',100,'degrees']]},
+{id:'cybear',title:'Cybear',char:true,special:true,name:'Cybear',fill:'#c9ccd1',line:'#00e5ff',text:'#000',stats:[
+  ['hp','Health',100,'HP'],['ifr','Immunity frames after a hit',.05,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',1700,'px/s'],['dr','Damage resistance',99,'%'],
+  ['dmg','Claw: damage',999,'damage'],['cd','Claw: time between swings',0.1,'seconds'],['reach','Claw: reach',360,'px'],['arc','Claw: arc width',150,'degrees']]});
 /* ===== SOUL (V17): the player-controlled Special character ===== */
 {const so={id:'soul',title:'SOUL',char:true,special:true,name:'SOUL',fill:'#ff0000',line:'#ff0000',text:'#fff',stats:[
   ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.5,'seconds'],['sz','Size (compared to a normal ball)',.5,'multiplier'],['mv','Movement speed',260,'px/s'],
@@ -702,6 +709,8 @@ MOVES.flowery=[{id:'allies',kind:P,name:'ALLIES',when:'75%, 50% and 25% health',
  {id:'jaronad',name:'JARONA DELTA',when:'Always',desc:'Splits into four copies that orbit the enemy and Jarona once each. The last one calls a barrage of fans.'},
  {id:'thicket',name:'THORN THICKET',when:'Always',desc:'Thick vines shoot from the ceiling at slight angles. Contact hurts, and the vines act as walls until they dissipate.'},
  {id:'omega',kind:P,name:'OMEGA FLOWERY',when:'On death',desc:'Turns rainbow with a super-saiyan aura and cannot be hurt. Dashes at the farthest enemy four times leaving rainbow explosions, then once more for huge damage. If the enemy survives, he dies.'}];
+MOVES.assbear=[{id:'claw',kind:P,name:'BLACK CLAW',when:'Always',desc:'Rushes the nearest enemy at incredible speed and swings a large black claw again and again for 999 damage. Has 99% damage resistance but only 10 health.'}];
+MOVES.cybear=[{id:'claw',kind:P,name:'METAL CLAW',when:'Always',desc:'A stronger Assassin Bear. Rushes the nearest enemy and swings a metal claw that releases a huge blue arc slash for 999 damage. 99% damage resistance and 100 health.'}];
 MOVES.warden=[{id:'rage',kind:P,name:'ANGER & LOCK-ON',when:'Passive',desc:'Neutral and slow at first, attacking only now and then. Once one enemy has hit it enough times it enrages, locks on to that enemy until they die and attacks far more often. It takes reduced damage throughout.'},
  {id:'emerge',kind:P,name:'SCULK EMERGENCE & BURROWING',when:'Passive',desc:'On reaching maximum anger it sinks into the floor and erupts violently, pushing nearby entities aside. Once its target is dead and the threat goes silent, it burrows back beneath the floor, calms down and later resurfaces.'},
  {id:'roar',kind:P,name:'ENRAGED ROAR',when:'Passive',desc:'Lets out a deafening, chest-rattling roar after erupting, then enters a frenzied sprint with dramatically increased movement speed.'},
@@ -740,7 +749,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V21.1';
+const VERSION='V22';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
