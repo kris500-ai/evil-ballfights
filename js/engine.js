@@ -97,6 +97,7 @@ function die(f){if(f.dead||f.dying)return;E.sp=f;if(E.domReady&&E.domReady(f)){f
  if(f.id==='wither'&&!f.deathDone&&!over&&!f.minion&&E.mv('wither','death')){f.dying=1;f.hp=0;f.gen++;f.frz=t+ST.wither.ddT+.3;f.chg=t;f.chgT=ST.wither.ddT;f.vx=f.vy=0;f.wth=0;E.sfx('wDeath',1,1,'wd');
   E.bk=bsOf(f);sched(ST.wither.ddT,()=>{if(f.dead)return;E.expl(f,f.x,f.y,ST.wither.ddR,ST.wither.ddDmg,1);f.dying=0;f.deathDone=1;die(f);});E.bk=1;return;}
  if(f.id==='frieren'&&!f.deathDone&&!over&&!f.minion&&E.frDeath&&E.mv('frieren','death')){E.frDeath(f);return;}
+ if(f.id==='asriel'&&!f.deathDone&&!over&&!f.minion&&E.asDeath&&E.asDeath(f))return;   /* Asriel: Hyper Goner between phases, Angel of Death before the end */
  f.dead=1;f.hp=0;f.gen++;oaT=-1;
  if(f.clone){if(F.length<250){burst(f.x,f.y,6,[f.fill,'#fff'],200,3,200,.4);}}
  else{spr('poof',f.x,f.y,(f.orig&&!f.var)?3:1.6);E.ring(f.x,f.y,(f.orig&&!f.var)?120:60,f.ring,.35);burst(f.x,f.y,(f.orig&&!f.var)?30:10,[f.ring,'#fff'],320,4,200,.7);E.thud(!!(f.orig&&!f.var));E.sh=Math.max(E.sh,(f.orig&&!f.var)?10:3);}
@@ -130,7 +131,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;}   /* Kaizo Knight: configurable damage multiplier */
  if(tg.pdr&&t<tg.pdr&&ST[tg.id]&&ST[tg.id].pfDR)n*=1-ST[tg.id].pfDR/100;   /* Grimm: damage reduction while puffed up */
  if(tg.id==='soul'&&tg.ym&&ST.soul.yVuln)n*=ST.soul.yVuln;   /* Yellow Soul: optional extra damage taken */
- if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;   /* innate damage reduction (Knight) */
+ if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;if(tg.id==='asriel'&&tg.as2)n*=1-ST.asriel.p2dr/100;   /* Asriel's second phase: heavy damage resistance */   /* innate damage reduction (Knight) */
  let kzb=0;if(tg.id==='kaizo'&&!tg.dying&&ST.kaizo.blkN>0){const K=ST.kaizo;   /* Kaizo Knight block: some hits normally, then the next few at a high damage reduction */
   if(tg.blk>0){kzb=1;n*=1-K.blkDR/100;tg.blk--;tg.bhit=t+.3;E.ring(tg.x,tg.y,tg.r+22,'#cfe0ff',.3);burst(tg.x,tg.y,10,['#fff','#85a2fd'],260,3,0,.4);E.sfx('kzBlock',1,.92+Math.random()*.16);if(tg.blk<=0){tg.bbrk=t;E.sh=Math.max(E.sh,4);}}
   else{tg.bc=(tg.bc||0)+1;if(tg.bc>=K.blkAfter){tg.bc=0;tg.blk=Math.round(K.blkN);tg.bup=t;E.ring(tg.x,tg.y,tg.r+30,'#85a2fd',.4);}}}
