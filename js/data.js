@@ -384,11 +384,7 @@ const PVON=1;
   ['cbW','Chaos Buster: laser width',80,'px'],
   ['cbDmg2','Chaos Buster: laser damage per tick (0.1s)',9,'damage'],
   ['cbTurn','Chaos Buster: laser tracking speed',.6,'rad/s'],
-  ['hgT','Hyper Goner: duration',5,'seconds'],
-  ['hgPull','Hyper Goner: pull speed',300,'px/s'],
-  ['hgR','Hyper Goner: damaging radius at the center',90,'radius px'],
-  ['hgDmg','Hyper Goner: center damage per tick (0.3s)',20,'damage'],
-  ['hgEnd','Hyper Goner: shatter damage',30,'damage'],
+  ['hgT','Hyper Goner: duration',5,'seconds'],['hgR','Hyper Goner: domain radius (longform; shortform covers the whole arena)',600,'radius px'],['hgPull','Hyper Goner: pull speed on enemies',140,'px/s'],['hgInt','Hyper Goner: time between sucked-in diamonds',.09,'seconds'],['hgDDmg','Hyper Goner: diamond damage',14,'damage'],['hgDSp','Hyper Goner: diamond starting speed',140,'px/s'],['hgEnd','Hyper Goner: shatter damage (inside the domain)',30,'damage'],
   ['wgDur','Wing-Sweeps: duration',6,'seconds'],
   ['wgInt','Wing-Sweeps: time between star volleys',.45,'seconds'],
   ['wgN','Wing-Sweeps: star missiles per volley',3,'count'],
@@ -555,7 +551,7 @@ MOVES.asriel=[{id:'fire',name:'FIRE MAGIC',when:'Phase 1',desc:'Twin streams of 
  {id:'shock',name:'SHOCKER BREAKER',when:'Phase 1',desc:'Exclamation-mark warning zones are struck by towering lightning bolts, escalating to a wide sweeping lightning wave.'},
  {id:'saber',name:'CHAOS SABER',when:'Phase 1',desc:'Dual rainbow blades cleave across the arena in alternating slashes, scattering sparks across the center lane after each cut.'},
  {id:'buster',name:'CHAOS BUSTER',when:'Phase 1',desc:'His arm becomes a cannon that fires rapid energy bullets, then a massive rainbow laser that tracks slowly across the arena.'},
- {id:'goner',kind:P,name:'HYPER GONER',when:'At 0 HP in phase 1 (domain)',desc:'He cannot die yet. In the middle of the arena a giant skull vortex inhales everything, then the timeline shatters and he enters phase 2: far less health, heavy damage resistance.'},
+ {id:'goner',kind:P,name:'HYPER GONER',when:'At 0 HP in phase 1 (domain)',desc:'He cannot die yet. A domain opens in the middle of the arena (limited range in longform arenas) with a goat-skull vortex that slowly pulls enemies in and sucks in damaging diamonds, then the timeline shatters and he enters phase 2: far less health, heavy damage resistance.'},
  {id:'wings',name:'WINGED LASER WING-SWEEPS',when:'Phase 2',desc:'Spreads colossal prismatic wings across the background and fires overlapping volleys of star missiles and vertical rainbow beams from above.'},
  {id:'final',kind:P,name:'ANGEL OF DEATH',when:'At 0 HP in phase 2 (5 seconds)',desc:'Before dying he charges a massive rainbow beam from his chest that locks targets in place and surges in intensity for five seconds. Then he dies if enemies remain.'}];
 MOVES.warden=[{id:'rage',kind:P,name:'ANGER & LOCK-ON',when:'Passive',desc:'Neutral and slow at first, attacking only now and then. Once one enemy has hit it enough times it enrages, locks on to that enemy until they die and attacks far more often. It takes reduced damage throughout.'},
@@ -596,7 +592,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V20';
+const VERSION='V20.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
