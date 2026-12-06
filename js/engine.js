@@ -92,7 +92,7 @@ function reset(){
   if(E.soulInit)E.soulInit(OR);}
  dupT=ST.dup.int;dupTs={dup:ST.dup.int,mutant:ST.mutant.int};E.cloned=0;ds=1;E.MV=loadMv();pkNext=BOSS?0:PLUS?ST.match.pkPInt:ST.match.pkInt;PK.length=0;document.getElementById("pause").textContent='Pause';paused=false;
 }
-function die(f){if(f.dead||f.dying)return;E.sp=f;if(f.id==='fwal'&&E.fwAlDie)E.fwAlDie(f);   /* Flowery's Green leaves lingering flames */
+function die(f){if(f.dead||f.dying)return;E.sp=f;if(f.al&&E.fwAlDie)E.fwAlDie(f);   /* Flowery's Green leaves lingering flames */
  if(f.id==='flowery'&&!f.deathDone&&!over&&!f.minion&&E.fwDeath&&E.fwDeath(f))return;   /* Flowery becomes Omega Flowery */
 if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo and Sukuna cannot die while their domain is ready */
  if(f.id==='kaizo'&&!f.deathDone&&!over&&!f.minion&&E.mv('kaizo','desp')&&!E.dom&&t>=E.domCdEnd&&E.kDomain){E.kDomain(f);return;}   /* Kaizo Knight: Starfall (a domain) opens when he is killed */
@@ -130,7 +130,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  const adapted=tg.ad&&tg.seen&&tg.seen.has(key);if(tg.seen&&!tg.ad)tg.seen.add(key);
  if(tg.id==='mah'){if(adapted)tg.hy=t+.45;else if(tg.ad)tg.hr=t+.45;}   /* yellow flash = adapted, red = not adapted */   /* Mahoraga remembers what hit him */
  if(tg.arm&&!o.pierce)n*=ST.wither.arMul;
- {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;}   /* Kaizo Knight: configurable damage multiplier */
+ {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;if(sf&&sf.wkN>0&&sf.wkT>t){n*=sf.wkn;sf.wkN--;}}   /* Flowery's Prism Blow: weakened hits */   /* Kaizo Knight: configurable damage multiplier */
  if(tg.pdr&&t<tg.pdr&&ST[tg.id]&&ST[tg.id].pfDR)n*=1-ST[tg.id].pfDR/100;   /* Grimm: damage reduction while puffed up */
  if(tg.id==='soul'&&tg.ym&&ST.soul.yVuln)n*=ST.soul.yVuln;   /* Yellow Soul: optional extra damage taken */
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;if(tg.id==='asriel'&&tg.as2)n*=1-ST.asriel.p2dr/100;   /* Asriel's second phase: heavy damage resistance */   /* innate damage reduction (Knight) */
@@ -185,7 +185,7 @@ function status(f,dt){
  if(f.pool>0){const h=Math.min(f.pool,ST.mah.regen*dt);f.hp=Math.min(f.mx,f.hp+h);f.pool-=h;}   /* Mahoraga regains damage from attacks he adapted to */
  f.wa+=(f.wtg-f.wa)*Math.min(1,dt*14);
  if(!f.clone&&t>=f.tt){f.tt=t+.3;f.tgt=(f.lock&&!f.lock.dead&&!f.lock.dying)?f.lock:E.nearest(f,E.tgts(f));}
- if(f.minion&&f.id!=='anchor'&&f.id!=='crystal'&&f.id!=='golem'&&f.id!=='fwal'){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
+ if(f.minion&&f.id!=='anchor'&&f.id!=='crystal'&&f.id!=='golem'&&!f.al){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
   if(d<f.r+tg.r+8&&t>=f.at){f.at=t+ST.skel.cd;f.sw=t;E.dmg(f,tg,ST.skel.sword,{wither:1});burst(tg.x,tg.y,5,['#555','#fff'],200,3,0,.4);E.thud();}}}
 }
 function begin(f){if(f.id==='soul'||f.id==='psoul')return;const en=f.id==='warden'&&E.wdEn?E.wdEn(f):E.tgts(f);if(!en.length)return;const tg=f.lock&&!f.lock.dead&&!f.lock.dying&&en.includes(f.lock)?f.lock:E.nearest(f,en),sq=E.seq(f);if(!sq.length){f.next=t+1;return;}const a=sq[f.qi%sq.length];f.qi++;
