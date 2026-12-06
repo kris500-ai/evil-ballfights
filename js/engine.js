@@ -92,7 +92,9 @@ function reset(){
   if(E.soulInit)E.soulInit(OR);}
  dupT=ST.dup.int;dupTs={dup:ST.dup.int,mutant:ST.mutant.int};E.cloned=0;ds=1;E.MV=loadMv();pkNext=BOSS?0:PLUS?ST.match.pkPInt:ST.match.pkInt;PK.length=0;document.getElementById("pause").textContent='Pause';paused=false;
 }
-function die(f){if(f.dead||f.dying)return;E.sp=f;if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo and Sukuna cannot die while their domain is ready */
+function die(f){if(f.dead||f.dying)return;E.sp=f;if(f.id==='fwal'&&E.fwAlDie)E.fwAlDie(f);   /* Flowery's Green leaves lingering flames */
+ if(f.id==='flowery'&&!f.deathDone&&!over&&!f.minion&&E.fwDeath&&E.fwDeath(f))return;   /* Flowery becomes Omega Flowery */
+if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo and Sukuna cannot die while their domain is ready */
  if(f.id==='kaizo'&&!f.deathDone&&!over&&!f.minion&&E.mv('kaizo','desp')&&!E.dom&&t>=E.domCdEnd&&E.kDomain){E.kDomain(f);return;}   /* Kaizo Knight: Starfall (a domain) opens when he is killed */
  if(f.id==='wither'&&!f.deathDone&&!over&&!f.minion&&E.mv('wither','death')){f.dying=1;f.hp=0;f.gen++;f.frz=t+ST.wither.ddT+.3;f.chg=t;f.chgT=ST.wither.ddT;f.vx=f.vy=0;f.wth=0;E.sfx('wDeath',1,1,'wd');
   E.bk=bsOf(f);sched(ST.wither.ddT,()=>{if(f.dead)return;E.expl(f,f.x,f.y,ST.wither.ddR,ST.wither.ddDmg,1);f.dying=0;f.deathDone=1;die(f);});E.bk=1;return;}
@@ -183,7 +185,7 @@ function status(f,dt){
  if(f.pool>0){const h=Math.min(f.pool,ST.mah.regen*dt);f.hp=Math.min(f.mx,f.hp+h);f.pool-=h;}   /* Mahoraga regains damage from attacks he adapted to */
  f.wa+=(f.wtg-f.wa)*Math.min(1,dt*14);
  if(!f.clone&&t>=f.tt){f.tt=t+.3;f.tgt=(f.lock&&!f.lock.dead&&!f.lock.dying)?f.lock:E.nearest(f,E.tgts(f));}
- if(f.minion&&f.id!=='anchor'&&f.id!=='crystal'&&f.id!=='golem'){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
+ if(f.minion&&f.id!=='anchor'&&f.id!=='crystal'&&f.id!=='golem'&&f.id!=='fwal'){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
   if(d<f.r+tg.r+8&&t>=f.at){f.at=t+ST.skel.cd;f.sw=t;E.dmg(f,tg,ST.skel.sword,{wither:1});burst(tg.x,tg.y,5,['#555','#fff'],200,3,0,.4);E.thud();}}}
 }
 function begin(f){if(f.id==='soul'||f.id==='psoul')return;const en=f.id==='warden'&&E.wdEn?E.wdEn(f):E.tgts(f);if(!en.length)return;const tg=f.lock&&!f.lock.dead&&!f.lock.dying&&en.includes(f.lock)?f.lock:E.nearest(f,en),sq=E.seq(f);if(!sq.length){f.next=t+1;return;}const a=sq[f.qi%sq.length];f.qi++;
