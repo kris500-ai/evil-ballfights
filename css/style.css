@@ -192,3 +192,7 @@ body.soulmode #focusui .fl,body.soulmode #focusui .fxb{display:none}
 #sym{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;padding:9px 12px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.35);color:rgba(255,255,255,.8);font:700 9px "Press Start 2P","Courier New",monospace;cursor:pointer;touch-action:manipulation}
 #sym i{display:inline-block;width:14px;height:14px;background:#ffee00;clip-path:polygon(12% 0,38% 0,50% 18%,62% 0,88% 0,100% 30%,100% 55%,50% 100%,0 55%,0 30%)}
 #soului.ymode #sym{background:rgba(255,238,0,.25);border-color:#ffee00;color:#ffee00}#soului.ymode #saim{opacity:.35}
+
+/* V19.3: x16 selection multiplier */
+#rndn button[data-k="16"]{color:#c77dff;border-color:#c77dff}
+#rndn button[data-k="16"].on{background:#c77dff;color:#000}

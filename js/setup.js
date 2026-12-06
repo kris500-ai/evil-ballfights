@@ -14,7 +14,7 @@ function render(){
  seg($('#arena'),Object.entries(ARENAS).map(([k,v])=>[k,v[0]]),cfg.arena,k=>cfg.arena=k);$('#arenaNote').textContent=ARENAS[cfg.arena][1];
  const bossMode=cfg.arena==='boss';$('#teamsec').style.display=bossMode?'none':'';
  seg($('#mode'),[['ffa','Free-for-all'],['teams','Teams']],cfg.mode,k=>cfg.mode=k);
- seg($('#rndn'),[[1,'x1'],[2,'x2'],[4,'x4'],[8,'x8']],cfg.rndN||1,k=>cfg.rndN=k);
+ seg($('#rndn'),[[1,'x1'],[2,'x2'],[4,'x4'],[8,'x8'],[16,'x16']],cfg.rndN||1,k=>cfg.rndN=k);
  const grid=$('#grid');grid.innerHTML='';
  const rb=document.createElement('button');rb.className='card';rb.innerHTML=`${ball(null)}<span>Random</span>`;rb.title='A different random character each match (skips characters on the Random blacklist)';rb.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add('random');save();render()};grid.append(rb);
  const tb=document.createElement('button');tb.className='card';tb.innerHTML=`${ball('tr')}<span>True Random</span>`;tb.title='Picks from every character, including ones on the Random blacklist';tb.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add('trandom');save();render()};grid.append(tb);
