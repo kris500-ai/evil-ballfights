@@ -384,7 +384,7 @@ document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent
  sl.oninput=()=>{speed=SPDS[+sl.value]||1;rd.textContent=speed+'x';};}
 if(PV){const bar=document.querySelector('.bar'),bk=bar.querySelector('a');for(const id of ['rematch','newseed','pause'])document.getElementById(id).style.display='none';bk.href='moves.html';bk.firstChild.textContent='Back to Moves';
  const mk=(txt,cls,fn)=>{const b=document.createElement('button');b.textContent=txt;b.className=cls;b.onclick=fn;bar.append(b);return b;},tog=k=>{const q=new URLSearchParams(location.search),on=q.get(k)==='1';for(const x of ['long','plus','boss'])q.delete(x);if(!on)q.set(k,'1');location.search=q.toString();};
- bar.append(bk);mk('Longform (small)',PVL?'on':'',()=>tog('long'));mk('Longform',PVX?'on':'',()=>tog('plus'));mk('Boss',PVB?'on':'',()=>tog('boss'));
+ bar.append(bk);mk('Medium',PVL?'on':'',()=>tog('long'));mk('Large',PVX?'on':'',()=>tog('plus'));mk('Boss',PVB?'on':'',()=>tog('boss'));
  const pp=mk('Pause','pvo',()=>{paused=!paused;sync();}),sync=()=>{pp.textContent=paused?'Play':'Pause';pp.className=paused?'pvg':'pvo';};mk('Restart','pvr',()=>{reset();sync();});bar.append(document.getElementById('spdw'));
  /* arrows to step through every move, in the same order as the Moves page */
  const stage=document.querySelector('.stage'),cv=document.getElementById('c'),list=[];for(const c of CHARS)for(const m of (MOVES[c.id]||[]))if(m.kind!=='passive')list.push([c.id,m.id,c.name+': '+mvName(c.id,m.id,m.name)]);

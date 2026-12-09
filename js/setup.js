@@ -1,8 +1,8 @@
 let cfg=loadCfg()||{arena:'short',mode:'ffa',roster:[{id:'sans',team:0},{id:'mah',team:1}]};
 cfg.roster=cfg.roster.filter(e=>e.id==='random'||e.id==='trandom'||CHARS.some(c=>c.id===e.id));
 const $=s=>document.querySelector(s),save=()=>saveCfg(cfg),byId=id=>CHARS.find(c=>c.id===id);
-const ARENAS={short:['Shortform','The 480 x 480 arena from the shorts. Best for 2 to 6 fighters.'],long:['Longform (small)','The wide arena with the diamond block, health pickups and a 10 minute clock. Built for 8 or more fighters.'],
- plus:['Longform','The wide arena extended up and down into a plus sign, with no diamond block. Four health pickups appear at each end of the plus, and the clock runs 10 minutes. Built for 8 or more fighters.'],
+const ARENAS={short:['Small','The 480 x 480 arena from the shorts. Best for 2 to 6 fighters.'],long:['Medium','The wide arena with the diamond block, health pickups and a 10 minute clock. Built for 8 or more fighters.'],
+ plus:['Large','The wide arena extended up and down into a plus sign, with no diamond block. Four health pickups appear at each end of the plus, and the clock runs 10 minutes. Built for 8 or more fighters.'],
  boss:['Boss','A huge arena: one Boss with 100x health against a whole party. Health packs appear in all four corners.']};
 function fixBoss(){if(cfg.arena!=='boss')return;const b=cfg.roster.filter(e=>e.boss);if(b.length>1)b.slice(1).forEach(e=>e.boss=false);if(!b.length&&cfg.roster.length)cfg.roster[0].boss=true;}
 function seg(el,opts,cur,fn){el.innerHTML='';for(const [k,l] of opts){const b=document.createElement('button');b.textContent=l;b.dataset.k=k;b.className=k===cur?'on':'';b.onclick=()=>{fn(k);fixBoss();save();render()};el.append(b);}}
@@ -10,14 +10,21 @@ const ball=c=>c==='tr'?'<span class="dot rnd fast">!</span>':c?`<span class="dot
 function add(id){if((id==='soul'||id==='psoul')&&cfg.roster.some(e=>e.id==='soul'||e.id==='psoul'))return;   /* only one Soul: there is only one player */
  const c=byId(id),boss=cfg.arena==='boss'&&(c&&c.bossOnly||!cfg.roster.some(e=>e.boss));
  if(boss)cfg.roster.forEach(e=>e.boss=false);cfg.roster.push({id,team:cfg.roster.length%2,boss:!!boss});}
+/* hold Random / True Random for 3 seconds: a white tint fills the button, it turns rainbow, and releasing adds every available character */
+function holdAll(b,kind){let t0=0,raf=0,done=0;const HOLD=3000,stop=()=>{cancelAnimationFrame(raf);t0=0;b.style.removeProperty('--hold');b.classList.remove('holdfull');};
+ const tick=()=>{if(!t0)return;const k=Math.min(1,(performance.now()-t0)/HOLD);b.style.setProperty('--hold',(k*100)+'%');if(k>=1){done=1;b.classList.add('holdfull');}raf=requestAnimationFrame(tick);};
+ b.addEventListener('pointerdown',e=>{if(e.button)return;done=0;t0=performance.now();raf=requestAnimationFrame(tick);});
+ const up=()=>{if(!t0)return;const ok=done;stop();if(ok){const SS=loadStats();for(const c of CHARS){if(c.bossOnly||c.special)continue;if(kind==='random'&&SS[c.id]&&SS[c.id].rndBl)continue;add(c.id);}save();render();}};
+ b.addEventListener('pointerup',up);b.addEventListener('pointerleave',()=>{done=0;stop();});b.addEventListener('pointercancel',()=>{done=0;stop();});
+ b.onclick=()=>{if(done){done=0;return;}for(let i=0;i<(cfg.rndN||1);i++)add(kind);save();render();};}
 function render(){
  seg($('#arena'),Object.entries(ARENAS).map(([k,v])=>[k,v[0]]),cfg.arena,k=>cfg.arena=k);$('#arenaNote').textContent=ARENAS[cfg.arena][1];
  const bossMode=cfg.arena==='boss';$('#teamsec').style.display=bossMode?'none':'';
  seg($('#mode'),[['ffa','Free-for-all'],['teams','Teams']],cfg.mode,k=>cfg.mode=k);
  seg($('#rndn'),[[1,'x1'],[2,'x2'],[4,'x4'],[8,'x8'],[16,'x16']],cfg.rndN||1,k=>cfg.rndN=k);
  const grid=$('#grid');grid.innerHTML='';
- const rb=document.createElement('button');rb.className='card';rb.innerHTML=`${ball(null)}<span>Random</span>`;rb.title='A different random character each match (skips characters on the Random blacklist)';rb.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add('random');save();render()};grid.append(rb);
- const tb=document.createElement('button');tb.className='card';tb.innerHTML=`${ball('tr')}<span>True Random</span>`;tb.title='Picks from every character, including ones on the Random blacklist';tb.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add('trandom');save();render()};grid.append(tb);
+ const rb=document.createElement('button');rb.className='card';rb.innerHTML=`${ball(null)}<span>Random</span>`;rb.title='A different random character each match (skips characters on the Random blacklist)';holdAll(rb,'random');grid.append(rb);
+ const tb=document.createElement('button');tb.className='card';tb.innerHTML=`${ball('tr')}<span>True Random</span>`;tb.title='Picks from every character, including ones on the Random blacklist';holdAll(tb,'trandom');grid.append(tb);
  const SS=loadStats(),hid=c=>!!(SS[c.id]&&SS[c.id].rndBl),mkCard=c=>{const b=document.createElement('button');b.className='card';b.innerHTML=`${ball(c)}<span>${c.name}${c.bossOnly?' (Boss only)':''}</span>`;b.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add(c.id);save();render()};return b;};
  const hidden=[],special=[];for(const c of CHARS){if(c.bossOnly&&!bossMode)continue;if(c.special){special.push(c);continue;}if(hid(c)){hidden.push(c);continue;}grid.append(mkCard(c));}
  {let det=$('#hidbox');if(det)det.remove();if(hidden.length){det=document.createElement('details');det.id='hidbox';det.className='hidbox';det.open=!!window.__hidOpen;det.ontoggle=()=>{window.__hidOpen=det.open;};
