@@ -350,7 +350,9 @@ function draw(){
  g.setTransform(SC,0,0,SC,0,0);g.imageSmoothingEnabled=false;g.fillStyle='#000';g.fillRect(0,0,CW,CH);
  if(!LONG&&!foc){titleDraw();}
  if(0){const mi=PV&&(MOVES[PV.ch]||[]).find(m=>m.id===PV.mv),nm=PV?((CHARS.find(c=>c.id===PV.ch)||{name:''}).name.toUpperCase()+(mi?': '+mi.name:'')):cfg.roster.length<=3?cfg.roster.map(r=>(CHARS.find(c=>c.id===r.id)||{name:'?'}).name.toUpperCase()).join(' vs '):cfg.roster.length+' FIGHTERS';txt(nm,CW/2,60,nm.length>36?8:nm.length>26?10:nm.length>18?14:20,'#fff','center');if(PV)txt('PREVIEW AGAINST A DUMMY',CW/2,88,9,'#aaa','center');}
- if(foc){g.save();g.translate(CW/2,CH/2);g.scale(ZOOM,ZOOM);g.translate(-CAM.x,-CAM.y);}
+ let zf=1,zx=0,zy=0;{const Z=E.zm,nw=performance.now();if(Z&&Z.until>nw){const k=nw<Z.hold?Math.min(1,(nw-Z.t0)/120):1-(nw-Z.hold)/(Z.until-Z.hold);zf=1+(Z.z-1)*Math.max(0,k)*(2-Math.max(0,k));zx=Z.x;zy=Z.y;}else if(Z)E.zm=null;}   /* cinematic zoom (Omega Flowery's final dash) */
+ if(foc){g.save();g.translate(CW/2,CH/2);g.scale(ZOOM*zf,ZOOM*zf);g.translate(-CAM.x,-CAM.y);}
+ else if(zf>1){g.save();g.translate(CW/2,CH/2);g.scale(zf,zf);g.translate(-zx,-zy);}
  g.fillStyle='#000';E.arPath(g);g.fill();
  const sx=(Math.random()-.5)*E.sh,sy=(Math.random()-.5)*E.sh;
  g.save();E.arPath(g);g.clip();g.translate(sx,sy);
@@ -366,7 +368,7 @@ function draw(){
  for(const f of FX)if(f.k==='txt')drawFx(f);
  if(E.domMask)E.domMask(g);   /* during a domain everything outside the black circle is hidden */
  g.restore();g.lineWidth=LONG?5:3;g.strokeStyle='#fff';E.arPath(g);g.stroke();
- if(foc){g.restore();hud(focCur());}else hud();
+ if(foc){g.restore();hud(focCur());}else{if(zf>1)g.restore();hud();}
  if(!Sfx.live())txt('CLICK OR PRESS ANY KEY FOR SOUND',CW/2,14,8,'#777','center');
  if(over&&t>over+.3){g.fillStyle='rgba(0,0,0,.65)';g.fillRect(0,AR.y+AR.h/2-70,CW,140);txt(win.label,CW/2,AR.y+AR.h/2-16,win.label.length>14?(LONG?30:13):(LONG?36:20),win.col,'center','#000');if(win.label!=='DRAW'&&win.label.indexOf('TIME')<0)txt('WINS',CW/2,AR.y+AR.h/2+30,LONG?24:16,'#fff','center');}
 }

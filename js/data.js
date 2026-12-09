@@ -543,10 +543,10 @@ const PVON=1;
 /* ===== ASSASSIN BEAR + CYBEAR (V22) ===== */
 SECTIONS.push({id:'assbear',title:'Assassin Bear',char:true,special:true,name:'Assassin Bear',fill:'#000000',line:'#ff1a1a',text:'#fff',stats:[
   ['hp','Health',10,'HP'],['ifr','Immunity frames after a hit',.05,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',1400,'px/s'],['flat','Damage taken per hit (flat, ignores the attacker\'s damage)',1,'damage'],
-  ['dmg','Claw: damage',999,'damage'],['cd','Claw: time between swings',0.12,'seconds'],['reach','Claw: reach',190,'px'],['arc','Claw: arc width',100,'degrees']]},
+  ['dmg','Claw: damage',999,'damage'],['cd','Claw: time between swings',.33,'seconds'],['reach','Claw: reach',190,'px'],['arc','Claw: arc width',100,'degrees']]},
 {id:'cybear',title:'Cybear',char:true,special:true,name:'Cybear',fill:'#c9ccd1',line:'#00e5ff',text:'#000',stats:[
   ['hp','Health',100,'HP'],['ifr','Immunity frames after a hit',.05,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',1700,'px/s'],['flat','Damage taken per hit (flat, ignores the attacker\'s damage)',1,'damage'],
-  ['dmg','Claw: damage',999,'damage'],['cd','Claw: time between swings',0.1,'seconds'],['reach','Claw: reach',360,'px'],['arc','Claw: arc width',150,'degrees']]});
+  ['dmg','Claw: damage',999,'damage'],['cd','Claw: time between swings',.66,'seconds'],['reach','Claw: reach',200,'px'],['arc','Claw: arc width',150,'degrees']]});
 /* ===== SOUL (V17): the player-controlled Special character ===== */
 {const so={id:'soul',title:'SOUL',char:true,special:true,name:'SOUL',fill:'#ff0000',line:'#ff0000',text:'#fff',stats:[
   ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.5,'seconds'],['sz','Size (compared to a normal ball)',.5,'multiplier'],['mv','Movement speed',260,'px/s'],
@@ -749,7 +749,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V22.1';
+const VERSION='V22.2';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

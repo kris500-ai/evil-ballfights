@@ -1580,10 +1580,11 @@ function fwStalks(f,N,lily,done){const S=ST.flowery,e0=eN(f);let gy=e0?e0.y:AR.y
   if(lily&&i===N-2){const e=eN(f);schedF(f,S.stInt*.5,()=>fwPad(f,e?cl(e.y,AR.y+60,AR.y+AR.h-60):gy));}});
  schedF(f,N*S.stInt+(AR.w+S.stW*3)/S.stSp,done);}
 /* --- Jarona: charge up (flashes white), then a blue dash. A hit knocks the target back and recoils Flowery --- */
-function fwDash(f,who,e,fans,cb){const S=ST.flowery,real=who===f,x0=who.x,y0=who.y,a=Math.atan2(e.y-y0,e.x-x0),ux=Math.cos(a),uy=Math.sin(a),d=Math.hypot(e.x-x0,e.y-y0)+S.jaOver;let s=0,done=0;
+function fwDash(f,who,e,fans,cb){const S=ST.flowery,real=who===f,x0=who.x,y0=who.y;let a=Math.atan2(e.y-y0,e.x-x0),ux=Math.cos(a),uy=Math.sin(a),d=Math.hypot(e.x-x0,e.y-y0)+S.jaOver,s=0,done=0;
  who.col='w';f.fa=a;if(real)f.frz=Math.max(f.frz,T()+S.jaWind+d/S.jaSp+1);flt('JARONA!','#fff',{x:who.x,y:who.y,r:f.r});
  const fin=h=>{if(done)return;done=1;who.col=0;cb&&cb(h);};
- schedF(f,S.jaWind,()=>{who.col='b';whoosh();
+ schedF(f,S.jaWind,()=>{{const e2=(real?eN(f):nearest(who,tgts(f)))||e;a=Math.atan2(e2.y-y0,e2.x-x0);ux=Math.cos(a);uy=Math.sin(a);d=Math.hypot(e2.x-x0,e2.y-y0)+S.jaOver;f.fa=a;}   /* the target is chosen after the charge-up, not before */
+  who.col='b';whoosh();
   addH({k:'fwdash',src:f,x:x0,y:y0,r:0,life:d/S.jaSp+1,upd:(h,dt)=>{s=Math.min(d,s+S.jaSp*dt);who.x=x0+ux*s;who.y=y0+uy*s;if(real){f.vx=f.vy=0;f.frz=Math.max(f.frz,T()+.2);}burst(who.x,who.y,2,[FWB,'#fff'],120,4,0,.35);
    for(const o of foes(f)){if(o.hid||o.dead||done)continue;if(Math.hypot(o.x-who.x,o.y-who.y)<f.r+o.r*.7){h.life=0;const ok=dmg(f,o,S.jaDmg,{noifr:1,snd:1});sh(12);E.thud&&E.thud(1);ring(who.x,who.y,70,'#fff',.35);burst(who.x,who.y,18,['#fff',FWB],480,5,0,.5);
      if(ok!==false&&!o.dead){o.vx=ux*S.jaKb;o.vy=uy*S.jaKb;for(let k=0;k<fans;k++)fwFan(f,who.x,who.y,o.x,o.y);}   /* knockback and, in Jarona β, a fan for every hit */
@@ -1682,7 +1683,7 @@ function fwOmega(f){const S=ST.flowery,t0=T();f.dying=1;f.hp=1;f.gen++;f.vx=f.vy
  let i=0;const step=()=>{if(f.dead)return;if(i>=S.omN){fin();return;}i++;const far=fwFar(f);if(!far){fin();return;}const a=Math.atan2(far.y-f.y,far.x-f.x),[ex,ey]=hkIn(far.x+Math.cos(a)*110,far.y+Math.sin(a)*110,f.r);dash(ex,ey,S.omSp,S.omStep,()=>schedF(f,.3,step));};   /* each dash goes for the farthest enemy */
  const fin=()=>{const e=fwFar(f);if(!e){f.dying=0;f.deathDone=1;E.die(f);return;}f.col='w';sh(12);ring(f.x,f.y,160,'#fff',.4);   /* one more dash, straight at the enemy */
   sched(S.omWind,()=>{if(f.dead)return;const t2=fwFar(f)||e;let done=0;const x0=f.x,y0=f.y,a=Math.atan2(t2.y-y0,t2.x-x0),d=Math.hypot(t2.x-x0,t2.y-y0)+200;let s=0;whoosh();
-   addH({k:'fwomf',src:f,x:x0,y:y0,r:0,life:d/S.omFinSp+1,upd:(h,dt)=>{s=Math.min(d,s+S.omFinSp*dt);f.x=x0+Math.cos(a)*s;f.y=y0+Math.sin(a)*s;f.frz=T()+.3;burst(f.x,f.y,4,RB,260,6,0,.5);for(const o of foes(f))if(!done&&!o.hid&&!o.dead&&Math.hypot(o.x-f.x,o.y-f.y)<f.r+o.r*.7){done=1;sh(30);thud(3);sFlash('#fff',.6);ring(f.x,f.y,300,'#fff',.6);burst(f.x,f.y,60,RB,900,7,0,.9);dmg(f,o,S.omFinDmg,{noifr:1,snd:1});}
+   addH({k:'fwomf',src:f,x:x0,y:y0,r:0,life:d/S.omFinSp+1,upd:(h,dt)=>{s=Math.min(d,s+S.omFinSp*dt);f.x=x0+Math.cos(a)*s;f.y=y0+Math.sin(a)*s;f.frz=T()+.3;burst(f.x,f.y,4,RB,260,6,0,.5);for(const o of foes(f))if(!done&&!o.hid&&!o.dead&&Math.hypot(o.x-f.x,o.y-f.y)<f.r+o.r*.7){done=1;sh(30);E.sh=Math.max(E.sh,40);E.hsT=performance.now()+1000;E.zm={x:o.x,y:o.y,z:2.2,t0:performance.now(),hold:performance.now()+1000,until:performance.now()+1350};thud(3);sFlash('#fff',.6);ring(f.x,f.y,300,'#fff',.6);burst(f.x,f.y,60,RB,900,7,0,.9);dmg(f,o,S.omFinDmg,{noifr:1,snd:1});}
     if(done||s>=d){h.life=0;sched(.5,()=>{if(f.dead)return;f.dying=0;f.deathDone=1;E.die(f);});}}});});};   /* if the enemy survives, Flowery dies */
  sched(.8,step);}
 E.fwDeath=f=>{if(!E.mv('flowery','omega'))return false;fwOmega(f);return true;};
@@ -1703,19 +1704,21 @@ IMPL.flowery={stalks:fwT((f,fin)=>fwStalks(f,ST.flowery.stN,1,fin),s=>fwSt(s.stN
  wind:fwT(fwWind,s=>s.mwCh+1.2),jaronad:fwT(fwDelta,s=>s.clOrb+4*fwJ(s)+1.4),thicket:fwT(fwVines,s=>s.vnN*s.vnInt+s.vnTel+1)};
 
 /* ===================== ASSASSIN BEAR / CYBEAR (V22) ===================== */
-const bearClaw=(f,a,cy,reach,ang)=>fx({k:'bclaw',dur:cy?.28:.2,x:f.x,y:f.y,draw:(g,k,al)=>{g.save();g.translate(f.x,f.y);g.rotate(a);g.lineCap='round';const sw=-ang/2+ang*Math.min(1,k*2.2);
-  if(cy){const R=reach*(.55+.45*Math.min(1,k*3));g.globalAlpha=al;g.strokeStyle='#00e5ff';g.lineWidth=46*al;g.beginPath();g.arc(0,0,R,-ang/2,sw);g.stroke();g.strokeStyle='#e8fdff';g.lineWidth=14*al;g.stroke();
-   g.strokeStyle='#8a9099';g.lineWidth=7;for(let i=-1;i<=1;i++){g.beginPath();g.moveTo(f.r*.7,i*f.r*.5);g.quadraticCurveTo(f.r+reach*.35,i*f.r*.9,f.r+reach*.5,i*f.r*1.3);g.stroke();}}
-  else{g.globalAlpha=al;for(let i=-1;i<=1;i++){const o=i*f.r*.7;g.beginPath();g.moveTo(f.r*.5,o);g.quadraticCurveTo(reach*.6,o+i*reach*.12,reach,o+i*reach*.3);g.strokeStyle='#ff1a1a';g.lineWidth=16*al+3;g.stroke();g.strokeStyle='#000';g.lineWidth=9*al;g.stroke();}}
+const bearClaw=(f,a,cy,reach,ang)=>fx({k:'bclaw',dur:cy?.34:.3,x:f.x,y:f.y,draw:(g,k,al)=>{g.save();g.translate(f.x,f.y);g.rotate(a);g.lineCap='round';
+  const head=-ang/2+ang*Math.min(1,k*3.2),N=cy?16:13;   /* the claw sweeps through the arc, leaving a crescent of fine streaks that fades */
+  for(let i=0;i<N;i++){const u=i/(N-1),R=reach*(.52+.48*u)*(.9+.1*Math.sin(i*2.3)),len=ang*(.55+.35*Math.sin(i*1.7+1)**2),t0=Math.max(-ang/2,head-len),w=(cy?5.5:6.5)*(1-Math.abs(u-.55)*.9)*Math.max(.15,al);
+   if(head<=t0)continue;const A0=t0*Math.PI/180,A1=head*Math.PI/180;g.globalAlpha=Math.min(1,al*1.6);
+   if(cy){g.strokeStyle=i%3===0?'#ffffff':i%3===1?'#7defff':'#19b8ff';g.lineWidth=w;g.beginPath();g.arc(0,0,R,A0,A1);g.stroke();}
+   else{g.strokeStyle='#ff1a1a';g.lineWidth=w+2.5;g.beginPath();g.arc(0,0,R,A0,A1);g.stroke();g.strokeStyle=i%4===0?'#555':'#000';g.lineWidth=w;g.stroke();}}
   g.restore();}});
-function bearSwing(f,e){const S=ST[f.id],cy=f.id==='cybear',a=Math.atan2(e.y-f.y,e.x-f.x),ha=S.arc*Math.PI/360;f.sa=a;f.cswing=T()+.2;bearClaw(f,a,cy,S.reach,S.arc*Math.PI/180);whoosh&&whoosh();
+function bearSwing(f,e){const S=ST[f.id],cy=f.id==='cybear',a=Math.atan2(e.y-f.y,e.x-f.x),ha=S.arc*Math.PI/360;f.sa=a;f.cswing=T()+.2;bearClaw(f,a,cy,S.reach,S.arc);whoosh&&whoosh();
  for(const o of foes(f)){if(o.hid||o.dead||o.dying)continue;const d=Math.hypot(o.x-f.x,o.y-f.y);if(d>S.reach+o.r)continue;let da=Math.atan2(o.y-f.y,o.x-f.x)-a;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>ha+Math.asin(Math.min(1,o.r/Math.max(d,1))))continue;dmg(f,o,S.dmg,{snd:1});}}
 const bearBody=f=>{const cy=f.id==='cybear';body(f,T()<f.flash?'#fff':(cy?'#c9ccd1':'#000'),cy?'#00e5ff':'#ff1a1a',3);hpt(f,cy?'#000':'#fff',cy?'#fff':'#000');};
 L.assbear=L.cybear=f=>{bearBody(f);};
 const _tkBr=E.tick;E.tick=dt=>{_tkBr(dt);const t=T();for(const f of F){if((f.id!=='assbear'&&f.id!=='cybear')||f.dead||f.dying||f.minion)continue;const S=ST[f.id],e=eN(f);if(!e)continue;
   if(!f.kb&&f.frz<=t){const a=Math.atan2(e.y-f.y,e.x-f.x);f.vx=Math.cos(a)*S.mv;f.vy=Math.sin(a)*S.mv;f.sp=S.mv;}
   if(!(f.bcd>t)&&Math.hypot(e.x-f.x,e.y-f.y)<S.reach*.9+e.r){f.bcd=t+S.cd;bearSwing(f,e);}}};
-IMPL.assbear=IMPL.cybear={};
+IMPL.assbear=IMPL.cybear={};E.bearSwing=bearSwing;
 /* ---------- hooks ---------- */
 E.adapt=f=>adapt(f);
 E.onHit=tg=>{if(tg.id==='mah'&&!tg.ad){tg.hits++;tg.wtg+=.7854;E.ratchet();if(tg.hits===1)tg.wt=T();spr('spark',tg.x,tg.y,1.2);}
