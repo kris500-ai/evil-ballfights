@@ -547,6 +547,63 @@ SECTIONS.push({id:'assbear',title:'Assassin Bear',char:true,special:true,name:'A
 {id:'cybear',title:'Cybear',char:true,special:true,name:'Cybear',fill:'#c9ccd1',line:'#00e5ff',text:'#000',stats:[
   ['hp','Health',100,'HP'],['ifr','Immunity frames after a hit',.05,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',1700,'px/s'],['flat','Damage taken per hit (flat, ignores the attacker\'s damage)',1,'damage'],
   ['dmg','Claw: damage',999,'damage'],['cd','Claw: time between swings',.66,'seconds'],['reach','Claw: reach',200,'px'],['arc','Claw: arc width',150,'degrees']]});
+/* ===== SONIC (V23) ===== */
+SECTIONS.push({id:'sonic',title:'Sonic',char:true,name:'Sonic',fill:'#2a45b0',line:'#e8222a',text:'#fff',stats:[
+  ['hp','Health',500,'HP'],
+  ['ifr','Immunity frames after a hit',.5,'seconds'],
+  ['sz','Size (compared to a normal ball)',1,'multiplier'],
+  ['mv','Movement speed (he runs after Chaos Emeralds)',260,'px/s'],
+  ['gap','Time between attacks',1.8,'seconds'],
+  ['emFirst','Chaos Emeralds: first one appears after',2,'seconds'],
+  ['emInt','Chaos Emeralds: time between new ones',2.5,'seconds'],
+  ['emR','Chaos Emeralds: pickup radius',16,'px'],
+  ['emTurn','Chaos Emeralds: how sharply he turns toward them',3,'rad/s'],
+  ['supDur','Super Sonic: duration (all 7 emeralds are used up)',25,'seconds'],
+  ['supDmg','Super Sonic: damage multiplier',1.6,'multiplier'],
+  ['supSp','Super Sonic: speed multiplier',1.4,'multiplier'],
+  ['supGap','Super Sonic: attack gap multiplier',.6,'multiplier'],
+  ['supHeal','Super Sonic: health restored on transforming',150,'HP'],
+  ['supDrain','Super Sonic: rings drain (health lost per second)',5,'HP/s'],
+  ['sdN','Spin Dash: dashes',2,'count'],
+  ['sdCh','Spin Dash: rev-up time',.55,'seconds'],
+  ['sdSp','Spin Dash: speed',1700,'px/s'],
+  ['sdDmg','Spin Dash: damage',55,'damage'],
+  ['sdKb','Spin Dash: knockback speed',700,'px/s'],
+  ['sdOver','Spin Dash: overshoot past the target',120,'px'],
+  ['hmN','Homing Attack: hits',4,'count'],
+  ['hmSp','Homing Attack: speed',1500,'px/s'],
+  ['hmDmg','Homing Attack: damage',34,'damage'],
+  ['hmKb','Homing Attack: knockback speed',350,'px/s'],
+  ['hmGap','Homing Attack: pause between hits',.12,'seconds'],
+  ['sbN','Sonic Boom: volleys',3,'count'],
+  ['sbPer','Sonic Boom: crescents per volley',3,'count'],
+  ['sbSpread','Sonic Boom: angle between crescents',24,'degrees'],
+  ['sbInt','Sonic Boom: time between volleys',.3,'seconds'],
+  ['sbSp','Sonic Boom: crescent speed',700,'px/s'],
+  ['sbDmg','Sonic Boom: damage',34,'damage'],
+  ['sbR','Sonic Boom: crescent size',26,'radius px'],
+  ['btCh','Blue Tornado: charge-up',.4,'seconds'],
+  ['btDur','Blue Tornado: duration',1.6,'seconds'],
+  ['btR','Blue Tornado: radius',230,'radius px'],
+  ['btPull','Blue Tornado: pull speed',520,'px/s'],
+  ['btDmg','Blue Tornado: damage every 0.25s',10,'damage'],
+  ['btFling','Blue Tornado: finishing damage',48,'damage'],
+  ['btKb','Blue Tornado: fling speed',1000,'px/s'],
+  ['ccT','Chaos Control: time stopped',1.4,'seconds'],
+  ['ccN','Chaos Control: strikes',6,'count'],
+  ['ccDmg','Chaos Control: damage per strike',26,'damage'],
+  ['ccInt','Chaos Control: time between strikes',.16,'seconds'],
+  ['rpCh','Wall Run: tyre spin-up time',1,'seconds'],
+  ['rpLaps','Wall Run: laps around the arena',2,'count'],
+  ['rpSp','Wall Run: speed',2800,'px/s'],
+  ['rpDmg','Wall Run: damage',48,'damage'],
+  ['rpKb','Wall Run: knockback speed',500,'px/s'],
+  ['rpW','Wall Run: extra hit width',20,'px'],
+  ['rpHitCd','Wall Run: time before the same fighter can be hit again',.5,'seconds'],
+  ['cbN','Chaos Blast (Super only): blasts',2,'count'],
+  ['cbR','Chaos Blast (Super only): radius',340,'radius px'],
+  ['cbDmg','Chaos Blast (Super only): damage',50,'damage'],
+  ['cbKb','Chaos Blast (Super only): knockback speed',900,'px/s']]});
 /* ===== SOUL (V17): the player-controlled Special character ===== */
 {const so={id:'soul',title:'SOUL',char:true,special:true,name:'SOUL',fill:'#ff0000',line:'#ff0000',text:'#fff',stats:[
   ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.5,'seconds'],['sz','Size (compared to a normal ball)',.5,'multiplier'],['mv','Movement speed',260,'px/s'],
@@ -711,6 +768,15 @@ MOVES.flowery=[{id:'allies',kind:P,name:'ALLIES',when:'75%, 50% and 25% health',
  {id:'omega',kind:P,name:'OMEGA FLOWERY',when:'On death',desc:'Turns rainbow with a super-saiyan aura and cannot be hurt. Dashes at the farthest enemy four times leaving rainbow explosions, then once more for huge damage. If the enemy survives, he dies.'}];
 MOVES.assbear=[{id:'claw',kind:P,name:'BLACK CLAW',when:'Always',desc:'Rushes the nearest enemy at incredible speed and swings a large black claw again and again for 999 damage. Has takes a flat 1 damage per hit but only has 10 health.'}];
 MOVES.cybear=[{id:'claw',kind:P,name:'METAL CLAW',when:'Always',desc:'A stronger Assassin Bear. Rushes the nearest enemy and swings a metal claw that releases a huge blue arc slash for 999 damage. takes a flat 1 damage per hit and has 100 health.'}];
+ORDER.sonic={pre:['spin','homing','boom','loop','tornado','control','blast']};
+MOVES.sonic=[{id:'emeralds',kind:P,name:'CHAOS EMERALDS',when:'Passive',desc:'A Chaos Emerald appears in the arena every few seconds and Sonic runs to collect them. With all seven he turns into Super Sonic: golden, faster, stronger and healed, but his rings drain health, and the emeralds are used up when it wears off.'},
+ {id:'spin',name:'SPIN DASH',when:'Always',desc:'Revs up in place, then dashes through the nearest enemy. Twice in a row.'},
+ {id:'homing',name:'HOMING ATTACK',when:'Always',desc:'Locks on and rams the nearest enemy, bouncing off and locking on again, four times.'},
+ {id:'boom',name:'SONIC BOOM',when:'Always',desc:'Throws fans of blue crescent blasts at the nearest enemy.'},
+ {id:'loop',name:'WALL RUN',when:'Always',desc:'Sticks to the nearest wall with a few small bounces, spins and squashes like a tyre, then races around the inside of the arena, hitting anyone in his way.'},
+ {id:'tornado',name:'BLUE TORNADO',when:'Always',desc:'Spins up a tornado that drags enemies in, hurts them, then flings them away.'},
+ {id:'control',name:'CHAOS CONTROL',when:'Always',desc:'Stops time for everyone else and teleports around the nearest enemy with a flurry of strikes.'},
+ {id:'blast',name:'CHAOS BLAST',when:'Super Sonic only',desc:'A huge golden shockwave that damages and launches everyone nearby.'}];
 MOVES.warden=[{id:'rage',kind:P,name:'ANGER & LOCK-ON',when:'Passive',desc:'Neutral and slow at first, attacking only now and then. Once one enemy has hit it enough times it enrages, locks on to that enemy until they die and attacks far more often. It takes reduced damage throughout.'},
  {id:'emerge',kind:P,name:'SCULK EMERGENCE & BURROWING',when:'Passive',desc:'On reaching maximum anger it sinks into the floor and erupts violently, pushing nearby entities aside. Once its target is dead and the threat goes silent, it burrows back beneath the floor, calms down and later resurfaces.'},
  {id:'roar',kind:P,name:'ENRAGED ROAR',when:'Passive',desc:'Lets out a deafening, chest-rattling roar after erupting, then enters a frenzied sprint with dramatically increased movement speed.'},
@@ -749,7 +815,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V22.2';
+const VERSION='V23';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
