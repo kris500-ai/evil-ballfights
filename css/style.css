@@ -205,3 +205,12 @@ body.soulmode #focusui .fl,body.soulmode #focusui .fxb{display:none}
 #arena button[data-k="short"]{color:#ffe566;border-color:#ffe566}#arena button[data-k="short"].on{background:#ffe566;color:#000}
 #arena button[data-k="long"]{color:#ffa23a;border-color:#ffa23a}#arena button[data-k="long"].on{background:#ffa23a;color:#000}
 #arena button[data-k="plus"]{color:#ff4d4d;border-color:#ff4d4d}#arena button[data-k="plus"].on{background:#ff4d4d;color:#000}
+
+/* V24: game mode tints */
+#mode button[data-k="teams"]{color:#4dc3ff;border-color:#4dc3ff}#mode button[data-k="teams"].on{background:#4dc3ff;color:#000}
+#mode button[data-k="boss"]{color:#ff4d4d;border-color:#ff4d4d}#mode button[data-k="boss"].on{background:#ff4d4d;color:#000}
+#mode button[data-k="zombies"]{color:#2f8f3a;border-color:#2f8f3a}#mode button[data-k="zombies"].on{background:#1f6b2a;color:#fff;border-color:#1f6b2a}
+
+/* V24: leaderboard */
+.lbt{border-collapse:collapse;width:100%;font-size:12px}.lbt th,.lbt td{border:2px solid #fff;padding:6px 8px;text-align:right}.lbt th:nth-child(2),.lbt td:nth-child(2){text-align:left}
+.lbt td.g{color:#4dff7a}.lbt td.r{color:#ff4d4d}.lbt .dot{display:inline-block;vertical-align:middle;margin-right:4px}

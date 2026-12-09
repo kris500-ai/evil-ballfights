@@ -1,14 +1,15 @@
 let cfg=loadCfg()||{arena:'short',mode:'ffa',roster:[{id:'sans',team:0},{id:'mah',team:1}]};
+if(cfg.arena==='boss'){cfg.arena='short';cfg.mode='boss';}   /* V24: Boss is a game mode now */
 cfg.roster=cfg.roster.filter(e=>e.id==='random'||e.id==='trandom'||CHARS.some(c=>c.id===e.id));
 const $=s=>document.querySelector(s),save=()=>saveCfg(cfg),byId=id=>CHARS.find(c=>c.id===id);
 const ARENAS={short:['Small','The 480 x 480 arena from the shorts. Best for 2 to 6 fighters.'],long:['Medium','The wide arena with the diamond block, health pickups and a 10 minute clock. Built for 8 or more fighters.'],
  plus:['Large','The wide arena extended up and down into a plus sign, with no diamond block. Four health pickups appear at each end of the plus, and the clock runs 10 minutes. Built for 8 or more fighters.'],
  boss:['Boss','A huge arena: one Boss with 100x health against a whole party. Health packs appear in all four corners.']};
-function fixBoss(){if(cfg.arena!=='boss')return;const b=cfg.roster.filter(e=>e.boss);if(b.length>1)b.slice(1).forEach(e=>e.boss=false);if(!b.length&&cfg.roster.length)cfg.roster[0].boss=true;}
+function fixBoss(){if(cfg.mode!=='boss')return;const b=cfg.roster.filter(e=>e.boss);if(b.length>1)b.slice(1).forEach(e=>e.boss=false);if(!b.length&&cfg.roster.length)cfg.roster[0].boss=true;}
 function seg(el,opts,cur,fn){el.innerHTML='';for(const [k,l] of opts){const b=document.createElement('button');b.textContent=l;b.dataset.k=k;b.className=k===cur?'on':'';b.onclick=()=>{fn(k);fixBoss();save();render()};el.append(b);}}
 const ball=c=>c==='tr'?'<span class="dot rnd fast">!</span>':c?`<span class="dot${c.id==='soul'?' heart':c.id==='psoul'?' heart grey':''}" style="background:${c.fill};border-color:${c.line}"></span>`:'<span class="dot rnd">?</span>';
 function add(id){if((id==='soul'||id==='psoul')&&cfg.roster.some(e=>e.id==='soul'||e.id==='psoul'))return;   /* only one Soul: there is only one player */
- const c=byId(id),boss=cfg.arena==='boss'&&(c&&c.bossOnly||!cfg.roster.some(e=>e.boss));
+ const c=byId(id),boss=cfg.mode==='boss'&&(c&&c.bossOnly||!cfg.roster.some(e=>e.boss));
  if(boss)cfg.roster.forEach(e=>e.boss=false);cfg.roster.push({id,team:cfg.roster.length%2,boss:!!boss});}
 /* hold Random / True Random for 3 seconds: a white tint fills the button, it turns rainbow, and releasing adds every available character */
 function holdAll(b,kind){let t0=0,raf=0,done=0;const HOLD=3000,stop=()=>{cancelAnimationFrame(raf);t0=0;b.style.removeProperty('--hold');b.classList.remove('holdfull');};
@@ -18,9 +19,9 @@ function holdAll(b,kind){let t0=0,raf=0,done=0;const HOLD=3000,stop=()=>{cancelA
  b.addEventListener('pointerup',up);b.addEventListener('pointerleave',()=>{done=0;stop();});b.addEventListener('pointercancel',()=>{done=0;stop();});
  b.onclick=()=>{if(done){done=0;return;}for(let i=0;i<(cfg.rndN||1);i++)add(kind);save();render();};}
 function render(){
- seg($('#arena'),Object.entries(ARENAS).map(([k,v])=>[k,v[0]]),cfg.arena,k=>cfg.arena=k);$('#arenaNote').textContent=ARENAS[cfg.arena][1];
- const bossMode=cfg.arena==='boss';$('#teamsec').style.display=bossMode?'none':'';
- seg($('#mode'),[['ffa','Free-for-all'],['teams','Teams']],cfg.mode,k=>cfg.mode=k);
+ const bossMode=cfg.mode==='boss',zomMode=cfg.mode==='zombies',fixedAr=bossMode||zomMode;
+ seg($('#arena'),Object.entries(ARENAS).filter(([k])=>k!=='boss').map(([k,v])=>[k,v[0]]),cfg.arena,k=>cfg.arena=k);$('#arenaNote').textContent=bossMode?ARENAS.boss[1]:zomMode?'A tall arena with a barrier along the top. Zombies glide in through it, one wave every 5 seconds.':ARENAS[cfg.arena][1];$('#arena').style.opacity=fixedAr?.35:'';$('#arena').style.pointerEvents=fixedAr?'none':'';
+ seg($('#mode'),[['ffa','Free-for-all'],['teams','Teams'],['boss','Boss'],['zombies','Zombies']],cfg.mode,k=>cfg.mode=k);$('#modeNote').textContent={ffa:'Free-for-all gives every fighter its own color.',teams:'Team play colors each ball in its team color.',boss:'One Boss with 100x health against the rest of the party.',zombies:'Survive endless zombie waves. The lineup is the party; with exactly one fighter the final wave goes on the Leaderboard.'}[cfg.mode]||'';
  seg($('#rndn'),[[1,'x1'],[2,'x2'],[4,'x4'],[8,'x8'],[16,'x16']],cfg.rndN||1,k=>cfg.rndN=k);
  const grid=$('#grid');grid.innerHTML='';
  const rb=document.createElement('button');rb.className='card';rb.innerHTML=`${ball(null)}<span>Random</span>`;rb.title='A different random character each match (skips characters on the Random blacklist)';holdAll(rb,'random');grid.append(rb);
@@ -35,14 +36,14 @@ function render(){
   const sg=document.createElement('div');sg.className='grid';for(const c of special)sg.append(mkCard(c));sp.append(sg);($('#hidbox')||grid).after(sp);}}
  const r=$('#roster');r.innerHTML='';
  cfg.roster.forEach((e,i)=>{const c=byId(e.id),row=document.createElement('div');row.className='rost';
-  const ring=bossMode?(e.boss?TEAMS[0].c:TEAMS[3].c):cfg.mode==='teams'?TEAMS[e.team].c:null;
+  const ring=zomMode?null:bossMode?(e.boss?TEAMS[0].c:TEAMS[3].c):cfg.mode==='teams'?TEAMS[e.team].c:null;
   row.innerHTML=`${ball(c||(e.id==='trandom'?'tr':null))}<b>${c?c.name:(e.id==='trandom'?'True Random':'Random')}${e.boss?' <i class="bosstag">BOSS</i>':''}</b>${ring?`<span class="ringc" style="border-color:${ring}" title="Ring color in the fight"></span>`:''}`;
   if(bossMode){const b=document.createElement('button');b.textContent=e.boss?'Is the Boss':'Make Boss';b.className=e.boss?'on':'';b.onclick=()=>{cfg.roster.forEach(q=>q.boss=false);e.boss=true;save();render()};row.append(b);}
   else if(cfg.mode==='teams')TEAMS.forEach((t,ti)=>{const b=document.createElement('button');b.className='tm'+(e.team===ti?' on':'');b.style.background=t.c;b.title=t.n+' team';b.setAttribute('aria-label',t.n+' team');b.onclick=()=>{e.team=ti;save();render()};row.append(b);});
   const x=document.createElement('button');x.textContent='Remove';x.onclick=()=>{cfg.roster.splice(i,1);fixBoss();save();render()};row.append(x);r.append(row);});
  $('#count').textContent='('+cfg.roster.length+' fighters)';
  const teams=new Set(cfg.roster.map(e=>e.team));let m='';
- if(cfg.roster.length<2)m='Add at least 2 fighters.';else if(bossMode&&cfg.roster.filter(e=>e.boss).length!==1)m='Choose exactly one Boss.';else if(!bossMode&&cfg.mode==='teams'&&teams.size<2)m='Put fighters on at least 2 different teams.';
+ if(cfg.roster.length<(zomMode?1:2))m='Add at least '+(zomMode?1:2)+' fighter'+(zomMode?'.':'s.');else if(bossMode&&cfg.roster.filter(e=>e.boss).length!==1)m='Choose exactly one Boss.';else if(cfg.mode==='teams'&&teams.size<2)m='Put fighters on at least 2 different teams.';
  $('#msg').textContent=m;$('#go').disabled=!!m;
 }
 $('#clear').onclick=()=>{cfg.roster=[];save();render()};

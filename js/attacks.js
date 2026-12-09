@@ -1796,6 +1796,42 @@ L.sonic=f=>{const sup=f.sup>T(),fill=T()<f.flash?'#fff':sup?'#ffd84a':SNB,ln=sup
   else{const a=f.fa||0;g.rotate(0);g.fillStyle=sup?'#fff':'#e8c8a0';g.beginPath();g.ellipse(Math.cos(a)*f.r*.32,Math.sin(a)*f.r*.32,f.r*.5,f.r*.38,a,0,7);g.fill();
    g.fillStyle='#fff';for(const o of [-.28,.28]){const ex=Math.cos(a)*f.r*.45-Math.sin(a)*f.r*o*1.2,ey=Math.sin(a)*f.r*.45+Math.cos(a)*f.r*o*1.2;g.beginPath();g.arc(ex,ey,f.r*.17,0,7);g.fill();g.fillStyle='#000';g.beginPath();g.arc(ex+Math.cos(a)*f.r*.06,ey+Math.sin(a)*f.r*.06,f.r*.07,0,7);g.fill();g.fillStyle='#fff';}}
   g.restore();hpt(f,'#fff','#000');};
+/* ===================== ZOMBIES (V24) ===================== */
+if(E.ZOM){
+const zS=()=>ST.zombie,zNum=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','),zr=hp=>Math.max(8,Math.min(38,9+5.2*Math.log2(hp+1)));
+const zDmg=n=>zS().zDmg*Math.pow(2,Math.floor((n-1)/zS().zDmgW));
+const zHp=n=>{const S=zS(),T=[S.zT1,S.zT2,S.zT3,S.zT4,S.zT5,S.zT6,S.zT7,S.zT8,S.zT9],last=Math.ceil(9*S.zTierW),i=Math.floor((n-1)/S.zTierW);return i<9?T[i]:T[8]*Math.pow(S.zGrow,n-last);};
+const zCount=n=>n<=1?zS().zN1:n===2?zS().zN2:zS().zN+Math.floor((n-3)/zS().zNStep);
+let zOR=null,zNext=0,zLast=1e9,zDealt=0,zTaken=0,zPkNext=-1,zLogged=0,zNeed=1;
+function zMake(hp,boss,small){const S=zS(),r=boss?64:small?9:zr(hp),x=AR.x+r+rnd()*(AR.w-2*r),y=AR.y-r-8-rnd()*(boss?10:44),z=mkF('zombie',9,'#0d3a14',x,y,0);z.r=r;z.hp=z.mx=hp;z.minion=1;z.zom=1;z.zb=boss?1:0;z.vx=z.vy=0;z.php=hp;z.in=0;z.cd=0;z.name='Zombie';F.push(z);return z;}
+function zWave(n){const S=zS();if(n>=5&&(n-5)%S.zSwW===0){const hp=Math.pow(2,(n-5)/S.zSwW);for(let i=0;i<S.zSw;i++)zMake(hp,0,1);return;}
+ const c=zCount(n),hp=zHp(n);for(let i=0;i<c;i++)zMake(hp);if(n%S.zBossW===0)zMake(S.zBossHp*Math.pow(2,n/S.zBossW-1),1);}
+function zInit(){E.zw=0;zNext=.6;zDealt=0;zTaken=0;zPkNext=-1;zLogged=0;E.zDealt=0;E.zTaken=0;E.PK.length=0;
+ for(const x of [AR.x+50,AR.x+AR.w-50])E.PK.push({x,y:AR.y+AR.h*.45,v:zS().zPk});
+ E.zHud=g=>{const n=Math.max(1,E.zw),cx=AR.x+AR.w/2;txt('Wave '+E.zw,cx,34,22,'#1faa2b','center','#000');txt('Zombie Damage: '+zNum(zDmg(n)),cx,64,11,'#1faa2b','center','#000');txt('Damage: '+zNum(zTaken),cx,94,11,'#ff5a5a','center','#000');txt('Damage Dealt: '+zNum(zDealt),cx,116,11,'#ff5a5a','center','#000');
+   g.save();g.strokeStyle='#8a8a8a';g.lineWidth=5;g.beginPath();g.moveTo(AR.x,AR.y);g.lineTo(AR.x+AR.w,AR.y);g.stroke();g.restore();};
+}
+E.zPk=()=>{const S=zS();if(E.PK.length>=S.zPkMax){zPkNext=-1;return;}if(zPkNext<0)zPkNext=T()+S.zPkInt;if(T()>=zPkNext){E.PK.push({x:AR.x+50+rnd()*(AR.w-100),y:AR.y+90+rnd()*(AR.h-150),v:S.zPk});zPkNext=-1;}};
+E.zEnd=()=>{if(zLogged)return;zLogged=1;try{const sec=CHARS.find(c=>c.id===(E.OR[0]||{}).id);if(loadCfg().roster.length===1&&E.OR[0]&&sec&&!sec.special&&typeof lbAdd==='function')lbAdd(E.OR[0].id,E.zw,zDealt,ST);}catch(e){}};
+const _tkZ=E.tick;E.tick=dt=>{_tkZ(dt);const t=T();if(t<zLast-.3||E.zw===undefined||zOR!==E.OR[0])zInit();zOR=E.OR[0];zLast=t;if(E.over&&E.over())return;
+ for(const z of F)if(z.zom){if(z.hp<z.php){zDealt+=z.php-Math.max(0,z.hp);z.php=Math.max(0,z.hp);}if(z.dead&&z.php>0){zDealt+=z.php;z.php=0;}}   /* damage dealt, counted even on the killing blow */
+ for(let i=F.length-1;i>=0;i--)if(F[i].zom&&F[i].dead){if(F[i].zgone===undefined)F[i].zgone=t;else if(t-F[i].zgone>1)F.splice(i,1);}
+ while(t>=zNext){E.zw++;zWave(E.zw);zNext+=zS().zInt;}
+ const pl=F.filter(f=>!f.dead&&!f.minion&&!f.dying),Z=F.filter(f=>f.zom&&!f.dead),n=Math.max(1,E.zw),S=zS();
+ for(const p of pl){if(p.php===undefined)p.php=p.hp;if(p.hp<p.php)zTaken+=p.php-p.hp;p.php=p.hp;}
+ for(const z of Z){
+  if(z.dying)continue;
+  z.x+=z.vx*dt;z.y+=z.vy*dt;const dk=Math.exp(-dt*3);z.vx*=dk;z.vy*=dk;
+  if(z.frz<=t){let tg=null,bd=1e9;for(const p of pl){const d=Math.hypot(p.x-z.x,p.y-z.y);if(d<bd){bd=d;tg=p;}}
+   if(!z.in){z.y+=S.zGlide*dt;if(z.y>=AR.y+z.r)z.in=1;}   /* no gravity: they glide slowly through the top barrier */
+   else if(tg){const sp=z.zb?S.zBossSp:S.mv;z.x+=(tg.x-z.x)/bd*sp*dt;z.y+=(tg.y-z.y)/bd*sp*dt;}}
+  for(const o of Z){if(o===z||o.id!==z.id||o.dead)continue;const dx=z.x-o.x,dy=z.y-o.y,d=Math.hypot(dx,dy),m=z.r+o.r;if(d<m&&d>.01){const k=(m-d)*.5*(z.zb?.2:o.zb?1.8:1);z.x+=dx/d*k;z.y+=dy/d*k;}}
+  z.x=Math.min(AR.x+AR.w-z.r,Math.max(AR.x+z.r,z.x));if(z.in){z.y=Math.min(AR.y+AR.h-z.r,Math.max(AR.y+z.r,z.y));}
+  if(z.in&&t>=z.cd)for(const p of pl){if(Math.hypot(p.x-z.x,p.y-z.y)<z.r+p.r){z.cd=t+.5;E.dmg(z,p,zDmg(n),{snd:1});const a=Math.atan2(z.y-p.y,z.x-p.x);z.vx+=Math.cos(a)*140;z.vy+=Math.sin(a)*140;break;}}}
+ E.zDealt=zDealt;E.zTaken=zTaken;};
+L.zombie=f=>{const sz=Math.max(7,Math.min(13,f.r*.55)),fl=T()<f.flash;g.save();g.beginPath();g.arc(f.x,f.y,Math.max(2,f.r),0,7);g.fillStyle=fl?'#fff':f.zb?'#124a1b':'#1f6b2a';g.fill();g.lineWidth=f.zb?6:3;g.strokeStyle='#05200a';g.stroke();g.restore();if(f.r>=9)txt(zNum(Math.max(0,Math.ceil(f.hp))),f.x,f.y+1,f.zb?18:sz,'#fff','center');};
+IMPL.zombie={};
+}
 /* ---------- hooks ---------- */
 E.adapt=f=>adapt(f);
 E.onHit=tg=>{if(tg.id==='mah'&&!tg.ad){tg.hits++;tg.wtg+=.7854;E.ratchet();if(tg.hits===1)tg.wt=T();spr('spark',tg.x,tg.y,1.2);}

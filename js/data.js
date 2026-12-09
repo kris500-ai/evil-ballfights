@@ -604,6 +604,38 @@ SECTIONS.push({id:'sonic',title:'Sonic',char:true,name:'Sonic',fill:'#2a45b0',li
   ['cbR','Chaos Blast (Super only): radius',340,'radius px'],
   ['cbDmg','Chaos Blast (Super only): damage',50,'damage'],
   ['cbKb','Chaos Blast (Super only): knockback speed',900,'px/s']]});
+/* ===== ZOMBIES (V24) ===== */
+SECTIONS.push({id:'zombie',title:'Zombies (game mode)',name:'Zombie',fill:'#1f6b2a',line:'#0d3a14',text:'#fff',stats:[
+  ['hp','Health (every zombie sets its own; unused)',3,'HP'],
+  ['ifr','Immunity frames after a hit',0,'seconds'],
+  ['mv','Zombie walking speed',55,'px/s'],
+  ['zGlide','Glide speed through the top barrier',38,'px/s'],
+  ['zInt','Time between waves (a new wave starts even if the last is alive)',5,'seconds'],
+  ['zN1','Wave 1: zombies',3,'count'],
+  ['zN2','Wave 2: zombies',5,'count'],
+  ['zN','Normal wave: zombies from wave 3',5,'count'],
+  ['zNStep','Normal wave: gains one extra zombie every',8,'waves'],
+  ['zSw','Swarm wave (5, 15, 25 ...): tiny zombies',17,'count'],
+  ['zSwW','Swarm waves come every',10,'waves'],
+  ['zBossW','Boss waves come every (10, 20, 30 ...)',10,'waves'],
+  ['zBossHp','First boss health (doubles each boss)',2000,'HP'],
+  ['zBossSp','Boss walking speed',38,'px/s'],
+  ['zDmg','Zombie contact damage at the start (doubles every few waves)',1,'damage'],
+  ['zDmgW','Contact damage doubles every',10,'waves'],
+  ['zT1','Health tier 1',3,'HP'],
+  ['zT2','Health tier 2',5,'HP'],
+  ['zT3','Health tier 3',10,'HP'],
+  ['zT4','Health tier 4',20,'HP'],
+  ['zT5','Health tier 5',50,'HP'],
+  ['zT6','Health tier 6',100,'HP'],
+  ['zT7','Health tier 7',250,'HP'],
+  ['zT8','Health tier 8',450,'HP'],
+  ['zT9','Health tier 9',800,'HP'],
+  ['zTierW','Waves per health tier',3.33,'waves'],
+  ['zGrow','Health growth per wave past the last tier (30)',1.15,'multiplier'],
+  ['zPk','Health pickup',25,'HP'],
+  ['zPkInt','Health pickup: time before a new one',12,'seconds'],
+  ['zPkMax','Health pickups at once',2,'count']]});
 /* ===== SOUL (V17): the player-controlled Special character ===== */
 {const so={id:'soul',title:'SOUL',char:true,special:true,name:'SOUL',fill:'#ff0000',line:'#ff0000',text:'#fff',stats:[
   ['hp','Health',100*X,'HP'],['ifr','Immunity frames after a hit',.5,'seconds'],['sz','Size (compared to a normal ball)',.5,'multiplier'],['mv','Movement speed',260,'px/s'],
@@ -815,7 +847,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V23.1';
+const VERSION='V24';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
@@ -835,3 +867,14 @@ function saveOv(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function loadStats(){const ov=loadOv(),r={};for(const s of SECTIONS){r[s.id]={};for(const [k,,d] of s.stats){const v=ov[s.id]&&ov[s.id][k];r[s.id][k]=typeof v==='number'&&isFinite(v)?v:d;}}return r;}
 function loadCfg(){try{return JSON.parse(localStorage.getItem(CFG))||null}catch(e){return null}}
 function saveCfg(c){try{localStorage.setItem(CFG,JSON.stringify(c))}catch(e){}}
+
+/* ---- Leaderboard (V24). A character's scores are wiped when its stats, move toggles or mechanics change. ---- */
+const MECH={};   /* bump a character's number here whenever its mechanics change in code (e.g. MECH.sans=2) */
+const LBKEY='ballfights.lb.v1';
+function lbHash(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return (h>>>0).toString(36);}
+function lbSig(id,ST,mv){const s=ST[id]||{};mv=mv||loadMv();return lbHash(JSON.stringify([id,MECH[id]||0,Object.keys(s).sort().map(k=>[k,s[k]]),mv[id]||{},Object.keys(ST.zombie||{}).sort().map(k=>[k,ST.zombie[k]])]));}
+function loadLb(){try{return JSON.parse(localStorage.getItem(LBKEY))||{}}catch(e){return{}}}
+function saveLb(o){try{localStorage.setItem(LBKEY,JSON.stringify(o))}catch(e){}}
+/* drops every character whose signature no longer matches (the stats or mechanics changed since the runs) */
+function lbClean(ST){const lb=loadLb();let ch=0;for(const id of Object.keys(lb)){if(!ST[id]||lb[id].sig!==lbSig(id,ST)){delete lb[id];ch=1;}}if(ch)saveLb(lb);return lb;}
+function lbAdd(id,wave,dealt,ST){const lb=lbClean(ST),e=lb[id]=lb[id]||{sig:lbSig(id,ST),runs:[]};e.runs.push({w:wave,d:Math.round(dealt)});if(e.runs.length>200)e.runs.shift();saveLb(lb);}
