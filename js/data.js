@@ -24,7 +24,7 @@ const SECTIONS=[
  {id:'wfx',title:'Wither effect',stats:[['tick','Decay tick',1*X,'damage'],['int','Tick interval',.66,'seconds'],['dur','Duration after a hit',7,'seconds'],['minions','Tick duplicates and minions',1,'0 or 1']]},
  {id:'skel',title:'Wither Skeleton',stats:[['hp','Health (each)',10*X,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sword','Stone sword',4*X,'damage'],['cd','Sword cooldown',1,'seconds']]},
  {id:'mutant',title:'Mutant',char:true,name:'Mutant',fill:'#26c538',line:'#319a42',text:'#000',rndBl:1,stats:[
-  ['hp','Health',670,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['contact','Contact damage (original; clones scale with their damage multiplier)',2*X,'damage'],
+  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['contact','Contact damage (original; clones scale with their damage multiplier)',15,'damage'],
   ['per','Mutants made per split',1,'count'],['int','Division interval',7,'seconds'],['cap','Swarm cap',128,'clones'],
   ['hpMin','Clone health: minimum (multiplier of its parent)',.5,'multiplier'],['hpMax','Clone health: maximum (multiplier of its parent)',1.7,'multiplier'],
   ['dmgMin','Clone damage: minimum (multiplier of its parent)',.5,'multiplier'],['dmgMax','Clone damage: maximum (multiplier of its parent)',2,'multiplier'],
@@ -35,7 +35,7 @@ const SECTIONS=[
   ['hp','Health',800,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['contact','Contact damage',10,'damage'],
   ['per','Duplicates made per split',1,'count'],['int','Duplication interval',4.5,'seconds'],['cap','Swarm cap',128,'clones']]},
  {id:'knight',title:'Roaring Knight',char:true,name:'Roaring Knight',fill:'#000000',line:'#ffffff',text:'#fff',stats:[
-  ['hp','Health',1000,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dr','Innate damage reduction',40,'%'],
+  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dr','Innate damage reduction',40,'%'],
   ['starN','Star Storm: stars fired',10,'count'],['starNL','Star Storm: stars fired (longform)',25,'count'],['starVL','Star Storm: speed multiplier (longform)',1.8,'multiplier'],['starDmg','Star Storm: star contact damage',15,'damage'],['fragN','Star Storm: fragments per star',6,'count'],['fragDmg','Star Storm: fragment damage',5,'damage'],
   ['starSwN','Star Storm: stars that also shoot a sword',0,'count'],['starSwDmg','Star Storm: shot sword damage',0,'damage'],
   ['swN','Orbiting Swords: swords',6,'count'],['swDmg','Orbiting Swords: damage each',20,'damage'],['trN','Tracking Swords: swords',12,'count'],['trDmg','Tracking Swords: damage each',4*X,'damage'],['trInt','Tracking Swords: launch interval',0.4,'seconds'],
@@ -45,7 +45,7 @@ const SECTIONS=[
   ['gap','Time between attacks',5,'seconds']]},
  {id:'mah',title:'Mahoraga',char:true,name:'Mahoraga',fill:'#cfcfcf',line:'#777777',text:'#fff',stats:[
   ['hp','Health',500,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],
-  ['adAtk','Attacks every other fighter must make before he adapts (shortform)',12,'count'],['adAtkL','Attacks every other fighter must make before he adapts (longform)',12,'count'],['nreg','Base regeneration once adapted (shortform)',2,'HP/s'],['nregL','Base regeneration once adapted (longform)',3,'HP/s'],['regen','Regeneration after taking an adapted attack (heals the damage back)',5,'HP/s'],['dr','Damage reduction (overall, always on)',10,'%'],['adSwHit','Hits from Sword or Super Sword before he adapts',5,'count'],['adDupHit','Hits from Duplicator before he adapts',10,'count'],
+  ['adAtk','Attacks every other fighter must make before he adapts (shortform)',4,'count'],['adAtkL','Attacks every other fighter must make before he adapts (longform)',2,'count'],['nreg','Base regeneration once adapted (shortform)',2,'HP/s'],['nregL','Base regeneration once adapted (longform)',5,'HP/s'],['regen','Regeneration after taking an adapted attack (heals the damage back)',300,'HP/s'],['dr','Damage reduction (overall, always on)',10,'%'],['adSwHit','Hits from Sword or Super Sword before he adapts',5,'count'],['adDupHit','Hits from Duplicator before he adapts',10,'count'],
   ['swDmg','Sword of Extermination',4*X,'damage'],['swN','Sword of Extermination: slashes per use',3,'count'],['spDmg','Sword of Extermination: splash damage',2*X,'damage'],['spR','Sword of Extermination: splash radius (radius)',70,'radius px'],
   ['rsDmg','Seismic Rush',6*X,'damage'],['rsN','Seismic Rush: rushes per use',2,'count'],['rsR','Seismic Rush: radius (radius)',100,'radius px'],
   ['esDmg','Energy-Transmuted Slash',4*X,'damage'],['esN','Energy-Transmuted Slash: slashes per use',3,'count'],['esAng','Energy-Transmuted Slash: cone angle',60,'degrees'],['esLen','Energy-Transmuted Slash: reach',1100,'px'],
@@ -54,10 +54,10 @@ const SECTIONS=[
   ['adRs','Adapted Seismic Rush',30,'damage'],['adRsR','Adapted Rush: radius (radius)',240,'radius px'],['adGap','Adapted attack interval',2.8,'seconds'],
   ['gap','Time between attacks before adapting',6,'seconds']]},
  {id:'sans',title:'Sans',char:true,name:'Sans',fill:'#ffffff',line:'#777777',text:'#000',stats:[
-  ['hp','Health',1,'HP'],['dodges','Dodges',70,'dodges'],['dgIfr','Immunity frames after each dash',0.25,'seconds'],
+  ['hp','Health',1,'HP'],['dodges','Dodges',24,'dodges'],['dgIfr','Immunity frames after each dash',0.25,'seconds'],
   ['bbN','Bone Barrage: waves',8,'count'],['bbDmg','Bone Barrage: damage per wave hit',3*X,'damage'],
-  ['gbN','Gaster Blaster: beams',4,'count'],['gbDmg','Gaster Blaster: damage per beam',45,'damage'],
-  ['gsN','Gravity Slam: slams',4,'count'],['gsDmg','Gravity Slam: damage per slam',30,'damage'],
+  ['gbN','Gaster Blaster: beams',4,'count'],['gbDmg','Gaster Blaster: damage per beam',30,'damage'],
+  ['gsN','Gravity Slam: slams',4,'count'],['gsDmg','Gravity Slam: damage per slam',20,'damage'],
   ['krTick','KARMA Drain: damage per tick',1,'damage'],['krInt','KARMA Drain: tick interval',1,'seconds'],['krDur','KARMA Drain: duration after a hit',10,'seconds'],['krStack','KARMA Drain: tick speed-up per extra stack',0.7,'multiplier'],['krMax','KARMA Drain: max stacks',10,'count'],
   ['bwN','Bone Wall: waves',8,'count'],['bwDmg','Bone Wall: damage per wave hit',3*X,'damage'],
   ['bcN','Blaster Circle: blasters',30,'count'],['bcDmg','Blaster Circle: damage per beam',1*X,'damage'],['bcCh','Blaster Circle: charge time',.9,'seconds'],
@@ -78,7 +78,7 @@ const SECTIONS=[
   ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['dmg0','First hit damage',1*X,'damage'],['dmgInc','Damage added after every hit',6.5,'damage'],
   ['spin','Spin speed',5,'radians/s'],['len','Sword length',100,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s'],['pcd','Parry cooldown (no new parry for this long)',1,'seconds']]},
  {id:'ssword',title:'Super Sword',char:true,name:'Super Sword',fill:'#ffffff',line:'#e0202a',text:'#000',rndBl:1,stats:[
-  ['hp','Health',1000,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['dmg0','First hit damage',1*X,'damage'],['dmgInc','Damage added after every hit',1*X,'damage'],
+  ['hp','Health',1500,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['dmg0','First hit damage',2.4*X,'damage'],['dmgInc','Damage added after every hit',2.4*X,'damage'],
   ['spin','Base spin speed (scales with damage)',5,'radians/s'],['maxSpin','Max spin speed',30,'radians/s'],['spinGain','Spin speed gained per hit',0.5,'radians/s'],['tint','Hits for the sword to turn fully red',20,'count'],['len','Sword length',100,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s'],['pcd','Parry cooldown (no new parry for this long)',0.2,'seconds']]},
  {id:'xbow',title:'Crossbow',char:true,name:'Crossbow',fill:'#74a02c',line:'#000000',text:'#000',stats:[
   ['hp','Health',500,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['dmg0','First bolt damage',1,'damage'],['dmgInc','Damage added to the next bolt after every hit',1.5,'damage'],
@@ -87,16 +87,16 @@ const SECTIONS=[
   ['hp','Health',800,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dmg','Stick hit damage (the sweep itself)',25,'damage'],['wallDmg','Damage on every wall hit while flying',10,'damage'],['chg','Charge time',2,'seconds'],['sw','Swing time',.3,'seconds'],
   ['crawl','Creep speed toward the target while charging',330,'px/s'],['kbV','Knockback speed',3200,'px/s'],['bnc0','Bounces on the first hit',1,'count'],['bncInc','Extra bounces added by every further hit',1,'count'],['len','Stick length',100,'px'],['gap','Time between attacks',3.8,'seconds']]},
  {id:'grimm',title:'Grimm',char:true,name:'Grimm',fill:'#2a2d33',line:'#e85a5c',text:'#fff',stats:[
-  ['hp','Health',1400,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
-  ['batN','Fire Bats: bats in the wave',4,'count'],['batInt','Fire Bats: time between bats',.35,'seconds'],['batDmg','Fire Bats: damage each',5*X,'damage'],['batSp','Fire Bats: bat speed',700,'px/s'],['batGap','Fire Bats: height difference between alternating rows',90,'px'],
-  ['dvTel','Dive Dash: warning time',.6,'seconds'],['dvSp','Dive Dash: dash speed',1700,'px/s'],['dvDmg','Dive Dash: damage',7*X,'damage'],['dvTrDmg','Dive Dash: flame trail damage per tick',1*X,'damage'],['dvTrLife','Dive Dash: flame trail lifetime',1.2,'seconds'],['dvAng','Dive Dash: angle between the two dashes',45,'degrees'],['dvLen','Dive Dash: maximum length of each dash',650,'px'],
-  ['spW','Cloak Spikes: spike width',46,'px'],['spGap','Cloak Spikes: gap between spikes',120,'px'],['spWaves','Cloak Spikes: waves',2,'count'],['spTel','Cloak Spikes: warning time',1,'seconds'],['spDmg','Cloak Spikes: damage',6*X,'damage'],['spContact','Cloak Spikes: contact damage while the spikes are out (per tick)',2*X,'damage'],
+  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['batN','Fire Bats: bats in the wave',4,'count'],['batInt','Fire Bats: time between bats',.35,'seconds'],['batDmg','Fire Bats: damage each',6*X,'damage'],['batSp','Fire Bats: bat speed',700,'px/s'],['batGap','Fire Bats: height difference between alternating rows',90,'px'],
+  ['dvTel','Dive Dash: warning time',.6,'seconds'],['dvSp','Dive Dash: dash speed',1700,'px/s'],['dvDmg','Dive Dash: damage',8.4*X,'damage'],['dvTrDmg','Dive Dash: flame trail damage per tick',1*X,'damage'],['dvTrLife','Dive Dash: flame trail lifetime',1.2,'seconds'],['dvAng','Dive Dash: angle between the two dashes',45,'degrees'],['dvLen','Dive Dash: maximum length of each dash',650,'px'],
+  ['spW','Cloak Spikes: spike width',46,'px'],['spGap','Cloak Spikes: gap between spikes',120,'px'],['spWaves','Cloak Spikes: waves',2,'count'],['spTel','Cloak Spikes: warning time',1,'seconds'],['spDmg','Cloak Spikes: damage',7.2*X,'damage'],['spContact','Cloak Spikes: contact damage while the spikes are out (per tick)',2*X,'damage'],
   ['upDmg','Dash Uppercut: claw slash damage',7*X,'damage'],['upDmg2','Dash Uppercut: uppercut damage',6*X,'damage'],['upRain','Dash Uppercut: fireballs raining down afterwards',0,'count'],['upRainDmg','Dash Uppercut: fireball damage',3*X,'damage'],
   ['flN','Flame Pillars: pillars',4,'count'],['flInt','Flame Pillars: time between pillars',.6,'seconds'],['flR','Flame Pillars: pillar radius',60,'radius px'],['flDmg','Flame Pillars: eruption damage',7*X,'damage'],['flLinger','Flame Pillars: how long the fire lingers',1,'seconds'],['flTick','Flame Pillars: lingering damage per tick',1.5*X,'damage'],
   ['pfRings','Pufferfish Bullet Hell: rings',7,'count'],['pfN','Pufferfish Bullet Hell: fireballs per ring',18,'count'],['pfInt','Pufferfish Bullet Hell: time between rings',.55,'seconds'],['pfDmg','Pufferfish Bullet Hell: damage each',3.5*X,'damage'],['pfSp','Pufferfish Bullet Hell: fireball speed',300,'px/s'],['pfDR','Pufferfish Bullet Hell: damage reduction while puffed up',40,'%'],['pfCurve','Pufferfish Bullet Hell: fireball curve (each ring curves the opposite way; 0 = straight)',0,'rad/s'],
   ['tpN','Scarlet Teleportation: strikes',5,'count'],['tpInt','Scarlet Teleportation: time per strike',.95,'seconds'],['tpMelee','Scarlet Teleportation: claw damage',6*X,'damage'],['tpFire','Scarlet Teleportation: fireball damage',3*X,'damage'],
   ['gcN','Grimmchild Swarm: Grimmkin summoned',4,'count'],['gcDur','Grimmchild Swarm: how long they stay',6,'seconds'],['gcInt','Grimmchild Swarm: time between bursts',1.2,'seconds'],['gcBurst','Grimmchild Swarm: fireballs per burst',3,'count'],['gcDmg','Grimmchild Swarm: fireball damage',2.5*X,'damage'],
-  ['gap','Time between attacks',3.1,'seconds']],rndBl:0},
+  ['gap','Time between attacks',2.4,'seconds']],rndBl:0},
  {id:'gojo',title:'Satoru Gojo',char:true,name:'Gojo',fill:'#cfe9ff',line:'#2a5bff',text:'#000',stats:[
   ['hp','Health',500,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
   ['infMax','Infinity Barrier: damage it can absorb',12*X,'damage'],['infRegen','Infinity Barrier: recharge',8,'HP/s'],['infBreak','Infinity Barrier: down time once broken',5,'seconds'],['infR','Infinity Barrier: radius beyond his body',26,'px'],
@@ -164,13 +164,13 @@ const PVON=1;
  if(PVON)SECTIONS.splice(SECTIONS.indexOf(hk)+2,0,z);}
 /* ===== Warden (V15) ===== */
 {const w={id:'warden',title:'Warden',char:true,name:'Warden',fill:'#0c4151',line:'#089e92',text:'#fff',stats:[
-  ['hp','Health',1200,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dr','Damage reduction',30,'%'],['sz','Size (compared to a normal ball)',1.3,'multiplier'],['mv','Calm movement speed',170,'px/s'],
-  ['rgHits','Hits from one enemy before it enrages and locks on',5,'count'],['rgMv','Enraged sprint speed (multiplier of the calm speed)',2.4,'multiplier'],['rgGap','Time between attacks while enraged',2.3,'seconds'],
+  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dr','Damage reduction',30,'%'],['sz','Size (compared to a normal ball)',1.3,'multiplier'],['mv','Calm movement speed',170,'px/s'],
+  ['rgHits','Hits from one enemy before it enrages and locks on',5,'count'],['rgMv','Enraged sprint speed (multiplier of the calm speed)',2.4,'multiplier'],['rgGap','Time between attacks while enraged',2.4,'seconds'],
   ['emT','Sculk Emergence: time spent underground before erupting',.55,'seconds'],['emR','Sculk Emergence: eruption radius',300,'radius px'],['emDmg','Sculk Emergence: eruption damage',25,'damage'],['emPush','Sculk Emergence: push speed',1500,'px/s'],
   ['rrDur','Enraged Roar: duration (frozen)',1.1,'seconds'],
   ['bwDelay','Burrowing: silence before it burrows once the locked enemy is dead',1.2,'seconds'],['bwDur','Burrowing: time spent underground',1.6,'seconds'],
-  ['bmCh','Sonic Boom: charge time',1.2,'seconds'],['bmDmg','Sonic Boom: damage',90,'damage'],['bmW','Sonic Boom: beam width',64,'px'],['bmN','Sonic Boom: shots',1,'count'],
-  ['slTel','Melee Slam: warning time',.55,'seconds'],['slR','Melee Slam: reach',190,'px'],['slAng','Melee Slam: arc width',110,'degrees'],['slDmg','Melee Slam: damage',120,'damage'],['slPush','Melee Slam: knockback speed',1700,'px/s'],['slLunge','Melee Slam: closing lunge distance',280,'px'],
+  ['bmCh','Sonic Boom: charge time',1.2,'seconds'],['bmDmg','Sonic Boom: damage',120,'damage'],['bmW','Sonic Boom: beam width',64,'px'],['bmN','Sonic Boom: shots',1,'count'],
+  ['slTel','Melee Slam: warning time',.55,'seconds'],['slR','Melee Slam: reach',190,'px'],['slAng','Melee Slam: arc width',110,'degrees'],['slDmg','Melee Slam: damage',110,'damage'],['slPush','Melee Slam: knockback speed',1700,'px/s'],['slLunge','Melee Slam: closing lunge distance',280,'px'],
   ['dpR','Darkness Pulse: radius',440,'radius px'],['dpWaves','Darkness Pulse: waves',3,'count'],['dpInt','Darkness Pulse: time between waves',.6,'seconds'],['dpDmg','Darkness Pulse: damage per wave',6,'damage'],['dpBlind','Darkness Pulse: blindness duration (blinded enemies cannot target the Warden)',3,'seconds'],
   ['snInt','Vibration Tracking: time between sniffs',1.8,'seconds'],
   ['gap','Time between attacks (calm)',4.5,'seconds']]};
@@ -188,11 +188,11 @@ const PVON=1;
  SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='warden'))+1,0,d,cr);}
 /* ===== FRIEREN (V18) ===== */
 {const fr={id:'frieren',title:'Frieren',char:true,name:'Frieren',fill:'#EDE9F3',line:'#DCBB7B',text:'#3a3350',stats:[
-  ['hp','Health',300,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
-  ['mana','Mana: maximum (it does not regenerate on its own; it is refilled once at half health)',60,'mana'],['hfFrac','Awakening: she refills all mana and unlocks her new attacks at or below (fraction of max HP)',.5,'fraction'],
+  ['hp','Health',400,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['mana','Mana: maximum (it does not regenerate on its own; it is refilled once at half health)',150,'mana'],['hfFrac','Awakening: she refills all mana and unlocks her new attacks at or below (fraction of max HP)',.5,'fraction'],
   ['shProj','Mana Shield: mana spent per projectile blocked (at the reference damage)',6,'mana'],['shMelee','Mana Shield: mana spent per melee attack blocked (at the reference damage)',10,'mana'],['shHaz','Mana Shield: mana spent per laser or hazard hit blocked (at the reference damage)',12,'mana'],['shRef','Mana Shield: reference damage (the costs above are for a hit this strong; weaker hits cost proportionally less, stronger ones more)',20,'damage'],['shMin','Mana Shield: least mana one block can cost',1,'mana'],['shMax','Mana Shield: most mana one block can cost',80,'mana'],
   ['magN','Ordinary Magic: light beams',7,'count'],['magInt','Ordinary Magic: time between beams',.08,'seconds'],['magDmg','Ordinary Magic: damage per beam',6,'damage'],['magSp','Ordinary Magic: speed',560,'px/s'],['magTurn','Ordinary Magic: homing turn rate',6,'rad/s'],['magLife','Ordinary Magic: lifetime',3,'seconds'],['magR','Ordinary Magic: size',8,'radius px'],
-  ['zCh','Zoltraak: chant time',1,'seconds'],['zW','Zoltraak: width (a bit bigger than a ball)',50,'radius px'],['zDmg','Zoltraak: damage',120,'damage'],
+  ['zCh','Zoltraak: chant time',1,'seconds'],['zW','Zoltraak: width (a bit bigger than a ball)',50,'radius px'],['zDmg','Zoltraak: damage',100,'damage'],
   ['jdCh','Judradjim: charge time',1.2,'seconds'],['jdR','Judradjim: orb size',48,'radius px'],['jdN','Judradjim: lightning volleys',4,'count'],['jdMax','Judradjim: how many enemies it targets (the highest-health ones)',3,'count'],['jdInt','Judradjim: time between volleys',.35,'seconds'],['jdDmg','Judradjim: damage per arc',18,'damage'],
   ['vzTel','Vollzanbel: warning time',.9,'seconds'],['vzW','Vollzanbel: geyser width',225,'px'],['vzH','Vollzanbel: geyser height',2100,'px'],['vzDur','Vollzanbel: duration',1.5,'seconds'],['vzDmg','Vollzanbel: eruption damage',35,'damage'],['vzTick','Vollzanbel: burn tick interval',.25,'seconds'],['vzTickDmg','Vollzanbel: burn damage per tick',10,'damage'],
   ['dmDur','Doom: pulling time',3.5,'seconds'],['dmR','Doom: pull range',760,'radius px'],['dmPull','Doom: pull speed',320,'px/s'],['dmCore','Doom: black hole size',40,'radius px'],['dmTick','Doom: core contact damage per tick',8,'damage'],['dmRate','Doom: rocks pulled in per second',11,'count'],['dmRockDmg','Doom: damage of an incoming rock',8,'damage'],['dmCap','Doom: most rocks it can hold',40,'count'],['dmShell','Doom: time it holds its rock shell before exploding',1.4,'seconds'],['dmEsp','Doom: speed of the rocks it shoots out',1200,'px/s'],['dmERock','Doom: damage of each shot rock',14,'damage'],['dmExpR','Doom: explosion radius',170,'radius px'],['dmExpDmg','Doom: explosion damage',35,'damage'],
@@ -222,7 +222,7 @@ const PVON=1;
 {SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='lace'))+1,0,{id:'lostlace',title:'Lost Lace',char:true,name:'Lost Lace',fill:'#050508',line:'#e8e4ff',text:'#fff',rndBl:1,stats:[
   ['hp','Health',200*X,'HP'],
   ['ifr','Immunity frames after a hit',.33,'seconds'],
-  ['dmul','Damage multiplier (applies to everything she deals)',1,'multiplier'],
+  ['dmul','Damage multiplier (applies to everything she deals)',1.4,'multiplier'],
   ['p2','Phase 2 begins at or below (fraction of max HP)',.75,'fraction'],
   ['p3','Phase 3 begins at or below (fraction of max HP)',.5,'fraction'],
   ['p4','Phase 4 begins at or below (fraction of max HP)',.3,'fraction'],
@@ -327,7 +327,7 @@ const PVON=1;
 {SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='lostlace'))+1,0,{id:'asriel',title:'Asriel',char:true,name:'Asriel',fill:'#382040',line:'#ffffff',text:'#fff',rndBl:1,stats:[
   ['hp','Health (phase 1)',800,'HP'],
   ['ifr','Immunity frames after a hit',.33,'seconds'],
-  ['dmul','Damage multiplier (applies to everything he deals)',1,'multiplier'],
+  ['dmul','Damage multiplier (applies to everything he deals)',1.6,'multiplier'],
   ['p2hp','Phase 2: health',150,'HP'],
   ['p2dr','Phase 2: damage resistance',75,'%'],
   ['fmDur','Fire Magic: duration',4,'seconds'],
@@ -404,7 +404,7 @@ const PVON=1;
   ['gap','Time between attacks',2.5,'seconds']]});}
 /* ===== FLOWERY (V21) ===== */
 {const i=SECTIONS.indexOf(SECTIONS.find(s=>s.id==='asriel'))+1;SECTIONS.splice(i,0,{id:'flowery',title:'Flowery',char:true,name:'Flowery',fill:'#F7E86C',line:'#6D5542',text:'#3a2c1c',stats:[
-  ['hp','Health',1000,'HP'],
+  ['hp','Health',900,'HP'],
   ['ifr','Immunity frames after a hit',.33,'seconds'],
   ['p1','Allies phase 1 (Seth + Aqua) at or below (fraction of max HP)',.75,'fraction'],
   ['p2','Allies phase 2 (Green + Orange) at or below',.5,'fraction'],
@@ -462,7 +462,7 @@ const PVON=1;
   ['omWind','Omega Flowery: wind-up before the final dash',.7,'seconds'],
   ['omFinSp','Omega Flowery: final dash speed',2300,'px/s'],
   ['omAoeR','Omega Flowery: final dash explosion radius',260,'radius px'],['omAoeDmg','Omega Flowery: final dash explosion damage',60,'damage'],['omAoeKb','Omega Flowery: final dash explosion knockback',900,'px/s'],['omFinDmg','Omega Flowery: final dash damage',50,'damage'],
-  ['gap','Time between attacks',1.8,'seconds']]},
+  ['gap','Time between attacks',1.4,'seconds']]},
 {id:'fwaqua',title:'Aqua (Flowery ally)',name:'Aqua',fill:'#4fd1e0',line:'#fff',text:'#000',stats:[
   ['hp','Health',60,'HP'],
   ['ifr','Immunity frames after a hit',.2,'seconds'],
@@ -719,7 +719,8 @@ SECTIONS.push({id:'zombie',title:'Zombies (game mode)',name:'Zombie',fill:'#1f6b
   ['pRSp','Reflect: speed multiplier for reflected projectiles (bigger = faster)',1.4,'multiplier'],['pRDmg','Reflect: damage multiplier for reflected projectiles',1,'multiplier'],
   ['pHeal','Parrying a beam or hazard: health restored',25,'HP'],['csN','Cross Stitch: number of slashes',6,'count'],['csDmg','Cross Stitch: damage per slash',10,'damage'],['csGap','Cross Stitch: time between slashes',.07,'seconds'],['csLen','Cross Stitch: slash length',420,'px']]});}
 /* V14.4: base values normalised to the shared stats text */
-{const NORM={"match":{"seed":571416471},"knight":{"dr":30,"gap":4},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":2,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"adAtk":4,"adAtkL":2,"nreg":2,"nregL":5,"regen":300,"sz":1.3},"sans":{"dodges":24,"bbDmg":10,"gbDmg":30,"gsDmg":20,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":1.5},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":8,"bsLife":1.2},"pv":{"dmul":2,"hp":1000,"vtDmg":20,"gap":3},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200},"wither":{"arMul":0.6},"warden":{"dr":0,"rgHits":6,"rgGap":2.8,"bmDmg":100,"slDmg":80},"edragon":{"cExpDmg":30,"cRegen":10},"frieren":{"hp":400,"mana":150,"zDmg":100,"vzDmg":50,"dmRockDmg":10,"dmExpDmg":50,"zpW":100},"soul":{"yDmg":7,"yRate":0.33,"yVuln":1.5,"ySp":900,"yLife":3}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
+{const NORM={"match":{"seed":571416471},"knight":{"dr":30,"gap":3.3},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":2,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"nreg":2,"sz":1.3},"sans":{"bbDmg":10,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":2},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":8,"bsLife":1.2},"pv":{"dmul":2,"hp":1000,"vtDmg":20,"gap":3},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200},"wither":{"arMul":0.6},"warden":{"dr":0,"rgHits":6,"bmDmg":100},"edragon":{"cExpDmg":30,"cRegen":10},"frieren":{"vzDmg":50,"dmRockDmg":10,"dmExpDmg":50,"zpW":100},"soul":{"yDmg":7,"yRate":0.33,"yVuln":1.5,"ySp":900,"yLife":3}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
+for(const [id,v] of [['grimm',1.4],['warden',1.5],['flowery',1.3],['knight',1.25]]){const sc=SECTIONS.find(s=>s.id===id);if(sc&&!sc.stats.find(x=>x[0]==='dmul'))sc.stats.push(['dmul','Damage multiplier (everything it deals)',v,'multiplier']);}   /* V25.4: balance knob */
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
@@ -929,7 +930,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V25.3';
+const VERSION='V25.4';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
