@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s);
-const TABS=[['general','General','#2f6bff'],['display','Display','#22d82e'],['audio','Audio','#ffd84a'],['keys','Keybinds','#ff4d4d'],['access','Accessibility','#b46bff'],['log','Changelog','#9a9cab']];
+const TABS=[['general','General','#2f6bff'],['display','Display','#22d82e'],['audio','Audio','#ffd84a'],['keys','Keybinds','#ff4d4d'],['access','Accessibility','#b46bff'],['sync','Sync','#4cd9d0'],['log','Changelog','#9a9cab']];
 let tab=location.hash==='#log'?'log':'audio';
 const pct=k=>Math.round(Sfx.lv(k)*100);
 function row(key,label,opt){opt=opt||{};
@@ -32,7 +32,8 @@ function audio(root){
   for(const q of Sfx.SOUNDS)if(q.cat===c.id)det.append(row('snd:'+q.id,q.label,{play:q.id,note:q.note?'('+q.note+')':''}));}
  root.append(det);}
 const LOG=[
- ['V25',['New character: Mario (red inside, blue outside). Powerups spawn around the arena and he runs to collect them, like Sonic with his emeralds. Each powerup swaps his moveset for a short time: Super Mushroom (Ground Pound), Fire Flower (bouncing fireballs), Super Leaf (Tail Spin), Hammer Suit (Hammer Toss), Blue Shell (Shell Spin), Super Star (Star Dash and Starman Burst) and Mega Mushroom (Mega Stomp)','Stronger powerups only appear at lower health (editable thresholds): Mushroom and Flower any time, Leaf 80%, Hammer 65%, Shell 50%, Star 35%, Mega 20%','Without a powerup he uses Jump Stomp and Triple Jump']],
+ ['V25.1',['Settings: new Sync tab. Make a sync code that contains your whole save (audio, keybinds, move names and order, stats, move toggles, leaderboard, match setup), copy or download it, and import it on another device or browser. No server needed']],
+['V25',['New character: Mario (red inside, blue outside). Powerups spawn around the arena and he runs to collect them, like Sonic with his emeralds. Each powerup swaps his moveset for a short time: Super Mushroom (Ground Pound), Fire Flower (bouncing fireballs), Super Leaf (Tail Spin), Hammer Suit (Hammer Toss), Blue Shell (Shell Spin), Super Star (Star Dash and Starman Burst) and Mega Mushroom (Mega Stomp)','Stronger powerups only appear at lower health (editable thresholds): Mushroom and Flower any time, Leaf 80%, Hammer 65%, Shell 50%, Star 35%, Mega 20%','Without a powerup he uses Jump Stomp and Triple Jump']],
 ['V24.2',['Stick: bounce launches now work on zombies. The bounce count carries over between enemies (it counts the stick\'s hits, so it no longer resets on every new zombie), the bounce cap is removed and launch speed is higher (1800 to 3200)','Zombies can now target and damage allies: Wither Skeletons, Chain Anchors, End Crystals, Flowery allies and Frieren golems','New 16x match speed, and each speed has its own number colour','Sonic: the red border is darker and more muted']],
 ['V24.1',['Zombies: the next wave waits until every zombie is cleared (and the minimum time between waves has passed). Zombies move faster and enter the arena at a random angle','Zombie health is now 2 x wave (normal), wave / 2 (tiny swarm zombies) and 15 x wave (bosses), all editable. Editing any zombie stat resets the leaderboard','Mahoraga adapts at wave 10 of Zombies and never adapts to zombie attacks, keeping only his slow passive regeneration','Sonic: faces and features removed. Chaos Emeralds vanish when their Sonic dies','Flowery: final omega dash now ends in an area explosion with knockback, and the zoom is smaller. Bamboo Stalks are half as fast and do half the damage','Leaderboard button tinted red']],
 ['V24',['New game mode: Zombies. A tall arena with a barrier across the top; zombies glide in through it. A new wave starts every 5 seconds whether or not the last is cleared. Waves 5, 15, 25 are swarms of tiny zombies, waves 10, 20, 30 add a huge boss that doubles in health each time, normal zombie health steps up through tiers, and contact damage doubles every 10 waves. Green +25 pickups heal. Wave, zombie damage, damage taken and damage dealt show above the arena. Every number is on the Stats page under Zombies','Game modes are now Free-for-all, Teams (blue), Boss (red) and Zombies (dark green); Boss is no longer an arena option','New Leaderboard page: when exactly one character fights the zombies its final wave and damage dealt are logged. Reruns are averaged, with the best (green) and worst (red) shown. Separate tables for normal and unbalanced characters, special characters excluded. A character\'s scores are wiped when its stats, move toggles or mechanics change']],
@@ -121,6 +122,40 @@ function keys(root){const KEY='ballfights.keys',load=()=>{try{return JSON.parse(
  b3.onclick=()=>{b3.textContent='Press a key...';b3.className='on';const fn=e=>{e.preventDefault();e.stopPropagation();removeEventListener('keydown',fn,true);b3.className='';if(e.code!=='Escape'){const o=load();o.pparry=e.code;try{localStorage.setItem(KEY,JSON.stringify(o));}catch(_){}}show3();};addEventListener('keydown',fn,true);};
  rs3.onclick=()=>{const o=load();delete o.pparry;try{localStorage.setItem(KEY,JSON.stringify(o));}catch(_){}show3();};
  show3();r3.append(n3,b3,rs3);root.append(r3);}
+/* ---- V25.1: sync code. The code IS the save (settings, move names, stats, move toggles, leaderboard...), so it works on any device with no server. ---- */
+const SYNCP='ballfights.';
+const b64e=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');};
+const b64d=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;};
+async function pipe(u8,Ctor,fmt){const st=new Blob([u8]).stream().pipeThrough(new Ctor(fmt));return new Uint8Array(await new Response(st).arrayBuffer());}
+function syncGather(){const d={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(SYNCP))d[k]=localStorage.getItem(k);}}catch(e){}return d;}
+async function syncMake(){const js=new TextEncoder().encode(JSON.stringify({v:1,d:syncGather()}));
+ if(window.CompressionStream)try{return 'BF2.'+b64e(await pipe(js,CompressionStream,'deflate-raw'));}catch(e){}
+ return 'BF1.'+b64e(js);}
+async function syncRead(code){code=(code||'').replace(/\s+/g,'');const m=/^(BF[12])\.([A-Za-z0-9_-]+)$/.exec(code);if(!m)throw new Error('That is not a sync code.');
+ let u=b64d(m[2]);if(m[1]==='BF2'){if(!window.DecompressionStream)throw new Error('This browser cannot read compressed codes.');u=await pipe(u,DecompressionStream,'deflate-raw');}
+ const o=JSON.parse(new TextDecoder().decode(u));if(!o||o.v!==1||!o.d||typeof o.d!=='object')throw new Error('The code is damaged.');
+ for(const [k,v] of Object.entries(o.d))if(!k.startsWith(SYNCP)||typeof v!=='string')throw new Error('The code is damaged.');return o.d;}
+function sync(root){
+ const mkp=t=>{const p=document.createElement('p');p.className='note';p.textContent=t;return p;},mkh=t=>{const h=document.createElement('h2');h.textContent=t;return h;};
+ const msg=document.createElement('p');msg.className='note';
+ root.append(mkp('Your sync code is your whole save: audio levels, keybinds, move names and order, stats, move toggles, the leaderboard and your match setup. Copy it, paste it on another device or browser and press Import. Anyone who has the code can load your save, so share it carefully. Nothing is stored on a server.'));
+ root.append(mkh('Export'));
+ const out=document.createElement('textarea');out.readOnly=true;out.rows=5;out.style.cssText='width:100%;background:#0c0c0c;color:var(--fg);border:3px solid var(--line);font:11px "Courier New",monospace;padding:8px';out.placeholder='Press Make code';
+ const r1=document.createElement('div');r1.className='row';
+ const mk=document.createElement('button');mk.textContent='Make code';mk.onclick=async()=>{out.value='Working...';out.value=await syncMake();msg.textContent='Code made ('+out.value.length+' characters).';};
+ const cp=document.createElement('button');cp.textContent='Copy';cp.onclick=async()=>{if(!out.value||out.value==='Working...')out.value=await syncMake();out.select();try{await navigator.clipboard.writeText(out.value);msg.textContent='Copied.';}catch(e){document.execCommand&&document.execCommand('copy');msg.textContent='Copied (or press Ctrl+C).';}};
+ const dl=document.createElement('button');dl.textContent='Download .txt';dl.onclick=async()=>{const c=out.value&&out.value!=='Working...'?out.value:await syncMake();out.value=c;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/plain'}));a.download='ballfights-sync-code.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+ r1.append(mk,cp,dl);root.append(r1,out);
+ root.append(mkh('Import'));
+ const inp=document.createElement('textarea');inp.rows=5;inp.style.cssText=out.style.cssText;inp.placeholder='Paste a sync code here (starts with BF2. or BF1.)';
+ const r2=document.createElement('div');r2.className='row';
+ const im=document.createElement('button');im.textContent='Import';im.onclick=async()=>{try{const d=await syncRead(inp.value);const n=Object.keys(d).length;
+   if(!confirm('This replaces everything saved on this device ('+n+' items come from the code). Continue?'))return;
+   const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(SYNCP))old.push(k);}
+   old.forEach(k=>localStorage.removeItem(k));for(const [k,v] of Object.entries(d))localStorage.setItem(k,v);
+   msg.textContent='Imported. Reloading...';setTimeout(()=>location.reload(),500);}catch(e){msg.textContent='Could not import: '+e.message;}};
+ const fl=document.createElement('button');fl.textContent='Load from file';fl.onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.txt,text/plain';i.onchange=async()=>{const f=i.files[0];if(f)inp.value=(await f.text()).trim();};i.click();};
+ r2.append(im,fl);root.append(r2,inp,msg);}
 function render(){
  const tabs=$('#tabs');tabs.innerHTML='';
  for(const [id,name,col] of TABS){const b=document.createElement('button');b.textContent=name;b.className='tab'+(id===tab?' on':'');b.style.setProperty('--tc',col);b.onclick=()=>{tab=id;render();};tabs.append(b);}
@@ -128,6 +163,7 @@ function render(){
  if(tab==='audio')audio(body);
  else if(tab==='log')changelog(body);
  else if(tab==='keys')keys(body);
+ else if(tab==='sync')sync(body);
  else{const p=document.createElement('p');p.className='note';p.textContent='Nothing here yet.';body.append(p);}
 }
 render();
