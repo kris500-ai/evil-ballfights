@@ -129,8 +129,9 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(tg.id==='warden'&&E.wdHit)E.wdHit(tg,src);   /* Warden: counts hits per enemy until it enrages */
  if(tg.id==='mah'&&src&&src.id){tg.hb=tg.hb||{};tg.hb[src.id]=(tg.hb[src.id]||0)+1;}   /* hits taken per attacker type */
  if(tg.seen&&!tg.ad){if(o.karma)tg.seen.add('st:karma');if(o.wither)tg.seen.add('st:wither');if(o.poison)tg.seen.add('st:poison');}
- const adapted=tg.ad&&tg.seen&&tg.seen.has(key);if(tg.seen&&!tg.ad)tg.seen.add(key);
- if(tg.id==='mah'){if(adapted)tg.hy=t+.45;else if(tg.ad)tg.hr=t+.45;}   /* yellow flash = adapted, red = not adapted */   /* Mahoraga remembers what hit him */
+ const zs=src&&src.zom;   /* Mahoraga never adapts to zombies */
+ const adapted=!zs&&tg.ad&&tg.seen&&tg.seen.has(key);if(!zs&&tg.seen&&!tg.ad)tg.seen.add(key);
+ if(tg.id==='mah'&&!zs){if(adapted)tg.hy=t+.45;else if(tg.ad)tg.hr=t+.45;}   /* yellow flash = adapted, red = not adapted */   /* Mahoraga remembers what hit him */
  if(tg.arm&&!o.pierce)n*=ST.wither.arMul;
  {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;if(sf&&sf.wkN>0&&sf.wkT>t){n*=sf.wkn;sf.wkN--;}}   /* Flowery's Prism Blow: weakened hits */   /* Kaizo Knight: configurable damage multiplier */
  if(tg.pdr&&t<tg.pdr&&ST[tg.id]&&ST[tg.id].pfDR)n*=1-ST[tg.id].pfDR/100;   /* Grimm: damage reduction while puffed up */
@@ -249,7 +250,7 @@ function step(dt){
   if(!over&&!f.minion&&!isDup(f)&&f.id!=='xbow'&&t>=f.next&&f.frz<=t&&!f.tw&&!f.kb)begin(f);}
  E.sp=null;E.tick&&E.tick(dt);E.sp=null;
  grid();pickups();
- for(const f of OR)if(f.id==='mah'&&!f.dead&&!f.ad&&!f.adDone&&t>1&&!PV&&E.mv('mah','adapt')){const rq=E.madReq(f);if(rq.length&&rq.every(o=>E.mrd(f,o)))E.adapt(f);}
+ for(const f of OR)if(f.id==='mah'&&!f.dead&&!f.ad&&!f.adDone&&t>1&&!PV&&E.mv('mah','adapt')){if(ZOM){if((E.zw||0)>=10)E.adapt(f);}else{const rq=E.madReq(f);if(rq.length&&rq.every(o=>E.mrd(f,o)))E.adapt(f);}}   /* zombies: he adapts at wave 10 */
  for(let i=0;i<F.length&&i<4096;i++){const a=F[i];if(a.dead||a.hid||a.domOut)continue;const cx=gx(a.x),cy=gy(a.y);
   for(let y=Math.max(0,cy-1);y<=Math.min(GH-1,cy+1);y++)for(let x=Math.max(0,cx-1);x<=Math.min(GW-1,cx+1);x++)for(let j=head[y*GW+x];j>=0;j=nxt[j]){
    if(j<=i)continue;const b=F[j];if(b.dead||b.hid||b.domOut)continue;if((a.clone||a.var)&&(b.clone||b.var)&&(t-a.born<.4||t-b.born<.4))continue;

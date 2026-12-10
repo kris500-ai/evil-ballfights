@@ -144,8 +144,8 @@ input.lck{opacity:.55;accent-color:#2f6bff;width:15px;height:15px;vertical-align
 body.tall canvas#c{max-height:none!important}
 
 /* V12: nav tints, version link */
-nav a[href="index.html"]:not(.on){background:#0d1a30}nav a[href="editor.html"]:not(.on){background:#0d2a18}nav a[href="moves.html"]:not(.on){background:#2a1a0a}
-nav a[href="index.html"]:not(.on):hover,nav a[href="editor.html"]:not(.on):hover,nav a[href="moves.html"]:not(.on):hover{background:var(--fg);color:#000}
+nav a[href="index.html"]:not(.on){background:#0d1a30}nav a[href="editor.html"]:not(.on){background:#0d2a18}nav a[href="moves.html"]:not(.on){background:#2a1a0a}nav a[href="leaderboard.html"]:not(.on){background:#2a0d0d}
+nav a[href="index.html"]:not(.on):hover,nav a[href="editor.html"]:not(.on):hover,nav a[href="moves.html"]:not(.on):hover,nav a[href="leaderboard.html"]:not(.on):hover{background:var(--fg);color:#000}
 a.ver{text-decoration:none;font:700 8px "Press Start 2P","Courier New",monospace;color:var(--dim);padding:2px 0}a.ver:hover,a.ver:focus-visible{color:#fff;text-decoration:underline;outline:none}
 body.fp header a.ver{font-size:10px;color:#cfcfcf}
 nav a.ver{border:0;padding:2px 0;font-size:8px}
