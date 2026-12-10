@@ -66,7 +66,7 @@ E.seq=f=>{const ph=(f.ad||f.arm||f.last||f.rage)?'post':'pre',ord=ORDER[f.id]||{
  const need=id=>{const m=ms.find(q=>q.id===id);return !m||!m.needAtk||f.atkN>=m.needAtk;};   /* e.g. Sans' stronger moves unlock after 5 attacks */
  return base.filter(id=>E.mv(f.id,id)&&need(id)&&(!E.cond||E.cond(f,id))&&IMPL[f.id]&&IMPL[f.id][id]).map(id=>{const im=IMPL[f.id][id];return[names[id]||id,im[0],im[1](ST[f.id])];});};
 E.onSpawn=f=>{if(f.id==='wither'&&E.mv('wither','birth')){f.lab='BIRTH DETONATION';f.n0=0;f.frz=3.2;f.next=3.2+ST.wither.gap;wBirth(f);}};
-E.nextName=f=>{if(f.id==='soul'||f.id==='psoul')return'HP '+Math.ceil(f.hp)+' / '+f.mx;if(f.id==='stick'){const e=f.tgt;return 'BOUNCES '+Math.min(ST.stick.kbMax,ST.stick.bnc0+ST.stick.bncInc*((e&&e.stkN)||0));}if(f.id==='xbow')return 'BOLT '+Math.round(f.xdmg===undefined?ST.xbow.dmg0:f.xdmg);if(f.id==='sword'||f.id==='ssword')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST[f.id].dmg0:f.sdmg);const q=E.seq(f);return q.length?q[f.qi%q.length][0]:'NO MOVES';};
+E.nextName=f=>{if(f.id==='soul'||f.id==='psoul')return'HP '+Math.ceil(f.hp)+' / '+f.mx;if(f.id==='stick'){return 'BOUNCES '+(ST.stick.bnc0+ST.stick.bncInc*(f.sN||0));}if(f.id==='xbow')return 'BOLT '+Math.round(f.xdmg===undefined?ST.xbow.dmg0:f.xdmg);if(f.id==='sword'||f.id==='ssword')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST[f.id].dmg0:f.sdmg);const q=E.seq(f);return q.length?q[f.qi%q.length][0]:'NO MOVES';};
 /* ---------- shared fx ---------- */
 const cres=(f,a,col)=>fx({k:'cres',dur:.2,x:f.x,y:f.y,draw:(g,k,al)=>{g.save();g.translate(f.x,f.y);g.rotate(a);g.lineCap='round';g.strokeStyle=col||'#bfe9ff';g.lineWidth=18*al;g.beginPath();g.arc(-20+k*70,0,110,-.9+k*.3,.9-k*.3);g.stroke();g.strokeStyle='#fff';g.lineWidth=6*al;g.stroke();g.restore();}});
 const wave=(x,y,a,c,dur)=>{for(let w=0;w<3;w++)fx({k:'wave',dur,t:T()+w*.05,draw:(g,k,al)=>{g.globalAlpha=al*(1-w*.25);g.lineWidth=7-w*2;g.strokeStyle=w%2?'#fff':c;g.beginPath();g.arc(x,y,700*Math.pow(k,.8),a-.5,a+.5);g.stroke();}});};
@@ -613,9 +613,9 @@ function stickTick(dt){for(const f of F){if(f.dead||f.dying)continue;
    f.sa=e0&&!e0.dead?Math.atan2(e0.y-f.y,e0.x-f.x):f.sa;st.a0=f.sa||0;E.slash(1.3);sh(4);}
   const q=stSeg(f);
   for(const e of foes(f)){if(st.grp.has(e)||e.hid)continue;if(segd(e.x,e.y,q[0],q[1],q[2],q[3])<e.r+q[4]){st.grp.add(e);
-   if(dmg(f,e,s.dmg,{snd:1})){e.stkN=(e.stkN||0)+1;const a=Math.atan2(e.y-f.y,e.x-f.x);E.thud(1);spr('punch',e.x,e.y,2.4,a);spr('spark',e.x,e.y,1.6);
+   if(dmg(f,e,s.dmg,{snd:1})){f.sN=(f.sN||0)+1;const a=Math.atan2(e.y-f.y,e.x-f.x);E.thud(1);spr('punch',e.x,e.y,2.4,a);spr('spark',e.x,e.y,1.6);
     burst(e.x,e.y,22,['#a533ff','#c27bff','#e2c0ff'],460,11,0,.7,a);sh(10);   /* purple burst */
-    if(!e.minion&&!e.dead){e.kb={n:Math.min(s.kbMax,s.bnc0+s.bncInc*(e.stkN-1)),v:s.kbV,src:f,wd:s.wallDmg};e.tw=null;e.vx=Math.cos(a)*s.kbV;e.vy=Math.sin(a)*s.kbV;}}}}   /* hit number N = fly until N walls are hit */
+    if((!e.minion||e.zom)&&!e.dead){if(e.zom)e.in=1;e.kb={n:s.bnc0+s.bncInc*(f.sN-1),v:s.kbV,src:f,wd:s.wallDmg};e.tw=null;e.vx=Math.cos(a)*s.kbV;e.vy=Math.sin(a)*s.kbV;}}}}   /* the stick's own hit count carries over between enemies; no bounce cap */
  }else if(k>st.ch+st.sw+.05)f.stk=null;}}
 const _tk=E.tick;E.tick=dt=>{_tk(dt);stickTick(dt);xbowTick(dt);for(const f of F)if(f.kfix){f.x=f.kfix[0];f.y=f.kfix[1];f.vx=f.vy=0;f.kb=null;}};   /* Kaizo cannot be moved during his desperation */
 const _tk2=E.tick;E.tick=dt=>{_tk2(dt);const pv=!!(new URLSearchParams(location.search).get('preview'));
@@ -1721,7 +1721,7 @@ const _tkBr=E.tick;E.tick=dt=>{_tkBr(dt);const t=T();for(const f of F){if((f.id!
   if(!(f.bcd>t)&&Math.hypot(e.x-f.x,e.y-f.y)<S.reach*.9+e.r){f.bcd=t+S.cd;bearSwing(f,e);}}};
 IMPL.assbear=IMPL.cybear={};E.bearSwing=bearSwing;
 /* ===================== SONIC (V23) ===================== */
-const SNB='#2a45b0',SNR='#e8222a',SNG='#ffd84a',EMC=['#ff3b3b','#3fb6ff','#4cff6a','#ffe94a','#a56bff','#ff9d2e','#ffffff'];
+const SNB='#2a45b0',SNR='#9c2a30',SNG='#ffd84a',EMC=['#ff3b3b','#3fb6ff','#4cff6a','#ffe94a','#a56bff','#ff9d2e','#ffffff'];
 const snS=f=>ST.sonic,snD=(f,o,n,op)=>dmg(f,o,n*(f.sup?ST.sonic.supDmg:1),op);
 const snEnd=f=>{f.ball=0;f.sqx=f.sqy=1;f.next=T()+ST.sonic.gap*(f.sup?ST.sonic.supGap:1);f.frz=T()+.05;};
 const snT=(fn,dur)=>[f=>fn(f,()=>snEnd(f)),dur];
@@ -1815,10 +1815,11 @@ const _tkZ=E.tick;E.tick=dt=>{_tkZ(dt);const t=T();if(t<zLast-.3||E.zw===undefin
  for(const z of F)if(z.zom){if(z.hp<z.php){zDealt+=z.php-Math.max(0,z.hp);z.php=Math.max(0,z.hp);}if(z.dead&&z.php>0){zDealt+=z.php;z.php=0;}}   /* damage dealt, counted even on the killing blow */
  for(let i=F.length-1;i>=0;i--)if(F[i].zom&&F[i].dead){if(F[i].zgone===undefined)F[i].zgone=t;else if(t-F[i].zgone>1)F.splice(i,1);}
  if(t>=zNext&&!F.some(z=>z.zom&&!z.dead)){E.zw++;zWave(E.zw);zNext=t+zS().zInt;}   /* the next wave waits until every zombie is cleared */
- const pl=F.filter(f=>!f.dead&&!f.minion&&!f.dying),Z=F.filter(f=>f.zom&&!f.dead),n=Math.max(1,E.zw),S=zS();
- for(const p of pl){if(p.php===undefined)p.php=p.hp;if(p.hp<p.php)zTaken+=p.php-p.hp;p.php=p.hp;}
+ const pl0=F.filter(f=>!f.dead&&!f.minion&&!f.dying),al0=F.filter(f=>f.minion&&!f.zom&&!f.dead&&!f.dying&&!f.hid&&f.tm!==9),pl=pl0.concat(al0),Z=F.filter(f=>f.zom&&!f.dead),n=Math.max(1,E.zw),S=zS();
+ for(const p of pl0){if(p.php===undefined)p.php=p.hp;if(p.hp<p.php)zTaken+=p.php-p.hp;p.php=p.hp;}
  for(const z of Z){
   if(z.dying)continue;
+  if(z.kb){z.in=1;continue;}   /* launched by the Stick: the engine flies it */
   z.x+=z.vx*dt;z.y+=z.vy*dt;const dk=Math.exp(-dt*3);z.vx*=dk;z.vy*=dk;
   if(z.frz<=t){let tg=null,bd=1e9;for(const p of pl){const d=Math.hypot(p.x-z.x,p.y-z.y);if(d<bd){bd=d;tg=p;}}
    if(!z.in){z.x+=Math.cos(z.ea)*S.zGlide*dt;z.y+=Math.sin(z.ea)*S.zGlide*dt;if(z.x<AR.x+z.r||z.x>AR.x+AR.w-z.r)z.ea=Math.PI-z.ea;if(z.y>=AR.y+z.r)z.in=1;}   /* they enter at a random angle */   /* no gravity: they glide slowly through the top barrier */
