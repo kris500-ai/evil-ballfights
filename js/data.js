@@ -682,6 +682,52 @@ SECTIONS.push({id:'mario',title:'Mario',char:true,name:'Mario',fill:'#d8232a',li
   ['mgDmg','Mega Stomp: damage',130,'damage'],
   ['mgKb','Mega Stomp: knockback speed',1000,'px/s'],
   ['mgCrush','Mega Mushroom: crushing damage on touch (every 0.4s)',35,'damage']]});
+/* ===== TROBBIO (V26) ===== */
+SECTIONS.push({id:'trobbio',title:'Trobbio',char:true,name:'Trobbio',fill:'#FF3366',line:'#9c1238',text:'#fff',stats:[
+  ['hp','Health',800,'HP'],
+  ['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['sz','Size (compared to a normal ball)',1,'multiplier'],
+  ['mv','Movement speed',210,'px/s'],
+  ['gap','Time between attacks',1.6,'seconds'],
+  ['p2','Phase 2 begins at or below this health fraction',.5,'fraction'],
+  ['p2Mul','Phase 2: damage multiplier for his attacks',1.25,'multiplier'],
+  ['p2Wh','Phase 2: damage multiplier for whirlwind attacks',1.5,'multiplier'],
+  ['pfDR','Whirlwind: damage reduction while spinning',70,'%'],
+  ['wwSp','Wondrous Whirlwind: speed',1100,'px/s'],
+  ['wwDur','Wondrous Whirlwind: time spent spinning',1.6,'seconds'],
+  ['wwDmg','Wondrous Whirlwind: contact damage',55,'damage'],
+  ['wwCd','Wondrous Whirlwind: time before the same fighter can be hit again',.45,'seconds'],
+  ['wwKb','Wondrous Whirlwind: knockback speed',500,'px/s'],
+  ['wsDmg','Whirlwind projectiles: damage',42,'damage'],
+  ['wsSp','Whirlwind projectiles: speed',520,'px/s'],
+  ['wsR','Whirlwind projectiles: size',36,'radius px'],
+  ['wsCurve','Whirlwind projectiles: how sharply they curve',1.6,'rad/s'],
+  ['fwN','Fabulous Fireworks: circles',5,'count'],
+  ['fwDelay','Fabulous Fireworks: delay before a circle explodes',.8,'seconds'],
+  ['fwInt','Fabulous Fireworks: time between circles appearing',.15,'seconds'],
+  ['fwR','Fabulous Fireworks: explosion radius',100,'radius px'],
+  ['fwDmg','Fabulous Fireworks: damage',57,'damage'],
+  ['tbN','Glitter Bombs: bombs',3,'count'],
+  ['tbSp','Glitter Bombs: throw speed',650,'px/s'],
+  ['tbBounce','Glitter Bombs: most wall bounces before stopping',2,'count'],
+  ['tbFly','Glitter Bombs: longest time in flight',.8,'seconds'],
+  ['tbPrime','Glitter Bombs: time to prime once stopped',.7,'seconds'],
+  ['tbBurn','Glitter Bombs: how long the smoke pillar lasts',.6,'seconds'],
+  ['tbW','Glitter Bombs: smoke pillar width',70,'px'],
+  ['tbDmg','Glitter Bombs: damage',48,'damage'],
+  ['tbGap','Glitter Bombs: time between throws',.18,'seconds'],
+  ['fsT','Floorboard Shuffle: time to cross underground',.55,'seconds'],
+  ['fsRattle','Floorboard Shuffle: warning rattle before he emerges',.5,'seconds'],
+  ['pyN','Passionate Pyrotechnics (phase 2): fire pillars',5,'count'],
+  ['pyInt','Passionate Pyrotechnics: time between pillars',.35,'seconds'],
+  ['pyTel','Passionate Pyrotechnics: warning before a pillar erupts',.8,'seconds'],
+  ['pyR','Passionate Pyrotechnics: pillar radius',60,'radius px'],
+  ['pyDmg','Passionate Pyrotechnics: damage',63,'damage'],
+  ['flGap','Flourish: time between short dashes',1.1,'seconds'],
+  ['flSp','Flourish: dash speed',800,'px/s'],
+  ['dgCd','Whirlwind Dodge: cooldown',4,'seconds'],
+  ['dgR','Whirlwind Dodge: triggers when an enemy is this close',130,'px'],
+  ['dgSp','Whirlwind Dodge: backwards dash speed',1100,'px/s']]});
 /* ===== ZOMBIES (V24) ===== */
 SECTIONS.push({id:'zombie',title:'Zombies (game mode)',name:'Zombie',fill:'#1f6b2a',line:'#0d3a14',text:'#fff',stats:[
   ['hp','Health (every zombie sets its own; unused)',3,'HP'],
@@ -892,6 +938,15 @@ MOVES.mario=[{id:'powerups',kind:P,name:'POWERUPS',when:'Passive',desc:'Powerups
  {id:'sdash',name:'STAR DASH',when:'Super Star',desc:'Invincible and fast. Dashes through the nearest enemy again and again.'},
  {id:'sburst',name:'STARMAN BURST',when:'Super Star',desc:'Fires two rings of stars in every direction.'},
  {id:'mstomp',name:'MEGA STOMP',when:'Mega Mushroom',desc:'Mario becomes a giant who crushes anything he touches, and leaps to land a gigantic shockwave.'}];
+ORDER.trobbio={pre:['whirl','fireworks','bombs','shuffle','hidden','pyro']};
+MOVES.trobbio=[{id:'flourish',kind:P,name:'FLOURISH & WHIRLWIND DODGE',when:'Passive',desc:'Trobbio moves with short, showy dashes, and if an enemy gets too close he whirls backwards out of reach.'},
+ {id:'phase2',kind:P,name:'PHASE 2',when:'At 50% health',desc:'Strikes a pose and cries out his name. Hidden Glitter Bombs is replaced by Passionate Pyrotechnics, and all his attacks hit harder, whirlwinds most of all.'},
+ {id:'whirl',name:'WONDROUS WHIRLWIND',when:'Always',desc:'Spins into a whirlwind and tears at the nearest enemy, bouncing off walls. Takes much less damage while spinning. When he stops he strikes a pose and sends out two curving whirlwinds.'},
+ {id:'fireworks',name:'FABULOUS FIREWORKS',when:'Always',desc:'Jumps and creates five sparkling circles around the arena, which burst into fireworks after a short delay.'},
+ {id:'bombs',name:'GLITTER BOMBS',when:'Always',desc:'Throws three glitter bombs that bounce off the walls, prime, and release a pillar of damaging smoke along a row or column.'},
+ {id:'shuffle',name:'FLOORBOARD SHUFFLE',when:'Always',desc:'Sinks into the floorboards (untouchable) and rattles to the far side, then leaps out into an aerial attack.'},
+ {id:'hidden',name:'HIDDEN GLITTER BOMBS',when:'Phase 1',desc:'Goes under the floor to the centre of the arena and throws three glitter bombs out of a hatch before shuffling away.'},
+ {id:'pyro',name:'PASSIONATE PYROTECHNICS',when:'Phase 2',desc:'Disappears underground, then five fire pillars burst from the floor one after another, each with a warning fizzle. He launches out of the fifth into an aerial attack.'}];
 MOVES.warden=[{id:'rage',kind:P,name:'ANGER & LOCK-ON',when:'Passive',desc:'Neutral and slow at first, attacking only now and then. Once one enemy has hit it enough times it enrages, locks on to that enemy until they die and attacks far more often. It takes reduced damage throughout.'},
  {id:'emerge',kind:P,name:'SCULK EMERGENCE & BURROWING',when:'Passive',desc:'On reaching maximum anger it sinks into the floor and erupts violently, pushing nearby entities aside. Once its target is dead and the threat goes silent, it burrows back beneath the floor, calms down and later resurfaces.'},
  {id:'roar',kind:P,name:'ENRAGED ROAR',when:'Passive',desc:'Lets out a deafening, chest-rattling roar after erupting, then enters a frenzied sprint with dramatically increased movement speed.'},
@@ -930,7 +985,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V25.4';
+const VERSION='V26';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
