@@ -384,7 +384,7 @@ const PVON=1;
   ['cbW','Chaos Buster: laser width',80,'px'],
   ['cbDmg2','Chaos Buster: laser damage per tick (0.1s)',9,'damage'],
   ['cbTurn','Chaos Buster: laser tracking speed',.6,'rad/s'],
-  ['hgT','Hyper Goner: duration',5,'seconds'],['hgR','Hyper Goner: domain radius (longform; shortform covers the whole arena)',600,'radius px'],['hgPull','Hyper Goner: pull speed on enemies',140,'px/s'],['hgInt','Hyper Goner: time between sucked-in diamonds',.09,'seconds'],['hgDDmg','Hyper Goner: diamond damage',14,'damage'],['hgDSp','Hyper Goner: diamond starting speed',140,'px/s'],['hgEnd','Hyper Goner: shatter damage (inside the domain)',30,'damage'],
+  ['hgT','Hyper Goner: duration',5,'seconds'],['domExp','Hyper Goner: expansion time (game time)',.6,'seconds'],['domSlow','Hyper Goner: time scale while expanding',.5,'multiplier'],['hgR','Hyper Goner: domain radius (longform; shortform covers the whole arena)',600,'radius px'],['hgPull','Hyper Goner: pull speed on enemies',140,'px/s'],['hgInt','Hyper Goner: time between sucked-in diamonds',.09,'seconds'],['hgDDmg','Hyper Goner: diamond damage',14,'damage'],['hgDSp','Hyper Goner: diamond starting speed',140,'px/s'],['hgEnd','Hyper Goner: shatter damage (inside the domain)',30,'damage'],
   ['wgDur','Wing-Sweeps: duration',6,'seconds'],
   ['wgInt','Wing-Sweeps: time between star volleys',.45,'seconds'],
   ['wgN','Wing-Sweeps: star missiles per volley',3,'count'],
@@ -753,7 +753,7 @@ SECTIONS.push({id:'yharon',title:'Yharon',char:true,name:'Yharon',fill:'#C84A3E'
   ['dtN','Death Ring: flare bombs',16,'count'],['dtSp','Death Ring: speed',260,'px/s'],['dtT','Death Ring: time to detonate',2.5,'seconds'],['dtR','Death Ring: blast radius',90,'radius px'],['dtDmg','Death Ring: damage',35,'damage']]});
 /* ===== SUPREME CALAMITAS (V29) ===== */
 SECTIONS.push({id:'calamitas',title:'Supreme Calamitas',char:true,name:'Calamitas',fill:'#86111D',line:'#B09F5A',text:'#fff',rndBl:1,stats:[
-  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Hover speed',230,'px/s'],['dr','Damage reduction',25,'%'],['dmul','Damage multiplier (applies to everything she deals)',1.6,'multiplier'],['gap','Time between attacks',1.3,'seconds'],
+  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Hover speed',230,'px/s'],['dr','Damage reduction',25,'%'],['dmul','Damage multiplier (applies to everything she deals)',1.7,'multiplier'],['gap','Time between attacks',1.3,'seconds'],
   ['dbN','Brimstone Darts: bursts',3,'count'],['dbInt','Brimstone Darts: time between bursts',.8,'seconds'],['dtSp','Brimstone Darts: speed',330,'px/s'],['dtDmg','Brimstone Darts: damage',7,'damage'],
   ['fbN','Brimstone Fireblast: darts in its ring',8,'count'],['fbSp','Brimstone Fireblast: speed',300,'px/s'],['fbDmg','Brimstone Fireblast: damage',12,'damage'],
   ['gbN','Brimstone Gigablast: darts in its ring',20,'count'],['gbSp','Brimstone Gigablast: speed',230,'px/s'],['gbDmg','Brimstone Gigablast: damage',16,'damage'],['gbInt','Brimstone Gigablast: time between launches',1,'seconds'],['rgSp','Blast rings: dart speed',300,'px/s'],
@@ -1058,7 +1058,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V29.1';
+const VERSION='V29.2';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
