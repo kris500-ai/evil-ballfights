@@ -294,7 +294,7 @@ function drawF(f){if(f.dead||f.clone||f.hid)return;
  if(!FFAM&&f.id!=='soul'&&f.id!=='psoul'){g.save();g.beginPath();g.arc(f.x,f.y,f.r+6,0,7);g.lineWidth=4;g.strokeStyle=f.ring;g.stroke();g.restore();}   /* team ring (team mode only) */
  E.look[f.id](f);
  if(f.kb)txt('FLYING '+f.kb.n,f.x,f.y-f.r-14,9,'#ff4a4a','center','#000');
- if(!f.minion&&!f.var)txt(f.name.toUpperCase().slice(0,16)+(f.id==='sans'?'  D'+f.dodges:''),f.x,f.y+f.r+16,8,'#fff','center','#000');
+ if(!f.minion&&!f.var)txt(f.name.toUpperCase()+(f.id==='sans'?'  D'+f.dodges:''),f.x,f.y+f.r+16,8,'#fff','center','#000');
  if(f.id==='soul'||f.id==='psoul'){const w=Math.max(30,f.r*2.4),x=f.x-w/2,y=f.y+f.r+24,q=cl(f.hp/f.mx,0,1);g.save();g.fillStyle='#000';g.fillRect(x-2,y-2,w+4,9);g.fillStyle=f.id==='psoul'?'#2e2e36':'#c0001a';g.fillRect(x,y,w,5);g.fillStyle=f.id==='psoul'?'#e4e4ee':'#ffe600';g.fillRect(x,y,w*q,5);if(f.pOn){const pq=cl(1-(f.pN-t)/f.pL,0,1);g.fillStyle='rgba(0,0,0,.6)';g.fillRect(x,y+7,w,2);g.fillStyle='#fff';g.fillRect(x,y+7,w*pq,2);}g.restore();}   /* the Soul's little health bar */
 }
 let HOVF=null;const HUDR=[];E.hudr=HUDR;E.focusOn=()=>!!FOC;   /* clickable cooldown bars (Focus Mode) */
