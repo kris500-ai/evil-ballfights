@@ -728,6 +728,14 @@ SECTIONS.push({id:'trobbio',title:'Trobbio',char:true,name:'Trobbio',fill:'#FF33
   ['dgCd','Whirlwind Dodge: cooldown',4,'seconds'],
   ['dgR','Whirlwind Dodge: triggers when an enemy is this close',130,'px'],
   ['dgSp','Whirlwind Dodge: backwards dash speed',1100,'px/s']]});
+/* ===== TORMENTED TROBBIO (V27): inherently unbalanced ===== */
+{const b=SECTIONS.find(s=>s.id==='trobbio'),z=JSON.parse(JSON.stringify(b));z.id='ttrob';z.title=z.name='Tormented Trobbio';z.fill='#44355D';z.line='#974498';z.rndBl=1;
+ const set=(k,v)=>{const a=z.stats.find(x=>x[0]===k);if(a)a[2]=v;};
+ set('hp',1000);set('mv',230);set('gap',1.5);set('wwDmg',52);set('wsDmg',42);set('fwDmg',56);set('tbDmg',47);set('pyN',7);set('pyDmg',62);
+ z.stats.push(['spInt','Woeful Whirlwind: time between trail sparkles',.1,'seconds'],['spDelay','Woeful Whirlwind: delay before a sparkle explodes',.9,'seconds'],['spR','Woeful Whirlwind: sparkle explosion radius',45,'radius px'],['spDmg','Woeful Whirlwind: sparkle explosion damage',20,'damage'],
+  ['flDelay','Fell Fireworks: warning before the four lines explode',.55,'seconds'],['flW','Fell Fireworks: line width',60,'px'],['flDmg','Fell Fireworks: line damage',48,'damage'],
+  ['opR','Entrance flash: radius',150,'radius px'],['opDmg','Entrance flash: damage',30,'damage'],['fluT','Flutter: time to drift across the arena',1.1,'seconds']);
+ SECTIONS.splice(SECTIONS.indexOf(b)+1,0,z);}
 /* ===== ZOMBIES (V24) ===== */
 SECTIONS.push({id:'zombie',title:'Zombies (game mode)',name:'Zombie',fill:'#1f6b2a',line:'#0d3a14',text:'#fff',stats:[
   ['hp','Health (every zombie sets its own; unused)',3,'HP'],
@@ -947,6 +955,15 @@ MOVES.trobbio=[{id:'flourish',kind:P,name:'FLOURISH & WHIRLWIND DODGE',when:'Pas
  {id:'shuffle',name:'FLOORBOARD SHUFFLE',when:'Always',desc:'Sinks into the floorboards (untouchable) and rattles to the far side, then leaps out into an aerial attack.'},
  {id:'hidden',name:'HIDDEN GLITTER BOMBS',when:'Phase 1',desc:'Goes under the floor to the centre of the arena and throws three glitter bombs out of a hatch before shuffling away.'},
  {id:'pyro',name:'PASSIONATE PYROTECHNICS',when:'Phase 2',desc:'Disappears underground, then five fire pillars burst from the floor one after another, each with a warning fizzle. He launches out of the fifth into an aerial attack.'}];
+ORDER.ttrob={pre:['whirl','fireworks','bombs','shuffle','hidden','pyro']};
+MOVES.ttrob=[{id:'flourish',kind:P,name:'FLOURISH & WHIRLWIND DODGE',when:'Passive',desc:'Short showy dashes, and a backwards whirl out of reach when an enemy gets too close. He enters with a huge flash that hurts anyone standing too near.'},
+ {id:'phase2',kind:P,name:'PHASE 2',when:'At 50% health',desc:'Strikes a pose and cries out. Hidden Baleful Bombs is replaced by Profane Pyrotechnics, and all his attacks hit harder, whirlwinds most of all.'},
+ {id:'whirl',name:'WOEFUL WHIRLWIND',when:'Always',desc:'A whirlwind that tears around the arena, bouncing off walls, shedding sparkles that explode a moment later. Ends with two curving whirlwinds that shed sparkles too.'},
+ {id:'fireworks',name:'FELL FIREWORKS',when:'Always',desc:'Four telegraphed lines in a plus or an X explode through the arena, then five sparkling circles burst into fireworks.'},
+ {id:'bombs',name:'BALEFUL BOMBS',when:'Always',desc:'Three bombs bounce around, prime, then release pillars of smoke shaped like a plus or an X.'},
+ {id:'shuffle',name:'FLOORBOARD SHUFFLE',when:'Always',desc:'Sinks into the floor (untouchable), rattles to the far side, and leaps out into an aerial attack or a long Flutter.'},
+ {id:'hidden',name:'HIDDEN BALEFUL BOMBS',when:'Phase 1',desc:'Travels under the floor to the centre and throws three bombs out of a hatch before shuffling away.'},
+ {id:'pyro',name:'PROFANE PYROTECHNICS',when:'Phase 2',desc:'Goes underground and seven fire pillars burst from the floor one after another. He launches out of the fifth into an aerial attack while the last two still go off.'}];
 MOVES.warden=[{id:'rage',kind:P,name:'ANGER & LOCK-ON',when:'Passive',desc:'Neutral and slow at first, attacking only now and then. Once one enemy has hit it enough times it enrages, locks on to that enemy until they die and attacks far more often. It takes reduced damage throughout.'},
  {id:'emerge',kind:P,name:'SCULK EMERGENCE & BURROWING',when:'Passive',desc:'On reaching maximum anger it sinks into the floor and erupts violently, pushing nearby entities aside. Once its target is dead and the threat goes silent, it burrows back beneath the floor, calms down and later resurfaces.'},
  {id:'roar',kind:P,name:'ENRAGED ROAR',when:'Passive',desc:'Lets out a deafening, chest-rattling roar after erupting, then enters a frenzied sprint with dramatically increased movement speed.'},
@@ -985,7 +1002,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V26.1';
+const VERSION='V27';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
