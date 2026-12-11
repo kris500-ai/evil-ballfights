@@ -2105,7 +2105,8 @@ const _tkC=E.tick;E.tick=dt=>{_tkC(dt);const t=T();for(const f of F){if(f.id!=='
   if(f.ci===undefined){f.ci=0;f.ev=0;f.pos='above';f.next=99;}
   if(f.ev<cEv.length&&!f.atk&&!f.bh&&!f.busy&&f.hp<=cEv[f.ev][0]*f.mx){const k=cEv[f.ev][1];f.ev++;f.busy=1;f.next=t+99;f.vx=f.vy=0;f.bhT=t;cRun(f,k,()=>{f.busy=0;f.next=t+S.gap;});}
   if(f.atk&&!f.atkT)f.atkT=t;if(!f.atk)f.atkT=0;if(f.atk&&t-f.atkT>12){f.dsh=0;f.al=0;f.frz=0;cEnd(f);f.atkT=0;}   /* watchdog */
-  f.untg=(f.bh||cAlive(f.sep)||cAlive(f.bros)||cAlive(f.sks))?1:0;
+  f.pdr=f.bh?t+.2:0;   /* targetable during bullet hells, but with heavy damage reduction (pfDR) */
+  f.untg=(cAlive(f.sep)||cAlive(f.bros)||cAlive(f.sks))?1:0;
   if(f.bros&&!f.bdone&&!cAlive(f.bros)){f.bdone=1;f.ph2=1;f.next=t+1.5;ring(f.x,f.y,200,'#ff3b3b',.6);sh(10);flt('SHE LAUGHS','#ff7a5a',{x:f.x,y:f.y,r:f.r});}
   if(f.hp<=.4*f.mx&&!f.bros)f.ph2=1;
   /* hover: above or beside the target */

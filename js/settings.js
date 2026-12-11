@@ -32,6 +32,7 @@ function audio(root){
   for(const q of Sfx.SOUNDS)if(q.cat===c.id)det.append(row('snd:'+q.id,q.label,{play:q.id,note:q.note?'('+q.note+')':''}));}
  root.append(det);}
 const LOG=[
+ ['V29.3',['Calamitas can now be hit during bullet hells, but takes 85% less damage while in one.']],
  ['V29.2',['Calamitas lags much less, especially on the large arena (no glow or trail effects on her bullets, a cap on bullets on screen and fewer per row in bullet hells). Asriel\'s Hyper Goner is now a real domain: it expands like the others, holds everyone inside, and starts the shared domain cooldown. If he reaches 1 health while a domain or its cooldown is running he skips straight to phase 2.']],
  ['V29.1',['Calamitas no longer goes idle between bullet hells (a stunned attack could freeze her cycle; fixed with a watchdog). The Sepulcher now only appears at 10% health. Catastrophe and Cataclysm have 150 health (was 250) and their slashes, fists, energy sphere and lunge slice are bigger. Calamitas rebalanced to compensate.']],
  ['V29',['New unbalanced character: Supreme Calamitas (Terraria Calamity), balanced around S+. She hovers above or beside her target and runs a fixed attack cycle of darts, hellblasts, gigablasts and skull charges. Health-triggered events: bullet hells, the Sepulcher, her brothers Catastrophe and Cataclysm, the Whispering Maelstrom and Soul Seekers.']],

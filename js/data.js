@@ -759,7 +759,7 @@ SECTIONS.push({id:'calamitas',title:'Supreme Calamitas',char:true,name:'Calamita
   ['gbN','Brimstone Gigablast: darts in its ring',20,'count'],['gbSp','Brimstone Gigablast: speed',230,'px/s'],['gbDmg','Brimstone Gigablast: damage',16,'damage'],['gbInt','Brimstone Gigablast: time between launches',1,'seconds'],['rgSp','Blast rings: dart speed',300,'px/s'],
   ['hbN','Hellblasts: shots',14,'count'],['hbSp0','Hellblasts: starting speed',250,'px/s'],['hbAcc','Hellblasts: acceleration',260,'px/s²'],['hbInt','Hellblasts: time between shots',.17,'seconds'],['hbDmg','Hellblasts: damage',9,'damage'],
   ['chWarn','Charge: translucent warning time',.7,'seconds'],['chSp','Charge: speed',1700,'px/s'],['chOver','Charge: distance past the target',200,'px'],['chDmg','Charge: damage',32,'damage'],['chGap','Charge: time between charges',.45,'seconds'],
-  ['bhWave','Bullet Hell: time between waves',1.9,'seconds'],['bhSp','Bullet Hell: spacing between hellblasts',44,'px'],['bhV','Bullet Hell: hellblast speed',300,'px/s'],['bhDmg','Bullet Hell: damage',10,'damage'],
+  ['pfDR','Bullet Hell: damage reduction while she is in one',85,'%'],['bhWave','Bullet Hell: time between waves',1.9,'seconds'],['bhSp','Bullet Hell: spacing between hellblasts',44,'px'],['bhV','Bullet Hell: hellblast speed',300,'px/s'],['bhDmg','Bullet Hell: damage',10,'damage'],
   ['spGap','Sepulcher: time between charges at her',3,'seconds'],['spDash','Sepulcher: charge speed',650,'px/s'],['spN','Sepulcher: darts in its ring',22,'count'],['spSp0','Sepulcher: dart starting speed',90,'px/s'],['spAcc','Sepulcher: dart acceleration',150,'px/s²'],['spDmg','Sepulcher: dart damage',6,'damage'],
   ['brN','Brothers: projectiles per barrage',8,'count'],['brInt','Brothers: time between projectiles',.45,'seconds'],['brSp','Brothers: projectile speed',430,'px/s'],['brDmg','Brothers: projectile damage',14,'damage'],['brGap','Brothers: time between barrages',5,'seconds'],
   ['skN','Soul Seekers: count',10,'count'],['skInt','Soul Seekers: time between volleys',2.2,'seconds'],['skSp','Soul Seekers: dart speed',320,'px/s'],['skDmg','Soul Seekers: dart damage',6,'damage'],
@@ -997,7 +997,7 @@ MOVES.calamitas=[{id:'darts',name:'BRIMSTONE DARTS',when:'Attack cycle',desc:'Ho
  {id:'giga4',name:'4 GIGABLASTS',when:'Attack cycle',desc:'The same, with 4 gigablasts.'},
  {id:'charge4',name:'SKULL CHARGE x4',when:'Attack cycle',desc:'Turns translucent as a warning, condenses her force field into a demonic skull and charges through the target 4 times (2 once she enters her second phase).'},
  {id:'charge2',name:'SKULL CHARGE x2',when:'Attack cycle',desc:'The same, with 2 charges (1 in her second phase).'},
- {id:'bh',kind:P,name:'BULLET HELLS',when:'Start, 75%, 50%, 30%, 10% health',desc:'Untouchable and immobile while waves of hellblasts cross the arena from the edges with gaps. Later bullet hells add fireblasts, gigablasts and flame skulls.'},
+ {id:'bh',kind:P,name:'BULLET HELLS',when:'Start, 75%, 50%, 30%, 10% health',desc:'Immobile (and taking 85% less damage) while waves of hellblasts cross the arena from the edges with gaps. Later bullet hells add fireblasts, gigablasts and flame skulls.'},
  {id:'sep',kind:P,name:'SEPULCHER',when:'10% health',desc:'Summons the Sepulcher. She cannot be hurt until it is destroyed, and fires half as many shots while it lives. It charges her every few seconds, releasing a ring of accelerating darts. The ten brimstone hearts are simplified into one ball.'},
  {id:'bros',kind:P,name:'CATASTROPHE & CATACLYSM',when:'50% health',desc:'She teleports above the target and summons her brothers. She is untouchable until both fall. Catastrophe fires slashes and Cataclysm fires fists, swapping sides between barrages. Each gets a stronger second phase (accelerating slashes and a delayed lunge slice, double fists and an energy sphere that streams fists back).'},
  {id:'maelstrom',kind:P,name:'WHISPERING MAELSTROM',when:'30% health',desc:'A huge maelstrom drifts after the nearest enemy for the rest of the fight, hurting far more near its centre.'},
@@ -1058,7 +1058,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V29.2';
+const VERSION='V29.3';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
