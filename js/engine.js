@@ -189,7 +189,7 @@ function status(f,dt){
  if(f.pool>0){const h=Math.min(f.pool,ST.mah.regen*dt);f.hp=Math.min(f.mx,f.hp+h);f.pool-=h;}   /* Mahoraga regains damage from attacks he adapted to */
  f.wa+=(f.wtg-f.wa)*Math.min(1,dt*14);
  if(!f.clone&&t>=f.tt){f.tt=t+.3;f.tgt=(f.lock&&!f.lock.dead&&!f.lock.dying)?f.lock:E.nearest(f,E.tgts(f));}
- if(f.minion&&f.id!=='anchor'&&f.id!=='crystal'&&f.id!=='golem'&&!f.al&&!f.zom){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
+ if(f.minion&&!f.noai&&f.id!=='anchor'&&f.id!=='crystal'&&f.id!=='golem'&&!f.al&&!f.zom){const tg=f.tgt;if(tg&&!tg.dead&&f.frz<=t){const dx=tg.x-f.x,dy=tg.y-f.y,d=Math.hypot(dx,dy)||1;f.sa=Math.atan2(dy,dx);f.x+=dx/d*150*dt;f.y+=dy/d*150*dt;f.x=cl(f.x,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y,AR.y+f.r,AR.y+AR.h-f.r);if(PLUS){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}
   if(d<f.r+tg.r+8&&t>=f.at){f.at=t+ST.skel.cd;f.sw=t;E.dmg(f,tg,ST.skel.sword,{wither:1});burst(tg.x,tg.y,5,['#555','#fff'],200,3,0,.4);E.thud();}}}
 }
 function begin(f){if(f.id==='soul'||f.id==='psoul')return;const en=f.id==='warden'&&E.wdEn?E.wdEn(f):E.tgts(f);if(!en.length)return;const tg=f.lock&&!f.lock.dead&&!f.lock.dying&&en.includes(f.lock)?f.lock:E.nearest(f,en),sq=E.seq(f);if(!sq.length){f.next=t+1;return;}const a=sq[f.qi%sq.length];f.qi++;
