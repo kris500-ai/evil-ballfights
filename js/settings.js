@@ -32,6 +32,7 @@ function audio(root){
   for(const q of Sfx.SOUNDS)if(q.cat===c.id)det.append(row('snd:'+q.id,q.label,{play:q.id,note:q.note?'('+q.note+')':''}));}
  root.append(det);}
 const LOG=[
+ ['V29.5',['Leaderboard column headers are now clickable to sort (click again to reverse), with translucent arrows showing the active column and direction.','Fixed Crossbow showing almost no damage in Zombies and the leaderboard: damage is now counted when it lands, so piercing bolts that kill instantly are no longer lost.']],
  ['V29.4',['New Skip to end button on the match screen: fast-forwards the match instantly (silently) and reveals the result.']],
  ['V29.3',['Calamitas can now be hit during bullet hells, but takes 85% less damage while in one.']],
  ['V29.2',['Calamitas lags much less, especially on the large arena (no glow or trail effects on her bullets, a cap on bullets on screen and fewer per row in bullet hells). Asriel\'s Hyper Goner is now a real domain: it expands like the others, holds everyone inside, and starts the shared domain cooldown. If he reaches 1 health while a domain or its cooldown is running he skips straight to phase 2.']],

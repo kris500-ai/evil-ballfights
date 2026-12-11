@@ -2149,6 +2149,7 @@ function zInit(){E.zw=0;zNext=.6;zDealt=0;zTaken=0;zPkNext=-1;zLogged=0;E.zDealt
    g.save();g.strokeStyle='#8a8a8a';g.lineWidth=5;g.beginPath();g.moveTo(AR.x,AR.y);g.lineTo(AR.x+AR.w,AR.y);g.stroke();g.restore();};
 }
 E.zPk=()=>{const S=zS();if(E.PK.length>=S.zPkMax){zPkNext=-1;return;}if(zPkNext<0)zPkNext=T()+S.zPkInt;if(T()>=zPkNext){E.PK.push({x:AR.x+50+rnd()*(AR.w-100),y:AR.y+90+rnd()*(AR.h-150),v:S.zPk});zPkNext=-1;}};
+E.zHit=(z,n)=>{if(z.php===undefined)return;const a=Math.min(n,Math.max(0,z.php));zDealt+=a;z.php-=a;};   /* count damage at the moment it lands, so fast kills (Crossbow bolts) are never lost */
 E.zEnd=()=>{if(zLogged)return;zLogged=1;try{const sec=CHARS.find(c=>c.id===(E.OR[0]||{}).id);if(loadCfg().roster.length===1&&E.OR[0]&&sec&&!sec.special&&typeof lbAdd==='function')lbAdd(E.OR[0].id,E.zw,zDealt,ST);}catch(e){}};
 const _tkZ=E.tick;E.tick=dt=>{_tkZ(dt);const t=T();if(t<zLast-.3||E.zw===undefined||zOR!==E.OR[0])zInit();zOR=E.OR[0];zLast=t;if(E.over&&E.over())return;
  for(const z of F)if(z.zom){if(z.hp<z.php){zDealt+=z.php-Math.max(0,z.hp);z.php=Math.max(0,z.hp);}if(z.dead&&z.php>0){zDealt+=z.php;z.php=0;}}   /* damage dealt, counted even on the killing blow */

@@ -214,3 +214,9 @@ body.soulmode #focusui .fl,body.soulmode #focusui .fxb{display:none}
 /* V24: leaderboard */
 .lbt{border-collapse:collapse;width:100%;font-size:12px}.lbt th,.lbt td{border:2px solid #fff;padding:6px 8px;text-align:right}.lbt th:nth-child(2),.lbt td:nth-child(2){text-align:left}
 .lbt td.g{color:#4dff7a}.lbt td.r{color:#ff4d4d}.lbt .dot{display:inline-block;vertical-align:middle;margin-right:4px}
+/* V29.5: sortable leaderboard headers with translucent arrows */
+.lbt th.sortable{cursor:pointer;user-select:none;white-space:nowrap}
+.lbt th.sortable:hover{filter:brightness(1.25)}
+.lbt th .arr{display:inline-flex;flex-direction:column;margin-left:6px;vertical-align:middle;line-height:.7;font-size:8px}
+.lbt th .arr i{font-style:normal;opacity:.22}
+.lbt th .arr i.act{opacity:.95}

@@ -142,7 +142,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
   if(tg.blk>0){kzb=1;n*=1-K.blkDR/100;tg.blk--;tg.bhit=t+.3;E.ring(tg.x,tg.y,tg.r+22,'#cfe0ff',.3);burst(tg.x,tg.y,10,['#fff','#85a2fd'],260,3,0,.4);E.sfx('kzBlock',1,.92+Math.random()*.16);if(tg.blk<=0){tg.bbrk=t;E.sh=Math.max(E.sh,4);}}
   else{tg.bc=(tg.bc||0)+1;if(tg.bc>=K.blkAfter){tg.bc=0;tg.blk=Math.round(K.blkN);tg.bup=t;E.ring(tg.x,tg.y,tg.r+30,'#85a2fd',.4);}}}
  if(tg.domActive&&ST[tg.id]&&ST[tg.id].domDR)n*=1-ST[tg.id].domDR/100;   /* domain casters take reduced damage instead of being invulnerable */
- tg.hp-=n;if(tg.pl&&E.soulHurt)E.soulHurt(tg);{const ow=src&&(src.own||src.root||src.owner||src);if(ow&&ow.dealt!==undefined)ow.dealt+=n;}   /* damage done this match, shown in the HUD */
+ tg.hp-=n;if(tg.zom&&E.zHit)E.zHit(tg,n);if(tg.pl&&E.soulHurt)E.soulHurt(tg);{const ow=src&&(src.own||src.root||src.owner||src);if(ow&&ow.dealt!==undefined)ow.dealt+=n;}   /* damage done this match, shown in the HUD */
  if(adapted){tg.pool+=n;spr('spark',tg.x,tg.y,1.2);}tg.flash=t+.12;if(!o.snd&&!kzb)hitSnd();if(!tg.clone)flt('-'+Math.round(n),'#fff',tg);
  if(tg.dummy&&tg.hp<1)tg.hp=1;
  if(o.wither&&E.mv('wither','decay')&&tg.id!=='wither'&&tg.id!=='skel'){tg.wth=t+ST.wfx.dur;tg.wSrc=src&&(src.own||src.root||src.owner||src);}if(o.poison&&E.mv('mutant','poison')){tg.psn=t+ST.pfx.dur;tg.pSrc=src&&(src.own||src.root||src.owner||src);}if(0)tg.wth=0;   /* Withers and Wither Skeletons are immune to the Wither effect */
