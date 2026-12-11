@@ -1963,6 +1963,83 @@ L.ttrob=L.trobbio=f=>{const TQ=TT(f);const jh=f.jj&&T()<f.jj.t1?Math.sin(Math.PI
   g.beginPath();g.arc(0,0,f.r,0,7);g.fillStyle=T()<f.flash?'#fff':(TQ?'#44355D':TRF);g.fill();g.lineWidth=4;g.strokeStyle=TQ?'#974498':TRL;g.stroke();g.shadowBlur=0;
   if(wh){g.strokeStyle='#ffd1dc';g.lineWidth=3;for(let i=0;i<3;i++){g.beginPath();g.arc(0,0,f.r*(.4+i*.25),i*2,i*2+2.4);g.stroke();}}
   g.restore();hpt(f,'#fff','#000');};
+/* ===================== YHARON (V28) ===================== */
+const YC='#C84A3E',YL='#4A2E24',YF=['#ff9d2e','#ffd84a','#ff4a1a','#fff'];
+const yD=(f,o,n)=>dmg(f,o,n*(f.sub>=4?ST.yharon.p2Mul:1),{noifr:1,snd:1});
+const yEnd=f=>{f.dsh=0;f.pdr=0;f.fbl=0;f.untg=0;f.next=T()+ST.yharon.gap;f.frz=T()+.05;};
+const yT=(fn,dur)=>[f=>fn(f,()=>yEnd(f)),dur];
+const yDead=f=>f.dead||f.dying;
+/* a lingering flarenado / infernado: damages everyone inside every tick */
+function yNado(f,x,y,R,dur,dps,col){const S=ST.yharon,t0=T();ring(x,y,R,col||'#ff9d2e',.4);burst(x,y,30,YF,520,6,0,.7);sh(6);let tk=0;
+ addH({k:'ynado',src:f,x,y,r:0,life:dur,upd:(h,dt)=>{tk-=dt;if(Math.random()<dt*40)burst(x+(rnd()-.5)*R*1.6,y+(rnd()-.5)*R*1.6,1,YF,120,5,-120,.6);if(tk>0)return;tk=.25;for(const o of foes(f)){if(o.hid||o.dead)continue;if(Math.hypot(o.x-x,o.y-y)<R+o.r)yD(f,o,dps*.25);}},
+  draw:(g,h)=>{const k=Math.min(1,(T()-t0)/.25),a=Math.min(1,h.life/.5);g.save();g.globalAlpha=.55*a;const gr=g.createRadialGradient(x,y,4,x,y,R*k);gr.addColorStop(0,'#fff6c0');gr.addColorStop(.5,'#ff9d2e');gr.addColorStop(1,'rgba(255,60,20,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,R*k,0,7);g.fill();g.globalAlpha=.8*a;g.strokeStyle='#ffd84a';g.lineWidth=3;for(let i=0;i<3;i++){g.beginPath();g.arc(x,y,R*k*(.4+i*.28),T()*5+i*2,T()*5+i*2+3.4);g.stroke();}g.restore();}});}
+const yInf=()=>{const S=ST.yharon;return null;};
+/* a charge at the target: normal or fast (roar first, 40% damage reduction, twice the speed and distance) */
+function yCharge(f,fast,cb,tele){const S=ST.yharon,go=()=>{const e=eN(f);if(!e){cb();return;}const x0=f.x,y0=f.y,a=Math.atan2(e.y-y0,e.x-x0),ux=Math.cos(a),uy=Math.sin(a),d=(Math.hypot(e.x-x0,e.y-y0)+S.chOver)*(fast?S.fcDist:1),sp=fast?S.fcSp:S.chSp,dm=fast?S.fcDmg:S.chDmg;let s=0;const cd=new Map();f.dsh=1;f.fa=a;f.vx=f.vy=0;f.frz=T()+d/sp+.6;whoosh();
+  addH({k:'ycharge',src:f,x:x0,y:y0,r:0,life:d/sp+1,upd:(h,dt)=>{if(yDead(f)){h.life=0;return;}const px=f.x,py=f.y;s=Math.min(d,s+sp*dt);[f.x,f.y]=E.fit(x0+ux*s,y0+uy*s,f.r);f.vx=f.vy=0;f.frz=Math.max(f.frz,T()+.2);burst(f.x,f.y,3,YF,fast?420:260,6,0,.5);if(Math.random()<dt*20)ring(f.x,f.y,f.r+20,'#ff9d2e',.25);
+    for(const o of foes(f)){if(o.hid||o.dead||(cd.get(o)||0)>T())continue;if(Math.hypot(o.x-f.x,o.y-f.y)<f.r+o.r){cd.set(o,T()+.35);const ok=yD(f,o,dm);sh(fast?12:8);E.thud&&E.thud(1);ring(o.x,o.y,80,'#fff',.3);burst(o.x,o.y,24,YF,560,6,0,.6);if(ok!==false&&!o.dead&&!o.minion&&!o.kb){o.vx=ux*S.chKb;o.vy=uy*S.chKb;}}}
+    if(s>=d||(Math.hypot(f.x-px,f.y-py)<.1&&s>20)){h.life=0;f.dsh=0;schedF(f,.2,cb);}}});};
+ if(tele){const e=eN(f);if(e){const a=rnd()*6.283,[x,y]=E.fit(e.x+Math.cos(a)*360,e.y+Math.sin(a)*360,f.r);ring(f.x,f.y,70,'#ffd84a',.3);burst(f.x,f.y,24,YF,500,5,0,.5);f.x=x;f.y=y;ring(x,y,80,'#ffd84a',.35);burst(x,y,24,YF,500,5,0,.5);}}
+ if(fast){f.vx=f.vy=0;f.frz=T()+S.roar+.2;f.pdr=T()+S.roar+.1;flt('ROAR','#ffd84a',{x:f.x,y:f.y,r:f.r});ring(f.x,f.y,120,'#ff9d2e',S.roar);sh(8);schedF(f,S.roar,go);}else go();}
+function yCharges(f,fin,n,fastFrom){const go=i=>{if(i>=n||yDead(f)){fin();return;}yCharge(f,i>=fastFrom,()=>go(i+1),f.sub>=6&&i>=fastFrom);};go(0);}
+const yN2=()=>{};
+/* Flare Bombs: a line of slow bombs that speed up and weakly home in */
+function yBombs(f,fin){const S=ST.yharon,e=eN(f);if(!e){fin();return;}f.vx=f.vy=0;f.frz=T()+1;flt('FLARE BOMBS','#ffd84a',{x:f.x,y:f.y,r:f.r});const a0=Math.atan2(e.y-f.y,e.x-f.x),nx=-Math.sin(a0),ny=Math.cos(a0);whoosh();
+ for(let i=0;i<S.fbN;i++){const off=(i-(S.fbN-1)/2)*70;let ang=a0,sp=S.fbSp0;addH({k:'ybomb',src:f,x:f.x+nx*off,y:f.y+ny*off,r:16,dmg:S.fbDmg*(f.sub>=4?S.p2Mul:1),life:5,die:1,o:{snd:1},
+  upd:(h,dt)=>{const t=eN(f);if(t){const dd=rotD(ang,Math.atan2(t.y-h.y,t.x-h.x));ang+=cl(dd,-S.fbTurn*dt,S.fbTurn*dt);}sp+=S.fbAcc*dt;h.x+=Math.cos(ang)*sp*dt;h.y+=Math.sin(ang)*sp*dt;if(Math.random()<dt*30)burst(h.x,h.y,1,YF,60,4,0,.3);if(outAR(h,120))h.life=0;},
+  hit:h=>{burst(h.x,h.y,16,YF,420,5,0,.5);ring(h.x,h.y,50,'#ff9d2e',.25);},
+  draw:(g,h)=>{g.save();g.shadowColor='#ff6a1a';g.shadowBlur=16;g.fillStyle='#ff6a1a';g.beginPath();g.arc(h.x,h.y,h.r,0,7);g.fill();g.fillStyle='#ffd84a';g.beginPath();g.arc(h.x,h.y,h.r*.55,0,7);g.fill();g.restore();}});}
+ schedF(f,1,fin);}
+/* Flare Tornadoes: two fall diagonally away, then each becomes a lingering flarenado */
+function yTornado(f,fin){const S=ST.yharon,e=eN(f);if(!e){fin();return;}f.vx=f.vy=0;f.frz=T()+1.3;flt('FLARE TORNADOES','#ffd84a',{x:f.x,y:f.y,r:f.r});const a0=Math.atan2(e.y-f.y,e.x-f.x);whoosh();
+ for(const sg of[-1,1]){const a=a0+sg*.7;const t0=T();addH({k:'ytor',src:f,x:f.x,y:f.y,r:0,life:S.tnLife+.5,upd:(h,dt)=>{h.x+=Math.cos(a)*S.tnSp*dt;h.y+=Math.sin(a)*S.tnSp*dt;burst(h.x,h.y,2,YF,100,5,0,.4);const out=h.x<AR.x+20||h.x>AR.x+AR.w-20||h.y<AR.y+20||h.y>AR.y+AR.h-20;if(out||T()-t0>S.tnLife){h.life=0;const [x,y]=E.fit(h.x,h.y,30);yNado(f,x,y,S.nadoR,S.nadoDur,S.nadoDps);}},
+   draw:(g,h)=>{g.save();g.translate(h.x,h.y);g.rotate(T()*12);g.fillStyle='#ff6a1a';g.shadowColor='#ff6a1a';g.shadowBlur=18;for(let i=0;i<3;i++){g.beginPath();g.arc(Math.cos(i*2.1)*12,Math.sin(i*2.1)*12,9,0,7);g.fill();}g.restore();}});}
+ schedF(f,1.2,fin);}
+/* Big Flare Tornado: homes in; on contact an Infernado erupts (smaller and longer in phase 2) */
+function yBig(f,fin){const S=ST.yharon,e=eN(f);if(!e){fin();return;}f.vx=f.vy=0;f.frz=T()+1.1;flt('BIG FLARE TORNADO','#ffd84a',{x:f.x,y:f.y,r:f.r});let ang=Math.atan2(e.y-f.y,e.x-f.x);whoosh();
+ addH({k:'ybig',src:f,x:f.x,y:f.y,r:42,dmg:S.bgDmg,life:S.bgLife,die:1,o:{snd:1},upd:(h,dt)=>{const t=eN(f);if(t){const dd=rotD(ang,Math.atan2(t.y-h.y,t.x-h.x));ang+=cl(dd,-S.bgTurn*dt,S.bgTurn*dt);}h.x+=Math.cos(ang)*S.bgSp*dt;h.y+=Math.sin(ang)*S.bgSp*dt;h.rot=(h.rot||0)+dt*10;burst(h.x,h.y,2,YF,120,6,0,.45);},
+  hit:h=>{const p2=f.sub>=4;yNado(f,h.x,h.y,S.infR*(p2?.7:1),S.infDur*(p2?1.6:1),S.infDps);},
+  draw:(g,h)=>{g.save();g.translate(h.x,h.y);g.rotate(h.rot||0);g.shadowColor='#ff6a1a';g.shadowBlur=24;for(let i=0;i<5;i++){g.fillStyle=i%2?'#ffd84a':'#ff6a1a';g.beginPath();g.arc(Math.cos(i*1.257)*20,Math.sin(i*1.257)*20,13-i,0,7);g.fill();}g.restore();}});
+ schedF(f,1,fin);}
+/* Flare Dust bullet hell: becomes a fireball above the player (untouchable, costs health), fires rings with random gaps or a star */
+function yHell(f,fin){const S=ST.yharon,e=eN(f);if(!e){fin();return;}const star=f.sub===3||f.sub>=6;flt('FLARE DUST','#ffd84a',{x:f.x,y:f.y,r:f.r});
+ const lead=Math.sign(e.vx||0),[x,y]=E.fit(e.x-lead*220,e.y-200+rnd()*60,f.r);ring(f.x,f.y,80,'#ffd84a',.3);burst(f.x,f.y,30,YF,600,6,0,.6);f.x=x;f.y=y;f.vx=f.vy=0;f.fbl=1;f.untg=1;f.invT=T()+S.hlRings*S.hlInt+.8;f.frz=T()+S.hlRings*S.hlInt+.8;
+ f.hp=Math.max(1,f.hp-f.mx*S.hlSelf*Math.max(.1,f.hp/f.mx));ring(x,y,90,'#fff',.4);
+ for(let r=0;r<S.hlRings;r++)schedF(f,.4+r*S.hlInt,()=>{if(yDead(f))return;const n=S.hlN,gap=3+Math.floor(rnd()*6),g0=Math.floor(rnd()*n),off=rnd()*6.283,spd=S.hlSp*(1+r*.04);whoosh();
+  for(let i=0;i<n;i++){const k=(i-g0+n)%n;if(!star&&k<gap)continue;const a=off+i*6.2832/n,sm=star?(.55+.45*Math.abs(Math.cos(a*2.5-off))):1,vx=Math.cos(a)*spd*sm,vy=Math.sin(a)*spd*sm;
+   addH({k:'ydust',src:f,x:f.x+Math.cos(a)*f.r*.8,y:f.y+Math.sin(a)*f.r*.8,vx,vy,r:9,dmg:S.hlDmg*(f.sub>=4?S.p2Mul:1),life:6,die:1,o:{snd:1},upd:(h,dt)=>{h.x+=h.vx*dt;h.y+=h.vy*dt;if(outAR(h,60))h.life=0;},hit:h=>burst(h.x,h.y,6,YF,260,3,0,.3),
+    draw:(g,h)=>{g.save();g.shadowColor='#ff9d2e';g.shadowBlur=10;g.fillStyle='#ffd84a';g.beginPath();g.arc(h.x,h.y,h.r,0,7);g.fill();g.fillStyle='#ff6a1a';g.beginPath();g.arc(h.x,h.y,h.r*.55,0,7);g.fill();g.restore();}});}});
+ schedF(f,.4+S.hlRings*S.hlInt+.5,()=>{f.fbl=0;f.untg=0;ring(f.x,f.y,90,'#ffd84a',.3);fin();});}
+/* homing flare dust: after a long delay they all seek the target's original position */
+function yDust(f,x,y,tx,ty){const S=ST.yharon,t0=T();let hm=0;addH({k:'yhd',src:f,x,y,r:9,dmg:S.rgDmg*(f.sub>=4?S.p2Mul:1),life:S.rgDelay+3,die:1,o:{snd:1},vx:0,vy:0,upd:(h,dt)=>{if(T()-t0>S.rgDelay){if(!hm){hm=1;const a=Math.atan2(ty-h.y,tx-h.x);h.vx=Math.cos(a)*S.rgSp;h.vy=Math.sin(a)*S.rgSp;}h.x+=h.vx*dt;h.y+=h.vy*dt;if(Math.hypot(h.x-tx,h.y-ty)<20&&T()-t0>S.rgDelay+.3)h.life=0;}},hit:h=>burst(h.x,h.y,6,YF,260,3,0,.3),
+  draw:(g,h)=>{g.save();g.shadowColor='#ff9d2e';g.shadowBlur=10;g.fillStyle=T()-t0>S.rgDelay?'#ff3b1a':'#ffd84a';g.beginPath();g.arc(h.x,h.y,h.r,0,7);g.fill();g.restore();}});}
+/* flies in a loop leaving a ring of homing dusts */
+function yRing(f,fin){const S=ST.yharon,e=eN(f);if(!e){fin();return;}const tx=e.x,ty=e.y,R=170,cx=f.x,cy=f.y,[cx2,cy2]=E.fit(cx,cy,R*.4),t0=T(),dur=S.rgDur;let a0=Math.atan2(cy2-cy,cx2-cx);f.vx=f.vy=0;f.frz=T()+dur+.8;f.dsh=1;flt('FLARE RING','#ffd84a',{x:f.x,y:f.y,r:f.r});whoosh();let last=0;
+ addH({k:'yring',src:f,x:f.x,y:f.y,r:0,life:dur+.5,upd:(h,dt)=>{if(yDead(f)){h.life=0;return;}const k=(T()-t0)/dur;if(k>=1){h.life=0;f.dsh=0;schedF(f,.3,fin);return;}const a=k*6.2832;const [nx,ny]=E.fit(cx2+Math.cos(a-1.5708)*R,cy2+Math.sin(a-1.5708)*R+R*0,f.r);f.x=nx;f.y=ny;f.vx=f.vy=0;f.frz=Math.max(f.frz,T()+.2);if(T()-last>dur/S.rgN){last=T();yDust(f,f.x,f.y,tx,ty);burst(f.x,f.y,6,YF,180,4,0,.3);}}});}
+/* flies horizontally across the arena, releasing a wall of homing dusts */
+function yWall(f,fin){const S=ST.yharon,e=eN(f);if(!e){fin();return;}const tx=e.x,ty=e.y,left=f.x>AR.x+AR.w/2,x1=left?AR.x+60:AR.x+AR.w-60,x0=f.x,y0=Math.max(AR.y+80,Math.min(AR.y+AR.h-80,ty+(rnd()-.5)*200)),t0=T(),dur=S.wlDur;f.vx=f.vy=0;f.frz=T()+dur+.8;f.dsh=1;f.x=x0;f.y=f.y;flt('FLARE WALL','#ffd84a',{x:f.x,y:f.y,r:f.r});whoosh();let last=0;const yy=f.y;
+ addH({k:'ywall',src:f,x:f.x,y:f.y,r:0,life:dur+.5,upd:(h,dt)=>{if(yDead(f)){h.life=0;return;}const k=Math.min(1,(T()-t0)/dur);[f.x,f.y]=E.fit(x0+(x1-x0)*k,yy,f.r);f.vx=f.vy=0;f.frz=Math.max(f.frz,T()+.2);if(T()-last>.07){last=T();for(let j=-2;j<=2;j++)yDust(f,f.x,f.y+j*38,tx,ty);burst(f.x,f.y,4,YF,200,5,0,.3);}if(k>=1){h.life=0;f.dsh=0;schedF(f,.3,fin);}}});}
+/* Dragon Fireballs: lobbed fireballs that land, then rain back down */
+function yFire(f,fin){const S=ST.yharon;f.vx=f.vy=0;f.frz=T()+S.dfN*S.dfInt+1.8;flt('DRAGON FIREBALLS','#ffd84a',{x:f.x,y:f.y,r:f.r});whoosh();
+ const boom=(x,y,R,dm,col)=>{ring(x,y,R,col,.4);burst(x,y,40,YF,640,6,0,.7);sh(6);E.thud&&E.thud(0);for(const o of foes(f)){if(o.hid||o.dead)continue;if(Math.hypot(o.x-x,o.y-y)<R+o.r)yD(f,o,dm);}};
+ const mark=(x,y,R,dur)=>{const t0=T();fx({k:'ymk',dur,draw:(g,k)=>{g.save();g.strokeStyle='rgba(255,106,26,.9)';g.lineWidth=3;g.setLineDash([6,5]);g.beginPath();g.arc(x,y,R*(.4+.6*Math.min(1,(T()-t0)/dur)),0,7);g.stroke();g.restore();}});};
+ for(let i=0;i<S.dfN;i++)schedF(f,i*S.dfInt,()=>{const e=eN(f);if(!e)return;const [x,y]=E.fit(e.x+(rnd()-.5)*160,e.y+(rnd()-.5)*160,20);mark(x,y,S.dfR,S.dfDelay);burst(f.x,f.y,8,YF,300,4,0,.3);
+  sched(S.dfDelay,()=>{boom(x,y,S.dfR,S.dfDmg,'#ff9d2e');for(let k=0;k<5;k++){const [rx,ry]=E.fit(x+(rnd()-.5)*S.dfSpread,y+(rnd()-.5)*S.dfSpread,16);mark(rx,ry,S.dfR2,.6);sched(.6,()=>boom(rx,ry,S.dfR2,S.dfDmg2,'#ffd84a'));}});});
+ schedF(f,S.dfN*S.dfInt+1.6,fin);}
+IMPL.yharon={charge:yT((f,fin)=>yCharges(f,fin,2,f.sub>=5?0:2),s=>3),fcharge:yT((f,fin)=>yCharges(f,fin,f.sub>=5?3:1,0),s=>5),bombs:yT(yBombs,s=>2),tornado:yT(yTornado,s=>2.2),bigtor:yT(yBig,s=>2),hell:yT(yHell,s=>s.hlRings*s.hlInt+1.6),ring:yT(yRing,s=>s.rgDur+1.4),wall:yT(yWall,s=>s.wlDur+1.4),fireballs:yT(yFire,s=>s.dfN*s.dfInt+3)};
+const YALLOW={1:['charge','bombs','fcharge','tornado'],2:['charge','fcharge','hell','ring','bigtor'],3:['charge','fcharge','ring','bombs','bigtor','hell'],4:['bigtor','charge','wall','fireballs','hell','fcharge'],5:['fcharge','hell','wall','fireballs','bigtor'],6:['fcharge','hell','fireballs','wall','bigtor']};
+const _yPrevCond=E.cond;E.cond=(f,id)=>{if(f.id==='yharon')return (YALLOW[f.sub||1]||[]).includes(id);return _yPrevCond?_yPrevCond(f,id):true;};
+const ySub=f=>{const p=f.hp/f.mx,S=ST.yharon;return p>S.s2?1:p>S.s3?2:p>S.p2?3:p>S.s5?4:p>S.s6?5:6;};
+const _tkYh=E.tick;E.tick=dt=>{_tkYh(dt);const t=T();for(const f of F){
+  if(f.id==='yharon'&&f.dead&&!f.ydd){f.ydd=1;const S=ST.yharon;for(let i=0;i<S.dtN;i++){const a=i*6.2832/S.dtN;let r=0;const x0=f.x,y0=f.y;addH({k:'ydb',src:f,x:x0,y:y0,r:0,life:S.dtT+.2,upd:(h,dt2)=>{r+=S.dtSp*dt2;h.x=x0+Math.cos(a)*r;h.y=y0+Math.sin(a)*r;if(Math.random()<dt2*20)burst(h.x,h.y,1,YF,80,4,0,.3);if(r>S.dtSp*S.dtT){h.life=0;const [bx,by]=E.fit(h.x,h.y,10);ring(bx,by,S.dtR,'#ff9d2e',.4);burst(bx,by,30,YF,560,6,0,.7);sh(6);for(const o of foes(f)){if(!o.dead&&Math.hypot(o.x-bx,o.y-by)<S.dtR+o.r)dmg(f,o,S.dtDmg,{noifr:1,snd:1});}}},draw:(g,h)=>{g.save();g.shadowColor='#ff6a1a';g.shadowBlur=14;g.fillStyle='#ff6a1a';g.beginPath();g.arc(h.x,h.y,9,0,7);g.fill();g.restore();}});}}
+  if(f.id!=='yharon'||f.dead||f.dying||f.minion)continue;const S=ST.yharon;
+  const ns=ySub(f);if(f.sub!==ns){const old=f.sub||0;f.sub=ns;f.qi=0;if(old&&ns===4){f.next=t+1.4;f.frz=Math.max(f.frz,t+1.2);sh(16);sFlash('#ff6a1a',.35);ring(f.x,f.y,AR.w*.5,'#ff6a1a',.8);burst(f.x,f.y,70,YF,800,7,0,1);flt('THE AIR IS GETTING WARMER','#ffd84a',{x:f.x,y:f.y,r:f.r});}else if(old){ring(f.x,f.y,160,'#ffd84a',.4);flt('SUBPHASE '+ns,'#ffd84a',f);}}
+  if(f.frz<=t&&!f.fbl&&!f.hid){const cd=f.ctcd=f.ctcd||new Map();for(const o of foes(f)){if(o.hid||o.dead||(cd.get(o)||0)>t)continue;if(Math.hypot(o.x-f.x,o.y-f.y)<f.r+o.r){cd.set(o,t+.5);yD(f,o,S.ctDmg);burst(o.x,o.y,8,YF,300,4,0,.4);}}}}};
+L.yharon=f=>{const t=T();g.save();if(f.fbl){g.shadowColor='#ff9d2e';g.shadowBlur=30;const gr=g.createRadialGradient(f.x,f.y,2,f.x,f.y,f.r*.9);gr.addColorStop(0,'#fff6c0');gr.addColorStop(.5,'#ffb02e');gr.addColorStop(1,'#ff4a1a');g.fillStyle=gr;g.beginPath();g.arc(f.x,f.y,f.r*(.75+.06*Math.sin(t*20)),0,7);g.fill();g.restore();hpt(f,'#fff','#000');return;}
+  if(f.dsh){g.globalAlpha=.9;g.shadowColor='#ff6a1a';g.shadowBlur=26;}
+  g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fillStyle=t<f.flash?'#fff':YC;g.fill();g.lineWidth=5;g.strokeStyle=YL;g.stroke();g.shadowBlur=0;
+  g.strokeStyle='#ffb02e';g.lineWidth=2.5;g.lineCap='round';const a0=f.fa||0;for(let i=-2;i<=2;i++){const a=a0+Math.PI+i*.35;g.beginPath();g.moveTo(f.x+Math.cos(a)*f.r*.5,f.y+Math.sin(a)*f.r*.5);g.lineTo(f.x+Math.cos(a)*f.r*(.95-Math.abs(i)*.08),f.y+Math.sin(a)*f.r*(.95-Math.abs(i)*.08));g.stroke();}
+  g.restore();hpt(f,'#fff','#000');};
 /* ===================== ZOMBIES (V24) ===================== */
 if(E.ZOM){
 const zS=()=>ST.zombie,zNum=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,','),zr=hp=>Math.max(8,Math.min(38,9+5.2*Math.log2(hp+1)));

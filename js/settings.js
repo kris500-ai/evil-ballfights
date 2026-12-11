@@ -32,6 +32,7 @@ function audio(root){
   for(const q of Sfx.SOUNDS)if(q.cat===c.id)det.append(row('snd:'+q.id,q.label,{play:q.id,note:q.note?'('+q.note+')':''}));}
  root.append(det);}
 const LOG=[
+ ['V28',['New character: Yharon (Terraria Calamity), balanced around S tier, Ender Dragon sized. Six subphases with charges, roaring fast charges, flare bombs, tornadoes, infernados, bullet hell, homing dust rings and walls, dragon fireballs, and a death ring of bombs.']],
  ['V27.1',['Tormented Trobbio is now called Torment Trobbio. Both Trobbios no longer have a pulsing outline']],
 ['V27',['New unbalanced character: Torment Trobbio (inner #44355D, outer #974498, 1000 HP), a stronger Trobbio. Woeful Whirlwind sheds sparkles that explode after a delay, Fell Fireworks opens with four telegraphed lines in a plus or an X, Baleful Bombs release plus- and X-shaped smoke pillars, Profane Pyrotechnics is seven pillars (he emerges from the fifth), and he can Flutter across the arena before an aerial attack. Enters with a damaging flash. Tuned to S tier, just below the S+ unbalanced characters']],
 ['V26.1',['Trobbio: much stronger visual effects. Whirlwind leaves sparkling trails and afterimages and shakes the screen on every wall bounce; fireworks burst into multicoloured showers with flashes; glitter bomb pillars billow smoke; floorboard shuffles throw up planks and dust; fire pillars erupt with flames and flashes; phase 2 gives him a flaming aura']],

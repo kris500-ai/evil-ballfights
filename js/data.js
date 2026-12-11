@@ -736,6 +736,21 @@ SECTIONS.push({id:'trobbio',title:'Trobbio',char:true,name:'Trobbio',fill:'#FF33
   ['flDelay','Fell Fireworks: warning before the four lines explode',.55,'seconds'],['flW','Fell Fireworks: line width',60,'px'],['flDmg','Fell Fireworks: line damage',48,'damage'],
   ['opR','Entrance flash: radius',150,'radius px'],['opDmg','Entrance flash: damage',30,'damage'],['fluT','Flutter: time to drift across the arena',1.1,'seconds']);
  SECTIONS.splice(SECTIONS.indexOf(b)+1,0,z);}
+/* ===== YHARON (V28) ===== */
+SECTIONS.push({id:'yharon',title:'Yharon',char:true,name:'Yharon',fill:'#C84A3E',line:'#4A2E24',text:'#fff',stats:[
+  ['hp','Health',700,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1.5,'multiplier'],['mv','Movement speed',240,'px/s'],
+  ['gap','Time between attacks',1.1,'seconds'],['ctDmg','Contact damage (while flying around)',18,'damage'],['pfDR','Roar: damage reduction before a fast charge',40,'%'],
+  ['s2','Subphase 2 begins at or below (fraction of max HP)',.75,'fraction'],['s3','Subphase 3 begins at or below',.625,'fraction'],['p2','Phase 2 begins at or below (subphase 4)',.55,'fraction'],['s5','Subphase 5 begins at or below',.275,'fraction'],['s6','Subphase 6 begins at or below',.138,'fraction'],
+  ['p2Mul','Phase 2: damage multiplier',1.25,'multiplier'],
+  ['chSp','Charge: speed',1300,'px/s'],['chOver','Charge: distance travelled past the target',260,'px'],['chDmg','Charge: damage',35,'damage'],['chKb','Charge: launch speed',700,'px/s'],
+  ['roar','Fast Charge: roar time',.8,'seconds'],['fcSp','Fast Charge: speed',2400,'px/s'],['fcDist','Fast Charge: distance multiplier',2,'multiplier'],['fcDmg','Fast Charge: damage',45,'damage'],
+  ['fbN','Flare Bombs: bombs',5,'count'],['fbSp0','Flare Bombs: starting speed',120,'px/s'],['fbAcc','Flare Bombs: acceleration',520,'px/s²'],['fbTurn','Flare Bombs: turn rate',1.1,'rad/s'],['fbDmg','Flare Bombs: damage',28,'damage'],
+  ['tnSp','Flare Tornadoes: fall speed',520,'px/s'],['tnLife','Flare Tornadoes: time before they settle',1,'seconds'],['nadoR','Flarenado: radius',110,'radius px'],['nadoDur','Flarenado: duration',4,'seconds'],['nadoDps','Flarenado: damage per second',40,'damage'],
+  ['bgSp','Big Flare Tornado: speed',300,'px/s'],['bgTurn','Big Flare Tornado: turn rate',1.4,'rad/s'],['bgLife','Big Flare Tornado: lifetime',6,'seconds'],['bgDmg','Big Flare Tornado: contact damage',30,'damage'],['infR','Infernado: radius',200,'radius px'],['infDur','Infernado: duration',4,'seconds'],['infDps','Infernado: damage per second',55,'damage'],
+  ['hlRings','Flare Dust Bullet Hell: rings',6,'count'],['hlInt','Flare Dust Bullet Hell: time between rings',.6,'seconds'],['hlN','Flare Dust Bullet Hell: dusts per ring',30,'count'],['hlSp','Flare Dust Bullet Hell: speed',300,'px/s'],['hlDmg','Flare Dust Bullet Hell: damage',22,'damage'],['hlSelf','Flare Dust Bullet Hell: max health lost (fraction, shrinks near death)',.04,'fraction'],
+  ['rgN','Homing Dust Ring: dusts',20,'count'],['rgDur','Homing Dust Ring: loop time',1.6,'seconds'],['rgDelay','Homing Dust: delay before seeking',1.6,'seconds'],['rgSp','Homing Dust: speed',520,'px/s'],['rgDmg','Homing Dust: damage',20,'damage'],['wlDur','Flare Wall: flight time',1.5,'seconds'],
+  ['dfN','Dragon Fireballs: fireballs',4,'count'],['dfInt','Dragon Fireballs: time between',.5,'seconds'],['dfDelay','Dragon Fireballs: time to land',.9,'seconds'],['dfR','Dragon Fireballs: radius',100,'radius px'],['dfDmg','Dragon Fireballs: damage',40,'damage'],['dfSpread','Dragon Fireballs: rain spread',420,'px'],['dfR2','Dragon Fireballs: rain radius',70,'radius px'],['dfDmg2','Dragon Fireballs: rain damage',25,'damage'],
+  ['dtN','Death Ring: flare bombs',16,'count'],['dtSp','Death Ring: speed',260,'px/s'],['dtT','Death Ring: time to detonate',2.5,'seconds'],['dtR','Death Ring: blast radius',90,'radius px'],['dtDmg','Death Ring: damage',35,'damage']]});
 /* ===== ZOMBIES (V24) ===== */
 SECTIONS.push({id:'zombie',title:'Zombies (game mode)',name:'Zombie',fill:'#1f6b2a',line:'#0d3a14',text:'#fff',stats:[
   ['hp','Health (every zombie sets its own; unused)',3,'HP'],
@@ -946,7 +961,18 @@ MOVES.mario=[{id:'powerups',kind:P,name:'POWERUPS',when:'Passive',desc:'Powerups
  {id:'sdash',name:'STAR DASH',when:'Super Star',desc:'Invincible and fast. Dashes through the nearest enemy again and again.'},
  {id:'sburst',name:'STARMAN BURST',when:'Super Star',desc:'Fires two rings of stars in every direction.'},
  {id:'mstomp',name:'MEGA STOMP',when:'Mega Mushroom',desc:'Mario becomes a giant who crushes anything he touches, and leaps to land a gigantic shockwave.'}];
+ORDER.yharon={pre:['charge','bombs','fcharge','tornado','hell','ring','bigtor','wall','fireballs']};
 ORDER.trobbio={pre:['whirl','fireworks','bombs','shuffle','hidden','pyro']};
+MOVES.yharon=[{id:'charge',name:'CHARGE',when:'Always',desc:'Two consecutive high-speed charges through the target, dealing heavy contact damage and launching them. From subphase 5 these are fast charges.'},
+ {id:'fcharge',name:'ROARING FAST CHARGE',when:'Always',desc:'Stops and roars for 0.8s with 40% damage reduction, then charges at twice the speed and distance. Later subphases chain several; in subphase 6 he teleports beside the target first.'},
+ {id:'bombs',name:'FLARE BOMBS',when:'Subphases 1 and 3',desc:'A line of flare bombs that start slow, then accelerate and weakly home in.'},
+ {id:'tornado',name:'FLARE TORNADOES',when:'Subphase 1',desc:'Two flare tornadoes fall diagonally away from him. At a wall, or after 1s, each becomes a lingering flarenado.'},
+ {id:'bigtor',name:'BIG FLARE TORNADO',when:'Subphase 2+',desc:'A big homing tornado that erupts into an infernado on contact. In phase 2 infernados are smaller but last longer.'},
+ {id:'hell',name:'FLARE DUST BULLET HELL',when:'Subphase 2+',desc:'Teleports above the target away from where they are moving and becomes an untouchable fireball, firing rings of flare dust with random openings (a star pattern in subphases 3 and 6). Costs him a small amount of max health, less the closer he is to death.'},
+ {id:'ring',name:'HOMING FLARE RING',when:'Subphases 2 and 3',desc:'Flies in a loop, leaving a ring of dust that seeks the target\'s original position after a long delay.'},
+ {id:'wall',name:'FLARE DUST WALL',when:'Phase 2',desc:'Flies across the arena releasing a wall of homing dust that seeks the target\'s original position after a delay.'},
+ {id:'fireballs',name:'DRAGON FIREBALLS',when:'Phase 2',desc:'Fireballs land on the target and each rains five smaller fireballs.'},
+ {id:'phase',kind:P,name:'PHASES & DEATH RING',when:'Passive',desc:'Six subphases at 75%, 62.5%, 55% (phase 2: "The air is getting warmer around you." and 25% more damage), 27.5% and 13.8% health. On death he releases a ring of flare bombs that detonate after a few seconds. Contact with him hurts. Skipped from the original: the flame-pillar arena and enrage.'}];
 MOVES.trobbio=[{id:'flourish',kind:P,name:'FLOURISH & WHIRLWIND DODGE',when:'Passive',desc:'Trobbio moves with short, showy dashes, and if an enemy gets too close he whirls backwards out of reach.'},
  {id:'phase2',kind:P,name:'PHASE 2',when:'At 50% health',desc:'Strikes a pose and cries out his name. Hidden Glitter Bombs is replaced by Passionate Pyrotechnics, and all his attacks hit harder, whirlwinds most of all.'},
  {id:'whirl',name:'WONDROUS WHIRLWIND',when:'Always',desc:'Spins into a whirlwind and tears at the nearest enemy, bouncing off walls. Takes much less damage while spinning. When he stops he strikes a pose and sends out two curving whirlwinds.'},
@@ -1002,7 +1028,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V27.1';
+const VERSION='V28';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
