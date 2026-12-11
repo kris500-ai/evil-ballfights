@@ -728,8 +728,8 @@ SECTIONS.push({id:'trobbio',title:'Trobbio',char:true,name:'Trobbio',fill:'#FF33
   ['dgCd','Whirlwind Dodge: cooldown',4,'seconds'],
   ['dgR','Whirlwind Dodge: triggers when an enemy is this close',130,'px'],
   ['dgSp','Whirlwind Dodge: backwards dash speed',1100,'px/s']]});
-/* ===== TORMENTED TROBBIO (V27): inherently unbalanced ===== */
-{const b=SECTIONS.find(s=>s.id==='trobbio'),z=JSON.parse(JSON.stringify(b));z.id='ttrob';z.title=z.name='Tormented Trobbio';z.fill='#44355D';z.line='#974498';z.rndBl=1;
+/* ===== TORMENT TROBBIO (V27): inherently unbalanced ===== */
+{const b=SECTIONS.find(s=>s.id==='trobbio'),z=JSON.parse(JSON.stringify(b));z.id='ttrob';z.title=z.name='Torment Trobbio';z.fill='#44355D';z.line='#974498';z.rndBl=1;
  const set=(k,v)=>{const a=z.stats.find(x=>x[0]===k);if(a)a[2]=v;};
  set('hp',1000);set('mv',230);set('gap',1.5);set('wwDmg',52);set('wsDmg',42);set('fwDmg',56);set('tbDmg',47);set('pyN',7);set('pyDmg',62);
  z.stats.push(['spInt','Woeful Whirlwind: time between trail sparkles',.1,'seconds'],['spDelay','Woeful Whirlwind: delay before a sparkle explodes',.9,'seconds'],['spR','Woeful Whirlwind: sparkle explosion radius',45,'radius px'],['spDmg','Woeful Whirlwind: sparkle explosion damage',20,'damage'],
@@ -1002,7 +1002,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V27';
+const VERSION='V27.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
