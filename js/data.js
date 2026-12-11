@@ -753,7 +753,7 @@ SECTIONS.push({id:'yharon',title:'Yharon',char:true,name:'Yharon',fill:'#C84A3E'
   ['dtN','Death Ring: flare bombs',16,'count'],['dtSp','Death Ring: speed',260,'px/s'],['dtT','Death Ring: time to detonate',2.5,'seconds'],['dtR','Death Ring: blast radius',90,'radius px'],['dtDmg','Death Ring: damage',35,'damage']]});
 /* ===== SUPREME CALAMITAS (V29) ===== */
 SECTIONS.push({id:'calamitas',title:'Supreme Calamitas',char:true,name:'Calamitas',fill:'#86111D',line:'#B09F5A',text:'#fff',rndBl:1,stats:[
-  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Hover speed',230,'px/s'],['dr','Damage reduction',25,'%'],['dmul','Damage multiplier (applies to everything she deals)',1.8,'multiplier'],['gap','Time between attacks',1.3,'seconds'],
+  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Hover speed',230,'px/s'],['dr','Damage reduction',25,'%'],['dmul','Damage multiplier (applies to everything she deals)',1.6,'multiplier'],['gap','Time between attacks',1.3,'seconds'],
   ['dbN','Brimstone Darts: bursts',3,'count'],['dbInt','Brimstone Darts: time between bursts',.8,'seconds'],['dtSp','Brimstone Darts: speed',330,'px/s'],['dtDmg','Brimstone Darts: damage',7,'damage'],
   ['fbN','Brimstone Fireblast: darts in its ring',8,'count'],['fbSp','Brimstone Fireblast: speed',300,'px/s'],['fbDmg','Brimstone Fireblast: damage',12,'damage'],
   ['gbN','Brimstone Gigablast: darts in its ring',20,'count'],['gbSp','Brimstone Gigablast: speed',230,'px/s'],['gbDmg','Brimstone Gigablast: damage',16,'damage'],['gbInt','Brimstone Gigablast: time between launches',1,'seconds'],['rgSp','Blast rings: dart speed',300,'px/s'],
@@ -764,8 +764,8 @@ SECTIONS.push({id:'calamitas',title:'Supreme Calamitas',char:true,name:'Calamita
   ['brN','Brothers: projectiles per barrage',8,'count'],['brInt','Brothers: time between projectiles',.45,'seconds'],['brSp','Brothers: projectile speed',430,'px/s'],['brDmg','Brothers: projectile damage',14,'damage'],['brGap','Brothers: time between barrages',5,'seconds'],
   ['skN','Soul Seekers: count',10,'count'],['skInt','Soul Seekers: time between volleys',2.2,'seconds'],['skSp','Soul Seekers: dart speed',320,'px/s'],['skDmg','Soul Seekers: dart damage',6,'damage'],
   ['mlSp','Whispering Maelstrom: speed',85,'px/s'],['mlR','Whispering Maelstrom: radius',210,'radius px'],['mlDps','Whispering Maelstrom: damage per second at its centre',45,'damage']]},
- {id:'catast',title:'Catastrophe',name:'Catastrophe',fill:'#6b1420',line:'#2fd3d0',text:'#fff',stats:[['hp','Health',250,'HP'],['ifr','Immunity frames after a hit',.33,'seconds']]},
- {id:'cataclys',title:'Cataclysm',name:'Cataclysm',fill:'#7a2a3a',line:'#c24a9a',text:'#fff',stats:[['hp','Health',250,'HP'],['ifr','Immunity frames after a hit',.33,'seconds']]},
+ {id:'catast',title:'Catastrophe',name:'Catastrophe',fill:'#6b1420',line:'#2fd3d0',text:'#fff',stats:[['hp','Health',150,'HP'],['ifr','Immunity frames after a hit',.33,'seconds']]},
+ {id:'cataclys',title:'Cataclysm',name:'Cataclysm',fill:'#7a2a3a',line:'#c24a9a',text:'#fff',stats:[['hp','Health',150,'HP'],['ifr','Immunity frames after a hit',.33,'seconds']]},
  {id:'sepul',title:'Sepulcher',name:'Sepulcher',fill:'#5e2a26',line:'#b8903a',text:'#fff',stats:[['hp','Health',350,'HP'],['ifr','Immunity frames after a hit',.33,'seconds']]},
  {id:'soulsk',title:'Soul Seeker',name:'Soul Seeker',fill:'#6a1f2e',line:'#e0405a',text:'#fff',stats:[['hp','Health',40,'HP'],['ifr','Immunity frames after a hit',.2,'seconds']]});
 /* ===== ZOMBIES (V24) ===== */
@@ -998,7 +998,7 @@ MOVES.calamitas=[{id:'darts',name:'BRIMSTONE DARTS',when:'Attack cycle',desc:'Ho
  {id:'charge4',name:'SKULL CHARGE x4',when:'Attack cycle',desc:'Turns translucent as a warning, condenses her force field into a demonic skull and charges through the target 4 times (2 once she enters her second phase).'},
  {id:'charge2',name:'SKULL CHARGE x2',when:'Attack cycle',desc:'The same, with 2 charges (1 in her second phase).'},
  {id:'bh',kind:P,name:'BULLET HELLS',when:'Start, 75%, 50%, 30%, 10% health',desc:'Untouchable and immobile while waves of hellblasts cross the arena from the edges with gaps. Later bullet hells add fireblasts, gigablasts and flame skulls.'},
- {id:'sep',kind:P,name:'SEPULCHER',when:'Start and 10% health',desc:'Summons the Sepulcher. She cannot be hurt until it is destroyed, and fires half as many shots while it lives. It charges her every few seconds, releasing a ring of accelerating darts. The ten brimstone hearts are simplified into one ball.'},
+ {id:'sep',kind:P,name:'SEPULCHER',when:'10% health',desc:'Summons the Sepulcher. She cannot be hurt until it is destroyed, and fires half as many shots while it lives. It charges her every few seconds, releasing a ring of accelerating darts. The ten brimstone hearts are simplified into one ball.'},
  {id:'bros',kind:P,name:'CATASTROPHE & CATACLYSM',when:'50% health',desc:'She teleports above the target and summons her brothers. She is untouchable until both fall. Catastrophe fires slashes and Cataclysm fires fists, swapping sides between barrages. Each gets a stronger second phase (accelerating slashes and a delayed lunge slice, double fists and an energy sphere that streams fists back).'},
  {id:'maelstrom',kind:P,name:'WHISPERING MAELSTROM',when:'30% health',desc:'A huge maelstrom drifts after the nearest enemy for the rest of the fight, hurting far more near its centre.'},
  {id:'seekers',kind:P,name:'SOUL SEEKERS',when:'20% health',desc:'A rotating ring of 10 soul seekers fires synchronised dart volleys. She is untouchable until they are all destroyed.'},
@@ -1058,7 +1058,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V29';
+const VERSION='V29.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
