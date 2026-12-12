@@ -10,7 +10,7 @@ function seg(el,opts,cur,fn){el.innerHTML='';for(const [k,l] of opts){const b=do
 const ball=c=>c==='tr'?'<span class="dot rnd fast">!</span>':c?`<span class="dot${c.id==='soul'?' heart':c.id==='psoul'?' heart grey':''}" style="background:${c.fill};border-color:${c.line}"></span>`:'<span class="dot rnd">?</span>';
 function add(id){if((id==='soul'||id==='psoul')&&cfg.roster.some(e=>e.id==='soul'||e.id==='psoul'))return;   /* only one Soul: there is only one player */
  const c=byId(id),boss=cfg.mode==='boss'&&(c&&c.bossOnly||!cfg.roster.some(e=>e.boss));
- if(boss)cfg.roster.forEach(e=>e.boss=false);cfg.roster.push({id,team:cfg.roster.length%2,boss:!!boss});}
+ if(boss)cfg.roster.forEach(e=>e.boss=false);const en={id,team:cfg.roster.length%2,boss:!!boss};if(id==='fusion')en.mods=['speedy'];cfg.roster.push(en);}
 /* hold Random / True Random for 3 seconds: a white tint fills the button, it turns rainbow, and releasing adds every available character */
 function holdAll(b,kind){let t0=0,raf=0,done=0;const HOLD=3000,stop=()=>{cancelAnimationFrame(raf);t0=0;b.style.removeProperty('--hold');b.classList.remove('holdfull');};
  const tick=()=>{if(!t0)return;const k=Math.min(1,(performance.now()-t0)/HOLD);b.style.setProperty('--hold',(k*100)+'%');if(k>=1){done=1;b.classList.add('holdfull');}raf=requestAnimationFrame(tick);};
@@ -38,9 +38,15 @@ function render(){
  const r=$('#roster');r.innerHTML='';
  cfg.roster.forEach((e,i)=>{const c=byId(e.id),row=document.createElement('div');row.className='rost';
   const ring=soloMode&&!tmDuel?null:tmDuel?TEAMS[e.team].c:bossMode?(e.boss?TEAMS[0].c:TEAMS[3].c):(cfg.mode==='teams'||cfg.mode==='teams1')?TEAMS[e.team].c:null;
-  row.innerHTML=`${ball(c||(e.id==='trandom'?'tr':null))}<b>${c?c.name:(e.id==='trandom'?'True Random':'Random')}${e.boss?' <i class="bosstag">BOSS</i>':''}</b>${ring?`<span class="ringc" style="border-color:${ring}" title="Ring color in the fight"></span>`:''}`;
+  if(e.id==='fusion'){e.mods=e.mods||[];row.classList.add('fus');}
+  row.innerHTML=`${ball(c||(e.id==='trandom'?'tr':null))}<b>${e.id==='fusion'?fusName(e.mods):c?c.name:(e.id==='trandom'?'True Random':'Random')}${e.boss?' <i class="bosstag">BOSS</i>':''}</b>${ring?`<span class="ringc" style="border-color:${ring}" title="Ring color in the fight"></span>`:''}`;
   if(bossMode){const b=document.createElement('button');b.textContent=e.boss?'Is the Boss':'Make Boss';b.className=e.boss?'on':'';b.onclick=()=>{cfg.roster.forEach(q=>q.boss=false);e.boss=true;save();render()};row.append(b);}
   else if(cfg.mode==='teams'||cfg.mode==='teams1'||tmDuel)TEAMS.slice(0,tmDuel?2:4).forEach((t,ti)=>{const b=document.createElement('button');b.className='tm'+(e.team===ti?' on':'');b.style.background=t.c;b.title=t.n+' team';b.setAttribute('aria-label',t.n+' team');b.onclick=()=>{e.team=ti;save();render()};row.append(b);});
+  if(e.id==='fusion'){const dot=row.querySelector('.dot');if(dot){dot.style.background=fusGrad(e.mods);}
+   const bx=document.createElement('div');bx.className='fusbox';
+   for(const q of FUS){const l=document.createElement('label');l.className='fchk';l.style.setProperty('--c',q.c);l.title=q.n+': '+q.d;const ck=document.createElement('input');ck.type='checkbox';ck.checked=e.mods.includes(q.k);
+    ck.onchange=()=>{e.mods=FUS.filter(z=>z.k===q.k?ck.checked:e.mods.includes(z.k)).map(z=>z.k);save();render();};l.append(ck);const sp=document.createElement('span');l.append(sp);bx.append(l);}
+   row.insertBefore(bx,row.querySelector('b').nextSibling);}
   const x=document.createElement('button');x.textContent='Remove';x.onclick=()=>{cfg.roster.splice(i,1);fixBoss();save();render()};row.append(x);r.append(row);});
  $('#count').textContent='('+cfg.roster.length+' fighters)';
  const teams=new Set(cfg.roster.map(e=>e.team));let m='';

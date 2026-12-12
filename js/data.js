@@ -814,6 +814,19 @@ SECTIONS.push({id:'zombie',title:'Zombies (game mode)',name:'Zombie',fill:'#1f6b
 {const NORM={"match":{"seed":571416471},"knight":{"dr":30,"gap":3.3},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":2,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"nreg":2,"sz":1.3},"sans":{"bbDmg":10,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":2.2},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":8,"bsLife":1.2},"pv":{"dmul":2,"hp":1000,"vtDmg":20,"gap":3},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200},"wither":{"arMul":0.6},"warden":{"dr":0,"rgHits":6,"bmDmg":100},"edragon":{"cExpDmg":30,"cRegen":10},"frieren":{"vzDmg":50,"dmRockDmg":10,"dmExpDmg":50,"zpW":100},"soul":{"yDmg":7,"yRate":0.33,"yVuln":1.5,"ySp":900,"yLife":3}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
 for(const [id,v] of [['grimm',1.4],['warden',1.5],['flowery',1.3],['knight',1.25]]){const sc=SECTIONS.find(s=>s.id===id);if(sc&&!sc.stats.find(x=>x[0]==='dmul'))sc.stats.push(['dmul','Damage multiplier (everything it deals)',v,'multiplier']);}   /* V25.4: balance knob */
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
+SECTIONS.push({id:'fusion',title:'Fusion',char:true,special:true,name:'Fusion',fill:'#bdbdc6',line:'#ffffff',text:'#000',stats:[
+ ['hp','Health',800,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Starting movement speed',230,'px/s'],
+ ['contact','Contact damage (Speedy, Grower, Duplicator, Gravitron)',1,'damage'],
+ ['spInc','Speedy: speed gained per bounce',14,'px/s'],['spMax','Speedy: top speed',900,'px/s'],
+ ['grInc','Grower: size gained per bounce',.05,'multiplier'],['grMax','Grower: maximum size',3,'multiplier'],['grIfr','Grower: enemy immunity frames (multiplier)',.75,'multiplier'],
+ ['dpInt','Duplicator: duplication interval',10,'seconds'],['dpCap','Duplicator: swarm cap',48,'copies'],
+ ['gv0','Gravitron: base pull',30,'px/s'],['gvInc','Gravitron: pull gained per bounce',22,'px/s'],['gvR','Gravitron: pull range',380,'px'],
+ ['st0','Sticky: base stick time',.6,'seconds'],['stInc','Sticky: stick time gained per bounce',.3,'seconds'],['stMax','Sticky: maximum stick time',6,'seconds'],['stTick','Sticky: time between damage ticks',.1,'seconds'],['stDmg','Sticky: damage per tick',1,'damage'],['stCd','Sticky: cooldown before sticking again',1.2,'seconds'],
+ ['lzRot','Lazer: spin speed',1.5,'rad/s'],['lzLen','Lazer: length',700,'px'],['lzTick','Lazer: time between damage ticks',.1,'seconds'],['lz0','Lazer: base damage per tick',1,'damage'],['lzGain','Lazer: extra damage per tick per damage dealt',.004,'damage'],['lzMax','Lazer: maximum damage per tick',12,'damage'],
+ ['slInc','Slammy: damage added to all attacks per bounce',1,'damage'],
+ ['spInt','Splodey: time between bomb drops',1.2,'seconds'],['sp0','Splodey: base bombs per drop',2,'count'],['spN','Splodey: bombs gained per bounce',.5,'count'],['spMaxN','Splodey: maximum bombs per drop',30,'count'],['spR','Splodey: bomb blast radius',32,'px'],['spDmg','Splodey: damage per bomb',1,'damage'],
+ ['drInt','Drilly: time between drills',1.5,'seconds'],['dr0','Drilly: base drill DPS',6,'damage/s'],['drInc','Drilly: DPS gained per bounce',3,'damage/s'],['drFall','Drilly: drill fall speed',70,'px/s'],['drSz','Drilly: drill size',15,'px'],
+ ['or0','Orbital: orbiters at start',0,'count'],['orInc','Orbital: orbiters gained per bounce',1,'count'],['orMax','Orbital: maximum orbiters',16,'count'],['orR','Orbital: orbiter size',7,'px'],['orGap','Orbital: orbit distance from the ball',20,'px'],['orSpd','Orbital: orbit speed',3,'rad/s'],['orDmg','Orbital: damage per hit',1,'damage']]});
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
    its function to IMPL in js/attacks.js. It shows up on the Moves page automatically and joins the character's
@@ -887,7 +900,7 @@ const MOVES={
   {id:'parry',kind:P,name:'PARRY',when:'Passive',desc:'His blade spins around him and hits harder after every hit (n+1). Touching another weapon (or the Stick) parries him and reverses his spin. After a parry he cannot be parried again for the parry cooldown, so he can attack instead of getting stunlocked.'}],
  ssword:[{id:'spin',name:'SPIN ATTACK',when:'Always',desc:'Spins and homes in on its target; every hit adds damage (the Super Sword also spins faster). Preview: it attacks the dummy for 5 seconds, then the dummy dies and it restarts.'},
   {id:'parry',kind:P,name:'PARRY',when:'Passive',desc:'Like Sword, but the spin speeds up with his damage and the blade turns redder with every hit. Touching another weapon (or the Stick) parries him. Shares the parry cooldown stat.'}]};
-const ORDER={sans:{pre:['barrage','blaster','slam','wall']},mah:{pre:['sword','rush','shadow','eslash'],post:['sword','adSword','rush','adRush','shadow','eslash']},dup:{pre:[]},mutant:{pre:[]},
+const ORDER={sans:{pre:['barrage','blaster','slam','wall']},mah:{pre:['sword','rush','shadow','eslash'],post:['sword','adSword','rush','adRush','shadow','eslash']},dup:{pre:[]},mutant:{pre:[]},fusion:{pre:[]},
  wither:{pre:['barrage','charged','barrage','charged'],post:['dash','volley','barrage','dash','charged','volley']},
  opm:{pre:['punches','nPunch','hops','jumps'],post:['shops','flip','omni','serious']},
  knight:{pre:['star','orbit','track','rot','tunnel','box']},kaizo:{pre:['star','orbit','track','rot','tunnel','box']},grimm:{pre:['bats','dive','spikes','upper','pillars','puffer','tele','swarm']},ngrimm:{pre:['bats','dive','spikes','upper','pillars','puffer','tele','swarm','raze']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
@@ -961,6 +974,24 @@ MOVES.flowery=[{id:'allies',kind:P,name:'ALLIES',when:'75%, 50% and 25% health',
  {id:'jaronad',name:'JARONA DELTA',when:'Always',desc:'Splits into four copies that orbit the enemy and Jarona once each. The last one calls a barrage of fans.'},
  {id:'thicket',name:'THORN THICKET',when:'Always',desc:'Thick vines shoot from the ceiling at slight angles. Contact hurts, and the vines act as walls until they dissipate.'},
  {id:'omega',kind:P,name:'OMEGA FLOWERY',when:'On death',desc:'Turns rainbow with a super-saiyan aura and cannot be hurt. Dashes at the farthest enemy four times leaving rainbow explosions, then once more for huge damage. If the enemy survives, he dies.'}];
+
+/* ===== FUSION (V31): a customisable special character built from up to ten passive modifiers ===== */
+const FUS=[
+ {k:'speedy',n:'Speedy',s:'speedy',p:'speed',c:'#ff0000',d:'Every bounce, moves faster.'},
+ {k:'grower',n:'Grower',s:'grower',p:'grow',c:'#00ff16',d:'Every bounce, grows bigger.'},
+ {k:'duplicator',n:'Duplicator',s:'Dupli',p:'cator',c:'#ff00de',d:'Duplicates every 10 seconds.'},
+ {k:'gravitron',n:'Gravitron',s:'gravi',p:'tron',c:'#fff800',d:'Every bounce, pulls enemies harder.'},
+ {k:'sticky',n:'Sticky',s:'sticky',p:'stick',c:'#00feff',d:'Every bounce, sticks for longer to an enemy or a wall.'},
+ {k:'lazer',n:'Lazer',s:'lazer',p:'lazer',c:'#006bff',d:'Spins and fires a red laser; damage dealt strengthens it.'},
+ {k:'slammy',n:'Slammy',s:'slammy',p:'slam',c:'#bd8000',d:'Every bounce, +1 damage on all attacks.'},
+ {k:'splodey',n:'Splodey',s:'Splodey',p:'splode',c:'#ffad00',d:'Every bounce, drops more bombs.'},
+ {k:'drilly',n:'Drilly',s:'drilly',p:'drill',c:'#768000',d:'Every bounce, drills deal more damage.'},
+ {k:'orbital',n:'Orbital',s:'Orbi',p:'orbital',c:'#00b3b3',d:'Every bounce, adds an orbiter.'}];
+const fusMods=m=>FUS.filter(q=>(m||[]).includes(q.k));
+const fusName=m=>{const l=fusMods(m);if(!l.length)return'Fusion';if(l.length===1)return l[0].n;const w=l.slice(0,-1).map(q=>q.s).join('')+l[l.length-1].p;return w.charAt(0).toUpperCase()+w.slice(1);};
+const fusCols=m=>{const l=fusMods(m);return l.length?l.map(q=>q.c):['#bdbdc6'];};
+const fusGrad=m=>{const c=fusCols(m);if(c.length===1)return c[0];const n=c.length;return 'conic-gradient(from 0deg,'+c.map((x,i)=>x+' '+(i*100/n)+'% '+((i+1)*100/n)+'%').join(',')+')';};
+MOVES.fusion=[{id:'mods',kind:P,name:'MODIFIERS',when:'Always',desc:'A customisable special character. Tick up to ten coloured boxes in the lineup to give it passive abilities that grow with every wall bounce. Its name is built from the chosen modifiers.'}];
 MOVES.assbear=[{id:'claw',kind:P,name:'BLACK CLAW',when:'Always',desc:'Rushes the nearest enemy at incredible speed and swings a large black claw again and again for 999 damage. Has takes a flat 1 damage per hit but only has 10 health.'}];
 MOVES.cybear=[{id:'claw',kind:P,name:'METAL CLAW',when:'Always',desc:'A stronger Assassin Bear. Rushes the nearest enemy and swings a metal claw that releases a huge blue arc slash for 999 damage. takes a flat 1 damage per hit and has 100 health.'}];
 ORDER.sonic={pre:['spin','homing','boom','loop','tornado','control','blast']};
@@ -1064,7 +1095,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V30.1';
+const VERSION='V31';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
