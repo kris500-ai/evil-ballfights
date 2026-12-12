@@ -105,6 +105,7 @@ if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo an
   E.bk=bsOf(f);sched(ST.wither.ddT,()=>{if(f.dead)return;E.expl(f,f.x,f.y,ST.wither.ddR,ST.wither.ddDmg,1);f.dying=0;f.deathDone=1;die(f);});E.bk=1;return;}
  if(f.id==='frieren'&&!f.deathDone&&!over&&!f.minion&&E.frDeath&&E.mv('frieren','death')){E.frDeath(f);return;}
  if(f.id==='asriel'&&!f.deathDone&&!over&&!f.minion&&E.asDeath&&E.asDeath(f))return;   /* Asriel: Hyper Goner between phases, Angel of Death before the end */
+ if(f.egg&&!f.cnt){f.cnt=1;E.egKilled=(E.egKilled||0)+1;}   /* egg counter updates the instant an egg breaks */
  if(E.noDie&&E.noDie(f))return;   /* Timer: the tested character cannot die */
  f.dead=1;f.hp=0;f.gen++;oaT=-1;
  if(f.clone){if(F.length<250){burst(f.x,f.y,6,[f.fill,'#fff'],200,3,200,.4);}}

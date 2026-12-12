@@ -2195,9 +2195,9 @@ if(E.EGG){
  E.egEnd=t=>tLog('e',t);
  const _tkE=E.tick;E.tick=dt=>{_tkE(dt);const t=T(),S=ES();if(t<eLast-.3){eNext=0;E.egKilled=0;}eLast=t;
   if(E.over&&E.over())return;
-  for(let i=F.length-1;i>=0;i--){const e=F[i];if(!e.egg)continue;if(e.dead){if(!e.cnt){e.cnt=1;E.egKilled++;e.gone=t;}else if(t-e.gone>.4)F.splice(i,1);}}
+  for(let i=F.length-1;i>=0;i--){const e=F[i];if(!e.egg)continue;if(e.dead){if(e.gone===undefined)e.gone=t;if(!e.cnt){e.cnt=1;E.egKilled++;}if(t-e.gone>.4)F.splice(i,1);}}
   let n=0;for(const e of F)if(e.egg&&!e.dead)n++;
-  if(t>=eNext&&n<S.egMax){eNext=Math.max(eNext+S.egInt,t-S.egInt);const r=S.egR,x=AR.x+r+rnd()*(AR.w-2*r),y=AR.y-r-8-rnd()*30,z=mkF('egg',9,'#DED8C2',x,y,0);z.r=r;z.hp=z.mx=S.hp;z.minion=1;z.zom=1;z.egg=1;z.in=0;z.rot=rnd()*6.28;z.ea=Math.PI/2+(rnd()-.5)*1;z.vx=z.vy=0;z.name='Egg';F.push(z);}
+  if(t>=eNext&&n<S.egMax){eNext=Math.max(eNext+S.egInt,t-S.egInt);for(let bi=0;bi<Math.max(1,S.egBurst|0)&&n+bi<S.egMax;bi++){const r=S.egR,x=AR.x+r+rnd()*(AR.w-2*r),y=AR.y-r-8-rnd()*30,z=mkF('egg',9,'#DED8C2',x,y,0);z.r=r;z.hp=z.mx=S.hp;z.minion=1;z.zom=1;z.egg=1;z.in=0;z.rot=rnd()*6.28;z.ea=Math.PI/2+(rnd()-.5)*1;z.vx=z.vy=0;z.name='Egg';F.push(z);}}
   for(const z of F){if(!z.egg||z.dead||z.dying)continue;if(z.kb)continue;
    if(!z.in){z.x+=Math.cos(z.ea)*S.egGlide*dt;z.y+=Math.sin(z.ea)*S.egGlide*dt;if(z.x<AR.x+z.r||z.x>AR.x+AR.w-z.r)z.ea=Math.PI-z.ea;if(z.y>=AR.y+z.r){z.in=1;const a=rnd()*6.283;z.vx=Math.cos(a)*S.egSp;z.vy=Math.abs(Math.sin(a))*S.egSp;}continue;}
    const sp=Math.hypot(z.vx,z.vy)||1;z.vx=z.vx/sp*S.egSp;z.vy=z.vy/sp*S.egSp;   /* eggs only bounce: constant speed */

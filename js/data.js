@@ -684,7 +684,7 @@ SECTIONS.push({id:'mario',title:'Mario',char:true,name:'Mario',fill:'#d8232a',li
   ['mgCrush','Mega Mushroom: crushing damage on touch (every 0.4s)',35,'damage']]});
 /* ===== TROBBIO (V26) ===== */
 SECTIONS.push({id:'trobbio',title:'Trobbio',char:true,name:'Trobbio',fill:'#FF3366',line:'#9c1238',text:'#fff',stats:[
-  ['hp','Health',800,'HP'],
+  ['hp','Health',700,'HP'],
   ['ifr','Immunity frames after a hit',.33,'seconds'],
   ['sz','Size (compared to a normal ball)',1,'multiplier'],
   ['mv','Movement speed',210,'px/s'],
@@ -731,7 +731,7 @@ SECTIONS.push({id:'trobbio',title:'Trobbio',char:true,name:'Trobbio',fill:'#FF33
 /* ===== TORMENT TROBBIO (V27): inherently unbalanced ===== */
 {const b=SECTIONS.find(s=>s.id==='trobbio'),z=JSON.parse(JSON.stringify(b));z.id='ttrob';z.title=z.name='Tormented Trobbio';z.fill='#44355D';z.line='#974498';z.rndBl=1;
  const set=(k,v)=>{const a=z.stats.find(x=>x[0]===k);if(a)a[2]=v;};
- set('hp',1000);set('mv',230);set('gap',1.5);set('wwDmg',52);set('wsDmg',42);set('fwDmg',56);set('tbDmg',47);set('pyN',7);set('pyDmg',62);
+ set('hp',850);set('mv',230);set('gap',1.7);set('wwDmg',47);set('wsDmg',38);set('fwDmg',50);set('tbDmg',42);set('pyN',7);set('pyDmg',55);
  z.stats.push(['spInt','Woeful Whirlwind: time between trail sparkles',.1,'seconds'],['spDelay','Woeful Whirlwind: delay before a sparkle explodes',.9,'seconds'],['spR','Woeful Whirlwind: sparkle explosion radius',45,'radius px'],['spDmg','Woeful Whirlwind: sparkle explosion damage',20,'damage'],
   ['flDelay','Fell Fireworks: warning before the four lines explode',.55,'seconds'],['flW','Fell Fireworks: line width',60,'px'],['flDmg','Fell Fireworks: line damage',48,'damage'],
   ['opR','Entrance flash: radius',150,'radius px'],['opDmg','Entrance flash: damage',30,'damage'],['fluT','Flutter: time to drift across the arena',1.1,'seconds']);
@@ -774,7 +774,7 @@ SECTIONS.push({id:'tball',title:'Timer (game mode)',name:'Timer Ball',fill:'#fff
   ['hp','Timer ball: health',5000,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['rad','Timer ball: radius',80,'px (shortform scale)'],
   ['link','The tested character\'s health follows the ball (1 + max health x ball health fraction); 1 = on',1,'toggle']]},
  {id:'egg',title:'Eggs (game mode)',name:'Egg',fill:'#DED8C2',line:'#8f8869',text:'#000',stats:[
-  ['hp','Egg health',1,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['egInt','Time between egg spawns',.2,'seconds'],['egMax','Most eggs on screen at once',32,'count'],['egGoal','Eggs to kill',1000,'count'],['egSp','Egg bounce speed',230,'px/s'],['egR','Egg size',13,'radius px'],['egGlide','Speed entering through the top barrier',90,'px/s']]});
+  ['hp','Egg health',1,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['egInt','Time between egg spawns',.2,'seconds'],['egMax','Most eggs on screen at once',32,'count'],['egGoal','Eggs to kill',100,'count'],['egBurst','Eggs per spawn (raise this, or lower the time between spawns, to increase the spawn rate)',1,'count'],['egSp','Egg bounce speed',230,'px/s'],['egR','Egg size',13,'radius px'],['egGlide','Speed entering through the top barrier',90,'px/s']]});
 SECTIONS.push({id:'zombie',title:'Zombies (game mode)',name:'Zombie',fill:'#1f6b2a',line:'#0d3a14',text:'#fff',stats:[
   ['hp','Health (every zombie sets its own; unused)',3,'HP'],
   ['ifr','Immunity frames after a hit',0,'seconds'],
@@ -1064,7 +1064,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V30';
+const VERSION='V30.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
