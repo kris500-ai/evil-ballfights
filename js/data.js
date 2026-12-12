@@ -817,16 +817,16 @@ for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist
 SECTIONS.push({id:'fusion',title:'Fusion',char:true,special:true,name:'Fusion',fill:'#bdbdc6',line:'#ffffff',text:'#000',stats:[
  ['hp','Health',800,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Starting movement speed',230,'px/s'],
  ['contact','Contact damage (Speedy, Grower, Duplicator, Gravitron)',1,'damage'],
- ['spInc','Speedy: speed gained per bounce',14,'px/s'],['spMax','Speedy: top speed',900,'px/s'],
- ['grInc','Grower: size gained per bounce',.05,'multiplier'],['grMax','Grower: maximum size',3,'multiplier'],['grIfr','Grower: enemy immunity frames (multiplier)',.75,'multiplier'],
- ['dpInt','Duplicator: duplication interval',10,'seconds'],['dpCap','Duplicator: swarm cap',48,'copies'],
+ ['spInc','Speedy: speed gained per bounce',50,'px/s'],['spMax','Speedy: top speed',10000,'px/s'],
+ ['grInc','Grower: size gained per bounce',.05,'multiplier'],['grIfr','Grower: enemy immunity frames kept (0.5 = ignores half)',.5,'multiplier'],
+ ['dpInt','Duplicator: duplication interval',10,'seconds'],['dpCap','Duplicator: swarm cap (performance safety)',128,'copies'],
  ['gv0','Gravitron: base pull',30,'px/s'],['gvInc','Gravitron: pull gained per bounce',22,'px/s'],['gvR','Gravitron: pull range',380,'px'],
- ['st0','Sticky: base stick time',.6,'seconds'],['stInc','Sticky: stick time gained per bounce',.3,'seconds'],['stMax','Sticky: maximum stick time',6,'seconds'],['stTick','Sticky: time between damage ticks',.1,'seconds'],['stDmg','Sticky: damage per tick',1,'damage'],['stCd','Sticky: cooldown before sticking again',1.2,'seconds'],
- ['lzRot','Lazer: spin speed',1.5,'rad/s'],['lzLen','Lazer: length',700,'px'],['lzTick','Lazer: time between damage ticks',.1,'seconds'],['lz0','Lazer: base damage per tick',1,'damage'],['lzGain','Lazer: extra damage per tick per damage dealt',.004,'damage'],['lzMax','Lazer: maximum damage per tick',12,'damage'],
+ ['st0','Sticky: base stick time',.6,'seconds'],['stInc','Sticky: stick time gained per bounce',.3,'seconds'],['stTick','Sticky: time between damage ticks',.1,'seconds'],['stDmg','Sticky: damage per tick',1,'damage'],['stCd','Sticky: cooldown before sticking again',1.2,'seconds'],
+ ['lzRot','Lazer: spin speed',1.5,'rad/s'],['lzLen','Lazer: length',700,'px'],['lzTick','Lazer: time between damage ticks',.1,'seconds'],['lz0','Lazer: base damage per tick',1,'damage'],['lzGain','Lazer: extra damage per tick per damage dealt',.004,'damage'],
  ['slInc','Slammy: damage added to all attacks per bounce',1,'damage'],
- ['spInt','Splodey: time between bomb drops',1.2,'seconds'],['sp0','Splodey: base bombs per drop',2,'count'],['spN','Splodey: bombs gained per bounce',.5,'count'],['spMaxN','Splodey: maximum bombs per drop',30,'count'],['spR','Splodey: bomb blast radius',32,'px'],['spDmg','Splodey: damage per bomb',1,'damage'],
+ ['spInt','Splodey: time between bomb drops',1.2,'seconds'],['sp0','Splodey: base bombs per drop',2,'count'],['spN','Splodey: bombs gained per bounce',.5,'count'],['spR','Splodey: bomb blast radius',32,'px'],['spDmg','Splodey: damage per bomb',1,'damage'],
  ['drInt','Drilly: time between drills',1.5,'seconds'],['dr0','Drilly: base drill DPS',6,'damage/s'],['drInc','Drilly: DPS gained per bounce',3,'damage/s'],['drFall','Drilly: drill fall speed',70,'px/s'],['drSz','Drilly: drill size',15,'px'],
- ['or0','Orbital: orbiters at start',0,'count'],['orInc','Orbital: orbiters gained per bounce',1,'count'],['orMax','Orbital: maximum orbiters',16,'count'],['orR','Orbital: orbiter size',7,'px'],['orGap','Orbital: orbit distance from the ball',20,'px'],['orSpd','Orbital: orbit speed',3,'rad/s'],['orDmg','Orbital: damage per hit',1,'damage']]});
+ ['or0','Orbital: orbiters at start',0,'count'],['orInc','Orbital: orbiters gained per bounce',1,'count'],['orR','Orbital: orbiter size',9,'px'],['orGap','Orbital: orbit distance from the ball',23,'px'],['orSpd','Orbital: orbit speed',3,'rad/s'],['orDmg','Orbital: damage per hit',1,'damage']]});
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
    its function to IMPL in js/attacks.js. It shows up on the Moves page automatically and joins the character's
@@ -1095,7 +1095,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V31';
+const VERSION='V31.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

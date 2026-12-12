@@ -2212,12 +2212,12 @@ if(E.EGG){
 const FZ=()=>ST.fusion,FFAMx=()=>E.ffam();
 function fInit(f,mods){const l=fusMods(mods&&mods.length!==undefined?mods:['speedy']);f.fus=1;f.ml=l.map(q=>q.k);f.has=new Set(f.ml);f.name=fusName(f.ml);f.cols=fusCols(f.ml);f.fill=f.cols[0];f.line='#ffffff';f.bn=0;f.sl=0;f.r0=f.r;f.sp0=f.sp;f.lzA=rnd()*6.283;f.spT=.8;f.drT=.6;f.orA=rnd()*6.283;f.lzT=0;f.stkCd=0;f.stk=null;f.oc=[];f.stT=0;f.orb=[];
  f.dpN=FZ().dpInt;fApply(f);}
-function fApply(f){const S=FZ();f.sl=f.has.has('slammy')?S.slInc*f.bn:0;if(f.has.has('speedy'))f.sp=Math.min(S.spMax,f.sp0+S.spInc*f.bn);if(f.has.has('grower'))f.r=Math.round(f.r0*Math.min(S.grMax,1+S.grInc*f.bn));}
+function fApply(f){const S=FZ();f.sl=f.has.has('slammy')?S.slInc*f.bn:0;if(f.has.has('speedy'))f.sp=Math.min(S.spMax,f.sp0+S.spInc*f.bn);if(f.has.has('grower'))f.r=Math.round(f.r0*(1+S.grInc*f.bn));}
 E.fInit=fInit;
-const FD=(f,base,iv)=>base+f.sl*(iv||1),FDEAL=f=>((f.root||f).dealt||0);
-function fStick(f,e){const S=FZ(),d=Math.min(S.stMax,S.st0+S.stInc*f.bn);f.stk={to:e||null,u:T()+d,off:e?Math.atan2(f.y-e.y,f.x-e.x):0};f.frz=Math.max(f.frz,f.stk.u);f.stT=0;ring(f.x,f.y,f.r+14,'#00feff',.3);}
+const FD=(f,base)=>base+f.sl,FDEAL=f=>((f.root||f).dealt||0);
+function fStick(f,e){const S=FZ(),d=S.st0+S.stInc*f.bn;f.stk={to:e||null,u:T()+d,off:e?Math.atan2(f.y-e.y,f.x-e.x):0};f.frz=Math.max(f.frz,f.stk.u);f.stT=0;ring(f.x,f.y,f.r+14,'#00feff',.3);}
 E.onBounce=f=>{if(!f.fus)return;f.bn++;fApply(f);if(f.has.has('sticky')&&!f.stk&&T()>=f.stkCd)fStick(f,null);
- if(f.has.has('orbital')){const n=Math.min(FZ().orMax,Math.floor(FZ().or0+FZ().orInc*f.bn));if(n>(f.orn||0)){f.orn=n;ring(f.x,f.y,f.r+10,'#00b3b3',.25);}}};
+ if(f.has.has('orbital')){const n=Math.floor(FZ().or0+FZ().orInc*f.bn);if(n>(f.orn||0)){f.orn=n;ring(f.x,f.y,f.r+10,'#00b3b3',.25);}}};
 E.fHit=(a,b)=>{if(!a.fus||a.dead)return;const t=T(),S=FZ(),h=a.has;
  if(h.has('speedy')||h.has('grower')||h.has('duplicator')||h.has('gravitron')){const ok=E.dmg(a,b,FD(a,S.contact));if(ok&&h.has('grower')&&!b.dead)b.ifr=t+b.ifrd*S.grIfr;}
  if(h.has('sticky')&&!a.stk&&t>=a.stkCd&&!b.untg&&!b.dead)fStick(a,b);};
@@ -2230,7 +2230,7 @@ function fBomb(f){const S=FZ(),a=1.5708+(rnd()-.5)*1.9,v=60+rnd()*240;
 function fDrill(f){const S=FZ();
  addH({k:'fdrill',src:f,x:f.x,y:f.y+f.r*.6,vx:0,vy:0,r:0,dmg:0,life:40,tk:0,rest:0,
   upd:(h,dt)=>{const sz=S.drSz,fl=AR.y+AR.h-sz;if(h.y<fl)h.y=Math.min(fl,h.y+S.drFall*dt);else{h.rest+=dt;if(h.rest>.7)h.life=0;}
-   h.tk-=dt;if(h.tk<=0){h.tk=.1;const s=h.src,dps=S.dr0+S.drInc*s.bn;for(const e of foes(s))if(Math.abs(e.x-h.x)<e.r+sz*.8&&Math.abs(e.y-h.y)<e.r+sz*.9&&Math.hypot(e.x-h.x,e.y-h.y)<e.r+sz)E.dmg(s,e,FD(s,dps*.1,.1),{noifr:1,snd:1});}},
+   h.tk-=dt;if(h.tk<=0){h.tk=.1;const s=h.src,dps=S.dr0+S.drInc*s.bn;for(const e of foes(s))if(Math.abs(e.x-h.x)<e.r+sz*.8&&Math.abs(e.y-h.y)<e.r+sz*.9&&Math.hypot(e.x-h.x,e.y-h.y)<e.r+sz)E.dmg(s,e,FD(s,dps*.1),{noifr:1,snd:1});}},
   draw:(g2,h)=>{const sz=S.drSz;g2.beginPath();g2.moveTo(h.x-sz,h.y-sz);g2.lineTo(h.x+sz,h.y-sz);g2.lineTo(h.x,h.y+sz);g2.closePath();g2.fillStyle='#768000';g2.fill();g2.lineWidth=2;g2.strokeStyle='#3d4200';g2.stroke();}});}
 function fSplit(o){const S=FZ();let cnt=0;for(const q of F)if(q.id==='fusion'&&!q.dead&&(q===o||q.root===o))cnt++;
  for(const p of F.slice()){if(p.id!=='fusion'||p.dead||!(p===o||p.root===o)||cnt>=S.dpCap)continue;cnt++;
@@ -2241,17 +2241,19 @@ const _tkFu=E.tick;E.tick=dt=>{_tkFu(dt);const t=T(),S=FZ();
  for(const f of F.slice()){if(f.id!=='fusion'||f.dead||f.dying)continue;if(!f.fus)fInit(f,['speedy']);if(f.hid)continue;const h=f.has;
   if(f.stk){const k=f.stk;if(t>=k.u||(k.to&&(k.to.dead||k.to.hid))){f.stk=null;f.stkCd=t+S.stCd;if(f.frz>=k.u-.01)f.frz=t;}
    else{if(k.to){const d=f.r+k.to.r-1;f.x=k.to.x+Math.cos(k.off)*d;f.y=k.to.y+Math.sin(k.off)*d;const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];f.vx=f.vy=0;}f.stT-=dt;
-    if(f.stT<=0){f.stT=S.stTick;const d=FD(f,S.stDmg,S.stTick);if(k.to)E.dmg(f,k.to,d,{noifr:1,snd:1});else for(const e of foes(f))if(Math.hypot(e.x-f.x,e.y-f.y)<e.r+f.r+14)E.dmg(f,e,d,{noifr:1,snd:1});}}}
+    if(f.stT<=0){f.stT=S.stTick;const d=FD(f,S.stDmg);if(k.to)E.dmg(f,k.to,d,{noifr:1,snd:1});else for(const e of foes(f))if(Math.hypot(e.x-f.x,e.y-f.y)<e.r+f.r+14)E.dmg(f,e,d,{noifr:1,snd:1});}}}
+  if(h.has('speedy')){const tr=f.tr||(f.tr=[]);while(tr.length&&t-tr[0].t>.28)tr.shift();if(Math.hypot(f.vx,f.vy)>1000){const l=tr[tr.length-1];if(!l||Math.hypot(l.x-f.x,l.y-f.y)>f.r*.35)tr.push({x:f.x,y:f.y,r:f.r,t});}}
   if(h.has('gravitron')){const R=S.gvR+f.r,P=S.gv0+S.gvInc*f.bn;for(const e of foes(f)){if(e.kb||e.domHold||e.hid||e.untg||e.noai)continue;const dx=f.x-e.x,dy=f.y-e.y,d=Math.hypot(dx,dy)||1;if(d>R||d<f.r+e.r)continue;const m=Math.min(d-f.r-e.r,P*(1-d/R)*dt);e.x=cl(e.x+dx/d*m,AR.x+e.r,AR.x+AR.w-e.r);e.y=cl(e.y+dy/d*m,AR.y+e.r,AR.y+AR.h-e.r);}}
-  if(h.has('lazer')){f.lzA+=S.lzRot*dt;f.lzT-=dt;if(f.lzT<=0){f.lzT=S.lzTick;const [ex,ey]=rayEnd(f,S.lzLen),d=Math.min(S.lzMax,S.lz0+S.lzGain*FDEAL(f))+f.sl*S.lzTick,lx=ex-f.x,ly=ey-f.y,L2=lx*lx+ly*ly||1;
+  if(h.has('lazer')){f.lzA+=S.lzRot*dt;f.lzT-=dt;if(f.lzT<=0){f.lzT=S.lzTick;const [ex,ey]=rayEnd(f,S.lzLen),d=S.lz0+S.lzGain*FDEAL(f)+f.sl,lx=ex-f.x,ly=ey-f.y,L2=lx*lx+ly*ly||1;
     for(const e of foes(f)){const u=cl(((e.x-f.x)*lx+(e.y-f.y)*ly)/L2,0,1);if(Math.hypot(e.x-(f.x+lx*u),e.y-(f.y+ly*u))<e.r+3)E.dmg(f,e,d,{noifr:1,snd:1});}}}
-  if(h.has('splodey')){f.spT-=dt;if(f.spT<=0){f.spT=S.spInt;const n=Math.min(S.spMaxN,Math.floor(S.sp0+S.spN*f.bn));for(let i=0;i<n;i++)fBomb(f);}}
+  if(h.has('splodey')){f.spT-=dt;if(f.spT<=0){f.spT=S.spInt;const n=Math.floor(S.sp0+S.spN*f.bn);for(let i=0;i<n;i++)fBomb(f);}}
   if(h.has('drilly')){f.drT-=dt;if(f.drT<=0){f.drT=S.drInt;fDrill(f);}}
-  if(h.has('orbital')){const n=Math.min(S.orMax,Math.floor(S.or0+S.orInc*f.bn));f.orn=n;f.orA+=S.orSpd*dt;f.orb.length=n;const D=f.r+S.orGap+S.orR;
+  if(h.has('orbital')){const n=Math.floor(S.or0+S.orInc*f.bn);f.orn=n;f.orA+=S.orSpd*dt;f.orb.length=n;const D=f.r+S.orGap+S.orR;
    for(let i=0;i<n;i++){const a=f.orA+i*6.2832/n,x=f.x+Math.cos(a)*D,y=f.y+Math.sin(a)*D;f.orb[i]=[x,y];const wm=f.oc[i]||(f.oc[i]=new WeakMap);
     for(const e of foes(f)){if(Math.hypot(e.x-x,e.y-y)<e.r+S.orR&&t>=(wm.get(e)||0)){wm.set(e,t+.35);E.dmg(f,e,FD(f,S.orDmg),{noifr:1,snd:1});}}}}}
  for(const o of F.slice()){if(o.id!=='fusion'||!o.orig||o.dead||!o.has||!o.has.has('duplicator'))continue;if(o.dpN===undefined)o.dpN=S.dpInt;if(t>=o.dpN){o.dpN+=S.dpInt;fSplit(o);}}};
-function fDraw(f){const S=FZ();if(!f.has)return;const h=f.has;g.save();
+function fGhost(f){const t=T();if(!f.tr)return;const c=f.cols;g.save();for(let i=0;i<f.tr.length;i++){const q=f.tr[i],a=.45*(1-(t-q.t)/.28);if(a<=0)continue;g.globalAlpha=a;const n=c.length;if(n===1){g.beginPath();g.arc(q.x,q.y,q.r,0,7);g.fillStyle=c[0];g.fill();}else for(let k=0;k<n;k++){g.beginPath();g.moveTo(q.x,q.y);g.arc(q.x,q.y,q.r,-1.5708+k*6.2832/n,-1.5708+(k+1)*6.2832/n);g.closePath();g.fillStyle=c[k];g.fill();}}g.restore();}
+function fDraw(f){const S=FZ();if(!f.has)return;const h=f.has;fGhost(f);g.save();
  if(h.has('gravitron')){g.globalAlpha=.16;g.strokeStyle='#fff800';g.lineWidth=2;g.setLineDash([6,8]);g.beginPath();g.arc(f.x,f.y,S.gvR+f.r,0,7);g.stroke();g.setLineDash([]);g.globalAlpha=1;}
  if(h.has('lazer')){const [ex,ey]=rayEnd(f,S.lzLen);g.lineCap='round';g.strokeStyle='#ff1a1a';g.lineWidth=7;g.beginPath();g.moveTo(f.x,f.y);g.lineTo(ex,ey);g.stroke();g.strokeStyle='#ff9a9a';g.lineWidth=2;g.stroke();}
  if(!FFAMx()){g.beginPath();g.arc(f.x,f.y,f.r+6,0,7);g.lineWidth=4;g.strokeStyle=f.ring;g.stroke();}
