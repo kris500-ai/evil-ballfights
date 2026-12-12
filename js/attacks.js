@@ -2110,7 +2110,7 @@ const _tkC=E.tick;E.tick=dt=>{_tkC(dt);const t=T();for(const f of F){if(f.id!=='
   if(f.bros&&!f.bdone&&!cAlive(f.bros)){f.bdone=1;f.ph2=1;f.next=t+1.5;ring(f.x,f.y,200,'#ff3b3b',.6);sh(10);flt('SHE LAUGHS','#ff7a5a',{x:f.x,y:f.y,r:f.r});}
   if(f.hp<=.4*f.mx&&!f.bros)f.ph2=1;
   /* hover: above or beside the target */
-  if(!f.bh&&!f.dsh&&!f.al&&f.pos){const e=eN(f);if(e){const tx=f.pos==='side'?e.x+(f.side||1)*320:e.x,ty=f.pos==='side'?e.y:e.y-250;const [px,py]=E.fit(tx,ty,f.r);const d=Math.hypot(px-f.x,py-f.y);if(d>6){const v=Math.min(d/dt,S.mv*(f.ph2?1.3:1));f.x+=(px-f.x)/d*v*dt;f.y+=(py-f.y)/d*v*dt;}f.vx=f.vy=0;f.frz=Math.max(f.frz,t+.12);}}
+  if(!f.bh&&!f.dsh&&!f.al&&f.pos){const e=eN(f);if(e){const tx=f.pos==='side'?e.x+(f.side||1)*320:e.x,ty=f.pos==='side'?e.y:e.y-250;const [px,py]=E.fit(tx,ty,f.r);const d=Math.hypot(px-f.x,py-f.y);if(d>6){const v=Math.min(d/dt,S.mv*(f.ph2?1.3:1));f.x+=(px-f.x)/d*v*dt;f.y+=(py-f.y)/d*v*dt;}f.vx=f.vy=0;if(t>=f.next-.03&&!f.atk&&!f.busy)f.frz=Math.min(f.frz,t);else f.frz=Math.max(f.frz,t+.12);}}   /* when an attack is due, stop holding her still so the engine can start it (the hold used to block every attack after a bullet hell) */
   /* sepulcher */
   for(const m of f.sep||[]){if(m.dead)continue;const e=eN(f);m.frz=t+.2;if(m.dsh){const dx=f.x-m.x,dy=f.y-m.y,d=Math.hypot(dx,dy)||1;if(d<f.r+m.r){m.dsh=0;m.nx=t+S.spGap;ring(f.x,f.y,90,'#b8903a',.4);burst(f.x,f.y,30,CF,500,5,0,.5);cRing(f,f.x,f.y,S.spN,S.spSp0,S.spDmg,rnd()*6,S.spAcc);sh(5);}else{m.x+=dx/d*S.spDash*dt;m.y+=dy/d*S.spDash*dt;}}else{m.ph=(m.ph||0)+dt;m.x+=Math.cos(m.ph*.7)*60*dt;m.y+=Math.sin(m.ph*1.3)*40*dt;[m.x,m.y]=E.fit(m.x,m.y,m.r);if(t>=m.nx)m.dsh=1;}}
   /* brothers */
@@ -2182,8 +2182,11 @@ if(E.TMR){
  let bl=null,tLast=1e9;const TS=()=>ST.tball;E.tball=()=>bl;   /* the ball is kept by reference: the engine removes dead minions from the field */
  E.noDie=f=>{if(!f.orig||f.minion||f.clone||f.id==='tball')return false;f.hp=Math.min(f.mx,Math.max(1,f.mx*(bl&&!bl.dead?bl.hp/bl.mx:1)+1));f.dying=0;return true;};   /* the tested character cannot die */
  const _tkT=E.tick;E.tick=dt=>{_tkT(dt);const t=T(),cx=AR.x+AR.w/2,cy=AR.y+AR.h/2;
-  if(t<tLast-.3)bl=null;tLast=t;if(!bl){bl=mkF('tball',9,'#ffffff',cx,cy,0);bl.r=Math.round(TS().rad);bl.minion=1;bl.noai=1;bl.vx=bl.vy=0;bl.name='Timer Ball';F.push(bl);}
-  if(!bl.dead){bl.x=cx;bl.y=cy;bl.vx=bl.vy=0;bl.frz=t+1e6;}   /* antigravity: it just hangs in the middle */
+  if(t<tLast-.3)bl=null;tLast=t;if(!bl){bl=mkF('tball',9,'#ffffff',cx,cy,0);bl.r=Math.round(TS().rad);bl.minion=1;bl.noai=1;{const a0=rnd()*6.2832;bl.vx=Math.cos(a0)*TS().tsp;bl.vy=Math.sin(a0)*TS().tsp;}bl.name='Timer Ball';F.push(bl);}
+  if(!bl.dead){const S=TS(),sp=Math.hypot(bl.vx,bl.vy);   /* antigravity: it drifts slowly with no gravity, and only flies fast when something knocks or bumps it */
+   if(sp<1){const a0=rnd()*6.2832;bl.vx=Math.cos(a0)*S.tsp;bl.vy=Math.sin(a0)*S.tsp;}
+   else if(sp>S.tsp){const ns=Math.max(S.tsp,sp*Math.exp(-dt*S.tdamp));bl.vx*=ns/sp;bl.vy*=ns/sp;}else{const ns=sp+(S.tsp-sp)*Math.min(1,dt*2);bl.vx*=ns/sp;bl.vy*=ns/sp;}
+   bl.x+=bl.vx*dt;bl.y+=bl.vy*dt;const r=bl.r;if(bl.x<AR.x+r){bl.x=AR.x+r;bl.vx=Math.abs(bl.vx);}if(bl.x>AR.x+AR.w-r){bl.x=AR.x+AR.w-r;bl.vx=-Math.abs(bl.vx);}if(bl.y<AR.y+r){bl.y=AR.y+r;bl.vy=Math.abs(bl.vy);}if(bl.y>AR.y+AR.h-r){bl.y=AR.y+AR.h-r;bl.vy=-Math.abs(bl.vy);}bl.frz=0;}
   const ratio=bl.dead?0:bl.hp/bl.mx;
   if(TS().link)for(const f of F){if(!f.orig||f.minion||f.clone||f.dead||f.dying||f.domActive||f.id==='tball')continue;f.hp=Math.min(f.mx,Math.max(1,f.mx*ratio+1));}   /* 2500/5000 ball = 251/500 health, so phases can be reached */
  };

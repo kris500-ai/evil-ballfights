@@ -772,6 +772,7 @@ SECTIONS.push({id:'calamitas',title:'Supreme Calamitas',char:true,name:'Calamita
 /* ===== TIMER / EGGS (V30) ===== */
 SECTIONS.push({id:'tball',title:'Timer (game mode)',name:'Timer Ball',fill:'#ffffff',line:'#9a9aa8',text:'#000',stats:[
   ['hp','Timer ball: health',5000,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['rad','Timer ball: radius',80,'px (shortform scale)'],
+  ['tsp','Timer ball: drift speed',45,'px/s'],['tdamp','Timer ball: how fast it slows down after being knocked (per second)',.9,'rate'],
   ['link','The tested character\'s health follows the ball (1 + max health x ball health fraction); 1 = on',1,'toggle']]},
  {id:'egg',title:'Eggs (game mode)',name:'Egg',fill:'#DED8C2',line:'#8f8869',text:'#000',stats:[
   ['hp','Egg health',1,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['egInt','Time between egg spawns',.2,'seconds'],['egMax','Most eggs on screen at once',32,'count'],['egGoal','Eggs to kill',100,'count'],['egBurst','Eggs per spawn (raise this, or lower the time between spawns, to increase the spawn rate)',1,'count'],['egSp','Egg bounce speed',230,'px/s'],['egR','Egg size',13,'radius px'],['egGlide','Speed entering through the top barrier',90,'px/s']]});
@@ -1095,7 +1096,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V31.1';
+const VERSION='V31.2';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
@@ -1117,10 +1118,10 @@ function loadCfg(){try{return JSON.parse(localStorage.getItem(CFG))||null}catch(
 function saveCfg(c){try{localStorage.setItem(CFG,JSON.stringify(c))}catch(e){}}
 
 /* ---- Leaderboard (V24). A character's scores are wiped when its stats, move toggles or mechanics change. ---- */
-const MECH={};   /* bump a character's number here whenever its mechanics change in code (e.g. MECH.sans=2) */
+const MECH={},MECHT={stick:1},LBX={tball:['tsp','tdamp']};   /* MECHT: same as MECH but only for Timer scores; LBX: stat keys that never reset a leaderboard */   /* bump a character's number here whenever its mechanics change in code (e.g. MECH.sans=2) */
 const LBKEY='ballfights.lb.v1',LBKEYS={z:LBKEY,t:'ballfights.lbt.v1',e:'ballfights.lbe.v1'},LBM={z:'zombie',t:'tball',e:'egg'};   /* z = Zombies (waves), t = Timer (seconds), e = Eggs (seconds) */
 function lbHash(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return (h>>>0).toString(36);}
-function lbSig(id,ST,mv,k){k=k||'z';const s=ST[id]||{},m=ST[LBM[k]]||{};mv=mv||loadMv();return lbHash(JSON.stringify([id,MECH[id]||0,Object.keys(s).sort().map(q=>[q,s[q]]),mv[id]||{},Object.keys(m).sort().map(q=>[q,m[q]])]));}
+function lbSig(id,ST,mv,k){k=k||'z';const s=ST[id]||{},m=ST[LBM[k]]||{};mv=mv||loadMv();return lbHash(JSON.stringify([id,MECH[id]||0,Object.keys(s).sort().map(q=>[q,s[q]]),mv[id]||{},Object.keys(m).filter(q=>!((LBX[LBM[k]]||[]).includes(q))).sort().map(q=>[q,m[q]])].concat(k==='t'&&MECHT[id]?[['mt',MECHT[id]]]:[])));}
 function loadLb(k){try{return JSON.parse(localStorage.getItem(LBKEYS[k||'z']))||{}}catch(e){return{}}}
 function saveLb(o,k){try{localStorage.setItem(LBKEYS[k||'z'],JSON.stringify(o))}catch(e){}}
 /* drops every character whose signature no longer matches (the stats or mechanics changed since the runs) */
