@@ -19,9 +19,10 @@ function holdAll(b,kind){let t0=0,raf=0,done=0;const HOLD=3000,stop=()=>{cancelA
  b.addEventListener('pointerup',up);b.addEventListener('pointerleave',()=>{done=0;stop();});b.addEventListener('pointercancel',()=>{done=0;stop();});
  b.onclick=()=>{if(done){done=0;return;}for(let i=0;i<(cfg.rndN||1);i++)add(kind);save();render();};}
 function render(){
- const bossMode=cfg.mode==='boss',zomMode=cfg.mode==='zombies',fixedAr=bossMode||zomMode;
- seg($('#arena'),Object.entries(ARENAS).filter(([k])=>k!=='boss').map(([k,v])=>[k,v[0]]),cfg.arena,k=>cfg.arena=k);$('#arenaNote').textContent=bossMode?ARENAS.boss[1]:zomMode?'A tall arena with a barrier along the top. Zombies glide in through it, one wave every 5 seconds.':ARENAS[cfg.arena][1];$('#arena').style.opacity=fixedAr?.35:'';$('#arena').style.pointerEvents=fixedAr?'none':'';
- seg($('#mode'),[['ffa','Free-for-all'],['teams','Teams'],['boss','Boss'],['zombies','Zombies']],cfg.mode,k=>cfg.mode=k);$('#modeNote').textContent={ffa:'Free-for-all gives every fighter its own color.',teams:'Team play colors each ball in its team color.',boss:'One Boss with 100x health against the rest of the party.',zombies:'Survive endless zombie waves. The lineup is the party; with exactly one fighter the final wave goes on the Leaderboard.'}[cfg.mode]||'';
+ const bossMode=cfg.mode==='boss',zomMode=cfg.mode==='zombies',tmrMode=cfg.mode==='timer',eggMode=cfg.mode==='eggs',tmDuel=tmrMode&&cfg.roster.length>1,soloMode=zomMode||tmrMode||eggMode,fixedAr=bossMode||soloMode;
+ if(tmDuel)cfg.roster.forEach(e=>{if(e.team>1)e.team-=2;});
+ seg($('#arena'),Object.entries(ARENAS).filter(([k])=>k!=='boss').map(([k,v])=>[k,v[0]]),cfg.arena,k=>cfg.arena=k);$('#arenaNote').textContent=bossMode?ARENAS.boss[1]:zomMode?'A tall arena with a barrier along the top. Zombies glide in through it, one wave every 5 seconds.':tmrMode?'A single box with a big white timer ball.':eggMode?'A tall arena with a barrier along the top. Eggs drift in through it.':ARENAS[cfg.arena][1];$('#arena').style.opacity=fixedAr?.35:'';$('#arena').style.pointerEvents=fixedAr?'none':'';
+ seg($('#mode'),[['ffa','Free-for-all'],['teams','Teams'],['teams1','Teams 1v1'],['boss','Boss'],['zombies','Zombies'],['timer','Timer'],['eggs','Eggs']],cfg.mode,k=>cfg.mode=k);$('#modeNote').textContent={ffa:'Free-for-all gives every fighter its own color.',teams:'Team play colors each ball in its team color.',boss:'One Boss with 100x health against the rest of the party.',teams1:'Teams, one fighter at a time: each team sends out its first fighter, and when one falls the next in that team\'s lineup steps in.',zombies:'Survive endless zombie waves. The lineup is the party; with exactly one fighter the final wave goes on the Leaderboard.',timer:'One fighter: kill the 5000 health timer ball as fast as you can (the fighter\'s health follows the ball, and it cannot die). Two teams (Red and Yellow): each gets its own box and ball, and the faster team wins.',eggs:'Break 1000 eggs as fast as you can. With exactly one fighter the time goes on the Leaderboard.'}[cfg.mode]||'';
  seg($('#rndn'),[[1,'x1'],[2,'x2'],[4,'x4'],[8,'x8'],[16,'x16']],cfg.rndN||1,k=>cfg.rndN=k);
  const grid=$('#grid');grid.innerHTML='';
  const rb=document.createElement('button');rb.className='card';rb.innerHTML=`${ball(null)}<span>Random</span>`;rb.title='A different random character each match (skips characters on the Random blacklist)';holdAll(rb,'random');grid.append(rb);
@@ -36,17 +37,17 @@ function render(){
   const sg=document.createElement('div');sg.className='grid';for(const c of special)sg.append(mkCard(c));sp.append(sg);($('#hidbox')||grid).after(sp);}}
  const r=$('#roster');r.innerHTML='';
  cfg.roster.forEach((e,i)=>{const c=byId(e.id),row=document.createElement('div');row.className='rost';
-  const ring=zomMode?null:bossMode?(e.boss?TEAMS[0].c:TEAMS[3].c):cfg.mode==='teams'?TEAMS[e.team].c:null;
+  const ring=soloMode&&!tmDuel?null:tmDuel?TEAMS[e.team].c:bossMode?(e.boss?TEAMS[0].c:TEAMS[3].c):(cfg.mode==='teams'||cfg.mode==='teams1')?TEAMS[e.team].c:null;
   row.innerHTML=`${ball(c||(e.id==='trandom'?'tr':null))}<b>${c?c.name:(e.id==='trandom'?'True Random':'Random')}${e.boss?' <i class="bosstag">BOSS</i>':''}</b>${ring?`<span class="ringc" style="border-color:${ring}" title="Ring color in the fight"></span>`:''}`;
   if(bossMode){const b=document.createElement('button');b.textContent=e.boss?'Is the Boss':'Make Boss';b.className=e.boss?'on':'';b.onclick=()=>{cfg.roster.forEach(q=>q.boss=false);e.boss=true;save();render()};row.append(b);}
-  else if(cfg.mode==='teams')TEAMS.forEach((t,ti)=>{const b=document.createElement('button');b.className='tm'+(e.team===ti?' on':'');b.style.background=t.c;b.title=t.n+' team';b.setAttribute('aria-label',t.n+' team');b.onclick=()=>{e.team=ti;save();render()};row.append(b);});
+  else if(cfg.mode==='teams'||cfg.mode==='teams1'||tmDuel)TEAMS.slice(0,tmDuel?2:4).forEach((t,ti)=>{const b=document.createElement('button');b.className='tm'+(e.team===ti?' on':'');b.style.background=t.c;b.title=t.n+' team';b.setAttribute('aria-label',t.n+' team');b.onclick=()=>{e.team=ti;save();render()};row.append(b);});
   const x=document.createElement('button');x.textContent='Remove';x.onclick=()=>{cfg.roster.splice(i,1);fixBoss();save();render()};row.append(x);r.append(row);});
  $('#count').textContent='('+cfg.roster.length+' fighters)';
  const teams=new Set(cfg.roster.map(e=>e.team));let m='';
- if(cfg.roster.length<(zomMode?1:2))m='Add at least '+(zomMode?1:2)+' fighter'+(zomMode?'.':'s.');else if(bossMode&&cfg.roster.filter(e=>e.boss).length!==1)m='Choose exactly one Boss.';else if(cfg.mode==='teams'&&teams.size<2)m='Put fighters on at least 2 different teams.';
+ if(cfg.roster.length<(soloMode?1:2))m='Add at least '+(soloMode?1:2)+' fighter'+(soloMode?'.':'s.');else if(bossMode&&cfg.roster.filter(e=>e.boss).length!==1)m='Choose exactly one Boss.';else if((cfg.mode==='teams'||cfg.mode==='teams1')&&teams.size<2)m='Put fighters on at least 2 different teams.';else if(tmDuel&&teams.size<2)m='Timer with several fighters needs both the Red and Yellow teams.';
  $('#msg').textContent=m;$('#go').disabled=!!m;
 }
 $('#clear').onclick=()=>{cfg.roster=[];save();render()};
 $('#fill').onclick=()=>{const SS=loadStats(),l=CHARS.filter(c=>!c.bossOnly&&!c.special&&!(SS[c.id]&&SS[c.id].rndBl));while(cfg.roster.length<8)add(l[(Math.random()*l.length)|0].id);save();render()};
-$('#go').onclick=()=>{fixBoss();save();location.href='fight.html'};
+$('#go').onclick=()=>{fixBoss();save();location.href=(cfg.mode==='timer'&&cfg.roster.length>1)?'duel.html':'fight.html'};
 fixBoss();render();

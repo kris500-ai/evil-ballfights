@@ -769,6 +769,12 @@ SECTIONS.push({id:'calamitas',title:'Supreme Calamitas',char:true,name:'Calamita
  {id:'sepul',title:'Sepulcher',name:'Sepulcher',fill:'#5e2a26',line:'#b8903a',text:'#fff',stats:[['hp','Health',350,'HP'],['ifr','Immunity frames after a hit',.33,'seconds']]},
  {id:'soulsk',title:'Soul Seeker',name:'Soul Seeker',fill:'#6a1f2e',line:'#e0405a',text:'#fff',stats:[['hp','Health',40,'HP'],['ifr','Immunity frames after a hit',.2,'seconds']]});
 /* ===== ZOMBIES (V24) ===== */
+/* ===== TIMER / EGGS (V30) ===== */
+SECTIONS.push({id:'tball',title:'Timer (game mode)',name:'Timer Ball',fill:'#ffffff',line:'#9a9aa8',text:'#000',stats:[
+  ['hp','Timer ball: health',5000,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['rad','Timer ball: radius',80,'px (shortform scale)'],
+  ['link','The tested character\'s health follows the ball (1 + max health x ball health fraction); 1 = on',1,'toggle']]},
+ {id:'egg',title:'Eggs (game mode)',name:'Egg',fill:'#DED8C2',line:'#8f8869',text:'#000',stats:[
+  ['hp','Egg health',1,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['egInt','Time between egg spawns',.2,'seconds'],['egMax','Most eggs on screen at once',32,'count'],['egGoal','Eggs to kill',1000,'count'],['egSp','Egg bounce speed',230,'px/s'],['egR','Egg size',13,'radius px'],['egGlide','Speed entering through the top barrier',90,'px/s']]});
 SECTIONS.push({id:'zombie',title:'Zombies (game mode)',name:'Zombie',fill:'#1f6b2a',line:'#0d3a14',text:'#fff',stats:[
   ['hp','Health (every zombie sets its own; unused)',3,'HP'],
   ['ifr','Immunity frames after a hit',0,'seconds'],
@@ -1058,7 +1064,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V29.5';
+const VERSION='V30';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
@@ -1081,11 +1087,11 @@ function saveCfg(c){try{localStorage.setItem(CFG,JSON.stringify(c))}catch(e){}}
 
 /* ---- Leaderboard (V24). A character's scores are wiped when its stats, move toggles or mechanics change. ---- */
 const MECH={};   /* bump a character's number here whenever its mechanics change in code (e.g. MECH.sans=2) */
-const LBKEY='ballfights.lb.v1';
+const LBKEY='ballfights.lb.v1',LBKEYS={z:LBKEY,t:'ballfights.lbt.v1',e:'ballfights.lbe.v1'},LBM={z:'zombie',t:'tball',e:'egg'};   /* z = Zombies (waves), t = Timer (seconds), e = Eggs (seconds) */
 function lbHash(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))|0;return (h>>>0).toString(36);}
-function lbSig(id,ST,mv){const s=ST[id]||{};mv=mv||loadMv();return lbHash(JSON.stringify([id,MECH[id]||0,Object.keys(s).sort().map(k=>[k,s[k]]),mv[id]||{},Object.keys(ST.zombie||{}).sort().map(k=>[k,ST.zombie[k]])]));}
-function loadLb(){try{return JSON.parse(localStorage.getItem(LBKEY))||{}}catch(e){return{}}}
-function saveLb(o){try{localStorage.setItem(LBKEY,JSON.stringify(o))}catch(e){}}
+function lbSig(id,ST,mv,k){k=k||'z';const s=ST[id]||{},m=ST[LBM[k]]||{};mv=mv||loadMv();return lbHash(JSON.stringify([id,MECH[id]||0,Object.keys(s).sort().map(q=>[q,s[q]]),mv[id]||{},Object.keys(m).sort().map(q=>[q,m[q]])]));}
+function loadLb(k){try{return JSON.parse(localStorage.getItem(LBKEYS[k||'z']))||{}}catch(e){return{}}}
+function saveLb(o,k){try{localStorage.setItem(LBKEYS[k||'z'],JSON.stringify(o))}catch(e){}}
 /* drops every character whose signature no longer matches (the stats or mechanics changed since the runs) */
-function lbClean(ST){const lb=loadLb();let ch=0;for(const id of Object.keys(lb)){if(!ST[id]||lb[id].sig!==lbSig(id,ST)){delete lb[id];ch=1;}}if(ch)saveLb(lb);return lb;}
-function lbAdd(id,wave,dealt,ST){const lb=lbClean(ST),e=lb[id]=lb[id]||{sig:lbSig(id,ST),runs:[]};e.runs.push({w:wave,d:Math.round(dealt)});if(e.runs.length>200)e.runs.shift();saveLb(lb);}
+function lbClean(ST,k){const lb=loadLb(k);let ch=0;for(const id of Object.keys(lb)){if(!ST[id]||lb[id].sig!==lbSig(id,ST,null,k)){delete lb[id];ch=1;}}if(ch)saveLb(lb,k);return lb;}
+function lbAdd(id,wave,dealt,ST,k){const lb=lbClean(ST,k),e=lb[id]=lb[id]||{sig:lbSig(id,ST,null,k),runs:[]};e.runs.push({w:wave,d:Math.round(dealt)});if(e.runs.length>200)e.runs.shift();saveLb(lb,k);}
