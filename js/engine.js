@@ -178,7 +178,7 @@ function wall(f){let h=0,r=f.r;
  if(h){wallSnd();if(f.id==='fusion'&&E.onBounce)E.onBounce(f);if(f.clone){const j=(rnd()-.5)*.14,c=Math.cos(j),s=Math.sin(j),ux=f.vx*c-f.vy*s,uy=f.vx*s+f.vy*c;f.vx=ux;f.vy=uy;}}}
 function move(f,dt){
  if(f.tw){let k=(t-f.tw.t0)/f.tw.d;if(k>=1){f.x=f.tw.x1;f.y=f.tw.y1;f.tw=null;}else{k*=k;f.x=f.tw.x0+(f.tw.x1-f.tw.x0)*k;f.y=f.tw.y0+(f.tw.y1-f.tw.y0)*k;}return;}
- if(f.kb&&(!f.minion||f.zom)){const s0=Math.hypot(f.vx,f.vy)||1;f.vx*=f.kb.v/s0;f.vy*=f.kb.v/s0;f.x+=f.vx*dt;f.y+=f.vy*dt;wall(f);return;}   /* Stick launch: constant speed until the wall count runs out */
+ if(f.kb&&(!f.minion||f.zom||f.id==='tball')){const s0=Math.hypot(f.vx,f.vy)||1;f.vx*=f.kb.v/s0;f.vy*=f.kb.v/s0;f.x+=f.vx*dt;f.y+=f.vy*dt;wall(f);return;}   /* Stick launch: constant speed until the wall count runs out */
  if(f.frz>t||f.minion)return;
  if(f.pl&&E.soulIn){const [ix,iy,v]=E.soulIn(f),k=Math.exp(-dt*7);f.vx*=k;f.vy*=k;const kx=f.vx,ky=f.vy;f.x+=(kx+ix*v)*dt;f.y+=(ky+iy*v)*dt;wall(f);f.vx=kx;f.vy=ky;return;}   /* SOUL: moved by the player */
  if(f.sp>0&&!(Math.hypot(f.vx,f.vy)>1)){const a0=rnd()*6.2832;f.vx=Math.cos(a0)*f.sp;f.vy=Math.sin(a0)*f.sp;}   /* never get stuck at zero velocity after a dead-on collision */
