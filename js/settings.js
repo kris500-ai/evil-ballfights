@@ -32,6 +32,7 @@ function audio(root){
   for(const q of Sfx.SOUNDS)if(q.cat===c.id)det.append(row('snd:'+q.id,q.label,{play:q.id,note:q.note?'('+q.note+')':''}));}
  root.append(det);}
 const LOG=[
+ ['V31.4.1',['Orbislam moved out of the normal roster into Unbalanced (and the normal Random blacklist).']],
  ['V31.4',['New character: Orbislam, a fixed Slammy + Orbital fusion (unbalanced, around S+). Its stats are separate from Fusion and editable.','The Slammy + Orbital fusion is now named Orbislam everywhere (e.g. Speedy + Slammy + Orbital = Speedyorbislam).']],
  ['V31.3.1',['Fixed the Timer ball keeping the flying counter but not actually moving when launched: it now flies at launch speed and takes the wall damage on each bounce.']],
  ['V31.3',['Fusion: base health 1000; Grower has a size limit again (3x, editable); the duplication cap is back to 32.','Fusion: hitting an enemy now counts as a bounce (at most one per 0.25s). Sticky only sticks to a wall on real wall bounces; enemy contact sticks to the enemy.','Fixed Splodey bombs not damaging the Timer ball.','The Timer ball can now be launched and has a flying count (Stick, Gojo\'s Red, and other launch attacks).']],

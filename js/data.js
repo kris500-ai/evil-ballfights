@@ -828,7 +828,7 @@ SECTIONS.push({id:'fusion',title:'Fusion',char:true,special:true,name:'Fusion',f
  ['spInt','Splodey: time between bomb drops',1.2,'seconds'],['sp0','Splodey: base bombs per drop',2,'count'],['spN','Splodey: bombs gained per bounce',.5,'count'],['spR','Splodey: bomb blast radius',32,'px'],['spDmg','Splodey: damage per bomb',1,'damage'],
  ['drInt','Drilly: time between drills',1.5,'seconds'],['dr0','Drilly: base drill DPS',6,'damage/s'],['drInc','Drilly: DPS gained per bounce',3,'damage/s'],['drFall','Drilly: drill fall speed',70,'px/s'],['drSz','Drilly: drill size',15,'px'],
  ['or0','Orbital: orbiters at start',0,'count'],['orInc','Orbital: orbiters gained per bounce',1,'count'],['orR','Orbital: orbiter size',9,'px'],['orGap','Orbital: orbit distance from the ball',23,'px'],['orSpd','Orbital: orbit speed',3,'rad/s'],['orDmg','Orbital: damage per hit',1,'damage']]});
-{const ORBV={orDmg:3,orInc:2,hp:1500,or0:10,orSpd:4,mv:260,slInc:1.5},fu=SECTIONS.find(q=>q.id==='fusion');SECTIONS.push({id:'orbislam',title:'Orbislam',char:true,name:'Orbislam',fill:'#00b3b3',line:'#bd8000',text:'#000',rndBl:1,stats:fu.stats.map(a=>{a=a.slice();if(a[0] in ORBV)a[2]=ORBV[a[0]];return a;})});}   /* V31.4: a Slammy + Orbital fusion preset */
+{const ORBV={orDmg:3,orInc:2,hp:1500,or0:10,orSpd:4,mv:260,slInc:1.5},fu=SECTIONS.find(q=>q.id==='fusion');SECTIONS.push({id:'orbislam',title:'Orbislam',char:true,name:'Orbislam',fill:'#00b3b3',line:'#bd8000',text:'#000',rndBl:1,stats:fu.stats.map(a=>{a=a.slice();if(a[0] in ORBV)a[2]=ORBV[a[0]];return a;}).concat([['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']])});}   /* V31.4: a Slammy + Orbital fusion preset */
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
    its function to IMPL in js/attacks.js. It shows up on the Moves page automatically and joins the character's
@@ -1098,7 +1098,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V31.4';
+const VERSION='V31.4.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
