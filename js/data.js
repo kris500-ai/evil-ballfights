@@ -816,11 +816,11 @@ SECTIONS.push({id:'zombie',title:'Zombies (game mode)',name:'Zombie',fill:'#1f6b
 for(const [id,v] of [['grimm',1.4],['warden',1.5],['flowery',1.3],['knight',1.25]]){const sc=SECTIONS.find(s=>s.id===id);if(sc&&!sc.stats.find(x=>x[0]==='dmul'))sc.stats.push(['dmul','Damage multiplier (everything it deals)',v,'multiplier']);}   /* V25.4: balance knob */
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
 SECTIONS.push({id:'fusion',title:'Fusion',char:true,special:true,name:'Fusion',fill:'#bdbdc6',line:'#ffffff',text:'#000',stats:[
- ['hp','Health',800,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Starting movement speed',230,'px/s'],
+ ['hp','Health',1000,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Starting movement speed',230,'px/s'],
  ['contact','Contact damage (Speedy, Grower, Duplicator, Gravitron)',1,'damage'],
  ['spInc','Speedy: speed gained per bounce',50,'px/s'],['spMax','Speedy: top speed',10000,'px/s'],
- ['grInc','Grower: size gained per bounce',.05,'multiplier'],['grIfr','Grower: enemy immunity frames kept (0.5 = ignores half)',.5,'multiplier'],
- ['dpInt','Duplicator: duplication interval',10,'seconds'],['dpCap','Duplicator: swarm cap (performance safety)',128,'copies'],
+ ['grInc','Grower: size gained per bounce',.05,'multiplier'],['grMax','Grower: maximum size',3,'multiplier'],['grIfr','Grower: enemy immunity frames kept (0.5 = ignores half)',.5,'multiplier'],
+ ['dpInt','Duplicator: duplication interval',10,'seconds'],['dpCap','Duplicator: swarm cap',32,'copies'],
  ['gv0','Gravitron: base pull',30,'px/s'],['gvInc','Gravitron: pull gained per bounce',22,'px/s'],['gvR','Gravitron: pull range',380,'px'],
  ['st0','Sticky: base stick time',.6,'seconds'],['stInc','Sticky: stick time gained per bounce',.3,'seconds'],['stTick','Sticky: time between damage ticks',.1,'seconds'],['stDmg','Sticky: damage per tick',1,'damage'],['stCd','Sticky: cooldown before sticking again',1.2,'seconds'],
  ['lzRot','Lazer: spin speed',1.5,'rad/s'],['lzLen','Lazer: length',700,'px'],['lzTick','Lazer: time between damage ticks',.1,'seconds'],['lz0','Lazer: base damage per tick',1,'damage'],['lzGain','Lazer: extra damage per tick per damage dealt',.004,'damage'],
@@ -1096,7 +1096,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V31.2';
+const VERSION='V31.3';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
