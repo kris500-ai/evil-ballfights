@@ -71,7 +71,7 @@ E.jump=(b,nx,ny,col,n)=>{nx=cl(nx,AR.x+b.r,AR.x+AR.w-b.r);ny=cl(ny,AR.y+b.r,AR.y
  E.line(b.x,b.y,nx,ny,8,col,.2);spr('dust',b.x,b.y+b.r*.6,1.3);b.x=nx;b.y=ny;E.whoosh();};
 let ds=1;
 E.dodge=(b,from,d)=>{const dx=b.x-from.x,dy=b.y-from.y,l=Math.hypot(dx,dy)||1,px=-dy/l,py=dx/l;ds=-ds;let nx=b.x+px*d*ds,ny=b.y+py*d*ds;
- if(nx<AR.x+b.r||nx>AR.x+AR.w-b.r||ny<AR.y+b.r||ny>AR.y+AR.h-b.r){nx=b.x-px*d*ds;ny=b.y-py*d*ds;}E.jump(b,nx,ny);if(b.id==='sans')b.ifr=Math.max(b.ifr,t+ST.sans.dgIfr);};
+ if(nx<AR.x+b.r||nx>AR.x+AR.w-b.r||ny<AR.y+b.r||ny>AR.y+AR.h-b.r){nx=b.x-px*d*ds;ny=b.y-py*d*ds;}E.jump(b,nx,ny);if(b.id==='sans')b.ifr=Math.max(b.ifr,t+ST.sans.dgIfr);if(b.id==='gerson')b.ifr=Math.max(b.ifr,t+ST.gerson.dgIfr);};
 /* ---- fighters ---- */
 function mkF(id,tm,ring,x,y,a,rm){const s=ST[id],sec=SECTIONS.find(q=>q.id===id)||{},sp=s.mv||(id==='dup'||id==='mutant'?190:SP),r=Math.round(R0*(id==='dup'?.684:id==='mutant'?.75:1)*(rm||1)*(s.sz||1));
  return{id,tm,ring,x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r,hp:s.hp,mx:s.hp,sp,ifrd:s.ifr||0,frz:0,ifr:0,flash:0,dead:0,tw:null,soul:0,sa:0,sw:null,pulse:0,dodges:s.dodges||0,
@@ -128,6 +128,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(tg.id==='frieren'&&E.frDef&&E.frDef(tg,src,n,o))return false;   /* Frieren: dodges hazards, shields everything else */
  if(tg.id==='gojo'&&!o.sure&&!o.noinf&&E.infAbsorb){n=E.infAbsorb(tg,n);if(n<=0)return false;}   /* Infinity soaks up damage until it is overloaded; the excess gets through */
  if(tg.id==='sans'&&tg.dodges>0&&E.mv('sans','dodge')&&!o.sure&&!inVoid(tg)){tg.dodges--;E.dodge(tg,src||tg,130);return false;}
+ if(tg.id==='gerson'&&t>=(tg.gdT||0)&&E.mv('gerson','dodge')&&!o.sure&&!inVoid(tg)&&!tg.hid){tg.gdT=t+ST.gerson.dgCd;E.dodge(tg,src||tg,ST.gerson.dgD);return false;}   /* unlimited dodges on a cooldown */
  const key=o.key||(src&&src.id?src.id+':'+(src.lab||''):'');
  if(tg.id==='opm'&&tg.last)n*=1-ST.opm.lsDR/100;   /* Serious Mode: damage reduction */
  if(tg.pry>t&&!o.sure&&src&&src.id!==tg.id&&E.hkRiposte){E.hkRiposte(tg,src);return false;}   /* Hollow Knight / Pure Vessel: parry */

@@ -812,6 +812,20 @@ SECTIONS.push({id:'zombie',title:'Zombies (game mode)',name:'Zombie',fill:'#1f6b
   ['pRSp','Reflect: speed multiplier for reflected projectiles (bigger = faster)',1.4,'multiplier'],['pRDmg','Reflect: damage multiplier for reflected projectiles',1,'multiplier'],
   ['pHeal','Parrying a beam or hazard: health restored',25,'HP'],['csN','Cross Stitch: number of slashes',6,'count'],['csDmg','Cross Stitch: damage per slash',10,'damage'],['csGap','Cross Stitch: time between slashes',.07,'seconds'],['csLen','Cross Stitch: slash length',420,'px']]});}
 /* V14.4: base values normalised to the shared stats text */
+/* ===== GERSON, the Hammer of Justice (V32) ===== */
+SECTIONS.push({id:'gerson',title:'Gerson',char:true,name:'Gerson',fill:'#64A926',line:'#CFC3D4',text:'#000',stats:[
+ ['hp','Health',800,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',230,'px/s'],
+ ['dgCd','Dodge: cooldown (he has unlimited dodges)',1.5,'seconds'],['dgD','Dodge: distance',130,'px'],['dgIfr','Dodge: immunity frames after a dodge',.2,'seconds'],
+ ['arN','Arrow Rain: arrows',40,'count'],['arDur','Arrow Rain: duration',3,'seconds'],['arSpL','Arrow Rain: slowest arrow',380,'px/s'],['arSpH','Arrow Rain: fastest arrow',780,'px/s'],['arDmg','Arrow Rain: damage per arrow',7.5,'damage'],
+ ['sbN','Shell Bounce: hits before the slam',8,'count'],['sbSp','Shell Bounce: shell speed',760,'px/s'],['sbDmg','Shell Bounce: shell damage',22.5,'damage'],['sbTrDmg','Shell Bounce: damage of each trail star',4.5,'damage'],['sbSlDmg','Shell Bounce: slam impact damage',33.8,'damage'],['sbStars','Shell Bounce: stars from the broken shell',16,'count'],['sbStDmg','Shell Bounce: damage per falling star',9,'damage'],
+ ['erN','Eightfold Rain: arrows',56,'count'],['erDur','Eightfold Rain: duration',3.2,'seconds'],['erSp','Eightfold Rain: arrow speed',560,'px/s'],['erDmg','Eightfold Rain: damage per arrow',6.8,'damage'],
+ ['hbN','Hammer Bro: small hammers',12,'count'],['hbDmg','Hammer Bro: small hammer damage',10.5,'damage'],['hbBigN','Hammer Bro: large hammers',5,'count'],['hbBigDmg','Hammer Bro: large hammer damage',22.5,'damage'],['axDmg','Hammer Bro: giant axe damage',52.5,'damage'],['axHang','Hammer Bro: axe hang time',1,'seconds'],
+ ['ssN','Shell Scatter: shells',10,'count'],['ssSp','Shell Scatter: shell speed',430,'px/s'],['ssDmg','Shell Scatter: damage per hit',18,'damage'],['ssB','Shell Scatter: wall bounces before it breaks',4,'count'],
+ ['srSteps','Spiral Rain: volleys (8 arrows each)',18,'count'],['srInt','Spiral Rain: time between volleys',.12,'seconds'],['srSp','Spiral Rain: arrow speed',430,'px/s'],['srDmg','Spiral Rain: damage per arrow',6.8,'damage'],
+ ['hzN','Hammer Blitz: slams',7,'count'],['hzInt','Hammer Blitz: time between afterimages',.3,'seconds'],['hzTel','Hammer Blitz: warning time before each slam',.4,'seconds'],['hzR','Hammer Blitz: slam radius',85,'px'],['hzDmg','Hammer Blitz: damage per slam',28.5,'damage'],
+ ['crN','Creeping Rain: arrows',90,'count'],['crDur','Creeping Rain: duration',4,'seconds'],['crSp','Creeping Rain: arrow speed (all equal)',170,'px/s'],['crDmg','Creeping Rain: damage per arrow',6,'damage'],
+ ['sxN','Spiral Blitz: slams',16,'count'],['sxInt','Spiral Blitz: time between afterimages',.13,'seconds'],['sxTel','Spiral Blitz: warning time before each slam',.4,'seconds'],['sxDmg','Spiral Blitz: damage per slam',22.5,'damage'],
+ ['gap','Time between attacks',2.2,'seconds']]});
 {const NORM={"match":{"seed":571416471},"knight":{"dr":30,"gap":3.3},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":2,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"nreg":2,"sz":1.3},"sans":{"bbDmg":10,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":2.2},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":8,"bsLife":1.2},"pv":{"dmul":2,"hp":1000,"vtDmg":20,"gap":3},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200},"wither":{"arMul":0.6},"warden":{"dr":0,"rgHits":6,"bmDmg":100},"edragon":{"cExpDmg":30,"cRegen":10},"frieren":{"vzDmg":50,"dmRockDmg":10,"dmExpDmg":50,"zpW":100},"soul":{"yDmg":7,"yRate":0.33,"yVuln":1.5,"ySp":900,"yLife":3}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
 for(const [id,v] of [['grimm',1.4],['warden',1.5],['flowery',1.3],['knight',1.25]]){const sc=SECTIONS.find(s=>s.id===id);if(sc&&!sc.stats.find(x=>x[0]==='dmul'))sc.stats.push(['dmul','Damage multiplier (everything it deals)',v,'multiplier']);}   /* V25.4: balance knob */
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
@@ -995,6 +1009,17 @@ const fusCols=m=>{const l=fusMods(m);return l.length?l.map(q=>q.c):['#bdbdc6'];}
 const fusGrad=m=>{const c=fusCols(m);if(c.length===1)return c[0];const n=c.length;return 'conic-gradient(from 0deg,'+c.map((x,i)=>x+' '+(i*100/n)+'% '+((i+1)*100/n)+'%').join(',')+')';};
 MOVES.orbislam=[{id:'mods',kind:P,name:'SLAMMY + ORBITAL',when:'Always',desc:'A fixed Slammy + Orbital fusion: every wall bounce (or enemy hit) adds an orbiter and +1 damage to every orbiter hit.'}];
 MOVES.fusion=[{id:'mods',kind:P,name:'MODIFIERS',when:'Always',desc:'A customisable special character. Tick up to ten coloured boxes in the lineup to give it passive abilities that grow with every wall bounce. Its name is built from the chosen modifiers.'}];
+ORDER.gerson={pre:['arrow','shell','eight','bro','scatter','spiral','blitz','creep','sblitz']};
+MOVES.gerson=[{id:'dodge',kind:P,name:'ETERNAL DODGE',when:'Passive',desc:'Gerson sidesteps any attack with a flash of ease, as many times as he likes, but only once every 1.5 seconds.'},
+ {id:'arrow',name:'ARROW RAIN',when:'Always',desc:'Thin red arrows rain in from the four sides of the arena at random speeds, many of them aimed at the nearest enemy.'},
+ {id:'shell',name:'SHELL BOUNCE',when:'Always',desc:'Smacks a green shell through the enemy with his hammer, vanishing and reappearing on the other side to smack it back, eight times. The last hit sends it up, where he knocks it down; it shatters into stars that fly up and rain down. The shell leaves a trail of damaging stars.'},
+ {id:'eight',name:'EIGHTFOLD RAIN',when:'Always',desc:'Like Arrow Rain, but the arrows come from all eight directions, diagonals included.'},
+ {id:'bro',name:'HAMMER BRO',when:'Always',desc:'Lobs small hammers in wide arcs, then larger ones, then throws a giant axe that hangs in the air for a second before crashing down.'},
+ {id:'scatter',name:'SHELL SCATTER',when:'Always',desc:'Fires multicoloured shells that bounce around the arena. Each one pierces through one enemy before it breaks.'},
+ {id:'spiral',name:'SPIRAL RAIN',when:'Always',desc:'Red arrows spiral in towards the centre of the arena from all eight directions.'},
+ {id:'blitz',name:'HAMMER BLITZ',when:'Always',desc:'Vanishes, then afterimages appear on the four sides of a nearby enemy and slam their hammers down on the spot where it was standing.'},
+ {id:'creep',name:'CREEPING RAIN',when:'Always',desc:'Eight-direction arrows again, but far more of them, all at the same slow speed.'},
+ {id:'sblitz',name:'SPIRAL BLITZ',when:'Always',desc:'Afterimages spiral in around the enemy, each slamming down in turn.'}];
 MOVES.assbear=[{id:'claw',kind:P,name:'BLACK CLAW',when:'Always',desc:'Rushes the nearest enemy at incredible speed and swings a large black claw again and again for 999 damage. Has takes a flat 1 damage per hit but only has 10 health.'}];
 MOVES.cybear=[{id:'claw',kind:P,name:'METAL CLAW',when:'Always',desc:'A stronger Assassin Bear. Rushes the nearest enemy and swings a metal claw that releases a huge blue arc slash for 999 damage. takes a flat 1 damage per hit and has 100 health.'}];
 ORDER.sonic={pre:['spin','homing','boom','loop','tornado','control','blast']};
@@ -1098,7 +1123,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V31.4.1';
+const VERSION='V32';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
