@@ -7,7 +7,8 @@ const NOTE={z:'Every Zombies match with exactly one fighter logs its final wave 
  e:'Every Eggs match with exactly one fighter logs the time it took to break all the eggs. Lower is better: the fastest run is green and the slowest is red. A character\'s scores are wiped whenever its stats, move toggles or mechanics change. Special characters are not ranked.'};
 let KIND='z';try{KIND=localStorage.getItem('ballfights.lbkind')||'z';}catch(e){}if(!COLS[KIND])KIND='z';
 const SORT={};   /* per table: {k:column key,d:1 for high-to-low, -1 for low-to-high} */
-function table(el,list){el.innerHTML='';const LB=LBS[KIND],tm=KIND!=='z';
+function table(el,list){table0(el,list);const LB=LBS[KIND],ms=list.filter(c=>!(LB[c.id]&&LB[c.id].runs.length));if(ms.length){const d=document.createElement('details');d.className='lbmiss';d.innerHTML='<summary style="color:#ff4d4d;cursor:pointer;margin-top:8px">Not on this leaderboard ('+ms.length+')</summary><p style="color:#ff4d4d;margin:6px 0">'+ms.map(c=>c.name).join(', ')+'</p>';el.append(d);}}
+function table0(el,list){el.innerHTML='';const LB=LBS[KIND],tm=KIND!=='z';
  const rows=list.filter(c=>LB[c.id]&&LB[c.id].runs.length).map(c=>{const r=LB[c.id].runs,w=r.map(x=>x.w),d=r.map(x=>x.d);return{c,nm:c.name,n:r.length,aw:avg(w),hw:tm?Math.min(...w):Math.max(...w),lw:tm?Math.max(...w):Math.min(...w),ad:avg(d),hd:Math.max(...d),ld:Math.min(...d)};});
  if(!rows.length){el.innerHTML='<p class="note">No scores yet.</p>';return;}
  const sk=el.id+KIND,so=SORT[sk]||(SORT[sk]={k:'aw',d:tm?-1:1});

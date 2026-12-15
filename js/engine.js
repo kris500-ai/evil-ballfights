@@ -54,7 +54,8 @@ const fxp=E.fx=o=>{if(FX.length<450)FX.push({t,...o});};
 E.ring=(x,y,r,c,dur)=>fxp({k:'ring',x,y,r,c,dur});
 E.line=(x1,y1,x2,y2,w,c,dur)=>fxp({k:'line',x1,y1,x2,y2,w,c,dur});
 const spr=E.spr=(n,x,y,sc,r)=>fxp({k:'spr',n,x,y,sc,r:r||0,dur:SPRITES[n].tot/1000});
-const flt=E.flt=(s,c,b)=>fxp({k:'txt',s,c,x:b.x,y:b.y-b.r-8,dur:.7});
+const FLK=/^(\+|-|\d|STUNNED|CHAOS EMERALD|SUBPHASE|TA-DA|POWER DOWN|NORMAL|SUPER SONIC)/;
+const flt=E.flt=(s,c,b)=>!FLK.test(s)?0:fxp({k:'txt',s,c,x:b.x,y:b.y-b.r-8,dur:.7});
 const burst=E.burst=(x,y,n,c,sp,sz,gr,life,ang)=>{for(let i=0;i<n&&PT.length<900;i++){const a=ang===undefined?Math.random()*6.283:ang+(Math.random()-.5)*1.6,v=sp*(.3+Math.random());
  PT.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:Array.isArray(c)?c[i%c.length]:c,s:sz*(.5+Math.random()),g:gr||0,l:life||.6,t,r:Math.random()*6});}};
 {const R_=E.ring,L_=E.line,S_=E.spr,B_=E.burst;E.ring=(x,y,r,c,d)=>R_(x,y,r*E.bk,c,d);E.line=(a,b,c,d,w,col,dur)=>L_(a,b,c,d,w*E.bk,col,dur);E.spr=(n,x,y,sc,r)=>S_(n,x,y,sc*E.bk,r);E.burst=(x,y,n,c,sp,sz,gr,life,ang)=>B_(x,y,n,c,sp*Math.sqrt(E.bk),sz*Math.sqrt(E.bk),gr,life,ang);}
