@@ -32,6 +32,7 @@ function audio(root){
   for(const q of Sfx.SOUNDS)if(q.cat===c.id)det.append(row('snd:'+q.id,q.label,{play:q.id,note:q.note?'('+q.note+')':''}));}
  root.append(det);}
 const LOG=[
+ ['V32.1',['Gerson: Hammer Bro now starts with a dash to the bottom corner, throws arcs scaled to the arena size, and throws small and medium hammers far more often.','Arrow attacks fire far fewer arrows for more damage each (Creeping Rain keeps its frequency, more damage). Arrows are now thick, like the reference image.','Thrown shells, star trails and falling stars are bigger.','Hammer Blitz and Spiral Blitz now use a short dash and hammer slam along a white translucent indicator instead of a circle. Spiral Blitz damage lowered.']],
  ['V32',['New character: Gerson, the Hammer of Justice (A tier). Unlimited dodges on a 1.5 second cooldown.','Nine attacks: Arrow Rain, Shell Bounce, Eightfold Rain, Hammer Bro, Shell Scatter, Spiral Rain, Hammer Blitz, Creeping Rain and Spiral Blitz. Every number is editable in Stats.']],
  ['V31.4.1',['Orbislam moved out of the normal roster into Unbalanced (and the normal Random blacklist).']],
  ['V31.4',['New character: Orbislam, a fixed Slammy + Orbital fusion (unbalanced, around S+). Its stats are separate from Fusion and editable.','The Slammy + Orbital fusion is now named Orbislam everywhere (e.g. Speedy + Slammy + Orbital = Speedyorbislam).']],
