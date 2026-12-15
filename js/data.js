@@ -843,6 +843,18 @@ SECTIONS.push({id:'fusion',title:'Fusion',char:true,special:true,name:'Fusion',f
  ['drInt','Drilly: time between drills',1.5,'seconds'],['dr0','Drilly: base drill DPS',6,'damage/s'],['drInc','Drilly: DPS gained per bounce',3,'damage/s'],['drFall','Drilly: drill fall speed',70,'px/s'],['drSz','Drilly: drill size',15,'px'],
  ['or0','Orbital: orbiters at start',0,'count'],['orInc','Orbital: orbiters gained per bounce',1,'count'],['orR','Orbital: orbiter size',9,'px'],['orGap','Orbital: orbit distance from the ball',23,'px'],['orSpd','Orbital: orbit speed',3,'rad/s'],['orDmg','Orbital: damage per hit',1,'damage']]});
 {const ORBV={orDmg:3,orInc:2,hp:1500,or0:10,orSpd:4,mv:260,slInc:1.5},fu=SECTIONS.find(q=>q.id==='fusion');SECTIONS.push({id:'orbislam',title:'Orbislam',char:true,name:'Orbislam',fill:'#00b3b3',line:'#bd8000',text:'#000',rndBl:1,stats:fu.stats.map(a=>{a=a.slice();if(a[0] in ORBV)a[2]=ORBV[a[0]];return a;}).concat([['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']])});}   /* V31.4: a Slammy + Orbital fusion preset */
+SECTIONS.push({id:'plasmidia',title:'Plasmidia',char:true,name:'Plasmidia',fill:'#4F5B63',line:'#33B6E9',text:'#fff',rndBl:1,stats:[
+ ['hp','Health',1500,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1.1,'multiplier'],['mv','Movement speed (floating)',150,'px/s'],['gap','Time between attacks',0.8,'seconds'],
+ ['p2','Phase 2 begins at or below (fraction of max HP): double needle clusters',.75,'fraction'],['p3','Phase 3 begins at or below (fraction of max HP): Unlife Redeath unlocks',.5,'fraction'],
+ ['tlGap','Teleport: time spent hidden between spots',.18,'seconds'],
+ ['ndGap','Plasmium Needles: time between clusters',0.7,'seconds'],['ndN','Plasmium Needles: needles per cluster',4,'count'],['ndTel','Plasmium Needles: warning beam time',.45,'seconds'],['ndSp','Plasmium Needles: speed',600,'px/s'],['ndTurn','Plasmium Needles: homing turn rate',.9,'rad/s'],['ndDmg','Plasmium Needles: damage',14,'damage'],['ndDbl','Plasmium Needles: chance of a double cluster in phase 2',.25,'fraction'],
+ ['ncN','Needle Cloud: needles',15,'count'],['ncDmg','Needle Cloud: damage per needle',15,'damage'],
+ ['nsC','Needle Streams: clusters',4,'count'],['nsN','Needle Streams: needles per stream',12,'count'],['nsInt','Needle Streams: time between needles',.09,'seconds'],['nsDmg','Needle Streams: damage per needle',13,'damage'],
+ ['ddN','Deep Dive: boulders (side by side)',3,'count'],['ddTel','Deep Dive: warning time before the boulders fall',.8,'seconds'],['ddR','Deep Dive: boulder radius',48,'px'],['ddDmg','Deep Dive: boulder damage',55,'damage'],['ddSp','Deep Dive: damage of the splash where she resurfaces',30,'damage'],
+ ['ebTel','Expelling Burst: charge time',1.0,'seconds'],['ebR','Expelling Burst: explosion radius',210,'px'],['ebDmg','Expelling Burst: damage',80,'damage'],
+ ['pbHp','Plasmium Bubble: bubble health',100,'HP'],['pbHeal','Plasmium Bubble: healing per tick',10,'HP'],['pbInt','Plasmium Bubble: time between heals',.4,'seconds'],['pbN','Plasmium Bubble: heals before it pops',19,'count'],['pbStun','Plasmium Bubble: stun when the bubble is broken',.6,'seconds'],
+ ['urN','Unlife Redeath: rings',3,'count'],['urR','Unlife Redeath: capture radius',150,'px'],['urT','Unlife Redeath: time for the rings to close in',1.7,'seconds'],['urDomR','Unlife Redeath: domain radius',210,'px'],['urDomT','Unlife Redeath: time trapped in the domain',1.8,'seconds'],['urPct','Unlife Redeath: damage as a fraction of max health (below this fraction they die instantly)',.5,'fraction'],['urMin','Unlife Redeath: minimum damage',100,'damage'],
+ ['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']]});   /* V33 */
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
    its function to IMPL in js/attacks.js. It shows up on the Moves page automatically and joins the character's
@@ -1009,6 +1021,14 @@ const fusCols=m=>{const l=fusMods(m);return l.length?l.map(q=>q.c):['#bdbdc6'];}
 const fusGrad=m=>{const c=fusCols(m);if(c.length===1)return c[0];const n=c.length;return 'conic-gradient(from 0deg,'+c.map((x,i)=>x+' '+(i*100/n)+'% '+((i+1)*100/n)+'%').join(',')+')';};
 MOVES.orbislam=[{id:'mods',kind:P,name:'SLAMMY + ORBITAL',when:'Always',desc:'A fixed Slammy + Orbital fusion: every wall bounce (or enemy hit) adds an orbiter and +1 damage to every orbiter hit.'}];
 MOVES.fusion=[{id:'mods',kind:P,name:'MODIFIERS',when:'Always',desc:'A customisable special character. Tick up to ten coloured boxes in the lineup to give it passive abilities that grow with every wall bounce. Its name is built from the chosen modifiers.'}];
+ORDER.plasmidia={pre:['cloud','stream','burst','dive','stream','cloud','bubble','dive','redeath']};
+MOVES.plasmidia=[{id:'needles',kind:P,name:'PLASMIUM NEEDLES',when:'Passive',desc:'Roughly every second, a cluster of plasmium bubbles appears somewhere in the arena and forms four needles. Each is shown by a white beam, then fires and curves slightly onto the nearest enemy. Pauses while she performs other attacks. From phase 2 a second cluster can follow straight after.'},
+ {id:'cloud',name:'NEEDLE CLOUD',when:'Always',desc:'Teleports above the enemy, shrieks and summons a cloud of bubbles that all turn into needles and fire at it.'},
+ {id:'stream',name:'NEEDLE STREAMS',when:'Always',desc:'Shrieks as clusters appear along the top of the arena. Each beams downward, slowly turning onto the enemy, then fires a curving stream of needles. A needle that hits stops its whole stream.'},
+ {id:'burst',name:'EXPELLING BURST',when:'Always',desc:'Vanishes, reappears faintly behind the enemy, charges, and bursts outwards in a huge energy explosion.'},
+ {id:'dive',name:'DEEP DIVE',when:'Always',desc:'Shields herself and dives, then boulders crash down beside the enemy. She rises from a spot far away, splashing.'},
+ {id:'bubble',needAtk:9,name:'PLASMIUM BUBBLE',when:'After 9 attacks',desc:'Encases herself in a bubble and heals each 0.4 seconds. Only the bubble can be damaged (100 health); breaking it stuns her.'},
+ {id:'redeath',name:'UNLIFE REDEATH',when:'Phase 3 (below 50% health)',desc:'Roars and three rings lock onto the enemy. If they close on it, it is dragged into a domain and trapped in a plasmium bubble beneath her, where it takes half of its max health (at least 100), dying outright if it is already at or below half.'}];
 ORDER.gerson={pre:['arrow','shell','eight','bro','scatter','spiral','blitz','creep','sblitz']};
 MOVES.gerson=[{id:'dodge',kind:P,name:'ETERNAL DODGE',when:'Passive',desc:'Gerson sidesteps any attack with a flash of ease, as many times as he likes, but only once every 1.5 seconds.'},
  {id:'arrow',name:'ARROW RAIN',when:'Always',desc:'Thin red arrows rain in from the four sides of the arena at random speeds, many of them aimed at the nearest enemy.'},
@@ -1123,7 +1143,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V32.3';
+const VERSION='V33';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
