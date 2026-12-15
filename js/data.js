@@ -54,25 +54,25 @@ const SECTIONS=[
   ['adRs','Adapted Seismic Rush',30,'damage'],['adRsR','Adapted Rush: radius (radius)',240,'radius px'],['adGap','Adapted attack interval',2.8,'seconds'],
   ['gap','Time between attacks before adapting',6,'seconds']]},
  {id:'sans',title:'Sans',char:true,name:'Sans',fill:'#ffffff',line:'#777777',text:'#000',stats:[
-  ['hp','Health',1,'HP'],['dodges','Dodges',24,'dodges'],['dgIfr','Immunity frames after each dash',0.25,'seconds'],
-  ['bbN','Bone Barrage: waves',8,'count'],['bbDmg','Bone Barrage: damage per wave hit',3*X,'damage'],
-  ['gbN','Gaster Blaster: beams',4,'count'],['gbDmg','Gaster Blaster: damage per beam',30,'damage'],
-  ['gsN','Gravity Slam: slams',4,'count'],['gsDmg','Gravity Slam: damage per slam',20,'damage'],
+  ['hp','Health',1,'HP'],['dodges','Dodges',36,'dodges'],['dgIfr','Immunity frames after each dash',0.25,'seconds'],
+  ['bbN','Bone Barrage: waves',8,'count'],['bbDmg','Bone Barrage: damage per wave hit',20,'damage'],
+  ['gbN','Gaster Blaster: beams',4,'count'],['gbDmg','Gaster Blaster: damage per beam',38,'damage'],
+  ['gsN','Gravity Slam: slams',4,'count'],['gsDmg','Gravity Slam: damage per slam',25,'damage'],
   ['krTick','KARMA Drain: damage per tick',1,'damage'],['krInt','KARMA Drain: tick interval',1,'seconds'],['krDur','KARMA Drain: duration after a hit',10,'seconds'],['krStack','KARMA Drain: tick speed-up per extra stack',0.7,'multiplier'],['krMax','KARMA Drain: max stacks',10,'count'],
-  ['bwN','Bone Wall: waves',8,'count'],['bwDmg','Bone Wall: damage per wave hit',3*X,'damage'],
+  ['bwN','Bone Wall: waves',8,'count'],['bwDmg','Bone Wall: damage per wave hit',20,'damage'],
   ['bcN','Blaster Circle: blasters',30,'count'],['bcDmg','Blaster Circle: damage per beam',1*X,'damage'],['bcCh','Blaster Circle: charge time',.9,'seconds'],
   ['gpN','Gravity Pierce: slams',3,'count'],['gpDmg','Gravity Pierce: damage per slam',50,'damage'],['gpTrap','Gravity Pierce: trap time',1,'seconds'],
   ['gap','Time between attacks',2.7,'seconds']]},
  {id:'opm',title:'One Punch Man',char:true,name:'One Punch Man',fill:'#f2c933',line:'#6b5a14',text:'#fff',stats:[
-  ['hp','Health',500,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['lsHeal','Serious Mode: health restored on entering it (fraction of max HP, can be above 1)',0.2,'fraction'],['lsDR','Serious Mode: damage reduction',65,'%'],
-  ['npN','Consecutive Normal Punches: punches',5,'count'],['npDmg','Consecutive Normal Punches: damage each',10,'damage'],
-  ['npuDmg','Normal Punch',20*X,'damage'],['npuCh','Normal Punch: charge time',.3,'seconds'],
-  ['hpN','Normal Side Jumps: punches',5,'count'],['hpDmg','Normal Side Jumps: damage each',10,'damage'],
-  ['omN','Normal Volley: strikes',8,'count'],['omDmg','Normal Volley: damage each',10,'damage'],
-  ['tfN','Serious Table Flip: debris volleys',5,'count'],['tfD','Serious Table Flip: debris per volley',4,'count'],['tfDmg','Serious Table Flip: damage per debris',10,'damage'],
-  ['shN','Serious Side Hops: afterimages',36,'count'],['shDur','Serious Side Hops: duration',4,'seconds'],['shRate','Serious Side Hops: punches per second',6,'count'],['shRot','Serious Side Hops: afterimage rotation speed',14,'radians/s'],['shDmg','Serious Side Hops: punch damage',3*X,'damage'],
+  ['hp','Health',550,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['lsHeal','Serious Mode: health restored on entering it (fraction of max HP, can be above 1)',0.2,'fraction'],['lsDR','Serious Mode: damage reduction',68,'%'],
+  ['npN','Consecutive Normal Punches: punches',5,'count'],['npDmg','Consecutive Normal Punches: damage each',12,'damage'],
+  ['npuDmg','Normal Punch',24*X,'damage'],['npuCh','Normal Punch: charge time',.3,'seconds'],
+  ['hpN','Normal Side Jumps: punches',5,'count'],['hpDmg','Normal Side Jumps: damage each',12,'damage'],
+  ['omN','Normal Volley: strikes',8,'count'],['omDmg','Normal Volley: damage each',12,'damage'],
+  ['tfN','Serious Table Flip: debris volleys',5,'count'],['tfD','Serious Table Flip: debris per volley',4,'count'],['tfDmg','Serious Table Flip: damage per debris',12,'damage'],
+  ['shN','Serious Side Hops: afterimages',36,'count'],['shDur','Serious Side Hops: duration',4,'seconds'],['shRate','Serious Side Hops: punches per second',6,'count'],['shRot','Serious Side Hops: afterimage rotation speed',14,'radians/s'],['shDmg','Serious Side Hops: punch damage',3.6*X,'damage'],
   ['omxN','Omni Serious Punch: afterimages',8,'count'],['omxDmg','Omni Serious Punch',400,'damage'],['omxSlow','Omni Serious Punch: time slow',.25,'multiplier'],
-  ['spDmg','Serious Punch',70*X,'damage'],['spCh','Serious Punch: charge time',.66,'seconds'],
+  ['spDmg','Serious Punch',84*X,'damage'],['spCh','Serious Punch: charge time',.66,'seconds'],
   ['gap','Time between attacks',4,'seconds']]},
  {id:'sword',title:'Sword',char:true,name:'Sword',fill:'#ff6666',line:'#000000',text:'#000',stats:[
   ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['dmg0','First hit damage',1*X,'damage'],['dmgInc','Damage added after every hit',6.5,'damage'],
@@ -1123,7 +1123,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V32.1';
+const VERSION='V32.2';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
