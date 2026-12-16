@@ -15,7 +15,7 @@ function recolor(k,col,im){const ck=k+col;if(TC[ck])return TC[ck];const c=docume
 /* E.vfx(key,x,y,{w:display width of the effect's frame in px, s:scale, rot, flip, tint, alpha, speed, loop+dur, follow:fighter, top:false to sit under fighters, add:additive, anchor:'p' to use the effect's own pivot}) */
 E.vfx=(key,x,y,o)=>{if(!on||!IDX||live>150)return;const d=IDX[key];if(!d)return;o=o||{};const R=load(key),bk=E.bk||1,sc=(o.w?o.w/d.s[0]:(o.s||1))*bk,sp=o.speed||1;let tot=0;for(const f of d.f)tot+=f[6];tot/=1000;
  const dur=o.loop?(o.dur||1):tot/sp;live++;const T0=E.t;
- E.fx({k:'vfx',top:o.top===false?0:1,dur,draw:(g,k)=>{const el=(E.t-T0)*1000*sp;if(k>=1){live=Math.max(0,live-1);return;}if(!R.ok)return;let ms=o.loop&&tot>0?el%(tot*1000):Math.min(el,tot*1000-1),i=0,a=0;while(i<d.f.length-1&&a+d.f[i][6]<=ms){a+=d.f[i][6];i++;}
+ E.fx({k:'vfx',low:1,dur,draw:(g,k)=>{const el=(E.t-T0)*1000*sp;if(k>=1){live=Math.max(0,live-1);return;}if(!R.ok)return;let ms=o.loop&&tot>0?el%(tot*1000):Math.min(el,tot*1000-1),i=0,a=0;while(i<d.f.length-1&&a+d.f[i][6]<=ms){a+=d.f[i][6];i++;}
   const f=d.f[i],px=o.anchor==='p'?d.p[0]:d.s[0]/2,py=o.anchor==='p'?d.p[1]:d.s[1]/2,fo=o.follow?o.follow:null,X=(fo?fo.x:x)+(o.dx||0),Y=(fo?fo.y:y)+(o.dy||0);
   let al=(o.alpha===undefined?1:o.alpha);if(o.loop){const fi=Math.min(1,el/150),fa=Math.min(1,(dur*1000-el)/200);al*=Math.max(0,Math.min(fi,fa));}
   g.save();g.globalAlpha=al;if(o.add)g.globalCompositeOperation='lighter';g.imageSmoothingEnabled=false;g.translate(X,Y);if(o.rot)g.rotate(o.rot);g.scale(o.flip?-sc:sc,sc);

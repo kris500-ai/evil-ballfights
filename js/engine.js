@@ -384,8 +384,9 @@ function draw(){
  if(OB){g.save();g.translate(OB.cx,OB.cy);g.rotate(.7854);g.fillStyle='#000';g.fillRect(-OB.s,-OB.s,OB.s*2,OB.s*2);g.lineWidth=5;g.strokeStyle='#fff';g.strokeRect(-OB.s,-OB.s,OB.s*2,OB.s*2);g.restore();}
  for(const f of FX)if(f.k==='shatter')drawFx(f);   /* domain glass sits behind everything else */
  for(const k of PK)drawPk(k);
+ for(const f of FX)if(f.low)drawFx(f);   /* pixel VFX sit under everything: attack indicators, hitboxes and fighters */
  for(const h of H)if(h.draw)h.draw(g,h);
- for(const f of FX)if(f.k!=='spr'&&f.k!=='txt'&&f.k!=='shatter'&&!f.top)drawFx(f);
+ for(const f of FX)if(f.k!=='spr'&&f.k!=='txt'&&f.k!=='shatter'&&!f.top&&!f.low)drawFx(f);
  for(const p of PT){const k=(t-p.t)/p.l;g.save();g.globalAlpha=1-k*k;g.translate(p.x,p.y);g.rotate(p.r+k*4);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/2,p.s,p.s);g.restore();}
  for(const f of FX)if(f.k==='spr')drawSpr(f);
  drawClones();for(const f of F)drawF(f);
