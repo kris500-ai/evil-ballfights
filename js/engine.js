@@ -385,10 +385,11 @@ function draw(){
  for(const f of FX)if(f.k==='shatter')drawFx(f);   /* domain glass sits behind everything else */
  for(const k of PK)drawPk(k);
  for(const h of H)if(h.draw)h.draw(g,h);
- for(const f of FX)if(f.k!=='spr'&&f.k!=='txt'&&f.k!=='shatter')drawFx(f);
+ for(const f of FX)if(f.k!=='spr'&&f.k!=='txt'&&f.k!=='shatter'&&!f.top)drawFx(f);
  for(const p of PT){const k=(t-p.t)/p.l;g.save();g.globalAlpha=1-k*k;g.translate(p.x,p.y);g.rotate(p.r+k*4);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/2,p.s,p.s);g.restore();}
  for(const f of FX)if(f.k==='spr')drawSpr(f);
  drawClones();for(const f of F)drawF(f);
+ for(const f of FX)if(f.top)drawFx(f);
  for(const f of FX)if(f.k==='txt')drawFx(f);
  if(E.domMask)E.domMask(g);   /* during a domain everything outside the black circle is hidden */
  g.restore();g.lineWidth=LONG?5:3;g.strokeStyle='#fff';E.arPath(g);g.stroke();

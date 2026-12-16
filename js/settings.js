@@ -194,6 +194,7 @@ function render(){
  else if(tab==='log')changelog(body);
  else if(tab==='keys')keys(body);
  else if(tab==='sync')sync(body);
+ else if(tab==='display'){const l=document.createElement('label'),c=document.createElement('input'),n=document.createElement('p');c.type='checkbox';try{c.checked=localStorage.getItem('ballfights.vfx')!=='0';}catch(e){c.checked=true;}c.onchange=()=>{try{localStorage.setItem('ballfights.vfx',c.checked?'1':'0');}catch(e){}};l.append(c,' Pixel VFX (sprite effects on hits, blasts, teleports, deaths and move starts)');l.style.cssText='display:flex;gap:10px;align-items:center;cursor:pointer';n.className='note';n.textContent='Turn this off if a match runs slowly. Takes effect the next time a fight page loads.';body.append(l,n);}
  else{const p=document.createElement('p');p.className='note';p.textContent='Nothing here yet.';body.append(p);}
 }
 render();
