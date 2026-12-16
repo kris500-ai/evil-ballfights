@@ -26,7 +26,7 @@ function render(){
    row.innerHTML=`<input type="checkbox" ${on?'checked':''}>${pas?'<span class="grip off"></span>':'<span class="grip" title="Drag to change the attack order"><i></i><i></i><i></i></span>'}<span class="mn"><span class="nm">${esc(dn)}</span><button type="button" class="pen" title="${dn!==m.name?'Rename (default: '+esc(m.name)+')':'Rename this move'}" aria-label="Rename ${esc(dn)}">${PEN}</button></span><span class="tag">${pas?'PASSIVE':(m.when||'Always')}</span><span class="md">${m.desc||''}</span>`;
    row.querySelector('input').onchange=e=>{const o=loadMv();o[c.id]=o[c.id]||{};if(e.target.checked)delete o[c.id][m.id];else o[c.id][m.id]=false;saveMv(o);render();};
    row.querySelector('.pen').onclick=e=>{e.preventDefault();e.stopPropagation();rename(row,c,m,dn);};
-   if(!pas){const gr=row.querySelector('.grip');gr.onmousedown=()=>{row.draggable=true;};gr.onmouseup=()=>{row.draggable=false;};
+   if(!pas||PVPAS.includes(c.id+':'+m.id)){const gr=row.querySelector('.grip');if(!pas){gr.onmousedown=()=>{row.draggable=true;};gr.onmouseup=()=>{row.draggable=false;};}
     row.ondragstart=e=>{if(!row.draggable){e.preventDefault();return;}drag={c:c.id,id:m.id};row.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',m.id);}catch(_){}};
     row.ondragend=()=>{row.draggable=false;row.classList.remove('dragging');drag=null;document.querySelectorAll('.move.over').forEach(x=>x.classList.remove('over'));};
     row.ondragover=e=>{if(drag&&drag.c===c.id&&drag.id!==m.id){e.preventDefault();row.classList.add('over');}};

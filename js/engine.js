@@ -99,7 +99,7 @@ function reset(){
   if(E.soulInit)E.soulInit(OR);}
  dupT=ST.dup.int;dupTs={dup:ST.dup.int,mutant:ST.mutant.int};E.cloned=0;ds=1;E.MV=loadMv();pkNext=BOSS?0:PLUS?ST.match.pkPInt:ST.match.pkInt;PK.length=0;document.getElementById("pause").textContent='Pause';paused=false;
 }
-function die(f){if(f.dead||f.dying)return;E.sp=f;if(f.al&&E.fwAlDie)E.fwAlDie(f);   /* Flowery's Green leaves lingering flames */
+function die(f){if(f.dead||f.dying)return;if(PV&&f.pvk&&f.deathDone){f.pvk=0;f.dying=0;f.deathDone=0;f.as2=0;f.rage=0;f.om=0;f.col=0;if(f.pvmx)f.mx=f.pvmx;f.hp=f.mx;f.invT=0;f.frz=0;f.hid=0;f.untg=0;f.vx=f.vy=0;return;}   /* Moves page: preview characters come back so the move can repeat */E.sp=f;if(f.al&&E.fwAlDie)E.fwAlDie(f);   /* Flowery's Green leaves lingering flames */
  if(f.id==='flowery'&&!f.deathDone&&!over&&!f.minion&&E.fwDeath&&E.fwDeath(f))return;   /* Flowery becomes Omega Flowery */
 if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo and Sukuna cannot die while their domain is ready */
  if(f.id==='kaizo'&&!f.deathDone&&!over&&!f.minion&&E.mv('kaizo','desp')&&!E.dom&&t>=E.domCdEnd&&E.kDomain){E.kDomain(f);return;}   /* Kaizo Knight: Starfall (a domain) opens when he is killed */
@@ -254,6 +254,9 @@ function pvStep(){const h=OR[0],d=F.find(f=>f.dummy);
  if(PV.ch==='sword'||PV.ch==='ssword'||PV.ch==='xbow'||PV.ch==='stick'||h.dead)return;   /* weapon previews simply keep fighting; only Restart resets */
  if(pv.ph===0&&t>=pv.t0){pv.ph=1;pv.at=t;const mi=(MOVES[PV.ch]||[]).find(m=>m.id===PV.mv)||{},im=E.IMPL[PV.ch]&&E.IMPL[PV.ch][PV.mv],w=mi.when||'';
   if(/armor/.test(w))h.arm=1;if(/serious mode/i.test(w))h.last=1;if(/adapting/.test(w)){h.ad=t;h.adDone=1;}if(mi.needAtk)h.atkN=mi.needAtk;
+  const lowHp=/below (\d+)%/i.exec(w),pvDeath=PV.ch+':'+PV.mv;
+  if(lowHp&&!/domain/i.test(w)&&PV.mv!=='domain')h.hp=Math.min(h.hp,h.mx*(+lowHp[1]/100)*.9);else if(/below half/i.test(w))h.hp=Math.min(h.hp,h.mx*.45);   /* moves that only unlock at low health */
+  if(pvDeath==='asriel:final'){h.pvk=1;h.pvmx=h.mx;h.as2=1;h.rage=1;h.mx=ST.asriel.p2hp;h.hp=1;h.deathDone=0;pv.dur=ST.asriel.fbT+2;E.die(h);}else if(pvDeath==='flowery:omega'){h.pvk=1;h.deathDone=0;h.hp=1;pv.dur=16;E.die(h);}else
   if(PV.mv==='desp'){if(LONG&&d){d.x=AR.x+AR.w/2+300;d.y=AR.y+AR.h/2;}h.deathDone=0;h.pvd=1;h.hp=1;E.dom=null;E.domCdEnd=0;pv.dur=E.kdTotal()+ST.kaizo.domExp+1.5;E.die(h);}else if(PV.mv==='death'){E.die(h);pv.dur=ST.wither.ddT+1;}else if(im){pv.dur=im[1](ST[PV.ch]);h.lab=mi.name;h.frz=t+pv.dur;E.bk=bsOf(h);im[0](h,d);E.bk=1;}}
  else if(pv.ph===1&&t>pv.at+pv.dur+.4&&!E.dom&&((H.length===0&&Q.length===0)||t>pv.at+pv.dur+9)){pv.ph=0;pv.t0=t+1.2;E.ts=1;}   /* it just keeps repeating the move */
 }
@@ -275,6 +278,7 @@ function step(dt){
    const ma=za?0:zb?2:1,mb=zb?0:za?2:1;a.x-=nx*ov*ma;a.y-=ny*ov*ma;b.x+=nx*ov*mb;b.y+=ny*ov*mb;
    const p=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(p>0){if(!za){a.vx-=p*nx;a.vy-=p*ny;}if(!zb){b.vx+=p*nx;b.vy+=p*ny;}E.sp=a;hitSnd();E.sp=null;}
    if(a.tm!==b.tm){dupHit(a,b);dupHit(b,a);}}}
+ for(const f of F)if(!f.dead&&!f.hid&&!f.domOut&&!f.noClamp&&isFinite(f.x)&&isFinite(f.y)){const q=E.fit(f.x,f.y,f.r);if(q[0]!==f.x||q[1]!==f.y){f.x=q[0];f.y=q[1];}}   /* V33.1: nobody is ever left outside the arena after a dash, shove or collision */
  if(PLUS)for(const f of F)if(!f.dead&&!f.hid&&!f.domOut)voidPush(f,f.r);   /* plus arena: nobody is left inside a corner notch (collisions can shove frozen balls into one) */
  for(const h of H){if(E.domFrozenH&&E.domFrozenH(h))continue;E.sp=isFinite(h.x)?h:(h.src||null);E.bk=h.bk||1;let ns=1;if(!h.upd){const sp=Math.hypot(h.vx,h.vy);ns=Math.max(1,Math.min(14,Math.ceil(sp*dt/24)));}   /* fast hazards move in sub-steps so they cannot skip over targets */
   for(let q=0;q<ns&&h.life>0;q++){if(h.upd){E.hu=h;h.upd(h,dt);E.hu=null;}else{h.x+=h.vx*dt/ns;h.y+=h.vy*dt/ns;}
@@ -409,7 +413,7 @@ if(PV){const bar=document.querySelector('.bar'),bk=bar.querySelector('a');for(co
  bar.append(bk);mk('Medium',PVL?'on':'',()=>tog('long'));mk('Large',PVX?'on':'',()=>tog('plus'));mk('Boss',PVB?'on':'',()=>tog('boss'));
  const pp=mk('Pause','pvo',()=>{paused=!paused;sync();}),sync=()=>{pp.textContent=paused?'Play':'Pause';pp.className=paused?'pvg':'pvo';};mk('Restart','pvr',()=>{reset();sync();});bar.append(document.getElementById('spdw'));
  /* arrows to step through every move, in the same order as the Moves page */
- const stage=document.querySelector('.stage'),cv=document.getElementById('c'),list=[];for(const c of CHARS)for(const m of (MOVES[c.id]||[]))if(m.kind!=='passive')list.push([c.id,m.id,c.name+': '+mvName(c.id,m.id,m.name)]);
+ const stage=document.querySelector('.stage'),cv=document.getElementById('c'),list=[];for(const c of CHARS)for(const m of (MOVES[c.id]||[]))if(m.kind!=='passive'||PVPAS.includes(c.id+':'+m.id))list.push([c.id,m.id,c.name+': '+mvName(c.id,m.id,m.name)]);
  const ix=Math.max(0,list.findIndex(q=>q[0]===PV.ch&&q[1]===PV.mv)),go=d=>{const n=list[(ix+d+list.length)%list.length],q=new URLSearchParams(location.search);q.set('preview',n[0]+':'+n[1]);location.search=q.toString();};
  const nav=document.createElement('div');nav.className='pvnav';const ab=(tx,d,ti)=>{const b=document.createElement('button');b.textContent=tx;b.title=ti;b.setAttribute('aria-label',ti);b.onclick=()=>go(d);return b;};
  const lb=document.createElement('span');lb.textContent=(list[ix]?list[ix][2].toUpperCase():'')+'  ('+(ix+1)+'/'+list.length+')';nav.append(ab('\u25C0',-1,'Previous move'),lb,ab('\u25B6',1,'Next move'));stage.insertBefore(nav,cv);
