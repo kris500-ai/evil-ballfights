@@ -45,14 +45,14 @@ const SECTIONS=[
   ['gap','Time between attacks',5,'seconds']]},
  {id:'mah',title:'Mahoraga',char:true,name:'Mahoraga',fill:'#cfcfcf',line:'#777777',text:'#fff',stats:[
   ['hp','Health',500,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],
-  ['adAtk','Attacks every other fighter must make before he adapts (shortform)',4,'count'],['adAtkL','Attacks every other fighter must make before he adapts (longform)',2,'count'],['nreg','Base regeneration once adapted (shortform)',2,'HP/s'],['nregL','Base regeneration once adapted (longform)',5,'HP/s'],['regen','Regeneration after taking an adapted attack (heals the damage back)',300,'HP/s'],['dr','Damage reduction (overall, always on)',10,'%'],['adSwHit','Hits from Sword or Super Sword before he adapts',5,'count'],['adDupHit','Hits from Duplicator before he adapts',10,'count'],
-  ['swDmg','Sword of Extermination',4*X,'damage'],['swN','Sword of Extermination: slashes per use',3,'count'],['spDmg','Sword of Extermination: splash damage',2*X,'damage'],['spR','Sword of Extermination: splash radius (radius)',70,'radius px'],
-  ['rsDmg','Seismic Rush',6*X,'damage'],['rsN','Seismic Rush: rushes per use',2,'count'],['rsR','Seismic Rush: radius (radius)',100,'radius px'],
-  ['esDmg','Energy-Transmuted Slash',4*X,'damage'],['esN','Energy-Transmuted Slash: slashes per use',3,'count'],['esAng','Energy-Transmuted Slash: cone angle',60,'degrees'],['esLen','Energy-Transmuted Slash: reach',1100,'px'],
-  ['shDmg','Shadow Emergence',4*X,'damage'],['shN','Shadow Emergence: ambushes per use',4,'count'],
-  ['adSw','Adapted Sword of Extermination',22,'damage'],['adSwR','Adapted Sword: radius (radius)',150,'radius px'],
-  ['adRs','Adapted Seismic Rush',30,'damage'],['adRsR','Adapted Rush: radius (radius)',240,'radius px'],['adGap','Adapted attack interval',2.8,'seconds'],
-  ['gap','Time between attacks before adapting',6,'seconds']]},
+  ['adAtk','Attacks every other fighter must make before he adapts (shortform)',3,'count'],['adAtkL','Attacks every other fighter must make before he adapts (longform)',2,'count'],['nreg','Base regeneration once adapted (shortform)',2,'HP/s'],['nregL','Base regeneration once adapted (longform)',5,'HP/s'],['regen','Regeneration after taking an adapted attack (heals the damage back)',300,'HP/s'],['dr','Damage reduction (overall, always on)',10,'%'],['adSwHit','Hits from Sword or Super Sword before he adapts',5,'count'],['adDupHit','Hits from Duplicator before he adapts',10,'count'],
+  ['swDmg','Sword of Extermination',5.5*X,'damage'],['swN','Sword of Extermination: slashes per use',3,'count'],['spDmg','Sword of Extermination: splash damage',3*X,'damage'],['spR','Sword of Extermination: splash radius (radius)',70,'radius px'],
+  ['rsDmg','Seismic Rush',8*X,'damage'],['rsN','Seismic Rush: rushes per use',2,'count'],['rsR','Seismic Rush: radius (radius)',100,'radius px'],
+  ['esDmg','Energy-Transmuted Slash',5.5*X,'damage'],['esN','Energy-Transmuted Slash: slashes per use',3,'count'],['esAng','Energy-Transmuted Slash: cone angle',60,'degrees'],['esLen','Energy-Transmuted Slash: reach',1100,'px'],
+  ['shDmg','Shadow Emergence',5.5*X,'damage'],['shN','Shadow Emergence: ambushes per use',4,'count'],
+  ['adSw','Adapted Sword of Extermination',28,'damage'],['adSwR','Adapted Sword: radius (radius)',150,'radius px'],
+  ['adRs','Adapted Seismic Rush',38,'damage'],['adRsR','Adapted Rush: radius (radius)',240,'radius px'],['adGap','Adapted attack interval',2.3,'seconds'],
+  ['gap','Time between attacks before adapting',5,'seconds']]},
  {id:'sans',title:'Sans',char:true,name:'Sans',fill:'#ffffff',line:'#777777',text:'#000',stats:[
   ['hp','Health',1,'HP'],['dodges','Dodges',36,'dodges'],['dgIfr','Immunity frames after each dash',0.25,'seconds'],
   ['bbN','Bone Barrage: waves',8,'count'],['bbDmg','Bone Barrage: damage per wave hit',20,'damage'],
@@ -760,14 +760,12 @@ SECTIONS.push({id:'calamitas',title:'Supreme Calamitas',char:true,name:'Calamita
   ['hbN','Hellblasts: shots',14,'count'],['hbSp0','Hellblasts: starting speed',250,'px/s'],['hbAcc','Hellblasts: acceleration',260,'px/s²'],['hbInt','Hellblasts: time between shots',.17,'seconds'],['hbDmg','Hellblasts: damage',9,'damage'],
   ['chWarn','Charge: translucent warning time',.7,'seconds'],['chSp','Charge: speed',1700,'px/s'],['chOver','Charge: distance past the target',200,'px'],['chDmg','Charge: damage',32,'damage'],['chGap','Charge: time between charges',.45,'seconds'],
   ['pfDR','Bullet Hell: damage reduction while she is in one',85,'%'],['bhWave','Bullet Hell: time between waves',1.9,'seconds'],['bhSp','Bullet Hell: spacing between hellblasts',44,'px'],['bhV','Bullet Hell: hellblast speed',300,'px/s'],['bhDmg','Bullet Hell: damage',10,'damage'],
-  ['spGap','Sepulcher: time between charges at her',3,'seconds'],['spDash','Sepulcher: charge speed',650,'px/s'],['spN','Sepulcher: darts in its ring',22,'count'],['spSp0','Sepulcher: dart starting speed',90,'px/s'],['spAcc','Sepulcher: dart acceleration',150,'px/s²'],['spDmg','Sepulcher: dart damage',6,'damage'],
   ['brN','Brothers: projectiles per barrage',8,'count'],['brInt','Brothers: time between projectiles',.45,'seconds'],['brSp','Brothers: projectile speed',430,'px/s'],['brDmg','Brothers: projectile damage',14,'damage'],['brGap','Brothers: time between barrages',5,'seconds'],
   ['skN','Soul Seekers: count',10,'count'],['skInt','Soul Seekers: time between volleys',2.2,'seconds'],['skSp','Soul Seekers: dart speed',320,'px/s'],['skDmg','Soul Seekers: dart damage',6,'damage'],
-  ['mlSp','Whispering Maelstrom: speed',85,'px/s'],['mlR','Whispering Maelstrom: radius',210,'radius px'],['mlDps','Whispering Maelstrom: damage per second at its centre',45,'damage']]},
- {id:'catast',title:'Catastrophe',name:'Catastrophe',fill:'#6b1420',line:'#2fd3d0',text:'#fff',stats:[['hp','Health',150,'HP'],['ifr','Immunity frames after a hit',.33,'seconds']]},
- {id:'cataclys',title:'Cataclysm',name:'Cataclysm',fill:'#7a2a3a',line:'#c24a9a',text:'#fff',stats:[['hp','Health',150,'HP'],['ifr','Immunity frames after a hit',.33,'seconds']]},
- {id:'sepul',title:'Sepulcher',name:'Sepulcher',fill:'#5e2a26',line:'#b8903a',text:'#fff',stats:[['hp','Health',350,'HP'],['ifr','Immunity frames after a hit',.33,'seconds']]},
- {id:'soulsk',title:'Soul Seeker',name:'Soul Seeker',fill:'#6a1f2e',line:'#e0405a',text:'#fff',stats:[['hp','Health',40,'HP'],['ifr','Immunity frames after a hit',.2,'seconds']]});
+  ['mlSp','Whispering Maelstrom: speed',85,'px/s'],['mlR','Whispering Maelstrom: radius',190,'radius px'],['mlDps','Whispering Maelstrom: damage per second at its centre',28,'damage']]},
+ {id:'catast',title:'Catastrophe',name:'Catastrophe',fill:'#6b1420',line:'#2fd3d0',text:'#fff',stats:[['hp','Health',120,'HP'],['ifr','Immunity frames after a hit',.33,'seconds']]},
+ {id:'cataclys',title:'Cataclysm',name:'Cataclysm',fill:'#7a2a3a',line:'#c24a9a',text:'#fff',stats:[['hp','Health',120,'HP'],['ifr','Immunity frames after a hit',.33,'seconds']]},
+ {id:'soulsk',title:'Soul Seeker',name:'Soul Seeker',fill:'#6a1f2e',line:'#e0405a',text:'#fff',stats:[['hp','Health',1,'HP'],['ifr','Immunity frames after a hit',.2,'seconds']]});
 /* ===== ZOMBIES (V24) ===== */
 /* ===== TIMER / EGGS (V30) ===== */
 SECTIONS.push({id:'tball',title:'Timer (game mode)',name:'Timer Ball',fill:'#ffffff',line:'#9a9aa8',text:'#000',stats:[
@@ -826,7 +824,7 @@ SECTIONS.push({id:'gerson',title:'Gerson',char:true,name:'Gerson',fill:'#64A926'
  ['crN','Creeping Rain: arrows',50,'count'],['crDur','Creeping Rain: duration',4,'seconds'],['crSp','Creeping Rain: arrow speed (all equal)',170,'px/s'],['crDmg','Creeping Rain: damage per arrow',11,'damage'],
  ['sxN','Spiral Blitz: slams',20,'count'],['sxInt','Spiral Blitz: time between afterimages',.1,'seconds'],['sxTel','Spiral Blitz: warning time before each slam',.3,'seconds'],['sxDmg','Spiral Blitz: damage per slam',12,'damage'],
  ['gap','Time between attacks',2.2,'seconds']]});
-{const NORM={"match":{"seed":571416471},"knight":{"dr":30,"gap":3.3},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":2,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"nreg":2,"sz":1.3},"sans":{"bbDmg":10,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":2.2},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":8,"bsLife":1.2},"pv":{"dmul":2,"hp":1000,"vtDmg":20,"gap":3},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200},"wither":{"arMul":0.6},"warden":{"dr":0,"rgHits":6,"bmDmg":100},"edragon":{"cExpDmg":30,"cRegen":10},"frieren":{"vzDmg":50,"dmRockDmg":10,"dmExpDmg":50,"zpW":100},"soul":{"yDmg":7,"yRate":0.33,"yVuln":1.5,"ySp":900,"yLife":3}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
+{const NORM={"match":{"seed":571416471},"knight":{"dr":30,"gap":3.3},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":2,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"nreg":4,"sz":1.3},"sans":{"bbDmg":10,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":2.2},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":8,"bsLife":1.2},"pv":{"dmul":2,"hp":1000,"vtDmg":20,"gap":3},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200},"wither":{"arMul":0.6},"warden":{"dr":0,"rgHits":6,"bmDmg":100},"edragon":{"cExpDmg":30,"cRegen":10},"frieren":{"vzDmg":50,"dmRockDmg":10,"dmExpDmg":50,"zpW":100},"soul":{"yDmg":7,"yRate":0.33,"yVuln":1.5,"ySp":900,"yLife":3}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
 for(const [id,v] of [['grimm',1.4],['warden',1.5],['flowery',1.3],['knight',1.25]]){const sc=SECTIONS.find(s=>s.id===id);if(sc&&!sc.stats.find(x=>x[0]==='dmul'))sc.stats.push(['dmul','Damage multiplier (everything it deals)',v,'multiplier']);}   /* V25.4: balance knob */
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
 SECTIONS.push({id:'fusion',title:'Fusion',char:true,special:true,name:'Fusion',fill:'#bdbdc6',line:'#ffffff',text:'#000',stats:[
@@ -1084,7 +1082,6 @@ MOVES.calamitas=[{id:'darts',name:'BRIMSTONE DARTS',when:'Attack cycle',desc:'Ho
  {id:'charge4',name:'SKULL CHARGE x4',when:'Attack cycle',desc:'Turns translucent as a warning, condenses her force field into a demonic skull and charges through the target 4 times (2 once she enters her second phase).'},
  {id:'charge2',name:'SKULL CHARGE x2',when:'Attack cycle',desc:'The same, with 2 charges (1 in her second phase).'},
  {id:'bh',kind:P,name:'BULLET HELLS',when:'Start, 75%, 50%, 30%, 10% health',desc:'Immobile (and taking 85% less damage) while waves of hellblasts cross the arena from the edges with gaps. Later bullet hells add fireblasts, gigablasts and flame skulls.'},
- {id:'sep',kind:P,name:'SEPULCHER',when:'10% health',desc:'Summons the Sepulcher. She cannot be hurt until it is destroyed, and fires half as many shots while it lives. It charges her every few seconds, releasing a ring of accelerating darts. The ten brimstone hearts are simplified into one ball.'},
  {id:'bros',kind:P,name:'CATASTROPHE & CATACLYSM',when:'50% health',desc:'She teleports above the target and summons her brothers. She is untouchable until both fall. Catastrophe fires slashes and Cataclysm fires fists, swapping sides between barrages. Each gets a stronger second phase (accelerating slashes and a delayed lunge slice, double fists and an energy sphere that streams fists back).'},
  {id:'maelstrom',kind:P,name:'WHISPERING MAELSTROM',when:'30% health',desc:'A huge maelstrom drifts after the nearest enemy for the rest of the fight, hurting far more near its centre.'},
  {id:'seekers',kind:P,name:'SOUL SEEKERS',when:'20% health',desc:'A rotating ring of 10 soul seekers fires synchronised dart volleys. She is untouchable until they are all destroyed.'},
@@ -1144,7 +1141,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V33.2.1';
+const VERSION='V33.3';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

@@ -88,8 +88,8 @@ function reset(){
  else{
   const ro=cfg.roster.map((r,i)=>({...r,i,id:(r.id==='random'||r.id==='trandom')?(RNDP[i]=RNDP[i]||pickRandom(r.id==='trandom')):r.id,tm:FIX?0:BOSS?(r.boss?0:1):(FFAM?i:r.team)}));
   if(BOSS&&!ro.some(r=>r.tm===0)){ro[0].tm=0;}
-  ro.sort((a,b)=>a.tm-b.tm);const n=ro.length;
-  R0=E.R0=LONG?34:(n<=3?38:n<=6?30:24);
+  ro.sort((a,b)=>a.tm-b.tm);const n=ro.length,nAct=T1?new Set(ro.map(r=>r.tm)).size:n;   /* team 1v1: size follows the fighters on the field, not the whole roster */
+  R0=E.R0=LONG?34:(nAct<=3?38:nAct<=6?30:24);
   ro.forEach((r,k)=>{let f;
    if(BOSS&&r.tm===0){f=mkF(r.id,0,'#ff4d4d',cx,cy,rnd()*6.28,5.5);f.hp=f.mx=f.hp*100;f.boss=1;f.name=f.name;}
    else{const pn=BOSS?n-1:n,pk=BOSS?k-1:k,a=6.283*pk/pn-1.57,fx2=BOSS?.42:PLUS?.3:.36,fy2=BOSS?.42:PLUS?.3:.36;
@@ -222,8 +222,8 @@ function cloneAll(id){id=id||'dup';E.cloned=1;for(const q of OR)if(q.id===id&&!q
  cloneSnd();}
 E.mv=(c,id)=>moveOn(c,id,E.MV);
 E.cancelAtk=f=>{f.gen++;f.frz=0;f.chg=0;f.hid=0;f.pulse=0;f.stk=null;f.sw=null;};   /* knocked out of whatever it was doing */
-E.madReq=f=>{const os=OR.filter(o=>o!==f&&!o.dead);if(os.length<=1)return os;const rest=os.filter(o=>o.id!=='sword'&&o.id!=='ssword'&&o.id!=='xbow'&&!isDup(o));return rest.length?rest:os;};   /* Sword and Duplicator hit counts only matter in a 1v1 */
-E.mcnt=(f,o)=>{const m=ST.mah,h=f.hb||{};if(o.id==='sword'||o.id==='ssword'||o.id==='xbow')return[h[o.id]||0,m.adSwHit];if(isDup(o))return[h[o.id]||0,m.adDupHit];return[o.atkN,LONG?m.adAtkL:m.adAtk];};   /* [progress, needed] for one opponent */
+E.madReq=f=>{const os=OR.filter(o=>o!==f&&!o.dead&&!o.bench);if(os.length<=1)return os;const rest=os.filter(o=>o.id!=='sword'&&o.id!=='ssword'&&o.id!=='xbow'&&!isDup(o));return rest.length?rest:os;};   /* Sword and Duplicator hit counts only matter in a 1v1 */
+E.mcnt=(f,o)=>{const m=ST.mah,h=f.hb||{};if(o.id==='sword'||o.id==='ssword'||o.id==='xbow')return[h[o.id]||0,m.adSwHit];if(isDup(o))return[h[o.id]||0,m.adDupHit];return[o.atkN-((f.mb&&f.mb.get(o))||0),LONG?m.adAtkL:m.adAtk];};   /* [progress, needed] for one opponent */
 E.mrd=(f,o)=>{const c=E.mcnt(f,o);return c[0]>=c[1];};   /* has this opponent done enough to be adapted to? */
 function drawPk(k){g.save();g.translate(k.x,k.y);g.fillStyle='#19e619';g.fillRect(-22,-22,44,44);g.lineWidth=3;g.strokeStyle='#000';g.strokeRect(-22,-22,44,44);g.restore();txt('+'+k.v,k.x,k.y+1,10,'#000','center');}
 function pickups(){if((!LONG&&!ZOM)||PV)return;
@@ -235,7 +235,8 @@ function pickups(){if((!LONG&&!ZOM)||PV)return;
  for(let i=PK.length-1;i>=0;i--){const k=PK[i];for(const f of F){if(f.dead||f.clone||f.minion||f.last)continue;if(Math.abs(f.x-k.x)<f.r+22&&Math.abs(f.y-k.y)<f.r+22&&Math.hypot(f.x-cl(f.x,k.x-22,k.x+22),f.y-cl(f.y,k.y-22,k.y+22))<f.r){f.hp=Math.min(f.mx,f.hp+k.v);if(f.pl&&E.soulHeal)E.soulHeal(f);flt('+'+k.v,'#19e619',f);spr('spark',k.x,k.y,1.5);burst(k.x,k.y,12,['#19e619','#fff'],260,4,0,.6);PK.splice(i,1);break;}}}}
 function t1Deploy(){for(const k in E.BN){const bn=E.BN[k];if(!bn.length)continue;const cur=E.act[k];if(cur&&!cur.dead&&!cur.clone)continue;if(cur&&cur.dead){if(cur.deadT===undefined)cur.deadT=t;if(t-cur.deadT<.8)continue;}
   const n=bn.shift(),foes=F.filter(o=>!o.dead&&o.tm!==n.tm&&!o.minion);let best=n.spot,bd=-1;for(let i=0;i<16;i++){const a=i*6.2832/16,px=AR.x+AR.w/2+Math.cos(a)*AR.w*.34,py=AR.y+AR.h/2+Math.sin(a)*AR.h*.34,d=foes.length?Math.min(...foes.map(o=>Math.hypot(o.x-px,o.y-py))):0;if(d>bd){bd=d;best=[px,py];}}
-  n.x=best[0];n.y=best[1];n.bench=0;n.frz=t+.5;n.next=t+1.2;n.flash=t+.4;F.push(n);E.act[k]=n;E.ring(n.x,n.y,70,n.ring,.4);E.spr('poof',n.x,n.y,1.6);E.bk=bsOf(n);if(E.onSpawn)E.onSpawn(n);E.bk=1;}}
+  n.x=best[0];n.y=best[1];n.bench=0;if(n.id==='mah'){n.mb=new Map();n.hb={};for(const o of F)if(o!==n&&!o.dead&&!o.bench)n.mb.set(o,o.atkN||0);}for(const m of F)if(m.id==='mah'&&m.mb&&m!==n)m.mb.set(n,n.atkN||0);   /* Mahoraga only counts moves made after he (or the fighter) steps in */
+  n.frz=t+.5;n.next=t+1.2;n.flash=t+.4;F.push(n);E.act[k]=n;E.ring(n.x,n.y,70,n.ring,.4);E.spr('poof',n.x,n.y,1.6);E.bk=bsOf(n);if(E.onSpawn)E.onSpawn(n);E.bk=1;}}
 function winCheck(){if(T1)t1Deploy();
  if(TMR){const b=E.tball&&E.tball();if(b&&b.dead&&!over){over=t;E.tdone=t;win={label:'TIME '+t.toFixed(1)+'s',col:'#ffffff'};if(E.tmEnd)E.tmEnd(t);}return;}
  if(EGG){if((E.egKilled||0)>=ST.egg.egGoal&&!over){over=t;E.tdone=t;win={label:'TIME '+t.toFixed(1)+'s',col:'#DED8C2'};if(E.egEnd)E.egEnd(t);}return;}
@@ -268,7 +269,7 @@ function step(dt){
   if(!over&&!f.minion&&!isDup(f)&&f.id!=='xbow'&&t>=f.next&&f.frz<=t&&!f.tw&&!f.kb)begin(f);}
  E.sp=null;E.tick&&E.tick(dt);E.sp=null;
  grid();pickups();
- for(const f of OR)if(f.id==='mah'&&!f.dead&&!f.ad&&!f.adDone&&t>1&&!PV&&E.mv('mah','adapt')){if(ZOM){if((E.zw||0)>=10)E.adapt(f);}else{const rq=E.madReq(f);if(rq.length&&rq.every(o=>E.mrd(f,o)))E.adapt(f);}}   /* zombies: he adapts at wave 10 */
+ for(const f of OR)if(f.id==='mah'&&!f.dead&&!f.bench&&!f.ad&&!f.adDone&&t>1&&!PV&&E.mv('mah','adapt')){if(ZOM){if((E.zw||0)>=10)E.adapt(f);}else{const rq=E.madReq(f);if(rq.length&&rq.every(o=>E.mrd(f,o)))E.adapt(f);}}   /* zombies: he adapts at wave 10 */
  for(let i=0;i<F.length&&i<4096;i++){const a=F[i];if(a.dead||a.hid||a.domOut)continue;const cx=gx(a.x),cy=gy(a.y);
   for(let y=Math.max(0,cy-1);y<=Math.min(GH-1,cy+1);y++)for(let x=Math.max(0,cx-1);x<=Math.min(GW-1,cx+1);x++)for(let j=head[y*GW+x];j>=0;j=nxt[j]){
    if(j<=i)continue;const b=F[j];if(b.dead||b.hid||b.domOut)continue;if((a.clone||a.var)&&(b.clone||b.var)&&(t-a.born<.4||t-b.born<.4))continue;

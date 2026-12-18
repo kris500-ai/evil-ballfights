@@ -2088,32 +2088,29 @@ function cBH(f,lv,done){const S=ST.calamitas;f.bh=1;f.pos='';f.vx=f.vy=0;f.frz=T
   if(lv>=4)for(let k=0;k<5;k++)cP(f,AR.x-20,AR.y+(k+.5)*AR.h/5,0,260,{r:11,dmg:S.bhDmg,wave:1,life:9,col:'#ffb04a'});}));
  cS(f,.6+W.length*S.bhWave+1.2,()=>{f.bh=0;f.frz=0;done&&done();});}
 /* Sepulcher: a ball that charges her every few seconds, releasing a dense ring of accelerating darts */
-function cSepulcher(f){const S=ST.calamitas;f.sep=[cMk(f,'sepul',AR.x+AR.w/2,AR.y+AR.h-60,.9)];f.sep[0].nx=T()+2.5;flt('SEPULCHER','#b8903a',{x:f.x,y:f.y,r:f.r});}
 function cBros(f){const S=ST.calamitas,e=eN(f);const cx=e?e.x:AR.x+AR.w/2,cy=e?e.y:AR.y+AR.h/2;ring(f.x,f.y,100,'#ff3b3b',.4);const [x,y]=E.fit(cx,cy-260,f.r);f.x=x;f.y=y;
  const [lx,ly]=E.fit(cx-380,cy,34),[rx,ry]=E.fit(cx+380,cy,34);const a=cMk(f,'catast',lx,ly,1),b=cMk(f,'cataclys',rx,ry,1);a.bro='slash';b.bro='fist';a.nx=b.nx=T()+1.5;a.side=-1;b.side=1;f.bros=[a,b];flt('CATASTROPHE & CATACLYSM','#ff7a5a',{x:f.x,y:f.y,r:f.r});}
 function cSeekers(f){const S=ST.calamitas;f.sks=[];for(let i=0;i<S.skN;i++){const m=cMk(f,'soulsk',f.x,f.y,.5);m.ang=i*6.2832/S.skN;f.sks.push(m);}f.skNext=T()+2;flt('SOUL SEEKERS','#e0405a',{x:f.x,y:f.y,r:f.r});}
 /* Whispering Maelstrom: drifts toward the nearest enemy, damage grows toward its centre */
 function cMael(f){const S=ST.calamitas;let tk=0,x=f.x,y=f.y;f.mael=1;addH({k:'cmael',src:f,x,y,r:0,life:9999,upd:(h,dt)=>{if(f.dead){h.life=0;return;}const e=eN(f);const sp=S.mlSp*(cAlive(f.sks)?.8:1);if(e){const d=Math.hypot(e.x-x,e.y-y)||1;x+=(e.x-x)/d*sp*dt;y+=(e.y-y)/d*sp*dt;}h.x=x;h.y=y;tk-=dt;if(Math.random()<dt*50)burst(x+(rnd()-.5)*S.mlR*1.6,y+(rnd()-.5)*S.mlR*1.6,1,CF,60,4,0,.5);
-  if(tk<=0){tk=.25;for(const o of foes(f)){if(o.hid||o.dead||o.minion)continue;const d=Math.hypot(o.x-x,o.y-y);if(d<S.mlR+o.r){const k=1-d/(S.mlR+o.r);dmg(f,o,S.mlDps*.25*k*k*2,{noifr:1,snd:1});}}}},
+  if(tk<=0){tk=.4;for(const o of foes(f)){if(o.hid||o.dead||o.minion)continue;const d=Math.hypot(o.x-x,o.y-y);if(d<S.mlR+o.r){const k=1-d/(S.mlR+o.r);dmg(f,o,S.mlDps*.4*k*k*2,{noifr:1,snd:1});}}}},
  draw:(g,h)=>{g.save();const R=S.mlR;const gr=g.createRadialGradient(x,y,6,x,y,R);gr.addColorStop(0,'rgba(20,0,0,.8)');gr.addColorStop(.6,'rgba(160,20,30,.35)');gr.addColorStop(1,'rgba(255,60,60,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,R,0,7);g.fill();g.strokeStyle='rgba(255,120,100,.6)';g.lineWidth=3;for(let i=0;i<4;i++){g.beginPath();g.arc(x,y,R*(.25+i*.2),T()*3+i*1.7,T()*3+i*1.7+3);g.stroke();}g.restore();}});}
 IMPL.calamitas={darts:cT(cDarts,s=>4),hell:cT(cHell,s=>4),giga2:cT((f,fin)=>cGiga(f,fin,2),s=>4),giga4:cT((f,fin)=>cGiga(f,fin,4),s=>6),charge4:cT((f,fin)=>cCharge(f,fin,4),s=>6),charge2:cT((f,fin)=>cCharge(f,fin,2),s=>4)};
 const _cPrev=E.cond;E.cond=(f,id)=>{if(f.id==='calamitas')return !f.atk&&!f.bh&&!f.busy&&CYC[f.ci||0]===id;return _cPrev?_cPrev(f,id):true;};
 /* event queue triggered by health */
 const cEv=[[1.01,'intro'],[.75,'bh1'],[.5,'bh2'],[.3,'bh3'],[.2,'sk'],[.1,'bh4']];
-function cRun(f,k,fin){const S=ST.calamitas;if(k==='intro')cBH(f,0,fin);else if(k==='bh1')cBH(f,1,fin);else if(k==='bh2')cBH(f,2,()=>{cBros(f);fin();});else if(k==='bh3')cBH(f,3,()=>{cMael(f);fin();});else if(k==='sk'){cSeekers(f);fin();}else if(k==='bh4')cBH(f,4,()=>{cSepulcher(f);fin();});}
+function cRun(f,k,fin){const S=ST.calamitas;if(k==='intro')cBH(f,0,fin);else if(k==='bh1')cBH(f,1,fin);else if(k==='bh2')cBH(f,2,()=>{cBros(f);fin();});else if(k==='bh3')cBH(f,3,()=>{cMael(f);fin();});else if(k==='sk'){cSeekers(f);fin();}else if(k==='bh4')cBH(f,4,fin);}
 const _tkC=E.tick;E.tick=dt=>{_tkC(dt);const t=T();for(const f of F){if(f.id!=='calamitas'||f.minion)continue;const S=ST.calamitas;
   if(f.dead||f.dying){for(const m of F)if(m.owner===f&&!m.dead&&m.minion&&m.noai)E.die(m);continue;}
   if(f.ci===undefined){f.ci=0;f.ev=0;f.pos='above';f.next=99;}
   if(f.ev<cEv.length&&!f.atk&&!f.bh&&!f.busy&&f.hp<=cEv[f.ev][0]*f.mx){const k=cEv[f.ev][1];f.ev++;f.busy=1;f.next=t+99;f.vx=f.vy=0;f.bhT=t;cRun(f,k,()=>{f.busy=0;f.next=t+S.gap;});}
   if(f.atk&&!f.atkT)f.atkT=t;if(!f.atk)f.atkT=0;if(f.atk&&t-f.atkT>12){f.dsh=0;f.al=0;f.frz=0;cEnd(f);f.atkT=0;}   /* watchdog */
   f.pdr=f.bh?t+.2:0;   /* targetable during bullet hells, but with heavy damage reduction (pfDR) */
-  f.untg=(cAlive(f.sep)||cAlive(f.bros)||cAlive(f.sks))?1:0;
+  f.untg=(cAlive(f.bros)||cAlive(f.sks))?1:0;
   if(f.bros&&!f.bdone&&!cAlive(f.bros)){f.bdone=1;f.ph2=1;f.next=t+1.5;ring(f.x,f.y,200,'#ff3b3b',.6);sh(10);flt('SHE LAUGHS','#ff7a5a',{x:f.x,y:f.y,r:f.r});}
   if(f.hp<=.4*f.mx&&!f.bros)f.ph2=1;
   /* hover: above or beside the target */
   if(!f.bh&&!f.dsh&&!f.al&&f.pos){const e=eN(f);if(e){const tx=f.pos==='side'?e.x+(f.side||1)*320:e.x,ty=f.pos==='side'?e.y:e.y-250;const [px,py]=E.fit(tx,ty,f.r);const d=Math.hypot(px-f.x,py-f.y);if(d>6){const v=Math.min(d/dt,S.mv*(f.ph2?1.3:1));f.x+=(px-f.x)/d*v*dt;f.y+=(py-f.y)/d*v*dt;}f.vx=f.vy=0;if(t>=f.next-.03&&!f.atk&&!f.busy)f.frz=Math.min(f.frz,t);else f.frz=Math.max(f.frz,t+.12);}}   /* when an attack is due, stop holding her still so the engine can start it (the hold used to block every attack after a bullet hell) */
-  /* sepulcher */
-  for(const m of f.sep||[]){if(m.dead)continue;const e=eN(f);m.frz=t+.2;if(m.dsh){const dx=f.x-m.x,dy=f.y-m.y,d=Math.hypot(dx,dy)||1;if(d<f.r+m.r){m.dsh=0;m.nx=t+S.spGap;ring(f.x,f.y,90,'#b8903a',.4);burst(f.x,f.y,30,CF,500,5,0,.5);cRing(f,f.x,f.y,S.spN,S.spSp0,S.spDmg,rnd()*6,S.spAcc);sh(5);}else{m.x+=dx/d*S.spDash*dt;m.y+=dy/d*S.spDash*dt;}}else{m.ph=(m.ph||0)+dt;m.x+=Math.cos(m.ph*.7)*60*dt;m.y+=Math.sin(m.ph*1.3)*40*dt;[m.x,m.y]=E.fit(m.x,m.y,m.r);if(t>=m.nx)m.dsh=1;}}
   /* brothers */
   for(const m of f.bros||[]){if(m.dead)continue;const e=eN(f);if(!e)continue;const p2=m.hp<=.4*m.mx||f.bros.some(o=>o!==m&&o.dead);m.frz=t+.2;m.t2=(m.t2||0)+dt;const tx=e.x+m.side*380,ty=e.y+Math.sin(m.t2)*60;const [px,py]=E.fit(tx,ty,m.r);m.x+=(px-m.x)*Math.min(1,dt*2);m.y+=(py-m.y)*Math.min(1,dt*2);
    if(t>=m.nx){m.nx=t+S.brGap;m.side*=-1;const n=S.brN,iv=S.brInt*(p2?.65:1);m.bn=0;for(let i=0;i<n;i++)cS(f,i*iv,()=>{if(m.dead||f.dead)return;const e2=eN(f);if(!e2)return;const a=Math.atan2(e2.y-m.y,e2.x-m.x);
@@ -2126,7 +2123,7 @@ const _tkC=E.tick;E.tick=dt=>{_tkC(dt);const t=T();for(const f of F){if(f.id!=='
   if(f.sks){let k=0;const alive=f.sks.filter(m=>!m.dead&&!m.dying);for(const m of alive){m.ang+=dt*1.3;m.x=f.x+Math.cos(m.ang)*(f.r+70);m.y=f.y+Math.sin(m.ang)*(f.r+70);m.frz=t+.2;}
    if(alive.length&&t>=f.skNext){f.skNext=t+S.skInt;for(const m of alive){const e=eN(f);if(e)cP(f,m.x,m.y,Math.atan2(e.y-m.y,e.x-m.x),S.skSp,{r:6,dmg:S.skDmg,life:5});}whoosh();}}
 }};
-L.catast=f=>{body(f,f.fill,f.line,4);hpt(f,'#fff','#000');};L.cataclys=L.catast;L.sepul=L.catast;L.soulsk=L.catast;
+L.catast=f=>{body(f,f.fill,f.line,4);hpt(f,'#fff','#000');};L.cataclys=L.catast;L.soulsk=L.catast;
 L.calamitas=f=>{const t=T(),r=f.r,fa=f.dsh?'#ff2a2a':CB;g.save();
  /* cosmetic force field */
  const R=r*(f.dsh?1.55:1.38)*(1+.03*Math.sin(t*4)),gr=g.createRadialGradient(f.x,f.y,r*.85,f.x,f.y,R);gr.addColorStop(0,'rgba(255,40,60,0)');gr.addColorStop(.75,'rgba(255,60,80,.18)');gr.addColorStop(.93,'rgba(255,70,90,'+(f.ph2?.75:.5)+')');gr.addColorStop(1,'rgba(255,70,90,0)');g.fillStyle=gr;g.beginPath();g.arc(f.x,f.y,R,0,7);g.fill();
