@@ -332,3 +332,6 @@ body.only main section,body.only main>section{border:0!important;padding:0!impor
  .instabs button{padding:12px;font-size:12px}
 }
 @media(max-width:759px){.inshead{padding-right:0}.insid{padding-right:52px}.insright{width:100%;box-sizing:border-box}.insright .insstats{width:100%;padding:0!important;box-sizing:border-box}}
+/* V34.5 */
+.lbt tr.unbr td{background:rgba(120,20,26,.28)}
+.cfilt select.all,.cfilt select option[value=""]{background:#10301a;color:#c9ffd6}.cfilt select.all{border-color:#3f9a58}
