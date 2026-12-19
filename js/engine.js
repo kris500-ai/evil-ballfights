@@ -80,14 +80,14 @@ function mkF(id,tm,ring,x,y,a,rm){const s=ST[id],sec=SECTIONS.find(q=>q.id===id)
   home:s.turn||0,pool:0,dying:0,deathDone:0,dummy:id==='dummy'?1:0,root:null,boss:0,seen:id==='mah'?new Set():null,atkN:0,dealt:0,adDone:0,fill:sec.fill||'#16161b',line:sec.line||'#9a9aa8',text:sec.text||'#fff',name:sec.name||'Skeleton'};}
 E.mkF=mkF;
 let RNDP=[];   /* random characters stay the same on Rematch; Rematch with new seed rerolls them */
-const pickRandom=all=>{let l=CHARS.filter(c=>!c.bossOnly&&!c.special);if(!all){const k=l.filter(c=>!(ST[c.id]&&ST[c.id].rndBl));if(k.length)l=k;}return l[(Math.random()*l.length)|0].id;};   /* normal Random skips characters with the blacklist toggle on; True Random picks from everyone */
+const pickRandom=kind=>{let l=CHARS.filter(c=>!c.bossOnly&&!c.special);if(kind==='random'){const k=l.filter(c=>!(ST[c.id]&&ST[c.id].rndBl));if(k.length)l=k;}else if(kind==='urandom'){const k=l.filter(c=>ST[c.id]&&ST[c.id].rndBl);if(k.length)l=k;}return l[(Math.random()*l.length)|0].id;};   /* normal Random skips characters with the blacklist toggle on; True Random picks from everyone */
 function reset(){
  t=0;E.t=0;E.sh=0;E.ts=1;E.ff=0;E.BN={};E.act={};E.tdone=null;E.dom=null;E.domFirst=null;E.domCdEnd=0;E.domCdLen=0;oaT=-1;for(const a of [F,H,FX,PT,Q,OR])a.length=0;over=0;win=null;ended=false;acc=0;LS={};seed=ST.match.seed|0;
  const cx=AR.x+AR.w/2,cy=AR.y+AR.h/2;
  if(INSP){R0=E.R0=38;cv.width=cv.height=420;const h=mkF(INSP,0,'#fff',cx,cy,Math.PI/2);h.sa=Math.PI/2;h.orig=1;h.next=1e9;F.push(h);OR.push(h);E.insH=h;return;}   /* V33.4: ?inspect=id draws one character for the inspect menu */
  if(PV){applyPvOv();R0=E.R0=BOSS?34:(LONG?34:38);let h;if(BOSS){h=mkF(PV.ch,0,'#ff4d4d',cx,cy,rnd()*6.28,5.5);h.hp=h.mx=h.hp*100;h.boss=1;}else h=mkF(PV.ch,0,'#ffffff',AR.x+110,cy,0);h.orig=1;h.next=PV.ch==='stick'?.8:1e9;const d=mkF('dummy',1,'#888888',BOSS?AR.x+AR.w-150:(PV.ch==='sword'||PV.ch==='ssword'||PV.ch==='xbow')?cx+AR.w*.1:AR.x+AR.w-110,cy,0);d.vx=d.vy=0;d.sp=0;d.home=0;d.next=1e9;F.push(h,d);OR.push(h);pv={ph:0,at:0,dur:0,t0:.8};}
  else{
-  const ro=cfg.roster.map((r,i)=>({...r,i,id:(r.id==='random'||r.id==='trandom')?(RNDP[i]=RNDP[i]||pickRandom(r.id==='trandom')):r.id,tm:FIX?0:BOSS?(r.boss?0:1):(FFAM?i:r.team)}));
+  const ro=cfg.roster.map((r,i)=>({...r,i,id:(r.id==='random'||r.id==='trandom'||r.id==='urandom')?(RNDP[i]=RNDP[i]||pickRandom(r.id)):r.id,tm:FIX?0:BOSS?(r.boss?0:1):(FFAM?i:r.team)}));
   if(BOSS&&!ro.some(r=>r.tm===0)){ro[0].tm=0;}
   ro.sort((a,b)=>a.tm-b.tm);const n=ro.length,nAct=T1?new Set(ro.map(r=>r.tm)).size:n;   /* team 1v1: size follows the fighters on the field, not the whole roster */
   R0=E.R0=LONG?34:(nAct<=3?38:nAct<=6?30:24);

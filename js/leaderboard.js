@@ -7,7 +7,7 @@ const NOTE={z:'Every Zombies match with exactly one fighter logs its final wave 
  e:'Every Eggs match with exactly one fighter logs the time it took to break all the eggs. Lower is better: the fastest run is green and the slowest is red. A character\'s scores are wiped whenever its stats, move toggles or mechanics change. Special characters are not ranked.'};
 COLS.m=[];NOTE.m='Every character ranked by balance tier, from High SS down to Low C. The win rate is how often the character beat the 20 normal characters in the balance test. Special characters are not ranked.';
 let KIND='z';try{KIND=localStorage.getItem('ballfights.lbkind')||'z';}catch(e){}if(!COLS[KIND])KIND='z';
-const SORT={};   /* per table: {k:column key,d:1 for high-to-low, -1 for low-to-high} */
+const SORT={};let FL={n:true,u:true};try{FL=Object.assign(FL,JSON.parse(localStorage.getItem('ballfights.lbfl')));}catch(e){}   /* per table: {k:column key,d:1 for high-to-low, -1 for low-to-high} */
 function table(el,list){table0(el,list);const LB=LBS[KIND],ms=list.filter(c=>!(LB[c.id]&&LB[c.id].runs.length));if(ms.length){const d=document.createElement('details');d.className='lbmiss';d.innerHTML='<summary style="color:#ff4d4d;cursor:pointer;margin-top:8px">Not on this leaderboard ('+ms.length+')</summary><p style="color:#ff4d4d;margin:6px 0">'+ms.map(c=>c.name).join(', ')+'</p>';el.append(d);}}
 function table0(el,list){el.innerHTML='';const LB=LBS[KIND],tm=KIND!=='z';
  const rows=list.filter(c=>LB[c.id]&&LB[c.id].runs.length).map(c=>{const r=LB[c.id].runs,w=r.map(x=>x.w),d=r.map(x=>x.d);return{c,nm:c.name,n:r.length,aw:avg(w),hw:tm?Math.min(...w):Math.max(...w),lw:tm?Math.max(...w):Math.min(...w),ad:avg(d),hd:Math.max(...d),ld:Math.min(...d)};});
@@ -27,6 +27,10 @@ function mainTable(el){const rows=CHARS.filter(c=>TIERS[c.id]).map(c=>({c,t:TIER
 function draw(){const sg=document.getElementById('lbkind');sg.innerHTML='';for(const [k,n] of [['m','Main'],['z','Zombies'],['t','Timer'],['e','Eggs']]){const b=document.createElement('button');b.textContent=n;b.dataset.k=k;b.className=KIND===k?'on':'';b.onclick=()=>{KIND=k;try{localStorage.setItem('ballfights.lbkind',k);}catch(e){}draw();};sg.append(b);}
  document.getElementById('lbnote').textContent=NOTE[KIND];const sec=document.getElementById('lbU').parentNode,h1=document.getElementById('lbN').parentNode.querySelector('h2');
  if(KIND==='m'){mainTable(document.getElementById('lbN'));document.getElementById('lbU').innerHTML='';sec.style.display='none';h1.textContent='All characters';return;}
- sec.style.display='';h1.textContent='Normal characters';table(document.getElementById('lbN'),norm);table(document.getElementById('lbU'),unb);}
+ sec.style.display='none';document.getElementById('lbU').innerHTML='';h1.textContent='Characters';
+ const el=document.getElementById('lbN'),list=[...norm,...unb].filter(c=>unb.includes(c)?FL.u:FL.n);table(el,list);
+ const bar=document.createElement('div');bar.className='lbfl';bar.innerHTML='<span>Show:</span>';
+ for(const [k,n] of [['n','Normal'],['u','Unbalanced']]){const b=document.createElement('button');b.textContent=n;b.className=FL[k]?'on':'';b.setAttribute('aria-pressed',FL[k]);b.onclick=()=>{FL[k]=!FL[k];try{localStorage.setItem('ballfights.lbfl',JSON.stringify(FL));}catch(e){}draw();};bar.append(b);}
+ el.prepend(bar);}
 document.getElementById('clearlb').onclick=()=>{if(confirm('Clear every leaderboard score (Zombies, Timer and Eggs)?')){saveLb({},'z');saveLb({},'t');saveLb({},'e');location.reload();}};
 draw();
