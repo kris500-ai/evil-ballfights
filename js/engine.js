@@ -82,7 +82,7 @@ E.mkF=mkF;
 let RNDP=[];   /* random characters stay the same on Rematch; Rematch with new seed rerolls them */
 const pickRandom=kind=>{let l=CHARS.filter(c=>!c.bossOnly&&!c.special);if(kind==='random'){const k=l.filter(c=>!(ST[c.id]&&ST[c.id].rndBl));if(k.length)l=k;}else if(kind==='urandom'){const k=l.filter(c=>ST[c.id]&&ST[c.id].rndBl);if(k.length)l=k;}return l[(Math.random()*l.length)|0].id;};   /* normal Random skips characters with the blacklist toggle on; True Random picks from everyone */
 function reset(){
- t=0;E.t=0;E.sh=0;E.ts=1;E.ff=0;E.BN={};E.act={};E.tdone=null;E.dom=null;E.domFirst=null;E.domCdEnd=0;E.domCdLen=0;oaT=-1;for(const a of [F,H,FX,PT,Q,OR])a.length=0;over=0;win=null;ended=false;acc=0;LS={};seed=ST.match.seed|0;
+ if(E.tlClear)E.tlClear();t=0;E.t=0;E.sh=0;E.ts=1;E.ff=0;E.BN={};E.act={};E.tdone=null;E.dom=null;E.domFirst=null;E.domCdEnd=0;E.domCdLen=0;oaT=-1;for(const a of [F,H,FX,PT,Q,OR])a.length=0;over=0;win=null;ended=false;acc=0;LS={};seed=ST.match.seed|0;
  const cx=AR.x+AR.w/2,cy=AR.y+AR.h/2;
  if(INSP){R0=E.R0=38;cv.width=cv.height=420;const h=mkF(INSP,0,'#fff',cx,cy,Math.PI/2);h.sa=Math.PI/2;h.orig=1;h.next=1e9;F.push(h);OR.push(h);E.insH=h;return;}   /* V33.4: ?inspect=id draws one character for the inspect menu */
  if(PV){applyPvOv();R0=E.R0=BOSS?34:(LONG?34:38);let h;if(BOSS){h=mkF(PV.ch,0,'#ff4d4d',cx,cy,rnd()*6.28,5.5);h.hp=h.mx=h.hp*100;h.boss=1;}else h=mkF(PV.ch,0,'#ffffff',AR.x+110,cy,0);h.orig=1;h.next=PV.ch==='stick'?.8:1e9;const d=mkF('dummy',1,'#888888',BOSS?AR.x+AR.w-150:(PV.ch==='sword'||PV.ch==='ssword'||PV.ch==='xbow')?cx+AR.w*.1:AR.x+AR.w-110,cy,0);d.vx=d.vy=0;d.sp=0;d.home=0;d.next=1e9;F.push(h,d);OR.push(h);pv={ph:0,at:0,dur:0,t0:.8};}
@@ -100,6 +100,18 @@ function reset(){
   if(E.soulInit)E.soulInit(OR);}
  dupT=ST.dup.int;dupTs={dup:ST.dup.int,mutant:ST.mutant.int};E.cloned=0;ds=1;E.MV=loadMv();pkNext=BOSS?0:PLUS?ST.match.pkPInt:ST.match.pkInt;PK.length=0;document.getElementById("pause").textContent='Pause';paused=false;
 }
+/* ---- V34.7 Timeline (longform): who defeated whom, and with what ---- */
+const TLON=!PV&&!INSP&&LONG&&!ZL&&!TMR;let TLUI=null;
+const tlTitle=x=>String(x||'').toLowerCase().replace(/(^|[\s(\-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+const tlRoot=o=>{let k=o,i=0;while(k&&(k.owner||k.root)&&(k.owner||k.root)!==k&&i++<4)k=k.owner||k.root;return k;};
+function tlHit(src,tg){const k=tlRoot(src);if(!k||k===tg)return;tg.lk=k;tg.lkT=t;let lb='';if(k.id==='flowery'&&k.om)lb='Omega Flowery';else if(src===k&&!['sword','ssword','xbow','stick'].includes(k.id))lb=tlTitle(k.lab);tg.lkL=lb;}
+const tlDot=f=>'<span class="dot'+(f.id==='soul'?' heart':f.id==='psoul'?' heart grey':'')+'" style="background:'+f.fill+';border-color:'+f.line+'"></span>';
+function tlUI(){if(TLUI)return TLUI;TLUI=document.createElement('div');TLUI.id='timeline';TLUI.innerHTML='<button class="tlh" aria-expanded="true">Timeline</button><div class="tll" aria-live="polite"></div>';document.body.append(TLUI);TLUI.querySelector('.tlh').onclick=()=>{const c=TLUI.classList.toggle('col');TLUI.querySelector('.tlh').setAttribute('aria-expanded',!c);};if(innerWidth<1000)TLUI.classList.add('col');return TLUI;}
+function tlDeath(f){const ui=tlUI(),k=f.lk&&t-f.lkT<12&&f.lk!==f?f.lk:null,box=ui.querySelector('.tll');
+ const row=document.createElement('div');row.className='tle';row.innerHTML=tlDot(f)+' <b>'+f.name+'</b>'+(k?' was slain by '+tlDot(k)+' <b>'+k.name+'</b>'+(f.lkL?' using '+f.lkL:'')+'.':' was eliminated.')+' <i>'+Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+'</i>';
+ box.append(row);box.scrollTop=box.scrollHeight;}
+E.tlClear=()=>{if(TLUI)TLUI.querySelector('.tll').innerHTML='';};
+if(TLON)tlUI();
 E.opmLS=tg=>{tg.hp=Math.max(1,tg.mx*ST.opm.lsHeal);tg.last=1;tg.flash=0;E.ring(tg.x,tg.y,140,'#ff2a2a',.5);burst(tg.x,tg.y,20,['#ff2a2a','#fff'],300,5,0,.7);E.sh=Math.max(E.sh,8);};
 function die(f){if(f.dead||f.dying)return;if(PV&&f.pvk&&f.deathDone){f.pvk=0;f.dying=0;f.deathDone=0;f.as2=0;f.rage=0;f.om=0;f.col=0;if(f.pvmx)f.mx=f.pvmx;f.hp=f.mx;f.invT=0;f.frz=0;f.hid=0;f.untg=0;f.vx=f.vy=0;return;}   /* Moves page: preview characters come back so the move can repeat */E.sp=f;if(f.al&&E.fwAlDie)E.fwAlDie(f);   /* Flowery's Green leaves lingering flames */
  if(f.id==='flowery'&&!f.deathDone&&!over&&!f.minion&&E.fwDeath&&E.fwDeath(f))return;   /* Flowery becomes Omega Flowery */
@@ -111,7 +123,7 @@ if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo an
  if(f.id==='asriel'&&!f.deathDone&&!over&&!f.minion&&E.asDeath&&E.asDeath(f))return;   /* Asriel: Hyper Goner between phases, Angel of Death before the end */
  if(f.egg&&!f.cnt){f.cnt=1;E.egKilled=(E.egKilled||0)+1;}   /* egg counter updates the instant an egg breaks */
  if(E.noDie&&E.noDie(f))return;   /* Timer: the tested character cannot die */
- f.dead=1;f.hp=0;f.gen++;oaT=-1;
+ f.dead=1;f.hp=0;f.gen++;oaT=-1;if(TLON&&f.orig&&!f.minion&&!f.clone)tlDeath(f);
  if(f.clone){if(F.length<250){burst(f.x,f.y,6,[f.fill,'#fff'],200,3,200,.4);}}
  else{spr('poof',f.x,f.y,(f.orig&&!f.var)?3:1.6);E.ring(f.x,f.y,(f.orig&&!f.var)?120:60,f.ring,.35);burst(f.x,f.y,(f.orig&&!f.var)?30:10,[f.ring,'#fff'],320,4,200,.7);E.thud(!!(f.orig&&!f.var));E.sh=Math.max(E.sh,(f.orig&&!f.var)?10:3);}
  if(f.id==='wither')for(const o of F)if(o.owner===f)die(o);
@@ -123,7 +135,8 @@ E.fmt=n=>Math.ceil(n).toLocaleString('en-US');
 E.numCol=f=>{if(f.id==='mah'){if(f.hy>t)return['#ffd84a','#000'];if(f.hr>t)return['#ff2a2a','#000'];}if(f.last)return[Math.sin(t*12)>0?'#ff2a2a':'#8a0000','#000'];if(f.kr)return['#ff00ff','#000'];if(f.wth>t)return['#2a2b30','#fff'];if(f.psn>t)return['#8dff9a','#000'];return null;};
 /* One entry point for all damage: Sans dodges, Mahoraga adapts, Wither armors, immunity frames. */
 const inVoid=tg=>!!(E.dom&&E.dom.kind==='gojo'&&E.dom.inside.has(tg));   /* Sans cannot dodge inside Unlimited Void */
-E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut||(tg.untg&&tg.id!=='flowery'))return false;   /* Flowery is untargetable while his allies live but area damage still hurts him */
+E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut||(tg.untg&&tg.id!=='flowery'))return false;
+ if(TLON&&src&&src.id&&src!==tg)tlHit(src,tg);   /* Flowery is untargetable while his allies live but area damage still hurts him */
  if(tg.pl&&E.soulParry&&E.soulParry(tg,src,n,o))return false;   /* the Soul's parry */
  if(tg.perch>t&&E.hh&&E.hh.r>0&&!o.sure&&E.dShield&&E.dShield(tg,E.hh))return false;   /* Ender Dragon: perched, ranged projectiles are deflected */
  if(!o.sure&&(tg.hid||tg.invT>t))return false;   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
@@ -224,8 +237,9 @@ function cloneAll(id){id=id||'dup';E.cloned=1;for(const q of OR)if(q.id===id&&!q
  cloneSnd();}
 E.mv=(c,id)=>moveOn(c,id,E.MV);
 E.cancelAtk=f=>{f.gen++;f.frz=0;f.chg=0;f.hid=0;f.pulse=0;f.stk=null;f.sw=null;};   /* knocked out of whatever it was doing */
-E.madReq=f=>{const os=OR.filter(o=>o!==f&&!o.dead&&!o.bench);if(os.length<=1)return os;const rest=os.filter(o=>o.id!=='sword'&&o.id!=='ssword'&&o.id!=='xbow'&&!isDup(o));return rest.length?rest:os;};   /* Sword and Duplicator hit counts only matter in a 1v1 */
-E.mcnt=(f,o)=>{const m=ST.mah,h=f.hb||{};if(o.id==='sword'||o.id==='ssword'||o.id==='xbow')return[h[o.id]||0,m.adSwHit];if(isDup(o))return[h[o.id]||0,m.adDupHit];return[o.atkN-((f.mb&&f.mb.get(o))||0),LONG?m.adAtkL:m.adAtk];};   /* [progress, needed] for one opponent */
+E.SINGLE=new Set(['sword','ssword','xbow','speedy','orbislam']);   /* characters with one way of attacking: Mahoraga counts hits from them instead of attacks */
+E.madReq=f=>{const os=OR.filter(o=>o!==f&&!o.dead&&!o.bench);if(os.length<=1)return os;const rest=os.filter(o=>!E.SINGLE.has(o.id)&&!isDup(o));return rest.length?rest:os;};   /* Sword and Duplicator hit counts only matter in a 1v1 */
+E.mcnt=(f,o)=>{const m=ST.mah,h=f.hb||{};if(E.SINGLE.has(o.id))return[h[o.id]||0,m.adSwHit];if(isDup(o))return[h[o.id]||0,m.adDupHit];return[o.atkN-((f.mb&&f.mb.get(o))||0),LONG?m.adAtkL:m.adAtk];};   /* [progress, needed] for one opponent */
 E.mrd=(f,o)=>{const c=E.mcnt(f,o);return c[0]>=c[1];};   /* has this opponent done enough to be adapted to? */
 function drawPk(k){g.save();g.translate(k.x,k.y);g.fillStyle='#19e619';g.fillRect(-22,-22,44,44);g.lineWidth=3;g.strokeStyle='#000';g.strokeRect(-22,-22,44,44);g.restore();txt('+'+k.v,k.x,k.y+1,10,'#000','center');}
 function pickups(){if((!LONG&&!ZOM)||PV)return;

@@ -335,3 +335,14 @@ body.only main section,body.only main>section{border:0!important;padding:0!impor
 /* V34.5 */
 .lbt tr.unbr td{background:rgba(120,20,26,.28)}
 .cfilt select.all,.cfilt select option[value=""]{background:#10301a;color:#c9ffd6}.cfilt select.all{border-color:#3f9a58}
+/* V34.7 */
+.dot.rnd.bg{background:linear-gradient(90deg,#1f7bff,#18d36a,#1f7bff);background-size:300% 100%}
+#timeline{position:fixed;left:14px;top:96px;z-index:40;width:250px;max-height:56vh;display:flex;flex-direction:column;background:rgba(10,10,10,.92);border:3px solid #fff;font-size:10px}
+#timeline .tlh{background:#fff;color:#000;border:0;padding:8px 10px;font:700 10px "Press Start 2P","Courier New",monospace;text-align:left;cursor:pointer}
+#timeline .tll{overflow-y:auto;padding:6px 8px;display:flex;flex-direction:column;gap:7px;min-height:34px}
+#timeline .tll:empty::before{content:"No defeats yet.";color:#8a8a98}
+#timeline .tle{line-height:1.5;color:#d8d8e0}#timeline .tle b{color:#fff}#timeline .tle i{font-style:normal;color:#7a7a88;margin-left:4px}
+#timeline .tle .dot{width:14px;height:14px;display:inline-block;vertical-align:-2px;border-width:2px}
+#timeline.col .tll{display:none}
+body.focus #timeline{left:104px;top:auto;bottom:14px;max-height:40vh}
+body.soulmode #timeline{display:none}
