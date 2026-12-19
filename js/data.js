@@ -147,7 +147,7 @@ const PVON=1;
   ['pyDur','Parry & Counter: guard duration',1.6,'seconds'],['pyDmg','Parry & Counter: counter damage',96,'damage'],['pyL','Parry & Counter: counter reach',1100,'px'],['pyW','Parry & Counter: counter width',90,'px'],
   ['plTel','Pillar Slam: warning time',.7,'seconds'],['plSR','Pillar Slam: slam radius',110,'radius px'],['plSDmg','Pillar Slam: slam damage',72,'damage'],['plW','Flame Geysers: pillar width',70,'px'],['plGap','Flame Geysers: gap between pillars',55,'px'],['plDmg','Flame Geysers: damage',84,'damage'],['plWaves','Flame Geysers: waves (each wave shifts the gaps)',1,'count'],
   ['spN','Infection Spit: blobs',16,'count'],['spInt','Infection Spit: time between blobs',.07,'seconds'],['spDmg','Infection Spit: damage',48,'damage'],['spR','Infection Spit: splash radius',48,'radius px'],['spW','Infection Spit: spread over the arena',.55,'fraction'],['spFlight','Infection Spit: flight time',.9,'seconds'],
-  ['vlN','Infection Shot Volley: streams',4,'count'],['vlPer','Infection Shot Volley: orbs per stream',6,'count'],['vlInt','Infection Shot Volley: time between orbs',.08,'seconds'],['vlGapT','Infection Shot Volley: pause between streams',.3,'seconds'],['vlAng','Infection Shot Volley: alternating angle',22,'degrees'],['vlSp','Infection Shot Volley: orb speed',640,'px/s'],['vlDmg','Infection Shot Volley: damage',36,'damage'],
+  ['vlN','Infection Shot Volley: waves (each sweeps the opposite way)',2,'count'],['vlPer','Infection Shot Volley: orbs per wave',12,'count'],['vlInt','Infection Shot Volley: time between orbs',.08,'seconds'],['vlGapT','Infection Shot Volley: pause between waves',.3,'seconds'],['vlAng','Infection Shot Volley: fan width',70,'degrees'],['vlSp','Infection Shot Volley: orb speed',640,'px/s'],['vlDmg','Infection Shot Volley: damage',36,'damage'],
   ['bsN','Bouncing Slam: slams',4,'count'],['bsInt','Bouncing Slam: time between slams',.8,'seconds'],['bsDmg','Bouncing Slam: slam damage',72,'damage'],['bsR','Bouncing Slam: slam radius',105,'radius px'],['bsGlobs','Bouncing Slam: globs per slam',5,'count'],['bsGDmg','Bouncing Slam: glob damage',36,'damage'],['bsGSp','Bouncing Slam: glob speed',420,'px/s'],['bsLife','Bouncing Slam: glob lifetime',2.4,'seconds'],
   ['gap','Time between attacks',1.6,'seconds']]};
  const ar={id:'anchor',title:'Chain Anchor',stats:[['hp','Health (each)',8*X,'HP'],['ifr','Immunity frames after a hit',.2,'seconds'],['decay','Natural health decay while the chains hold',1,'HP/s']]};
@@ -1154,7 +1154,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V34.7';
+const VERSION='V34.8';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
