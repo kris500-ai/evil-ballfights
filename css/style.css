@@ -250,3 +250,36 @@ body.duel .stage{align-items:stretch}
 .fchk span{position:absolute;inset:0;border-radius:6px;border:3px solid var(--c);background:transparent;box-sizing:border-box}
 .fchk input:checked+span{background:var(--c);box-shadow:0 0 0 2px #fff inset}
 .fchk input:focus-visible+span{outline:2px solid #fff}
+body.insp{background:transparent;overflow:hidden}body.insp header,body.insp .bar,body.insp .pvnav,body.insp .pvsl{display:none!important}
+body.insp .stage{padding:0;display:block}body.insp canvas#c{position:fixed;left:0;top:0;width:100%!important;height:100%!important;max-height:none;background:transparent}
+/* V33.4: inspect menu */
+.card .inf{display:grid;place-items:center;margin-left:auto;flex:none;width:20px;height:20px;border:2px solid currentColor;border-radius:50%;font:700 12px Georgia,"Times New Roman",serif;font-style:italic;line-height:1;opacity:.35;cursor:pointer;transition:opacity .12s,transform .12s}
+.card .inf:hover,.card .inf:focus-visible{opacity:1;transform:scale(1.12);outline:none}
+body.insopen{overflow:hidden}
+.insov{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.72);backdrop-filter:blur(3px);display:grid;place-items:center;padding:14px;animation:insin .14s ease-out}
+@keyframes insin{from{opacity:0}to{opacity:1}}
+.inspanel{position:relative;width:min(860px,100%);height:min(680px,calc(100vh - 28px));display:flex;flex-direction:column;background:#101014;border:3px solid #fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.7)}
+.insx{position:absolute;top:12px;right:12px;z-index:3;width:34px;height:34px;display:grid;place-items:center;background:#fff;color:#000;border:0;border-radius:8px;font-size:17px;font-weight:700;cursor:pointer;padding:0}
+.insx:hover{background:#ff4d4d;color:#fff}
+.inshead{flex:none;position:relative;display:flex;align-items:center;gap:6px;padding:18px 64px 18px 0;background:radial-gradient(120% 140% at 0% 50%,#2a2a34 0,#000 62%);border-bottom:3px solid #2c2c36;min-height:172px;flex-wrap:wrap}
+.insball{flex:none;width:210px;height:150px;position:relative;overflow:hidden}
+.insball iframe{position:absolute;left:-52px;top:-75px;width:300px;height:300px;border:0;background:transparent;pointer-events:none}
+.insid{flex:1 1 300px;min-width:0;padding-left:6px}
+.insid h2{margin:0 0 10px;font:700 clamp(16px,2.6vw,26px)/1.15 "Press Start 2P","Courier New",monospace;color:#fff;text-shadow:0 3px 0 #000}
+.instier{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:#1b1b22;border:2px solid #34343f;font-weight:700;font-size:16px;box-shadow:inset 0 0 14px rgba(255,255,255,.05)}
+.instier svg{width:26px;height:26px;flex:none}
+.insstats{flex:1 1 100%;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:0 0 0 16px}
+.inspill{display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:14px;background:#1b1b22;border:2px solid #34343f;min-width:116px}
+.inspill svg{width:26px;height:26px;flex:none}
+.inspill b{font-size:17px;white-space:nowrap}
+.insbody{flex:1 1 0;min-height:0;width:100%;border:0;background:#0b0b0e}
+.instabs{flex:none;display:grid;grid-template-columns:1fr 1fr;border-top:3px solid #2c2c36}
+.instabs button{padding:14px;border:0;border-radius:0;background:#000;color:#9a9aa8;font:700 14px "Press Start 2P","Courier New",monospace;cursor:pointer}
+.instabs button.on{background:#2a2a34;color:#fff;box-shadow:inset 0 3px 0 var(--y,#ffe600)}
+.instabs button:hover{color:#fff}
+@media(min-width:760px){.inshead{flex-wrap:nowrap}.insstats{flex:none;padding:0}}
+body.only{background:#0b0b0e}body.only header,body.only .toc,body.only main section>h2,body.only main section>.note,body.only main section>.row,body.only #legend,body.only #pastebox,body.only .sech h2,body.only #totop,body.only .totop{display:none!important}
+body.only .layout{display:block}body.only main{padding:6px 14px}body.only .sech{margin:6px 0}body.only .movebox{margin-bottom:6px}
+body.only main section,body.only main>section{border:0!important;padding:0!important;margin:0!important;background:none!important}
+body.only .move{grid-template-columns:28px 22px minmax(150px,1fr) 110px 2fr 44px}
+.instier{white-space:nowrap}.insid{flex:1 1 auto}.inspill{min-width:0;padding:8px 11px}.inspill b{font-size:15px}

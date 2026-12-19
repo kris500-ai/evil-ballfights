@@ -1,4 +1,5 @@
 const $=s=>document.querySelector(s);
+const ONLY=new URLSearchParams(location.search).get('only');if(ONLY)document.body.classList.add('only');   /* V33.4: embedded in a character's inspect menu */
 function toc(items){const t=$('#toc'),SS=loadStats(),un=[],sp=[];t.innerHTML='<h3>Contents</h3>';for(const [id,name,c] of items){const a=document.createElement('a');a.href='#sec-'+id;a.innerHTML='<span class="dot'+(id==='soul'?' heart':'')+'" style="background:'+c.fill+';border-color:'+c.line+'"></span> '+name;if(c.special)sp.push(a);else if(SS[id]&&SS[id].rndBl)un.push(a);else t.append(a);}
  if(un.length){const h=document.createElement('h3');h.className='toc2';h.textContent='Unbalanced';t.append(h);for(const a of un)t.append(a);}
  if(sp.length){const h=document.createElement('h3');h.className='toc2';h.textContent='Special';t.append(h);for(const a of sp)t.append(a);}}   /* V13.1: normal and unbalanced characters get separate contents tables */
@@ -17,7 +18,7 @@ function rename(row,c,m,cur){const nm=row.querySelector('.nm'),inp=document.crea
  inp.onkeydown=e=>{if(e.key==='Enter')done(true);else if(e.key==='Escape')done(false);e.stopPropagation();};inp.onblur=()=>done(true);inp.onclick=e=>{e.preventDefault();e.stopPropagation();};}
 function render(){
  const mv=loadMv(),root=$('#list');root.innerHTML='';toc(CHARS.map(c=>[c.id,c.name,c]));
- for(const c of CHARS){const ms=MOVES[c.id]||[],box=document.createElement('div');box.className='movebox sec';box.id='sec-'+c.id;
+ for(const c of CHARS){if(ONLY&&c.id!==ONLY)continue;const ms=MOVES[c.id]||[],box=document.createElement('div');box.className='movebox sec';box.id='sec-'+c.id;
   const h=document.createElement('div');h.className='sech';h.innerHTML=`<h2><span class="dot${c.id==='soul'?' heart':c.id==='psoul'?' heart grey':''}" style="background:${c.fill};border-color:${c.line}"></span> ${c.name}</h2>`;
   box.append(h);
   const act=mvSort(c.id,ms.filter(m=>m.kind!=='passive')),ord=[...act,...ms.filter(m=>m.kind==='passive')];
@@ -32,7 +33,7 @@ function render(){
     row.ondragover=e=>{if(drag&&drag.c===c.id&&drag.id!==m.id){e.preventDefault();row.classList.add('over');}};
     row.ondragleave=()=>row.classList.remove('over');
     row.ondrop=e=>{if(!drag||drag.c!==c.id)return;e.preventDefault();const ids=act.map(x=>x.id).filter(x=>x!==drag.id);ids.splice(ids.indexOf(m.id),0,drag.id);const o=loadMvOrder();o[c.id]=ids;saveMvOrder(o);drag=null;render();};   /* the new order is also the attack order in fights */
-    const pv=document.createElement('a');pv.className='pv';pv.href='fight.html?preview='+c.id+':'+m.id;pv.title='Preview this move';pv.setAttribute('aria-label','Preview '+dn);pv.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.2"/><path d="M15 15l6 6"/></svg>';pv.onclick=e=>e.stopPropagation();row.append(pv);}
+    const pv=document.createElement('a');pv.className='pv';pv.href='fight.html?preview='+c.id+':'+m.id;pv.title='Preview this move';pv.setAttribute('aria-label','Preview '+dn);pv.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.2"/><path d="M15 15l6 6"/></svg>';pv.onclick=e=>e.stopPropagation();if(ONLY)pv.target='_top';row.append(pv);}
    box.append(row);}
   root.append(box);}
  spy();

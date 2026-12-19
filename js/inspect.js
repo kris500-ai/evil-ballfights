@@ -1,0 +1,35 @@
+/* V33.4: character inspect menu (the (i) next to each character in character select) */
+(function(){
+const TC={'S+':'#ff5fa2',S:'#ffb62e',A:'#5ee06a',B:'#4da6ff',C:'#b4b4c0',Special:'#c08bff'};
+const MEDAL='<svg viewBox="0 0 24 24" fill="none" stroke="#e8b923" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h4l1 5H7zM17 3h-4l-1 5h5z" fill="#e8b923" fill-opacity=".25"/><circle cx="12" cy="15" r="6" fill="#e8b923" fill-opacity=".2"/><path d="M12 11.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="#e8b923"/></svg>';
+const ICO={z:'<svg viewBox="0 0 24 24" fill="none" stroke="#d8d8e0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V10m0-.8a1.5 1.5 0 0 1 3 0V11m0-.3a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.5A6 6 0 0 1 6 17l-2.6-4.4a1.4 1.4 0 0 1 2.3-1.5L7 12.5"/></svg>',
+ t:'<svg viewBox="0 0 24 24" fill="none" stroke="#d8d8e0" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5"/></svg>',
+ e:'<svg viewBox="0 0 24 24" fill="none" stroke="#d8d8e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.6M9.5 2.5h5"/></svg>'};
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+/* red (bottom of the leaderboard) to green (top), by rank among every character that has scores */
+function perf(id){const ST=loadStats(),out={};for(const k of ['z','t','e']){const lb=loadLb(k),vals=[];for(const c of CHARS){const e=lb[c.id];if(!e||!e.runs||!e.runs.length||(ST[c.id]&&lb[c.id].sig!==lbSig(c.id,ST,null,k)))continue;vals.push([c.id,avg(e.runs.map(r=>r.w))]);}
+  const me=vals.find(v=>v[0]===id);if(!me){out[k]=null;continue;}
+  const good=k==='z'?(a,b)=>a<b:(a,b)=>a>b,worse=vals.filter(v=>good(v[1],me[1])).length,eq=vals.filter(v=>v[1]===me[1]).length-1,q=vals.length>1?1-(worse+eq/2)/(vals.length-1):.5;
+  out[k]={v:me[1],q};}
+ return out;}
+const col=q=>`hsl(${Math.round(Math.max(0,Math.min(1,q))*120)},85%,56%)`;
+function open(id){const c=CHARS.find(q=>q.id===id);if(!c)return;close();
+ const tr=(typeof TIERS!=='undefined'&&TIERS[id])||['Special',''],tier=tr[0],sub=tr[1],tc=TC[tier]||'#fff',txt=tier==='Special'?'Special':(sub?sub+' ':'')+tier+' Tier',P=perf(id),ST=loadStats(),hp=ST[id]&&ST[id].hp;
+ const ov=document.createElement('div');ov.className='insov';ov.onclick=e=>{if(e.target===ov)close();};
+ const pill=(k,txtv,color)=>`<div class="inspill" title="${{z:'Zombies: average wave reached',t:'Timer: average time to destroy the timer ball',e:'Eggs: average time to break every egg'}[k]}">${ICO[k]}<b style="color:${color}">${txtv}</b></div>`;
+ const f=P.z?Math.round(P.z.v*10)/10:0;
+ ov.innerHTML=`<div class="inspanel" role="dialog" aria-label="${c.name}">
+  <button class="insx" aria-label="Close">&#10005;</button>
+  <div class="inshead"><div class="insball"><iframe title="${c.name}" src="fight.html?inspect=${id}&flip=1" tabindex="-1"></iframe></div>
+   <div class="insid"><h2>${c.name}</h2><div class="instier" style="color:${tc}">${MEDAL}<span>${txt}</span></div></div>
+   <div class="insstats">${pill('z',P.z?(f+' wave'+(f===1?'':'s')):'No data',P.z?col(P.z.q):'#888')}${pill('t',P.t?(Math.round(P.t.v*10)/10).toFixed(1)+'s':'No data',P.t?col(P.t.q):'#888')}${pill('e',P.e?(Math.round(P.e.v*10)/10).toFixed(1)+'s':'No data',P.e?col(P.e.q):'#888')}</div></div>
+  <iframe class="insbody" title="Details" src="moves.html?only=${id}"></iframe>
+  <div class="instabs"><button data-p="editor">Stats</button><button data-p="moves" class="on">Moves</button></div></div>`;
+ document.body.append(ov);document.body.classList.add('insopen');
+ const body=ov.querySelector('.insbody');ov.querySelector('.insx').onclick=close;
+ ov.querySelectorAll('.instabs button').forEach(b=>b.onclick=()=>{ov.querySelectorAll('.instabs button').forEach(x=>x.classList.toggle('on',x===b));body.src=(b.dataset.p==='editor'?'editor.html':'moves.html')+'?only='+id;});
+ addEventListener('keydown',esc);}
+function esc(e){if(e.key==='Escape')close();}
+function close(){const o=document.querySelector('.insov');if(o)o.remove();document.body.classList.remove('insopen');removeEventListener('keydown',esc);}
+window.InspectChar={open,close};
+})();

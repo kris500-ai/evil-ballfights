@@ -1,4 +1,5 @@
 const $=s=>document.querySelector(s);
+const ONLY=new URLSearchParams(location.search).get('only');if(ONLY)document.body.classList.add('only');   /* V33.4: embedded in a character's inspect menu */
 /* stat categories: coloured icon in front of every line */
 const IC={
  hp:['#22d82e','Health','<svg viewBox="0 0 14 14" fill="currentColor"><path d="M5 1h4v4h4v4H9v4H5V9H1V5h4z"/></svg>'],
@@ -25,7 +26,7 @@ function spy(){const links=[...document.querySelectorAll('#toc a')];if(!links.le
 addEventListener('scroll',spy,{passive:true});
 function render(){
  const ov=loadOv(),root=$('#sheet');root.innerHTML='';const tc=$('#toc'),UN=[],SP=[],SS0=loadStats();tc.innerHTML='<h3>Contents</h3>';
- for(const s of SECTIONS){if(s.hidden)continue;
+ for(const s of SECTIONS){if(s.hidden||(ONLY&&s.id!==ONLY))continue;
   const a=document.createElement('a');a.href='#sec-'+s.id;a.innerHTML=(ball(s)?ball(s)+' ':'')+s.title;if(s.special)SP.push(a);else if(s.char&&SS0[s.id]&&SS0[s.id].rndBl)UN.push(a);else tc.append(a);
   const h=document.createElement('div');h.className='sech sec';h.id='sec-'+s.id;
   h.innerHTML=`<h2>${ball(s)?ball(s)+' ':''}${s.title}</h2>`;
