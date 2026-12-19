@@ -1697,7 +1697,7 @@ function fwOmega(f){const S=ST.flowery,t0=T();f.dying=1;f.hp=1;f.gen++;f.vx=f.vy
 E.fwDeath=f=>{if(!E.mv('flowery','omega'))return false;fwOmega(f);return true;};
 const _tkFw=E.tick;E.tick=dt=>{_tkFw(dt);const S=ST.flowery,t=T();for(const q of F)if(q.al&&!q.dead&&!q.dying)fwAI(q,dt);
  for(const f of F){if(f.id!=='flowery'||f.dead||f.dying||f.minion)continue;const al=fwAl(f),th=[S.p1,S.p2,S.p3];f.fwSt=f.fwSt||0;
-  if(f.fwSt<3&&!al.length&&f.hp<=f.mx*th[f.fwSt]){f.hp=f.mx*th[f.fwSt];f.fwCap=f.hp;fwSummon(f,f.fwSt);f.fwSt++;f.untg=1;f.flash=t+.3;}   /* allies appear at 75%, 50% and 25%; he cannot be hurt until both fall */
+  if(f.fwSt<3&&(E.TMR||!al.length)&&f.hp<=f.mx*th[f.fwSt]){if(!E.TMR){f.hp=f.mx*th[f.fwSt];f.fwCap=f.hp;f.untg=1;}fwSummon(f,f.fwSt);f.fwSt++;f.flash=t+.3;}   /* Timer: every set of allies can stand at once, since the ball keeps taking damage */   /* allies appear at 75%, 50% and 25%; he cannot be hurt until both fall */
   if(f.untg){if(!fwAl(f).length){f.untg=0;f.flash=t+.4;ring(f.x,f.y,f.r*5,'#fff',.5);sh(10);if(f.hp>f.fwCap)f.hp=f.fwCap;}}}};
 L.flowery=f=>{const t=T(),r=f.r;if(f.fwHide>t)return;
  if(f.om){g.save();g.shadowColor=hsl(t*.7);g.shadowBlur=30;for(let k=0;k<22;k++){const a=k*Math.PI*2/22+t*2,L2=r*(1.5+.7*Math.sin(t*11+k*1.7));g.fillStyle=hsl(k/22+t*.8,60);g.beginPath();g.moveTo(f.x+Math.cos(a-.12)*r,f.y+Math.sin(a-.12)*r);g.lineTo(f.x+Math.cos(a)*(r+L2),f.y+Math.sin(a)*(r+L2));g.lineTo(f.x+Math.cos(a+.12)*r,f.y+Math.sin(a+.12)*r);g.closePath();g.fill();}g.restore();   /* a rainbow super-saiyan aura */
@@ -2185,8 +2185,12 @@ if(E.TMR){
    if(sp<1){const a0=rnd()*6.2832;bl.vx=Math.cos(a0)*S.tsp;bl.vy=Math.sin(a0)*S.tsp;}
    else if(sp>S.tsp){const ns=Math.max(S.tsp,sp*Math.exp(-dt*S.tdamp));bl.vx*=ns/sp;bl.vy*=ns/sp;}else{const ns=sp+(S.tsp-sp)*Math.min(1,dt*2);bl.vx*=ns/sp;bl.vy*=ns/sp;}
    bl.x+=bl.vx*dt;bl.y+=bl.vy*dt;const r=bl.r;if(bl.x<AR.x+r){bl.x=AR.x+r;bl.vx=Math.abs(bl.vx);}if(bl.x>AR.x+AR.w-r){bl.x=AR.x+AR.w-r;bl.vx=-Math.abs(bl.vx);}if(bl.y<AR.y+r){bl.y=AR.y+r;bl.vy=Math.abs(bl.vy);}if(bl.y>AR.y+AR.h-r){bl.y=AR.y+AR.h-r;bl.vy=-Math.abs(bl.vy);}bl.frz=0;}
+  if(!bl.dead)bl.untg=F.some(q=>q.orig&&!q.minion&&!q.clone&&q.dying)?1:0;   /* the ball cannot be finished while the tested character is changing phase */
   const ratio=bl.dead?0:bl.hp/bl.mx;
-  if(TS().link)for(const f of F){if(!f.orig||f.minion||f.clone||f.dead||f.dying||f.domActive||f.id==='tball')continue;f.hp=Math.min(f.mx,Math.max(1,f.mx*ratio+1));}   /* 2500/5000 ball = 251/500 health, so phases can be reached */
+  const POOLS={opm:f=>({b:ST.opm.hp,x:ST.opm.hp*ST.opm.lsHeal,p2:!!f.last,go:()=>E.opmLS(f)}),asriel:f=>({b:ST.asriel.hp,x:ST.asriel.p2hp,p2:!!f.as2,go:()=>{f.hp=0;E.die(f);}})};   /* characters with a second life: the ball must hold their whole health pool, phase after death included */
+  if(TS().link)for(const f of F){if(!f.orig||f.minion||f.clone||f.dead||f.dying||f.domActive||f.id==='tball')continue;const pf=POOLS[f.id]&&E.mv(f.id,f.id==='opm'?'laststand':'goner')?POOLS[f.id](f):null;
+   if(!pf){f.hp=Math.min(f.mx,Math.max(1,f.mx*ratio+1));continue;}
+   const rem=ratio*(pf.b+pf.x);if(pf.p2)f.hp=Math.min(f.mx,Math.max(1,rem));else if(rem>pf.x)f.hp=Math.min(f.mx,rem-pf.x+1);else{f.hp=1;pf.go();}}   /* 2500/5000 ball = 251/500 health, so phases can be reached */
  };
  E.tmEnd=t=>tLog('t',t);
  E.mHud=g=>{const cx=AR.x+AR.w/2,t=E.over&&E.over()?E.tdone:T();txt(tTime(t),cx,AR.y-48,20,'#fff','center','#000');};

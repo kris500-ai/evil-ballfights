@@ -100,6 +100,7 @@ function reset(){
   if(E.soulInit)E.soulInit(OR);}
  dupT=ST.dup.int;dupTs={dup:ST.dup.int,mutant:ST.mutant.int};E.cloned=0;ds=1;E.MV=loadMv();pkNext=BOSS?0:PLUS?ST.match.pkPInt:ST.match.pkInt;PK.length=0;document.getElementById("pause").textContent='Pause';paused=false;
 }
+E.opmLS=tg=>{tg.hp=Math.max(1,tg.mx*ST.opm.lsHeal);tg.last=1;tg.flash=0;E.ring(tg.x,tg.y,140,'#ff2a2a',.5);burst(tg.x,tg.y,20,['#ff2a2a','#fff'],300,5,0,.7);E.sh=Math.max(E.sh,8);};
 function die(f){if(f.dead||f.dying)return;if(PV&&f.pvk&&f.deathDone){f.pvk=0;f.dying=0;f.deathDone=0;f.as2=0;f.rage=0;f.om=0;f.col=0;if(f.pvmx)f.mx=f.pvmx;f.hp=f.mx;f.invT=0;f.frz=0;f.hid=0;f.untg=0;f.vx=f.vy=0;return;}   /* Moves page: preview characters come back so the move can repeat */E.sp=f;if(f.al&&E.fwAlDie)E.fwAlDie(f);   /* Flowery's Green leaves lingering flames */
  if(f.id==='flowery'&&!f.deathDone&&!over&&!f.minion&&E.fwDeath&&E.fwDeath(f))return;   /* Flowery becomes Omega Flowery */
 if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo and Sukuna cannot die while their domain is ready */
@@ -158,7 +159,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(o.wither&&E.mv('wither','decay')&&tg.id!=='wither'&&tg.id!=='skel'){tg.wth=t+ST.wfx.dur;tg.wSrc=src&&(src.own||src.root||src.owner||src);}if(o.poison&&E.mv('mutant','poison')){tg.psn=t+ST.pfx.dur;tg.pSrc=src&&(src.own||src.root||src.owner||src);}if(0)tg.wth=0;   /* Withers and Wither Skeletons are immune to the Wither effect */
  if(o.karma&&E.mv('sans','karma')){tg.kSrc=src&&(src.own||src.root||src.owner||src);if(!tg.kr)tg.kt=0;tg.kr=Math.min(ST.sans.krMax,tg.kr+1);tg.krEnd=t+ST.sans.krDur;burst(tg.x,tg.y,12,'#ff00ff',220,4,0,.7);E.ring(tg.x,tg.y,40+tg.kr*6,'#ff00ff',.5);}
  if(o.kb&&src){const a=Math.atan2(tg.y-src.y,tg.x-src.x);tg.vx+=Math.cos(a)*o.kb;tg.vy+=Math.sin(a)*o.kb;}
- if(tg.id==='opm'&&!tg.last&&tg.hp<=1&&E.mv('opm','laststand')){tg.hp=Math.max(1,tg.mx*ST.opm.lsHeal);tg.last=1;tg.flash=0;E.ring(tg.x,tg.y,140,'#ff2a2a',.5);burst(tg.x,tg.y,20,['#ff2a2a','#fff'],300,5,0,.7);E.sh=Math.max(E.sh,8);return true;}
+ if(tg.id==='opm'&&!tg.last&&tg.hp<=1&&E.mv('opm','laststand')){E.opmLS(tg);return true;}
  if(E.domCheck&&E.domCheck(tg))return true;   /* Gojo / Sukuna: cannot die before their domain */
  if(tg.hp<=0){die(tg);return true;}
  if(E.onHit)E.onHit(tg);return true;};
@@ -270,7 +271,7 @@ function step(dt){
   if(!over&&!f.minion&&!isDup(f)&&f.id!=='xbow'&&t>=f.next&&f.frz<=t&&!f.tw&&!f.kb)begin(f);}
  E.sp=null;E.tick&&E.tick(dt);E.sp=null;
  grid();pickups();
- for(const f of OR)if(f.id==='mah'&&!f.dead&&!f.bench&&!f.ad&&!f.adDone&&t>1&&!PV&&E.mv('mah','adapt')){if(ZOM){if((E.zw||0)>=10)E.adapt(f);}else{const rq=E.madReq(f);if(rq.length&&rq.every(o=>E.mrd(f,o)))E.adapt(f);}}   /* zombies: he adapts at wave 10 */
+ for(const f of OR)if(f.id==='mah'&&!f.dead&&!f.bench&&!f.ad&&!f.adDone&&t>1&&!PV&&E.mv('mah','adapt')){if(ZOM){if((E.zw||0)>=10)E.adapt(f);}else if(TMR||EGG){if((f.atkN||0)>=ST.mah.adAtk)E.adapt(f);}else{const rq=E.madReq(f);if(rq.length&&rq.every(o=>E.mrd(f,o)))E.adapt(f);}}   /* zombies: he adapts at wave 10 */
  for(let i=0;i<F.length&&i<4096;i++){const a=F[i];if(a.dead||a.hid||a.domOut)continue;const cx=gx(a.x),cy=gy(a.y);
   for(let y=Math.max(0,cy-1);y<=Math.min(GH-1,cy+1);y++)for(let x=Math.max(0,cx-1);x<=Math.min(GW-1,cx+1);x++)for(let j=head[y*GW+x];j>=0;j=nxt[j]){
    if(j<=i)continue;const b=F[j];if(b.dead||b.hid||b.domOut)continue;if((a.clone||a.var)&&(b.clone||b.var)&&(t-a.born<.4||t-b.born<.4))continue;
@@ -329,7 +330,7 @@ function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors
   if(HOVF===f&&!FOC&&!gone){g.save();rr(x,y,w,28,9);g.clip();g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x,y,w,28);g.restore();}   /* hover = click to focus */
   rr(x,y,w,28,9);g.lineWidth=2;g.strokeStyle=hc(f);g.stroke();
   txt(gone?'DEFEATED':(dd?(f.id==='mutant'?'MULTIPLY':'DUPLICATE'):E.nextName(f)),x+w/2,y+15,LONG?8:9,'#fff','center','#000');
-  let cnt='';if(dd)cnt='  x'+crowd;else if(f.id==='sans')cnt='  DODGE '+f.dodges;else if(f.id==='frieren')cnt='  MANA '+Math.round(f.mana===undefined?0:f.mana);else if(f.id==='kaizo'&&f.blk>0)cnt='  BLOCK x'+f.blk;else if(f.id==='gojo')cnt=f.domActive?'  DOMAIN':'  INF '+Math.round(100*(f.inf===undefined?1:f.inf/ST.gojo.infMax))+'%';else if(f.id==='sukuna'&&f.domActive)cnt='  DOMAIN';else if(f.id==='mah'){let b=null;for(const o of E.madReq(f)){const c=E.mcnt(f,o);if(!b||c[0]/c[1]<b[0]/b[1])b=c;}cnt=f.ad?'  ADAPTED':'  ADAPT '+(b?Math.min(b[0],b[1]):0)+'/'+(b?b[1]:ST.mah.adAtk);}   /* attacks the slowest opponent has made so far */
+  let cnt='';if(dd)cnt='  x'+crowd;else if(f.id==='sans')cnt='  DODGE '+f.dodges;else if(f.id==='frieren')cnt='  MANA '+Math.round(f.mana===undefined?0:f.mana);else if(f.id==='kaizo'&&f.blk>0)cnt='  BLOCK x'+f.blk;else if(f.id==='gojo')cnt=f.domActive?'  DOMAIN':'  INF '+Math.round(100*(f.inf===undefined?1:f.inf/ST.gojo.infMax))+'%';else if(f.id==='sukuna'&&f.domActive)cnt='  DOMAIN';else if(f.id==='mah'&&(TMR||EGG))cnt=f.ad?'  ADAPTED':'  ADAPT '+Math.min(f.atkN||0,ST.mah.adAtk)+'/'+ST.mah.adAtk;else if(f.id==='mah'){let b=null;for(const o of E.madReq(f)){const c=E.mcnt(f,o);if(!b||c[0]/c[1]<b[0]/b[1])b=c;}cnt=f.ad?'  ADAPTED':'  ADAPT '+(b?Math.min(b[0],b[1]):0)+'/'+(b?b[1]:ST.mah.adAtk);}   /* attacks the slowest opponent has made so far */
   const sz=LONG?8:8,segs=[[(f.boss?'BOSS ':'')+f.name.toUpperCase()+'  DMG ','#fff'],[fmtDmg(f.dealt||0),(f.dealt||0)>=1000?'#ff9e90':'#fff'],[cnt,'#fff']];   /* damage done this match; 1000+ gets a redder tint */
   g.font=sz+'px '+FONT;const ws=segs.map(q=>g.measureText(q[0]).width);let tx=x+w/2-ws.reduce((a,b)=>a+b,0)/2;segs.forEach((q,k)=>{if(q[0])txt(q[0],tx,y+46,sz,q[1],'left');tx+=ws[k];});
   g.restore();HUDR.push({f,x,y,w,h:28});});
@@ -371,7 +372,7 @@ function focusTick(){if(!FOC)return null;if(over){exitFocus();return null;}   /*
  }else if(FOCBACK){const b=FOCBACK;FOCBACK=null;if(!b.dead&&!b.dying)FOC=focTarget(b);}   /* domain over: back to the original fighter if still alive */
  if(FOC.dead||FOC.dying){const n=focAlive()[0];if(n){FOC=focTarget(n);}else{exitFocus();return null;}}
  CAM.x+=(FOC.x-CAM.x)*.25;CAM.y+=(FOC.y-CAM.y)*.25;focList();return FOC;}
-function insDraw(){const h=E.insH;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,420,420);if(!h)return;const S=Math.min(1.75,66/h.r);g.setTransform(S,0,0,S,210-h.x*S,210-h.y*S);g.imageSmoothingEnabled=false;E.look[h.id](h);}
+function insDraw(){const h=E.insH;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,420,420);if(!h)return;if(!h.fus&&(h.id==='orbislam'||h.id==='fusion')){try{E.tick(.016);E.tick(.016);}catch(e){}}const S=Math.min(1.75,66/h.r);g.setTransform(S,0,0,S,210-h.x*S,210-h.y*S);g.imageSmoothingEnabled=false;E.look[h.id](h);}
 function draw(){
  if(INSP){insDraw();return;}
  const foc=focusTick();
