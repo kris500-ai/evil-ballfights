@@ -283,3 +283,15 @@ body.only .layout{display:block}body.only main{padding:6px 14px}body.only .sech{
 body.only main section,body.only main>section{border:0!important;padding:0!important;margin:0!important;background:none!important}
 body.only .move{grid-template-columns:28px 22px minmax(150px,1fr) 110px 2fr 44px}
 .instier{white-space:nowrap}.insid{flex:1 1 auto}.inspill{min-width:0;padding:8px 11px}.inspill b{font-size:15px}
+/* V34.1 */
+.inshead{align-items:stretch;padding:0 64px 0 0;min-height:200px;gap:0}
+.insball{width:170px;height:auto;align-self:stretch;min-height:200px}
+.insball iframe{left:50%;margin-left:-150px;top:calc(40% - 150px)}
+.insid{align-self:center;padding:18px 0 18px 0}
+.instier,.inspill{font-family:"Press Start 2P","Courier New",monospace}
+.instier{font-size:13px}.instier span{padding-top:2px}
+.insstats{align-self:center;gap:12px;padding:0 0 0 14px}
+.inspill{flex-direction:column;justify-content:center;gap:12px;padding:14px 12px;min-width:96px;text-align:center;color:var(--c,#d8d8e0)}
+.inspill svg{width:40px;height:40px}
+.inspill b{font-size:12px;color:var(--c);line-height:1.4;white-space:normal}
+.inspill b{font-weight:400}

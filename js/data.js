@@ -855,6 +855,8 @@ SECTIONS.push({id:'plasmidia',title:'Plasmidia',char:true,name:'Plasmidia',fill:
  ['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']]});   /* V33 */
 /* V33.4: tiers shown in the inspect menu: id -> [tier, sub-tier]. Measured against the 20 normal characters. */
 const TIERS={'opm':['S','High'],'frieren':['S','High'],'gojo':['S','Mid'],'sukuna':['S','Mid'],'mah':['S','Low'],'yharon':['S','Low'],'flowery':['A','High'],'knight':['A','High'],'sans':['A','High'],'gerson':['A','Mid'],'grimm':['A','Mid'],'hk':['A','Low'],'lace':['A','Low'],'sonic':['A','Low'],'warden':['B','High'],'trobbio':['B','Mid'],'mario':['B','Mid'],'edragon':['B','Low'],'wither':['B','Low'],'xbow':['C','High'],'dup':['C','Mid'],'stick':['C','Low'],'sword':['C','Low'],'kaizo':['S+','High'],'ngrimm':['S+','High'],'asriel':['S+','High'],'calamitas':['S+','Mid'],'orbislam':['S+','Mid'],'pv':['S+','Mid'],'mutant':['S+','Mid'],'ssword':['S+','Low'],'ttrob':['S+','Low'],'lostlace':['S+','Low'],'plasmidia':['S+','Low']};
+/* win rate (0-1) in the V34 balance sweep: each character against the 20 normal characters (unbalanced ones against the same 20) */
+const WINRATE={'gojo':0.743,'sukuna':0.73,'frieren':0.776,'opm':0.789,'flowery':0.803,'knight':0.684,'sonic':0.414,'sans':0.671,'lace':0.421,'grimm':0.579,'hk':0.434,'mah':0.671,'mario':0.368,'wither':0.289,'edragon':0.336,'warden':0.559,'dup':0.197,'stick':0.184,'sword':0.184,'xbow':0.211,'trobbio':0.375,'yharon':0.588,'gerson':0.667,'kaizo':0.975,'pv':0.85,'asriel':0.9,'ngrimm':0.919,'lostlace':0.725,'mutant':0.863,'ssword':0.787,'ttrob':0.75,'calamitas':0.875,'orbislam':0.863,'plasmidia':0.738};
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
    its function to IMPL in js/attacks.js. It shows up on the Moves page automatically and joins the character's
@@ -1143,7 +1145,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V33.4';
+const VERSION='V34.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
