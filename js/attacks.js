@@ -2214,7 +2214,7 @@ if(E.EGG){
   g.save();g.strokeStyle='#8a8a8a';g.lineWidth=5;g.beginPath();g.moveTo(AR.x,AR.y);g.lineTo(AR.x+AR.w,AR.y);g.stroke();g.restore();};
 }
 /* ===================== FUSION (V31) ===================== */
-const isF=E.isF,FZ=f=>ST[f&&f.id==='orbislam'?'orbislam':'fusion'],FFAMx=()=>E.ffam();
+const isF=E.isF,FZ=f=>ST[f&&(f.id==='orbislam'||f.id==='speedy')?f.id:'fusion'],FFAMx=()=>E.ffam();
 function fInit(f,mods){const l=fusMods(mods&&mods.length!==undefined?mods:['speedy']);f.fus=1;f.ml=l.map(q=>q.k);f.has=new Set(f.ml);f.name=fusName(f.ml);f.cols=fusCols(f.ml);f.fill=f.cols[0];f.line='#ffffff';f.bn=0;f.sl=0;f.r0=f.r;f.sp0=f.sp;f.lzA=rnd()*6.283;f.spT=.8;f.drT=.6;f.orA=rnd()*6.283;f.lzT=0;f.stkCd=0;f.stk=null;f.oc=[];f.stT=0;f.orb=[];
  f.dpN=FZ(f).dpInt;fApply(f);}
 function fApply(f){const S=FZ(f);f.sl=f.has.has('slammy')?S.slInc*f.bn:0;if(f.has.has('speedy'))f.sp=Math.min(S.spMax,f.sp0+S.spInc*f.bn);if(f.has.has('grower'))f.r=Math.round(f.r0*Math.min(S.grMax,1+S.grInc*f.bn));}
@@ -2272,7 +2272,7 @@ function fDraw(f){const S=FZ(f);if(!f.has)return;const h=f.has;fGhost(f);g.save(
  g.restore();hpt(f,'#fff','#000');}
 L.fusion=f=>{fDraw(f);for(const c of F)if(isF(c)&&c.clone&&!c.dead&&c.root===f)fDraw(c);};
 const _nnFu=E.nextName;E.nextName=f=>isF(f)?'BOUNCES '+(f.bn||0)+(f.has&&f.has.has('duplicator')&&f.orig?'  COPIES x'+F.filter(o=>isF(o)&&!o.dead&&(o===f||o.root===f)).length:''):_nnFu(f);
-IMPL.fusion={};IMPL.orbislam={};L.orbislam=L.fusion;
+IMPL.fusion={};IMPL.orbislam={};IMPL.speedy={};L.orbislam=L.fusion;L.speedy=L.fusion;
 /* ===================== GERSON (V32) ===================== */
 const GFL='#64A926',GLN='#CFC3D4',GAR='#ff2a2a',GSC=['#3fae4a','#3f7fff','#ff3b3b','#ffd23f','#b05fff'];
 const gOk=f=>!f.dead&&!f.dying,gSw=f=>{f.sw0=T();whoosh();};

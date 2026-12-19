@@ -14,7 +14,7 @@ const ST=E.ST=loadStats();
 const BOSS=PV?PVB:cfg.mode==='boss',PLUS=PV?PVX:(!FIX&&!BOSS&&cfg.arena==='plus'),LONG=PV?(PVL||PVB||PVX):(BOSS||(!FIX&&cfg.arena!=='short')),SC=LONG?1:2,CW=LONG?1600:540,CH0=ZL?1090:BOSS?1240:(PLUS?1740:(LONG?960:880)),CH=CH0+((LONG&&!PV)?Math.max(0,Math.ceil(cfg.roster.length/6)-2)*58:0),FFAM=cfg.mode==='ffa'&&!BOSS&&!PV&&!FIX;
 if(CH>CH0)document.body.classList.add('tall');   /* more than 12 fighters: the page scrolls so every bar is reachable */
 const isDup=f=>!!f&&(f.id==='dup'||f.id==='mutant');   /* Duplicator and Mutant share the splitting rules */
-const isF=o=>o.id==='fusion'||o.id==='orbislam';
+const isF=o=>o.id==='fusion'||o.id==='orbislam'||o.id==='speedy';
 const bsOf=E.bsOf=f=>f&&f.boss&&!isDup(f)&&f.id!=='sword'&&f.id!=='ssword'&&f.id!=='xbow'?(ST.match.bk||1):1;   /* boss attacks and effects scale with the boss (not Duplicator or the Swords) */
 const AR=E.AR=ZL?{x:30,y:180,w:480,h:640}:BOSS?{x:20,y:20,w:1560,h:1000}:PLUS?{x:20,y:20,w:1560,h:1560}:LONG?{x:20,y:20,w:1560,h:780}:{x:30,y:110,w:480,h:480};
 const OB=E.OB=(LONG&&!BOSS&&!PLUS)?{cx:AR.x+AR.w/2,cy:AR.y+AR.h/2,s:100}:null;   /* square rotated 45 degrees = diamond; s = half side */
@@ -95,7 +95,7 @@ function reset(){
    if(BOSS&&r.tm===0){f=mkF(r.id,0,'#ff4d4d',cx,cy,rnd()*6.28,5.5);f.hp=f.mx=f.hp*100;f.boss=1;f.name=f.name;}
    else{const pn=BOSS?n-1:n,pk=BOSS?k-1:k,a=6.283*pk/pn-1.57,fx2=BOSS?.42:PLUS?.3:.36,fy2=BOSS?.42:PLUS?.3:.36;
     f=mkF(r.id,r.tm,BOSS?'#2f6bff':ZL?'#ffffff':TMR?(TTQ?TEAMS[r.team].c:'#ffffff'):(FFAM?FFA[r.i%FFA.length]:TEAMS[r.team].c),ZL?cx+(pk-(pn-1)/2)*Math.min(110,AR.w*.8/pn):cx+Math.cos(a)*AR.w*fx2,ZL?AR.y+AR.h*.82:cy+Math.sin(a)*AR.h*fy2,ZL?-1.57+(rnd()-.5)*1.2:a+3.14+(rnd()-.5)*1.2);if(BOSS){f.hp*=ST.match.bossParty;f.mx=f.hp;}}
-   f.orig=1;if(isF(r)&&E.fInit)E.fInit(f,r.id==='orbislam'?['slammy','orbital']:r.mods);OR.push(f);if(T1&&E.act[r.tm]){f.bench=1;f.spot=[f.x,f.y];(E.BN[r.tm]=E.BN[r.tm]||[]).push(f);}else{F.push(f);if(T1)E.act[r.tm]=f;}});   /* Teams 1v1: only each team's first fighter starts on the field */
+   f.orig=1;if(isF(r)&&E.fInit)E.fInit(f,r.id==='orbislam'?['slammy','orbital']:r.id==='speedy'?['speedy']:r.mods);OR.push(f);if(T1&&E.act[r.tm]){f.bench=1;f.spot=[f.x,f.y];(E.BN[r.tm]=E.BN[r.tm]||[]).push(f);}else{F.push(f);if(T1)E.act[r.tm]=f;}});   /* Teams 1v1: only each team's first fighter starts on the field */
   for(const f of OR)if(!f.bench&&E.onSpawn){E.bk=bsOf(f);E.onSpawn(f);E.bk=1;}
   if(E.soulInit)E.soulInit(OR);}
  dupT=ST.dup.int;dupTs={dup:ST.dup.int,mutant:ST.mutant.int};E.cloned=0;ds=1;E.MV=loadMv();pkNext=BOSS?0:PLUS?ST.match.pkPInt:ST.match.pkInt;PK.length=0;document.getElementById("pause").textContent='Pause';paused=false;
@@ -372,7 +372,7 @@ function focusTick(){if(!FOC)return null;if(over){exitFocus();return null;}   /*
  }else if(FOCBACK){const b=FOCBACK;FOCBACK=null;if(!b.dead&&!b.dying)FOC=focTarget(b);}   /* domain over: back to the original fighter if still alive */
  if(FOC.dead||FOC.dying){const n=focAlive()[0];if(n){FOC=focTarget(n);}else{exitFocus();return null;}}
  CAM.x+=(FOC.x-CAM.x)*.25;CAM.y+=(FOC.y-CAM.y)*.25;focList();return FOC;}
-function insDraw(){const h=E.insH;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,420,420);if(!h)return;if(!h.fus&&(h.id==='orbislam'||h.id==='fusion')){try{E.tick(.016);E.tick(.016);}catch(e){}}const S=Math.min(1.75,66/h.r);g.setTransform(S,0,0,S,210-h.x*S,210-h.y*S);g.imageSmoothingEnabled=false;E.look[h.id](h);}
+function insDraw(){const h=E.insH;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,420,420);if(!h)return;if(!h.fus&&(h.id==='orbislam'||h.id==='fusion'||h.id==='speedy')){try{E.tick(.016);E.tick(.016);}catch(e){}}const S=Math.min(1.75,66/h.r);g.setTransform(S,0,0,S,210-h.x*S,210-h.y*S);g.imageSmoothingEnabled=false;E.look[h.id](h);}
 function draw(){
  if(INSP){insDraw();return;}
  const foc=focusTick();
