@@ -281,7 +281,7 @@ function cutLine(f,ang,px,py,dm,pn,pdm,slice,box){const dx=Math.cos(ang),dy=Math
  if(slice)fx({k:'slice',dur:.8,draw:arClip((g,k,a)=>{g.save();g.translate(px,py);g.rotate(ang);g.lineCap='round';const w=Math.max(0,(1-k*1.6))*26;g.strokeStyle='#fff';g.lineWidth=w+2;g.shadowColor='#fff';g.shadowBlur=18;g.beginPath();g.moveTo(e0,0);g.lineTo(e0+(e1-e0)*Math.min(1,k*5),0);g.stroke();g.strokeStyle=KP(f).z?'#85a2fd':RED;g.lineWidth=w*.4;g.stroke();g.restore();})});
  if(pn>0)[[700,0,0],[220,.3,1]].forEach(([v,dl,par])=>sched(dl,()=>{for(let i=par;i<pn;i+=2){const u=t0+(t1-t0)*(i+.5)/pn,qx=px+dx*u,qy=py+dy*u;[-1,1].forEach(d=>tooth(f,qx,qy,Math.atan2(ny*d,nx*d),v*(LONG?1.6:1),pdm,LK));}}));
  thud();if(box){play('knCut');play('knBox');}else E.slash(.9,.22);   /* Box Splitter: both sounds at once */
- sched(.5,()=>{for(const o of foes(f))if(Math.abs((o.x-px)*nx+(o.y-py)*ny)<40+o.r*.5)dmg(f,o,dm);sh(6);});}
+ const hitCut=()=>{for(const o of foes(f))if(Math.abs((o.x-px)*nx+(o.y-py)*ny)<40+o.r*.5)dmg(f,o,dm);sh(6);};if(box)hitCut();else sched(.5,hitCut);}   /* V34.11: Box Splitter cuts hurt at once */
 function kBox(f){const K=KS(f),set=[1.5708,0,.7854,2.3562],off=(rnd()*4)|0;for(let i=0;i<K.bxN;i++)schedF(f,i*.8,()=>{if(!tgts(f).length)return;cutLine(f,set[(off+i)%4],AR.x+AR.w/2,AR.y+AR.h/2,K.bxDmg,LONG?K.bxPNL:K.bxPN,K.bxPDmg,false,true);});}
 /* ---------- Kaizo Knight: STARFALL, a domain that opens when he is killed ---------- */
 E.kdTotal=()=>{const K=ST.kaizo;return .45+K.dsAbs+K.dsPause+Math.max(.2,K.dsRel)+.6+K.dsGrav+.5+K.dsMark+K.dsEnd;};
@@ -2205,11 +2205,13 @@ if(E.TMR){
  E.mHud=g=>{const cx=AR.x+AR.w/2,t=E.over&&E.over()?E.tdone:T();txt(tTime(t),cx,AR.y-48,20,'#fff','center','#000');};
 }
 if(E.EGG){
- let eNext=0,eLast=1e9;E.egKilled=0;const ES=()=>ST.egg;
+ let eNext=0,eLast=1e9,egDone=0;E.egKilled=0;const POOLS_E={opm:f=>({b:ST.opm.hp,x:ST.opm.hp*ST.opm.lsHeal,p2:!!f.last,go:()=>E.opmLS(f)}),asriel:f=>({b:ST.asriel.hp,x:ST.asriel.p2hp,p2:!!f.as2,go:()=>{f.hp=0;E.die(f);}})};const ES=()=>ST.egg;
  E.egEnd=t=>tLog('e',t);
- const _tkE=E.tick;E.tick=dt=>{_tkE(dt);const t=T(),S=ES();if(t<eLast-.3){eNext=0;E.egKilled=0;}eLast=t;
+ const _tkE=E.tick;E.tick=dt=>{_tkE(dt);const t=T(),S=ES();if(t<eLast-.3){eNext=0;E.egKilled=0;egDone=0;}eLast=t;
   if(E.over&&E.over())return;
   for(let i=F.length-1;i>=0;i--){const e=F[i];if(!e.egg)continue;if(e.dead){if(e.gone===undefined)e.gone=t;if(!e.cnt){e.cnt=1;E.egKilled++;}if(t-e.gone>.4)F.splice(i,1);}}
+  if(E.egKilled>egDone){const k=E.egKilled-egDone;egDone=E.egKilled;for(const f of F.slice()){if(!f.orig||f.minion||f.clone||f.egg||f.dead||f.dying||f.id==='tball')continue;const pf=POOLS_E[f.id]&&E.mv(f.id,f.id==='opm'?'laststand':'goner')?POOLS_E[f.id](f):null,amt=S.egDrain/100*k*(pf?pf.b+pf.x:f.mx);   /* V34.11: every egg kill takes a share of each fighter's whole health pool */
+   if(f.hp-amt>0){f.hp-=amt;f.flash=t+.1;}else if(pf&&!pf.p2){f.hp=1;pf.go();}else{f.hp=0;E.die(f);}}}
   let n=0;for(const e of F)if(e.egg&&!e.dead)n++;
   if(t>=eNext&&n<S.egMax){eNext=Math.max(eNext+S.egInt,t-S.egInt);for(let bi=0;bi<Math.max(1,S.egBurst|0)&&n+bi<S.egMax;bi++){const r=S.egR,x=AR.x+r+rnd()*(AR.w-2*r),y=AR.y-r-8-rnd()*30,z=mkF('egg',9,'#DED8C2',x,y,0);z.r=r;z.hp=z.mx=S.hp;z.minion=1;z.zom=1;z.egg=1;z.in=0;z.rot=rnd()*6.28;z.ea=Math.PI/2+(rnd()-.5)*1;z.vx=z.vy=0;z.name='Egg';F.push(z);}}
   for(const z of F){if(!z.egg||z.dead||z.dying)continue;if(z.kb)continue;
@@ -2225,7 +2227,7 @@ if(E.EGG){
 /* ===================== FUSION (V31) ===================== */
 const isF=E.isF,FZ=f=>ST[f&&(f.id==='orbislam'||f.id==='speedy')?f.id:'fusion'],FFAMx=()=>E.ffam();
 function fInit(f,mods){const l=fusMods(mods&&mods.length!==undefined?mods:['speedy']);f.fus=1;f.ml=l.map(q=>q.k);f.has=new Set(f.ml);f.name=fusName(f.ml);f.cols=fusCols(f.ml);f.fill=f.cols[0];f.line='#ffffff';f.bn=0;f.sl=0;f.r0=f.r;f.sp0=f.sp;f.lzA=rnd()*6.283;f.spT=.8;f.drT=.6;f.orA=rnd()*6.283;f.lzT=0;f.stkCd=0;f.stk=null;f.oc=[];f.stT=0;f.orb=[];
- f.dpN=FZ(f).dpInt;fApply(f);}
+ f.dpN=FZ(f).dpInt||0;fApply(f);}
 function fApply(f){const S=FZ(f);f.sl=f.has.has('slammy')?S.slInc*f.bn:0;if(f.has.has('speedy'))f.sp=Math.min(S.spMax,f.sp0+S.spInc*f.bn);if(f.has.has('grower'))f.r=Math.round(f.r0*Math.min(S.grMax,1+S.grInc*f.bn));}
 E.fInit=fInit;
 const FD=(f,base)=>base+f.sl,FDEAL=f=>((f.root||f).dealt||0);

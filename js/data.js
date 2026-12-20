@@ -44,14 +44,14 @@ const SECTIONS=[
   ['bxN','Box Splitter: cuts',4,'count'],['bxDmg','Box Splitter: cut damage',10*X,'damage'],['bxPN','Box Splitter: projectiles per side',8,'count'],['bxPNL','Box Splitter: projectiles per side (longform)',20,'count'],['bxPDmg','Box Splitter: projectile damage',10,'damage'],
   ['gap','Time between attacks',5,'seconds']]},
  {id:'mah',title:'Mahoraga',char:true,name:'Mahoraga',fill:'#cfcfcf',line:'#777777',text:'#fff',stats:[
-  ['hp','Health',500,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],
+  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],
   ['adAtk','Attacks every other fighter must make before he adapts (shortform)',3,'count'],['adAtkL','Attacks every other fighter must make before he adapts (longform)',2,'count'],['nreg','Base regeneration once adapted (shortform)',2,'HP/s'],['nregL','Base regeneration once adapted (longform)',5,'HP/s'],['regen','Regeneration after taking an adapted attack (heals the damage back)',300,'HP/s'],['dr','Damage reduction (overall, always on)',10,'%'],['adSwHit','Hits from a one-attack fighter (Sword, Super Sword, Crossbow, Speedy, Orbislam) before he adapts in a 1v1',6,'count'],['adDupHit','Hits from Duplicator before he adapts',10,'count'],
-  ['swDmg','Sword of Extermination',5.5*X,'damage'],['swN','Sword of Extermination: slashes per use',3,'count'],['spDmg','Sword of Extermination: splash damage',3*X,'damage'],['spR','Sword of Extermination: splash radius (radius)',70,'radius px'],
-  ['rsDmg','Seismic Rush',8*X,'damage'],['rsN','Seismic Rush: rushes per use',2,'count'],['rsR','Seismic Rush: radius (radius)',100,'radius px'],
-  ['esDmg','Energy-Transmuted Slash',5.5*X,'damage'],['esN','Energy-Transmuted Slash: slashes per use',3,'count'],['esAng','Energy-Transmuted Slash: cone angle',60,'degrees'],['esLen','Energy-Transmuted Slash: reach',1100,'px'],
-  ['shDmg','Shadow Emergence',5.5*X,'damage'],['shN','Shadow Emergence: ambushes per use',4,'count'],
-  ['adSw','Adapted Sword of Extermination',28,'damage'],['adSwR','Adapted Sword: radius (radius)',150,'radius px'],
-  ['adRs','Adapted Seismic Rush',38,'damage'],['adRsR','Adapted Rush: radius (radius)',240,'radius px'],['adGap','Adapted attack interval',2.3,'seconds'],
+  ['swDmg','Sword of Extermination',3.3*X,'damage'],['swN','Sword of Extermination: slashes per use',3,'count'],['spDmg','Sword of Extermination: splash damage',1.8*X,'damage'],['spR','Sword of Extermination: splash radius (radius)',70,'radius px'],
+  ['rsDmg','Seismic Rush',4.8*X,'damage'],['rsN','Seismic Rush: rushes per use',2,'count'],['rsR','Seismic Rush: radius (radius)',100,'radius px'],
+  ['esDmg','Energy-Transmuted Slash',3.3*X,'damage'],['esN','Energy-Transmuted Slash: slashes per use',3,'count'],['esAng','Energy-Transmuted Slash: cone angle',60,'degrees'],['esLen','Energy-Transmuted Slash: reach',1100,'px'],
+  ['shDmg','Shadow Emergence',3.3*X,'damage'],['shN','Shadow Emergence: ambushes per use',4,'count'],
+  ['adSw','Adapted Sword of Extermination',17,'damage'],['adSwR','Adapted Sword: radius (radius)',150,'radius px'],
+  ['adRs','Adapted Seismic Rush',23,'damage'],['adRsR','Adapted Rush: radius (radius)',240,'radius px'],['adGap','Adapted attack interval',2.3,'seconds'],
   ['gap','Time between attacks before adapting',5,'seconds']]},
  {id:'sans',title:'Sans',char:true,name:'Sans',fill:'#ffffff',line:'#777777',text:'#000',stats:[
   ['hp','Health',1,'HP'],['dodges','Dodges',36,'dodges'],['dgIfr','Immunity frames after each dash',0.25,'seconds'],
@@ -179,8 +179,8 @@ const PVON=1;
 {const d={id:'edragon',title:'Ender Dragon',char:true,name:'Ender Dragon',fill:'#17121f',line:'#a64dff',text:'#fff',stats:[
   ['hp','Health',650,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1.5,'multiplier'],['mv','Movement speed',200,'px/s'],
   ['cN','End Crystals: crystals summoned on spawn',2,'count'],['cNh','End Crystals: crystals summoned at half health',4,'count'],['cFrac','End Crystals: the second group appears at or below (fraction of max HP)',.5,'fraction'],['cTime','End Crystals: explode by themselves after',15,'seconds'],['cExpR','End Crystals: explosion radius',170,'radius px'],['cExpDmg','End Crystals: explosion damage',50,'damage'],['cRegen','End Crystals: health regenerated per second while the half-health crystals are active',15,'HP/s'],
-  ['efN','Dragon Fireball: fireballs',3,'count'],['efInt','Dragon Fireball: time between fireballs',.45,'seconds'],['efSp','Dragon Fireball: speed',760,'px/s'],['efDmg','Dragon Fireball: impact damage',30,'damage'],['efR','Dragon Fireball: detonation radius',90,'radius px'],['efCR','Dragon Fireball: Dragon\'s Breath cloud radius',100,'radius px'],['efLife','Dragon Fireball: cloud lifetime',5,'seconds'],['efTick','Dragon Fireball: cloud damage per tick',4,'damage'],['efTI','Dragon Fireball: cloud tick interval',.5,'seconds'],
-  ['bpDur','Dragon\'s Breath (Perch): sweep duration',3,'seconds'],['bpAng','Dragon\'s Breath (Perch): cone half-angle',40,'degrees'],['bpRange','Dragon\'s Breath (Perch): range',560,'px'],['bpCR','Dragon\'s Breath (Perch): cloud radius',70,'radius px'],['bpLife','Dragon\'s Breath (Perch): cloud lifetime',2.5,'seconds'],['bpRate','Dragon\'s Breath (Perch): clouds per second',10,'count'],['bpDmg','Dragon\'s Breath (Perch): cloud damage per tick',4,'damage'],['bpTick','Dragon\'s Breath (Perch): cloud tick interval',.5,'seconds'],
+  ['efN','Dragon Fireball: fireballs',3,'count'],['efInt','Dragon Fireball: time between fireballs',.45,'seconds'],['efSp','Dragon Fireball: speed',760,'px/s'],['efDmg','Dragon Fireball: impact damage',30,'damage'],['efR','Dragon Fireball: detonation radius',90,'radius px'],['efCR','Dragon Fireball: Dragon\'s Breath cloud radius',100,'radius px'],['efLife','Dragon Fireball: cloud lifetime',5,'seconds'],['efTick','Dragon Fireball: cloud damage per tick',2,'damage'],['efTI','Dragon Fireball: cloud tick interval',.5,'seconds'],
+  ['bpDur','Dragon\'s Breath (Perch): sweep duration',3,'seconds'],['bpAng','Dragon\'s Breath (Perch): cone half-angle',40,'degrees'],['bpRange','Dragon\'s Breath (Perch): range',560,'px'],['bpCR','Dragon\'s Breath (Perch): cloud radius',70,'radius px'],['bpLife','Dragon\'s Breath (Perch): cloud lifetime',2.5,'seconds'],['bpRate','Dragon\'s Breath (Perch): clouds per second',10,'count'],['bpDmg','Dragon\'s Breath (Perch): cloud damage per tick',2,'damage'],['bpTick','Dragon\'s Breath (Perch): cloud tick interval',.5,'seconds'],
   ['bfTel','Wing Buffet: warning time',.8,'seconds'],['bfR','Wing Buffet: radius',340,'radius px'],['bfDmg','Wing Buffet: impact damage',25,'damage'],['bfPush','Wing Buffet: launch speed',1500,'px/s'],['bfAir','Wing Buffet: time in the air',1.1,'seconds'],['bfFall','Wing Buffet: fall damage on landing',70,'damage'],
   ['dvTel','Aerial Dive Charge: warning time',.9,'seconds'],['dvSp','Aerial Dive Charge: speed',2800,'px/s'],['dvW','Aerial Dive Charge: width',130,'px'],['dvDmg','Aerial Dive Charge: damage',60,'damage'],['dvPush','Aerial Dive Charge: scatter speed',1200,'px/s'],
   ['gap','Time between attacks',3.1,'seconds']]};
@@ -404,7 +404,7 @@ const PVON=1;
   ['gap','Time between attacks',2.5,'seconds']]});}
 /* ===== FLOWERY (V21) ===== */
 {const i=SECTIONS.indexOf(SECTIONS.find(s=>s.id==='asriel'))+1;SECTIONS.splice(i,0,{id:'flowery',title:'Flowery',char:true,name:'Flowery',fill:'#F7E86C',line:'#6D5542',text:'#3a2c1c',stats:[
-  ['hp','Health',900,'HP'],
+  ['hp','Health',750,'HP'],
   ['ifr','Immunity frames after a hit',.33,'seconds'],
   ['p1','Allies phase 1 (Seth + Aqua) at or below (fraction of max HP)',.75,'fraction'],
   ['p2','Allies phase 2 (Green + Orange) at or below',.5,'fraction'],
@@ -606,11 +606,11 @@ SECTIONS.push({id:'sonic',title:'Sonic',char:true,name:'Sonic',fill:'#2a45b0',li
   ['cbKb','Chaos Blast (Super only): knockback speed',900,'px/s']]});
 /* ===== MARIO (V25) ===== */
 SECTIONS.push({id:'mario',title:'Mario',char:true,name:'Mario',fill:'#d8232a',line:'#2a45d8',text:'#fff',stats:[
-  ['hp','Health',500,'HP'],
+  ['hp','Health',650,'HP'],
   ['ifr','Immunity frames after a hit',.5,'seconds'],
   ['sz','Size (compared to a normal ball)',1,'multiplier'],
   ['mv','Movement speed (he runs after powerups)',240,'px/s'],
-  ['gap','Time between attacks',1.0,'seconds'],
+  ['gap','Time between attacks',.8,'seconds'],
   ['puFirst','Powerups: first one appears after',1,'seconds'],
   ['puInt','Powerups: time between new ones',3.5,'seconds'],
   ['puMax','Powerups: most on the field at once',3,'count'],
@@ -633,55 +633,55 @@ SECTIONS.push({id:'mario',title:'Mario',char:true,name:'Mario',fill:'#d8232a',li
   ['dMega','Mega Mushroom: duration',9,'seconds'],
   ['jsAir','Jump Stomp: air time',.65,'seconds'],
   ['jsR','Jump Stomp: shockwave radius',95,'radius px'],
-  ['jsDmg','Jump Stomp: damage',60,'damage'],
+  ['jsDmg','Jump Stomp: damage',30,'damage'],
   ['jsKb','Jump Stomp: knockback speed',450,'px/s'],
   ['trAir','Triple Jump: air time of each hop',.45,'seconds'],
   ['trR','Triple Jump: first shockwave radius (grows each hop)',70,'radius px'],
-  ['trDmg','Triple Jump: first hop damage',28,'damage'],
+  ['trDmg','Triple Jump: first hop damage',14,'damage'],
   ['trGrow','Triple Jump: damage multiplier per hop',1.7,'multiplier'],
   ['muSz','Super Mushroom: size multiplier',1.35,'multiplier'],
   ['muHeal','Super Mushroom: health restored',70,'HP'],
   ['gpAir','Ground Pound: air time',.9,'seconds'],
   ['gpR','Ground Pound: shockwave radius',200,'radius px'],
-  ['gpDmg','Ground Pound: damage',85,'damage'],
+  ['gpDmg','Ground Pound: damage',45,'damage'],
   ['gpKb','Ground Pound: knockback speed',800,'px/s'],
   ['fbN','Fireballs: count',6,'count'],
   ['fbInt','Fireballs: time between throws',.22,'seconds'],
   ['fbSp','Fireballs: speed',680,'px/s'],
-  ['fbDmg','Fireballs: damage',24,'damage'],
+  ['fbDmg','Fireballs: damage',18,'damage'],
   ['fbR','Fireballs: size',14,'radius px'],
   ['fbBnc','Fireballs: wall bounces before fizzling',4,'count'],
   ['lfN','Tail Spin: spins',2,'count'],
   ['lfDash','Tail Spin: flying speed to the target',1300,'px/s'],
   ['lfR','Tail Spin: radius',150,'radius px'],
-  ['lfDmg','Tail Spin: damage per spin',45,'damage'],
+  ['lfDmg','Tail Spin: damage per spin',34,'damage'],
   ['lfKb','Tail Spin: knockback speed',700,'px/s'],
   ['hmV','Hammer Toss: volleys',2,'count'],
   ['hmN','Hammer Toss: hammers per volley',5,'count'],
   ['hmInt','Hammer Toss: time between volleys',.6,'seconds'],
   ['hmSpread','Hammer Toss: spread of each volley',40,'degrees'],
   ['hmSp','Hammer Toss: speed',520,'px/s'],
-  ['hmDmg','Hammer Toss: damage',40,'damage'],
+  ['hmDmg','Hammer Toss: damage',30,'damage'],
   ['hmR','Hammer Toss: size',22,'radius px'],
   ['shDur','Shell Spin: time spent spinning',3,'seconds'],
   ['shSp','Shell Spin: speed',1500,'px/s'],
-  ['shDmg','Shell Spin: damage per hit',40,'damage'],
+  ['shDmg','Shell Spin: damage per hit',30,'damage'],
   ['shCd','Shell Spin: time before the same fighter can be hit again',.4,'seconds'],
   ['stSpd','Super Star: speed multiplier',1.5,'multiplier'],
   ['stN','Star Dash: dashes',4,'count'],
   ['stSp','Star Dash: speed',1700,'px/s'],
-  ['stDmg','Star Dash: damage',55,'damage'],
+  ['stDmg','Star Dash: damage',42,'damage'],
   ['stKb','Star Dash: knockback speed',700,'px/s'],
   ['sbN','Starman Burst: stars per ring',12,'count'],
   ['sbSp','Starman Burst: star speed',620,'px/s'],
-  ['sbDmg','Starman Burst: damage',32,'damage'],
+  ['sbDmg','Starman Burst: damage',24,'damage'],
   ['mgSz','Mega Mushroom: size multiplier',2.4,'multiplier'],
   ['mgHeal','Mega Mushroom: health restored',120,'HP'],
   ['mgAir','Mega Stomp: air time',1.1,'seconds'],
   ['mgR','Mega Stomp: shockwave radius',340,'radius px'],
-  ['mgDmg','Mega Stomp: damage',130,'damage'],
+  ['mgDmg','Mega Stomp: damage',80,'damage'],
   ['mgKb','Mega Stomp: knockback speed',1000,'px/s'],
-  ['mgCrush','Mega Mushroom: crushing damage on touch (every 0.4s)',35,'damage']]});
+  ['mgCrush','Mega Mushroom: crushing damage on touch (every 0.4s)',26,'damage']]});
 /* ===== TROBBIO (V26) ===== */
 SECTIONS.push({id:'trobbio',title:'Trobbio',char:true,name:'Trobbio',fill:'#FF3366',line:'#9c1238',text:'#fff',stats:[
   ['hp','Health',700,'HP'],
@@ -773,7 +773,7 @@ SECTIONS.push({id:'tball',title:'Timer (game mode)',name:'Timer Ball',fill:'#fff
   ['tsp','Timer ball: drift speed',45,'px/s'],['tdamp','Timer ball: how fast it slows down after being knocked (per second)',.9,'rate'],
   ['link','The tested character\'s health follows the ball (1 + max health x ball health fraction); 1 = on',1,'toggle']]},
  {id:'egg',title:'Eggs (game mode)',name:'Egg',fill:'#DED8C2',line:'#8f8869',text:'#000',stats:[
-  ['hp','Egg health',1,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['egInt','Time between egg spawns',.2,'seconds'],['egMax','Most eggs on screen at once',32,'count'],['egGoal','Eggs to kill',100,'count'],['egBurst','Eggs per spawn (raise this, or lower the time between spawns, to increase the spawn rate)',1,'count'],['egSp','Egg bounce speed',230,'px/s'],['egR','Egg size',13,'radius px'],['egGlide','Speed entering through the top barrier',90,'px/s']]});
+  ['hp','Egg health',1,'HP'],['ifr','Immunity frames after a hit',0,'seconds'],['egInt','Time between egg spawns',.2,'seconds'],['egMax','Most eggs on screen at once',32,'count'],['egDrain','Health every fighter loses per egg broken (percent of its whole health pool, incl. after-death phases)',.6,'%'],['egGoal','Eggs to kill',100,'count'],['egBurst','Eggs per spawn (raise this, or lower the time between spawns, to increase the spawn rate)',1,'count'],['egSp','Egg bounce speed',230,'px/s'],['egR','Egg size',13,'radius px'],['egGlide','Speed entering through the top barrier',90,'px/s']]});
 SECTIONS.push({id:'zombie',title:'Zombies (game mode)',name:'Zombie',fill:'#1f6b2a',line:'#0d3a14',text:'#fff',stats:[
   ['hp','Health (every zombie sets its own; unused)',3,'HP'],
   ['ifr','Immunity frames after a hit',0,'seconds'],
@@ -840,8 +840,8 @@ SECTIONS.push({id:'fusion',title:'Fusion',char:true,special:true,name:'Fusion',f
  ['spInt','Splodey: time between bomb drops',1.2,'seconds'],['sp0','Splodey: base bombs per drop',2,'count'],['spN','Splodey: bombs gained per bounce',.5,'count'],['spR','Splodey: bomb blast radius',32,'px'],['spDmg','Splodey: damage per bomb',1,'damage'],
  ['drInt','Drilly: time between drills',1.5,'seconds'],['dr0','Drilly: base drill DPS',6,'damage/s'],['drInc','Drilly: DPS gained per bounce',3,'damage/s'],['drFall','Drilly: drill fall speed',70,'px/s'],['drSz','Drilly: drill size',15,'px'],
  ['or0','Orbital: orbiters at start',0,'count'],['orInc','Orbital: orbiters gained per bounce',1,'count'],['orR','Orbital: orbiter size',9,'px'],['orGap','Orbital: orbit distance from the ball',23,'px'],['orSpd','Orbital: orbit speed',3,'rad/s'],['orDmg','Orbital: damage per hit',1,'damage']]});
-SECTIONS.push({id:'speedy',title:'Speedy',char:true,name:'Speedy',fill:'#ff0000',line:'#000000',text:'#fff',stats:SECTIONS.find(q=>q.id==='fusion').stats.map(a=>{a=a.slice();if(a[0]==='contact')a[2]=5;return a;})});   /* V34.6: a fixed Speedy fusion preset */
-{const ORBV={orDmg:3,orInc:2,hp:1500,or0:10,orSpd:4,mv:260,slInc:1.5},fu=SECTIONS.find(q=>q.id==='fusion');SECTIONS.push({id:'orbislam',title:'Orbislam',char:true,name:'Orbislam',fill:'#00b3b3',line:'#bd8000',text:'#000',rndBl:1,stats:fu.stats.map(a=>{a=a.slice();if(a[0] in ORBV)a[2]=ORBV[a[0]];return a;}).concat([['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']])});}   /* V31.4: a Slammy + Orbital fusion preset */
+SECTIONS.push({id:'speedy',title:'Speedy',char:true,name:'Speedy',fill:'#ff0000',line:'#000000',text:'#fff',stats:SECTIONS.find(q=>q.id==='fusion').stats.filter(a=>['hp','ifr','sz','mv','contact','spInc','spMax'].includes(a[0])).map(a=>{a=a.slice();if(a[0]==='contact'){a[2]=5;a[1]='Contact damage';}return a;})});   /* V34.6: a fixed Speedy fusion preset */
+{const ORBV={orDmg:3,orInc:2,hp:1500,or0:10,orSpd:4,mv:260,slInc:1.5},fu=SECTIONS.find(q=>q.id==='fusion');SECTIONS.push({id:'orbislam',title:'Orbislam',char:true,name:'Orbislam',fill:'#00b3b3',line:'#bd8000',text:'#000',rndBl:1,stats:fu.stats.filter(a=>['hp','ifr','sz','mv','slInc','or0','orInc','orR','orGap','orSpd','orDmg'].includes(a[0])).map(a=>{a=a.slice();if(a[0] in ORBV)a[2]=ORBV[a[0]];return a;}).concat([['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']])});}   /* V31.4: a Slammy + Orbital fusion preset */
 SECTIONS.push({id:'plasmidia',title:'Plasmidia',char:true,name:'Plasmidia',fill:'#4F5B63',line:'#33B6E9',text:'#fff',rndBl:1,stats:[
  ['hp','Health',1000,'HP'],['dr','Damage reduction',10,'%'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1.1,'multiplier'],['mv','Movement speed (floating)',150,'px/s'],['gap','Time between attacks',0.8,'seconds'],
  ['p2','Phase 2 begins at or below (fraction of max HP): double needle clusters',.75,'fraction'],['p3','Phase 3 begins at or below (fraction of max HP): Unlife Redeath unlocks',.5,'fraction'],
@@ -861,7 +861,7 @@ const WINRATE={'speedy':0.27,'gojo':0.743,'sukuna':0.73,'frieren':0.776,'opm':0.
 const TIERTH=[['C','Low',0],['C','Mid',24],['C','High',30],['B','Low',35.5],['B','Mid',40.5],['B','High',45],['A','Low',50],['A','Mid',54.5],['A','High',59.5],['S','Low',64],['S','Mid',69],['S','High',75],['SS','Low',80],['SS','Mid',85],['SS','High',90]];
 const TIERBASE={SS:'#ff5fa2',S:'#ee3b3b',A:'#ff9a2e',B:'#ffd93d',C:'#3ecf5a',Special:'#9a9aa8'};
 function tierFor(wr){let r=TIERTH[0];for(const t of TIERTH)if(wr*100>=t[2])r=t;return[r[0],r[1]];}
-function tierCol(tier,sub){const c=TIERBASE[tier]||'#9a9aa8',m=sub==='High'?[255,255,255,.4]:sub==='Low'?[0,0,0,.4]:null;if(!m)return c;const n=[1,3,5].map(i=>parseInt(c.substr(i,2),16));return'#'+n.map(v=>Math.round(v*(1-m[3])+m[0]*m[3]).toString(16).padStart(2,'0')).join('');}   /* High = lighter, Low = darker */
+function tierCol(tier,sub){const c=TIERBASE[tier]||'#9a9aa8',m=sub==='High'?[255,255,255,.22]:sub==='Low'?[0,0,0,.22]:null;if(!m)return c;const n=[1,3,5].map(i=>parseInt(c.substr(i,2),16));return'#'+n.map(v=>Math.round(v*(1-m[3])+m[0]*m[3]).toString(16).padStart(2,'0')).join('');}   /* High = lighter, Low = darker */
 /* V34.4: franchise each character comes from (used by the character select filter). '?' = not sure yet */
 const FRANCHISE={speedy:'Earclacks',assbear:'?',cybear:'?',orbislam:'Earclacks',plasmidia:'Silksong',wither:'Minecraft',warden:'Minecraft',edragon:'Minecraft',sans:'Undertale',asriel:'Undertale',flowery:'Deltarune',soul:'Undertale',psoul:'Undertale',gerson:'Deltarune',knight:'Deltarune',kaizo:'Deltarune',hk:'Hollow Knight',pv:'Hollow Knight',grimm:'Hollow Knight',ngrimm:'Hollow Knight',lace:'Silksong',lostlace:'Silksong',trobbio:'Silksong',ttrob:'Silksong',gojo:'Jujutsu Kaisen',sukuna:'Jujutsu Kaisen',mah:'Jujutsu Kaisen',opm:'One Punch Man',frieren:'Frieren',sonic:'Sonic',mario:'Mario',yharon:'Terraria',calamitas:'Terraria',dup:'Earclacks',mutant:'?',stick:'Earclacks',sword:'Earclacks',ssword:'Earclacks',xbow:'Earclacks',fusion:'?'};
 const TIERS={};for(const k in WINRATE)TIERS[k]=tierFor(WINRATE[k]);
@@ -1154,7 +1154,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V34.10';
+const VERSION='V34.11';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
