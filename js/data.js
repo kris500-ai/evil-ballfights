@@ -826,8 +826,8 @@ SECTIONS.push({id:'gerson',title:'Gerson',char:true,name:'Gerson',fill:'#64A926'
  ['gap','Time between attacks',2.2,'seconds']]});
 {const NORM={"match":{"seed":571416471},"knight":{"dr":30,"gap":3.3},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":2,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"nreg":4,"sz":1.3},"sans":{"bbDmg":10,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":2.2},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":8,"bsLife":1.2},"pv":{"dmul":2,"hp":1000,"vtDmg":20,"gap":3},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200},"wither":{"arMul":0.6},"warden":{"dr":0,"rgHits":6,"bmDmg":100},"edragon":{"cExpDmg":30,"cRegen":10},"frieren":{"vzDmg":50,"dmRockDmg":10,"dmExpDmg":50,"zpW":100},"soul":{"yDmg":7,"yRate":0.33,"yVuln":1.5,"ySp":900,"yLife":3}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
 SECTIONS.push({id:'undyne',title:'Undyne',char:true,name:'Undyne',fill:'#3182ce',line:'#c53030',text:'#fff',stats:[
- ['hp','Health',950,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',235,'px/s'],
- ['udHeal','Undying: health restored on rising (fraction of max HP, can be above 1)',0.1,'fraction'],['udDR','Undying: damage reduction',5,'%'],
+ ['hp','Health',700,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',235,'px/s'],
+ ['udHeal','Undying: health restored on rising (fraction of max HP, can be above 1)',0.5,'fraction'],['udDR','Undying: damage reduction',5,'%'],
  ['spN','Spear Rain: spears',22,'count'],['spDur','Spear Rain: duration',2.8,'seconds'],['spSpL','Spear Rain: slowest spear',340,'px/s'],['spSpH','Spear Rain: fastest spear',700,'px/s'],['spDmg','Spear Rain: damage per spear',28,'damage'],
  ['vlN','Spear Volley: spears',18,'count'],['vlInt','Spear Volley: time between spears',.16,'seconds'],['vlSp','Spear Volley: spear speed',760,'px/s'],['vlSpread','Spear Volley: aim spread',.12,'radians'],['vlDmg','Spear Volley: damage per spear',24,'damage'],
  ['clN','Spear Columns: columns',3,'count'],['clN2','Spear Columns: columns when Undying',5,'count'],['clWaves','Spear Columns: waves',4,'count'],['clTel','Spear Columns: warning time',.45,'seconds'],['clGap','Spear Columns: time between waves',.5,'seconds'],['clSp','Spear Columns: spear speed',1500,'px/s'],['clSpace','Spear Columns: column spacing',95,'px'],['clDmg','Spear Columns: damage per spear',38,'damage'],
@@ -1174,7 +1174,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V35.1';
+const VERSION='V35.2';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
