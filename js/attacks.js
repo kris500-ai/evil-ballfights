@@ -2099,7 +2099,7 @@ function cBH(f,lv,done){const S=ST.calamitas;f.bh=1;f.pos='';f.vx=f.vy=0;f.frz=T
  cS(f,.6+W.length*S.bhWave+1.2,()=>{f.bh=0;f.frz=0;done&&done();});}
 /* Sepulcher: a ball that charges her every few seconds, releasing a dense ring of accelerating darts */
 function cBros(f){const S=ST.calamitas,e=eN(f);const cx=e?e.x:AR.x+AR.w/2,cy=e?e.y:AR.y+AR.h/2;ring(f.x,f.y,100,'#ff3b3b',.4);const [x,y]=E.fit(cx,cy-260,f.r);f.x=x;f.y=y;
- const [lx,ly]=E.fit(cx-380,cy,34),[rx,ry]=E.fit(cx+380,cy,34);const a=cMk(f,'catast',lx,ly,1),b=cMk(f,'cataclys',rx,ry,1);a.bro='slash';b.bro='fist';a.nx=b.nx=T()+1.5;a.side=-1;b.side=1;f.bros=[a,b];flt('CATASTROPHE & CATACLYSM','#ff7a5a',{x:f.x,y:f.y,r:f.r});}
+ const [lx,ly]=E.fit(cx-380,cy,34),[rx,ry]=E.fit(cx+380,cy,34);const a=cMk(f,'catast',lx,ly,1),b=cMk(f,'cataclys',rx,ry,1);a.bro='slash';b.bro='fist';a.nx=b.nx=T()+1.5;a.side=-1;b.side=1;f.bros=[a,b];flt('CALAMITY KIN','#ff7a5a',{x:f.x,y:f.y,r:f.r});}
 function cSeekers(f){const S=ST.calamitas;f.sks=[];for(let i=0;i<S.skN;i++){const m=cMk(f,'soulsk',f.x,f.y,.5);m.ang=i*6.2832/S.skN;f.sks.push(m);}f.skNext=T()+2;flt('SOUL SEEKERS','#e0405a',{x:f.x,y:f.y,r:f.r});}
 /* Whispering Maelstrom: drifts toward the nearest enemy, damage grows toward its centre */
 function cMael(f){const S=ST.calamitas;let tk=0,x=f.x,y=f.y;f.mael=1;addH({k:'cmael',src:f,x,y,r:0,life:9999,upd:(h,dt)=>{if(f.dead){h.life=0;return;}const e=eN(f);const sp=S.mlSp*(cAlive(f.sks)?.8:1);if(e){const d=Math.hypot(e.x-x,e.y-y)||1;x+=(e.x-x)/d*sp*dt;y+=(e.y-y)/d*sp*dt;}h.x=x;h.y=y;tk-=dt;if(Math.random()<dt*50)burst(x+(rnd()-.5)*S.mlR*1.6,y+(rnd()-.5)*S.mlR*1.6,1,CF,60,4,0,.5);

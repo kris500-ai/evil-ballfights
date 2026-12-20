@@ -884,7 +884,7 @@ const MOVES={
   {id:'rush',name:'SEISMIC RUSH',when:'Always',desc:'Rushes in and slams the ground in a radius.'},
   {id:'shadow',name:'SHADOW EMERGENCE',when:'Always',desc:'Sinks into shadow, then bursts out beside a target and cuts.'},
   {id:'eslash',name:'ENERGY SLASH',when:'Always',desc:'Fires a shockwave cone that cuts every enemy it passes through.'},
-  {id:'adSword',name:'ADAPTED SWORD OF EXTERMINATION',when:'After adapting',desc:'A huge golden sword slam.'},
+  {id:'adSword',name:'ADAPTED SWORD',when:'After adapting',desc:'A huge golden sword slam.'},
   {id:'adRush',name:'ADAPTED SEISMIC RUSH',when:'After adapting',desc:'A huge golden ground slam.'},
   {id:'adapt',kind:P,name:'ADAPTATION',when:'Passive',desc:'Once every other fighter has made 4 attacks (or, in a 1v1 only, hit him 5 times for Swords, 10 for Duplicator; in bigger matches Swords and Duplicators are ignored) he adapts, once per match. Attacks and status effects (KARMA, Wither) he already took flash yellow and are regenerated almost instantly. New ones flash red and hurt for good. He also regenerates slowly. His cooldowns shorten.'}],
  mutant:[{id:'split',kind:P,name:'DIVISION',when:'Passive',desc:'Divides on a timer up to the swarm cap. Every clone has random health (50% to 170% of its parent), damage (0.5x to 2x) and size (0.7x to 1.3x). Killing an original kills its clones. Enemies only target originals.'},
@@ -1095,7 +1095,7 @@ MOVES.calamitas=[{id:'darts',name:'BRIMSTONE DARTS',when:'Attack cycle',desc:'Ho
  {id:'charge4',name:'SKULL CHARGE x4',when:'Attack cycle',desc:'Turns translucent as a warning, condenses her force field into a demonic skull and charges through the target 4 times (2 once she enters her second phase).'},
  {id:'charge2',name:'SKULL CHARGE x2',when:'Attack cycle',desc:'The same, with 2 charges (1 in her second phase).'},
  {id:'bh',kind:P,name:'BULLET HELLS',when:'Start, 75%, 50%, 30%, 10% health',desc:'Immobile (and taking 85% less damage) while waves of hellblasts cross the arena from the edges with gaps. Later bullet hells add fireblasts, gigablasts and flame skulls.'},
- {id:'bros',kind:P,name:'CATASTROPHE & CATACLYSM',when:'50% health',desc:'She teleports above the target and summons her brothers. She is untouchable until both fall. Catastrophe fires slashes and Cataclysm fires fists, swapping sides between barrages. Each gets a stronger second phase (accelerating slashes and a delayed lunge slice, double fists and an energy sphere that streams fists back).'},
+ {id:'bros',kind:P,name:'CALAMITY KIN',when:'50% health',desc:'She teleports above the target and summons her brothers. She is untouchable until both fall. Catastrophe fires slashes and Cataclysm fires fists, swapping sides between barrages. Each gets a stronger second phase (accelerating slashes and a delayed lunge slice, double fists and an energy sphere that streams fists back).'},
  {id:'maelstrom',kind:P,name:'WHISPERING MAELSTROM',when:'30% health',desc:'A huge maelstrom drifts after the nearest enemy for the rest of the fight, hurting far more near its centre.'},
  {id:'seekers',kind:P,name:'SOUL SEEKERS',when:'20% health',desc:'A rotating ring of 10 soul seekers fires synchronised dart volleys. She is untouchable until they are all destroyed.'},
  {id:'field',kind:P,name:'SUPREME WITCH',when:'Passive',desc:'25% damage reduction, a cosmetic force field, and a faster second phase once her brothers fall (or below 40% health).'}];
@@ -1142,7 +1142,7 @@ MOVES.hk=[{id:'chains',kind:P,name:'ANCHORED CHAINS',when:'On spawn',desc:'Spawn
  {id:'triple',name:'TRIPLE SLASH',when:'Always',desc:'Lunges forward with three sweeping, wide-arcing nail strikes that push the target backward.'},
  {id:'lunge',name:'LUNGE DASH',when:'Always',desc:'Lowers his nail and charges horizontally across the entire length of the battlefield in a rapid, grounded thrust.'},
  {id:'parry',name:'PARRY & COUNTER',when:'Always',desc:'Holds his nail up in a defensive stance. Striking him negates the hit and triggers an immediate, blindingly fast horizontal counter-slash.'},
- {id:'pillars',name:'PILLAR SLAM & FLAME GEYSERS',when:'Always',desc:'Leaps into the air and slams his nail into the floor, erupting towering pillars of orange Infection flame across the arena with narrow gaps between them.'},
+ {id:'pillars',name:'FLAME GEYSERS',when:'Always',desc:'Leaps into the air and slams his nail into the floor, erupting towering pillars of orange Infection flame across the arena with narrow gaps between them.'},
  {id:'spit',name:'SPIT BARRAGE',when:'Always',desc:'Tilts his head back and spews a chaotic, arcing fountain of glowing orange Infection blobs across the centre of the arena.'},
  {id:'volley',name:'INFECTION VOLLEY',when:'Always',desc:'Hovers mid-air and fires rapid, straight streams of orange orbs at the target, alternating the angle each stream.'},
  {id:'slam',name:'BOUNCING SLAM',when:'Always',desc:'Floats above the battlefield and slams repeatedly onto the ground like a heavy weight, scattering bouncing Infection globs on every impact.'}];
@@ -1150,11 +1150,11 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'lunge',name:'LUNGE THRUST',when:'Always',desc:'Teleports into position and rockets across the arena floor in a near-instantaneous horizontal nail thrust.'},
  {id:'parry',name:'PARRY & RIPOSTE',when:'Always',desc:'Raises its nail in a brief, silent guard stance. Hitting it negates the hit and unleashes an immediate, sweeping soul-enhanced counter-slash.'},
  {id:'daggers',name:'SOUL DAGGERS',when:'Always',desc:'Fans out a wide spread of glowing white soul daggers from its cloak, firing them rapidly in a tight, fan-shaped barrage across the screen.'},
- {id:'pillars',name:'PILLAR SLAM & SOUL SWORDS',when:'Always',desc:'Plunges down from midair to slam its nail into the floor, summoning rows of towering white soul blades that erupt vertically from the ground.'},
+ {id:'pillars',name:'SOUL PILLARS',when:'Always',desc:'Plunges down from midair to slam its nail into the floor, summoning rows of towering white soul blades that erupt vertically from the ground.'},
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V34.17';
+const VERSION='V34.18';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
