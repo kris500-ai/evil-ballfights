@@ -880,10 +880,10 @@ const MOVES={
   {id:'pierce',name:'GRAVITY PIERCE',when:'After 5 attacks',needAtk:5,desc:'A stronger slam: a red box marks the impact area, Sans slams the target into the wall inside it, then bones erupt from the wall and cut it.'},
   {id:'dodge',kind:P,name:'DODGE',when:'Passive',desc:'Sidesteps incoming hits until he runs out of dodges, with only 5 HP behind them.'},
   {id:'karma',kind:P,name:'KARMA',when:'Passive',desc:'His hits poison the target. Repeated hits stack and drain faster. It can never kill.'}],
- mah:[{id:'sword',name:'SWORD OF EXTERMINATION',when:'Always',desc:'Slashes the nearest enemy with splash damage.'},
+ mah:[{id:'sword',name:'EXTERMINATION SWORD',when:'Always',desc:'Slashes the nearest enemy with splash damage.'},
   {id:'rush',name:'SEISMIC RUSH',when:'Always',desc:'Rushes in and slams the ground in a radius.'},
   {id:'shadow',name:'SHADOW EMERGENCE',when:'Always',desc:'Sinks into shadow, then bursts out beside a target and cuts.'},
-  {id:'eslash',name:'ENERGY-TRANSMUTED SLASH',when:'Always',desc:'Fires a shockwave cone that cuts every enemy it passes through.'},
+  {id:'eslash',name:'ENERGY SLASH',when:'Always',desc:'Fires a shockwave cone that cuts every enemy it passes through.'},
   {id:'adSword',name:'ADAPTED SWORD OF EXTERMINATION',when:'After adapting',desc:'A huge golden sword slam.'},
   {id:'adRush',name:'ADAPTED SEISMIC RUSH',when:'After adapting',desc:'A huge golden ground slam.'},
   {id:'adapt',kind:P,name:'ADAPTATION',when:'Passive',desc:'Once every other fighter has made 4 attacks (or, in a 1v1 only, hit him 5 times for Swords, 10 for Duplicator; in bigger matches Swords and Duplicators are ignored) he adapts, once per match. Attacks and status effects (KARMA, Wither) he already took flash yellow and are regenerated almost instantly. New ones flash red and hurt for good. He also regenerates slowly. His cooldowns shorten.'}],
@@ -900,7 +900,7 @@ const MOVES={
   {id:'death',name:'DEATH DETONATION',when:'On death',desc:'When killed he turns invincible and flashes white, then explodes before dying. If the blast takes out everyone left, the match is a draw.'},
   {id:'armor',kind:P,name:'WITHER ARMOR',when:'Passive',desc:'Below half health he takes less damage and summons Wither Skeletons.'},
   {id:'decay',kind:P,name:'WITHER EFFECT',when:'Passive',desc:'His attacks leave a decay that ticks damage for several seconds.'}],
- opm:[{id:'punches',name:'CONSECUTIVE NORMAL PUNCHES',when:'Always',desc:'A rapid chain of punches.'},
+ opm:[{id:'punches',name:'CONSECUTIVE PUNCHES',when:'Always',desc:'A rapid chain of punches.'},
   {id:'nPunch',name:'NORMAL PUNCH',when:'Always',desc:'A one-off, weaker Serious Punch.'},
   {id:'hops',name:'NORMAL SIDE JUMPS',when:'Always',desc:'Hops around the target, punching each time.'},
   {id:'jumps',name:'NORMAL VOLLEY',when:'Always',desc:'His body vanishes while afterimages surround the target and punch, then he dodges back into the arena.'},
@@ -916,18 +916,18 @@ const MOVES={
   {id:'tunnel',name:'SWORD TUNNEL',when:'Always',desc:'A wall of fast swords, then a circle volley at the nearest enemies. The volley is very fast and pierces everything across the arena.'},
   {id:'box',name:'BOX SPLITTER',when:'Always',desc:'Cuts the whole arena in half (vertical, horizontal or diagonal, never aimed at one fighter) and the cut spits projectiles.'}],
  gojo:[{id:'infinity',kind:P,name:'INFINITY BARRIER',when:'Passive',desc:'An invisible field of infinitely divided space: incoming projectiles slow to a halt before touching him and strikes are absorbed, until the barrier is overloaded (it then drops briefly and recharges).'},
-  {id:'blue',name:'CURSED TECHNIQUE LAPSE: BLUE',when:'Always',desc:'A point of intense gravity appears at the target and drags fighters and projectiles violently inward.'},
+  {id:'blue',name:'LAPSE: BLUE',when:'Always',desc:'A point of intense gravity appears at the target and drags fighters and projectiles violently inward.'},
   {id:'blueMax',name:'MAXIMUM OUTPUT: BLUE',when:'Below 50% health, and in Unlimited Void',desc:'Unlocked below half health. In Unlimited Void these three are the only attacks he uses. A roving sphere of amplified attraction that tears across the arena, crushing whatever it sucks in.'},
-  {id:'red',name:'CURSED TECHNIQUE REVERSAL: RED',when:'Always',desc:'A compact orb of repulsion from his fingertip that blasts the target backwards through several walls; the explosion also bounces nearby enemies, with far weaker wall damage.'},
-  {id:'purple',name:'HOLLOW TECHNIQUE: PURPLE',when:'Always',desc:'Blue and Red collide into a large purple orb that is fired at high speed and erases everything in its path.'},
+  {id:'red',name:'REVERSAL: RED',when:'Always',desc:'A compact orb of repulsion from his fingertip that blasts the target backwards through several walls; the explosion also bounces nearby enemies, with far weaker wall damage.'},
+  {id:'purple',name:'HOLLOW PURPLE',when:'Always',desc:'Blue and Red collide into a large purple orb that is fired at high speed and erases everything in its path.'},
   {id:'maxRed',name:'MAXIMUM OUTPUT: RED',when:'Below 50% health, and in Unlimited Void',desc:'Unlocked below half health. In Unlimited Void these three are the only attacks he uses. A thin, piercing beam of red with translucent energy rings pulsing around it.'},
   {id:'purple200',name:'200% HOLLOW PURPLE',when:'Below 50% health, and in Unlimited Void',desc:'Unlocked below half health. In Unlimited Void these three are the only attacks he uses. He retreats to the far wall, chants, and fires a city-block-wide wave of annihilation.'},
-  {id:'tp',name:'TELEPORTATION & SPATIAL COMPRESSION',when:'Always',desc:'Folds space to appear behind the target again and again for a rapid martial-arts combo.'},
+  {id:'tp',name:'SPATIAL TELEPORT',when:'Always',desc:'Folds space to appear behind the target again and again for a rapid martial-arts combo.'},
   {id:'domain',dom:1,name:'UNLIMITED VOID',when:'Below 1% health',desc:'Cannot die in the first phase. Under 1% health he expands a black domain (time slows, everything outside freezes and fades to black). Everything trapped inside is frozen with its attacks while Gojo regenerates, takes reduced damage and attacks with a hugely shortened cooldown, for 20 seconds or until all trapped enemies die. Empty domain: it shatters and he dies. Only the first domain user in a match gets a domain. Preview runs the domain now.'}],
  sukuna:[{id:'dismantle',name:'DISMANTLE',when:'Always',desc:'A flick of the finger sends nearly invisible, high-speed slashing waves across the arena.'},
   {id:'cleave',name:'CLEAVE',when:'Always',desc:'Closes in and delivers adaptive slashes that hit harder against tougher targets (extra damage scales with their max health).'},
   {id:'spiderweb',name:'SPIDERWEB CLEAVE',when:'Always',desc:'Palm on the floor: a web of cutting lines spreads across the ground, shattering it into flying rubble.'},
-  {id:'divine',name:'DIVINE FLAME (FURNACE)',when:'Always',desc:'Draws a flaming arrow that detonates into a towering pillar of fire and ash, leaving the ground burning.'},
+  {id:'divine',name:'DIVINE FLAME',when:'Always',desc:'Draws a flaming arrow that detonates into a towering pillar of fire and ash, leaving the ground burning.'},
   {id:'wcs',name:'WORLD-CUTTING SLASH',when:'Always',desc:'Marks a line through the target, then cuts across the whole arena, ignoring dodges, barriers and invulnerability.'},
   {id:'blackflash',name:'BLACK FLASH',when:'Always',desc:'A chain of strikes landed with perfect timing; every strike hits harder than the last.'},
   {id:'lightning',name:'KAMUTOKE LIGHTNING',when:'Always',desc:'Swings his vajra and calls down warned lightning bolts around the arena.'},
@@ -948,8 +948,8 @@ MOVES.grimm=[{id:'bats',name:'FIRE BATS',when:'Always',desc:'Opens his cloak and
  {id:'spikes',name:'CLOAK SPIKES',when:'Always',desc:'Plunges his cloak into the ground and thorny spikes erupt in columns across the whole arena, leaving narrow gaps to stand in. A second wave shifts the gaps.'},
  {id:'upper',name:'DASH UPPERCUT',when:'Always',desc:'Dashes at the target with a flaming claw slash, then launches into a fiery uppercut. The rain of fireballs afterwards is a stat (off for Grimm, used by Nightmare Grimm).'},
  {id:'pillars',name:'FLAME PILLARS',when:'Always',desc:'Hovers across the top of the arena and summons sequential geysers of scarlet fire right under the target. The fire lingers briefly.'},
- {id:'puffer',name:'PUFFERFISH BULLET HELL',when:'Always',desc:'Teleports to the centre, inflates, and unleashes dense rhythmic rings of red fireballs in every direction.'},
- {id:'tele',name:'SCARLET TELEPORTATION',when:'Always',desc:'Vanishes in crimson smoke between every strike, reappearing around the target to chain claw slashes and fireballs.'},
+ {id:'puffer',name:'PUFFER BULLET HELL',when:'Always',desc:'Teleports to the centre, inflates, and unleashes dense rhythmic rings of red fireballs in every direction.'},
+ {id:'tele',name:'SCARLET TELEPORT',when:'Always',desc:'Vanishes in crimson smoke between every strike, reappearing around the target to chain claw slashes and fireballs.'},
  {id:'swarm',name:'GRIMMCHILD SWARM',when:'Always',desc:'Summons winged Grimmkin around the edge of the arena that fire angled bursts of flame towards the centre.'}];
 MOVES.kaizo=[...MOVES.knight.map(m=>({...m})),{id:'desp',dom:1,name:'STARFALL',when:'On death (domain)',desc:'When killed he teleports to the arena centre and opens a domain (time slows, everything outside freezes and fades to black). Inside, the Star Storm stars spiral into his body (absorbed stars hurt on contact), he pauses, roars and fires stars out one by one that slow down gradually, then they drift back and explode into fragments that only vanish when they hit an enemy. He then marks a thin slash across the whole arena and slashes for massive damage. The domain ends a second later: if every enemy inside is dead he lives on 1 health, otherwise he dies. He cannot be moved and takes no damage throughout.'}];
 MOVES.ngrimm=[...MOVES.grimm.map(m=>({...m})),{id:'raze',name:'RAZE',when:'Always',desc:'Like Flame Pillars but untargeted: columns of fire geysers sweep across the whole arena, with gaps between the pillars the same size as the pillars.'}];
@@ -970,13 +970,13 @@ MOVES.frieren=[{id:'mana',kind:P,name:'MANA SHIELDS',when:'Passive',desc:'Projec
  {id:'death',name:'FINAL GLANCE',when:'On death',desc:'Before dying she drops her staff and, with a mere glance, unleashes raw telekinetic mana pressure with no spell or gesture, blasting every enemy backward through the stone walls. Then she dies.'}];
 ORDER.lace={pre:['triple','lunge','balestra','spiral'],post:['triple','lunge','balestra','spiral','moulinet']};
 MOVES.lace=[{id:'triple',name:'TRIPLE CUT',when:'Always',desc:'Steps forward with three sweeping overhead pin slashes. If the target slips behind her she cancels the third swing into a parry or a backstep. Ends with a Flourish and a retreat.'},
- {id:'lunge',name:'DOUBLE & TRIPLE LUNGE',when:'Always',desc:'Levels her gilded pin and dashes across the arena in rapid thrusts: a single lunge in phase 1, double in phase 2 and triple in phase 3.'},
- {id:'balestra',name:'BALESTRA DIVE & SLASH CIRCLES',when:'Always',desc:'Leaps diagonally into the air with a spinning slash, then dives and skids across the floor. From phase 2 the skid leaves three large circles that detonate into white slashes.'},
+ {id:'lunge',name:'DOUBLE/TRIPLE LUNGE',when:'Always',desc:'Levels her gilded pin and dashes across the arena in rapid thrusts: a single lunge in phase 1, double in phase 2 and triple in phase 3.'},
+ {id:'balestra',name:'BALESTRA DIVE',when:'Always',desc:'Leaps diagonally into the air with a spinning slash, then dives and skids across the floor. From phase 2 the skid leaves three large circles that detonate into white slashes.'},
  {id:'parry',kind:P,name:'PARRY & RIPOSTE',when:'After an attack, enemy too close',desc:'If an enemy is too close after an attack she holds her pin up and blocks any damage. If struck she retaliates with a quick forward flurry.'},
  {id:'spiral',name:'WALL-CHASE SPIRAL',when:'Target near a wall',desc:'Dashes at a target that is hugging an arena wall, swinging her pin in circles all the way.'},
  {id:'moulinet',name:'DOUBLE MOULINET',when:'Phase 3',desc:'Charges, then summons two white target circles one after the other on the target. Anyone caught is trapped in a storm of pin slashes and slammed down.'},
- {id:'flourish',kind:P,name:'FLOURISH & TOOL DEFLECT',when:'Finishes combos',desc:'Combos end with a fast pin flick that damages nearby targets and knocks thrown tools and other projectiles out of the air.'},
- {id:'retreat',kind:P,name:'EVASIVE RETREAT & LEDGE RECOVERY',when:'Between strikes',desc:'Glides backward after strikes to bait overextension, and when a blow sends her flying she quickly leaps back to the opposite side of the arena.'}];
+ {id:'flourish',kind:P,name:'FLOURISH DEFLECT',when:'Finishes combos',desc:'Combos end with a fast pin flick that damages nearby targets and knocks thrown tools and other projectiles out of the air.'},
+ {id:'retreat',kind:P,name:'EVASIVE RETREAT',when:'Between strikes',desc:'Glides backward after strikes to bait overextension, and when a blow sends her flying she quickly leaps back to the opposite side of the arena.'}];
 ORDER.lostlace={pre:['tcut','llunge','tend','alunge','bal','atend','cols','proj','blob','wave','lmou']};
 MOVES.lostlace=[{id:'void',kind:P,name:'DIVE',when:'After every attack',desc:'After each attack she sinks into the Void floor and resurfaces far away from every enemy. Inherently unbalanced: built to stand against Nightmare Grimm and Pure Vessel, and kept out of normal Random.'},
  {id:'parry',kind:P,name:'PARRY & RIPOSTE',when:'After an attack, enemy too close',desc:'If an enemy is too close after an attack she holds her pin up and blocks any damage. If struck she retaliates with a quick forward flurry, or by teleporting just above the ground behind the attacker, flurrying downwards, then leaping away.'},
@@ -1001,7 +1001,7 @@ MOVES.asriel=[{id:'fire',name:'FIRE MAGIC',when:'Phase 1',desc:'Twin streams of 
  {id:'saber',name:'CHAOS SABER',when:'Phase 1',desc:'Dual rainbow blades cleave across the arena in alternating slashes, scattering sparks across the center lane after each cut.'},
  {id:'buster',name:'CHAOS BUSTER',when:'Phase 1',desc:'His arm becomes a cannon that fires rapid energy bullets, then a massive rainbow laser that tracks slowly across the arena.'},
  {id:'goner',kind:P,name:'HYPER GONER',when:'At 0 HP in phase 1 (domain)',desc:'He cannot die yet. A domain opens in the middle of the arena (limited range in longform arenas) with a goat-skull vortex that slowly pulls enemies in and sucks in damaging diamonds, then the timeline shatters and he enters phase 2: far less health, heavy damage resistance.'},
- {id:'wings',name:'WINGED LASER WING-SWEEPS',when:'Phase 2',desc:'Spreads colossal prismatic wings across the background and fires overlapping volleys of star missiles and vertical rainbow beams from above.'},
+ {id:'wings',name:'WING LASER SWEEPS',when:'Phase 2',desc:'Spreads colossal prismatic wings across the background and fires overlapping volleys of star missiles and vertical rainbow beams from above.'},
  {id:'final',kind:P,name:'ANGEL OF DEATH',when:'At 0 HP in phase 2 (5 seconds)',desc:'Before dying he charges a massive rainbow beam from his chest that locks targets in place and surges in intensity for five seconds. Then he dies if enemies remain.'}];
 ORDER.flowery={pre:['stalks','jarona','prism','jaronab','wind','jaronad','thicket']};
 MOVES.flowery=[{id:'allies',kind:P,name:'ALLIES',when:'75%, 50% and 25% health',desc:'Summons Seth + Aqua, then Green + Orange, then Blue + Yellow (0.75x size). While both allies of a pair live he is invincible and untargetable.'},
@@ -1083,7 +1083,7 @@ MOVES.yharon=[{id:'charge',name:'CHARGE',when:'Always',desc:'Two consecutive hig
  {id:'bombs',name:'FLARE BOMBS',when:'Subphases 1 and 3',desc:'A line of flare bombs that start slow, then accelerate and weakly home in.'},
  {id:'tornado',name:'FLARE TORNADOES',when:'Subphase 1',desc:'Two flare tornadoes fall diagonally away from him. At a wall, or after 1s, each becomes a lingering flarenado.'},
  {id:'bigtor',name:'BIG FLARE TORNADO',when:'Subphase 2+',desc:'A big homing tornado that erupts into an infernado on contact. In phase 2 infernados are smaller but last longer.'},
- {id:'hell',name:'FLARE DUST BULLET HELL',when:'Subphase 2+',desc:'Teleports above the target away from where they are moving and becomes an untouchable fireball, firing rings of flare dust with random openings (a star pattern in subphases 3 and 6). Costs him a small amount of max health, less the closer he is to death.'},
+ {id:'hell',name:'FLARE DUST HELL',when:'Subphase 2+',desc:'Teleports above the target away from where they are moving and becomes an untouchable fireball, firing rings of flare dust with random openings (a star pattern in subphases 3 and 6). Costs him a small amount of max health, less the closer he is to death.'},
  {id:'ring',name:'HOMING FLARE RING',when:'Subphases 2 and 3',desc:'Flies in a loop, leaving a ring of dust that seeks the target\'s original position after a long delay.'},
  {id:'wall',name:'FLARE DUST WALL',when:'Phase 2',desc:'Flies across the arena releasing a wall of homing dust that seeks the target\'s original position after a delay.'},
  {id:'fireballs',name:'DRAGON FIREBALLS',when:'Phase 2',desc:'Fireballs land on the target and each rains five smaller fireballs.'},
@@ -1099,16 +1099,16 @@ MOVES.calamitas=[{id:'darts',name:'BRIMSTONE DARTS',when:'Attack cycle',desc:'Ho
  {id:'maelstrom',kind:P,name:'WHISPERING MAELSTROM',when:'30% health',desc:'A huge maelstrom drifts after the nearest enemy for the rest of the fight, hurting far more near its centre.'},
  {id:'seekers',kind:P,name:'SOUL SEEKERS',when:'20% health',desc:'A rotating ring of 10 soul seekers fires synchronised dart volleys. She is untouchable until they are all destroyed.'},
  {id:'field',kind:P,name:'SUPREME WITCH',when:'Passive',desc:'25% damage reduction, a cosmetic force field, and a faster second phase once her brothers fall (or below 40% health).'}];
-MOVES.trobbio=[{id:'flourish',kind:P,name:'FLOURISH & WHIRLWIND DODGE',when:'Passive',desc:'Trobbio moves with short, showy dashes, and if an enemy gets too close he whirls backwards out of reach.'},
+MOVES.trobbio=[{id:'flourish',kind:P,name:'WHIRLWIND DODGE',when:'Passive',desc:'Trobbio moves with short, showy dashes, and if an enemy gets too close he whirls backwards out of reach.'},
  {id:'phase2',kind:P,name:'PHASE 2',when:'At 50% health',desc:'Strikes a pose and cries out his name. Hidden Glitter Bombs is replaced by Passionate Pyrotechnics, and all his attacks hit harder, whirlwinds most of all.'},
  {id:'whirl',name:'WONDROUS WHIRLWIND',when:'Always',desc:'Spins into a whirlwind and tears at the nearest enemy, bouncing off walls. Takes much less damage while spinning. When he stops he strikes a pose and sends out two curving whirlwinds.'},
  {id:'fireworks',name:'FABULOUS FIREWORKS',when:'Always',desc:'Jumps and creates five sparkling circles around the arena, which burst into fireworks after a short delay.'},
  {id:'bombs',name:'GLITTER BOMBS',when:'Always',desc:'Throws three glitter bombs that bounce off the walls, prime, and release a pillar of damaging smoke along a row or column.'},
  {id:'shuffle',name:'FLOORBOARD SHUFFLE',when:'Always',desc:'Sinks into the floorboards (untouchable) and rattles to the far side, then leaps out into an aerial attack.'},
  {id:'hidden',name:'HIDDEN GLITTER BOMBS',when:'Phase 1',desc:'Goes under the floor to the centre of the arena and throws three glitter bombs out of a hatch before shuffling away.'},
- {id:'pyro',name:'PASSIONATE PYROTECHNICS',when:'Phase 2',desc:'Disappears underground, then five fire pillars burst from the floor one after another, each with a warning fizzle. He launches out of the fifth into an aerial attack.'}];
+ {id:'pyro',name:'PYROTECHNICS',when:'Phase 2',desc:'Disappears underground, then five fire pillars burst from the floor one after another, each with a warning fizzle. He launches out of the fifth into an aerial attack.'}];
 ORDER.ttrob={pre:['whirl','fireworks','bombs','shuffle','hidden','pyro']};
-MOVES.ttrob=[{id:'flourish',kind:P,name:'FLOURISH & WHIRLWIND DODGE',when:'Passive',desc:'Short showy dashes, and a backwards whirl out of reach when an enemy gets too close. He enters with a huge flash that hurts anyone standing too near.'},
+MOVES.ttrob=[{id:'flourish',kind:P,name:'WHIRLWIND DODGE',when:'Passive',desc:'Short showy dashes, and a backwards whirl out of reach when an enemy gets too close. He enters with a huge flash that hurts anyone standing too near.'},
  {id:'phase2',kind:P,name:'PHASE 2',when:'At 50% health',desc:'Strikes a pose and cries out. Hidden Baleful Bombs is replaced by Profane Pyrotechnics, and all his attacks hit harder, whirlwinds most of all.'},
  {id:'whirl',name:'WOEFUL WHIRLWIND',when:'Always',desc:'A whirlwind that tears around the arena, bouncing off walls, shedding sparkles that explode a moment later. Ends with two curving whirlwinds that shed sparkles too.'},
  {id:'fireworks',name:'FELL FIREWORKS',when:'Always',desc:'Four telegraphed lines in a plus or an X explode through the arena, then five sparkling circles burst into fireworks.'},
@@ -1117,20 +1117,20 @@ MOVES.ttrob=[{id:'flourish',kind:P,name:'FLOURISH & WHIRLWIND DODGE',when:'Passi
  {id:'hidden',name:'HIDDEN BALEFUL BOMBS',when:'Phase 1',desc:'Travels under the floor to the centre and throws three bombs out of a hatch before shuffling away.'},
  {id:'pyro',name:'PROFANE PYROTECHNICS',when:'Phase 2',desc:'Goes underground and seven fire pillars burst from the floor one after another. He launches out of the fifth into an aerial attack while the last two still go off.'}];
 MOVES.warden=[{id:'rage',kind:P,name:'ANGER & LOCK-ON',when:'Passive',desc:'Neutral and slow at first, attacking only now and then. Once one enemy has hit it enough times it enrages, locks on to that enemy until they die and attacks far more often. It takes reduced damage throughout.'},
- {id:'emerge',kind:P,name:'SCULK EMERGENCE & BURROWING',when:'Passive',desc:'On reaching maximum anger it sinks into the floor and erupts violently, pushing nearby entities aside. Once its target is dead and the threat goes silent, it burrows back beneath the floor, calms down and later resurfaces.'},
+ {id:'emerge',kind:P,name:'SCULK EMERGENCE',when:'Passive',desc:'On reaching maximum anger it sinks into the floor and erupts violently, pushing nearby entities aside. Once its target is dead and the threat goes silent, it burrows back beneath the floor, calms down and later resurfaces.'},
  {id:'roar',kind:P,name:'ENRAGED ROAR',when:'Passive',desc:'Lets out a deafening, chest-rattling roar after erupting, then enters a frenzied sprint with dramatically increased movement speed.'},
- {id:'sniff',kind:P,name:'VIBRATION TRACKING & SNIFF',when:'Passive',desc:'Its head tendrils sense footsteps and movement while it sniffs the air. It can target and hit enemies hidden or untouchable to others, such as those hiding underground or in afterimages.'},
+ {id:'sniff',kind:P,name:'VIBRATION TRACKING',when:'Passive',desc:'Its head tendrils sense footsteps and movement while it sniffs the air. It can target and hit enemies hidden or untouchable to others, such as those hiding underground or in afterimages.'},
  {id:'boom',name:'SONIC BOOM',when:'Always',desc:'Charges energy in its glowing ribcage, then fires a piercing blue shockwave beam straight at its target. The beam passes through walls and hits everything along its line, but shields, armor, dodges and other defenses still work against it.'},
  {id:'slam',name:'MELEE SLAM',when:'Always',desc:'Lunges close and swings its massive arms downward in a devastating close-range blow that launches targets backward.'},
  {id:'pulse',name:'DARKNESS PULSE',when:'Always',desc:'Emits waves of pitch-black vibration that damage nearby enemies and blind them. Blinded enemies cannot target the Warden.'}];
 ORDER.edragon={pre:['fireball','breath','dive','buffet']};
 MOVES.edragon=[{id:'crystals',kind:P,name:'END CRYSTALS',when:'On spawn & at half health',desc:'Summons End Crystals when it spawns and again at half health. Each crystal has 1 health and explodes when attacked, or on its own after a set time. While any crystal is active the Ender Dragon is invulnerable and untargetable, but it can still attack.'},
- {id:'regen',kind:P,name:'END CRYSTAL REGENERATION',when:'Passive',desc:'The half-health crystals tether to it with glowing healing beams, rapidly restoring its health until they are destroyed.'},
- {id:'shield',kind:P,name:'PERCH IMMUNITY SHIELD',when:'Passive',desc:'While perched it is completely immune to arrows and other ranged projectiles, deflecting them back in flames and forcing melee combat.'},
+ {id:'regen',kind:P,name:'CRYSTAL REGEN',when:'Passive',desc:'The half-health crystals tether to it with glowing healing beams, rapidly restoring its health until they are destroyed.'},
+ {id:'shield',kind:P,name:'PERCH SHIELD',when:'Passive',desc:'While perched it is completely immune to arrows and other ranged projectiles, deflecting them back in flames and forcing melee combat.'},
  {id:'terrain',kind:P,name:'TERRAIN DESTRUCTION',when:'Passive',desc:'Plows straight through hazards and cover in its way during its dive, obliterating enemy projectiles and zones on contact.'},
  {id:'fireball',name:'DRAGON FIREBALL',when:'Always',desc:'Spits volatile purple fireballs that detonate on impact, spreading a lingering cloud of toxic Dragon\'s Breath across the ground.'},
- {id:'breath',name:'DRAGON\'S BREATH (PERCH)',when:'Always',desc:'Lands at the centre of the arena and sweeps its head side to side, spewing a wide, sustained cone of purple acid clouds.'},
- {id:'buffet',name:'WING BUFFET & KNOCKBACK',when:'Always',desc:'Slams its massive wings downward, launching nearby targets high into the air for heavy fall damage.'},
+ {id:'breath',name:'DRAGON\'S BREATH',when:'Always',desc:'Lands at the centre of the arena and sweeps its head side to side, spewing a wide, sustained cone of purple acid clouds.'},
+ {id:'buffet',name:'WING BUFFET',when:'Always',desc:'Slams its massive wings downward, launching nearby targets high into the air for heavy fall damage.'},
  {id:'dive',name:'AERIAL DIVE CHARGE',when:'Always',desc:'Swoops across the arena in a fast, sweeping pass, ramming targets and scattering them to the sides.'}];
 MOVES.psoul=[{id:'ctrl',kind:P,name:'PLAYER CONTROL',when:'Passive',desc:'Controlled by you like the Soul, but it has no main attack. Move with WASD (or the arrow keys), or with the disc dpad. Special characters are never picked by Random or True Random.'},
  {id:'parry',kind:P,name:'PARRY',when:'Q or the PARRY button',desc:'The Pure Soul flashes white for half a second. A hit in that window freezes the game briefly. A parried projectile (including hollow purple, arrows and skulls) is reflected back at the attacker as a white copy of that projectile; a parried melee or dash attack grants immunity and the Pure Soul answers with a flurry of near-horizontal cross-stitch slashes on the attacker. A parried beam or arena hazard instead heals a little health. Failed and successful parries have different cooldowns. Cooldowns, window, hitstop and slash stats are in Stats.'}];
@@ -1143,10 +1143,10 @@ MOVES.hk=[{id:'chains',kind:P,name:'ANCHORED CHAINS',when:'On spawn',desc:'Spawn
  {id:'lunge',name:'LUNGE DASH',when:'Always',desc:'Lowers his nail and charges horizontally across the entire length of the battlefield in a rapid, grounded thrust.'},
  {id:'parry',name:'PARRY & COUNTER',when:'Always',desc:'Holds his nail up in a defensive stance. Striking him negates the hit and triggers an immediate, blindingly fast horizontal counter-slash.'},
  {id:'pillars',name:'PILLAR SLAM & FLAME GEYSERS',when:'Always',desc:'Leaps into the air and slams his nail into the floor, erupting towering pillars of orange Infection flame across the arena with narrow gaps between them.'},
- {id:'spit',name:'INFECTION SPIT BARRAGE',when:'Always',desc:'Tilts his head back and spews a chaotic, arcing fountain of glowing orange Infection blobs across the centre of the arena.'},
- {id:'volley',name:'INFECTION SHOT VOLLEY',when:'Always',desc:'Hovers mid-air and fires rapid, straight streams of orange orbs at the target, alternating the angle each stream.'},
- {id:'slam',name:'BOUNCING INFECTION SLAM',when:'Always',desc:'Floats above the battlefield and slams repeatedly onto the ground like a heavy weight, scattering bouncing Infection globs on every impact.'}];
-MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sweeps forward with three massive, lightning-fast nail arcs covering half the arena with extended soul-blade range.'},
+ {id:'spit',name:'SPIT BARRAGE',when:'Always',desc:'Tilts his head back and spews a chaotic, arcing fountain of glowing orange Infection blobs across the centre of the arena.'},
+ {id:'volley',name:'INFECTION VOLLEY',when:'Always',desc:'Hovers mid-air and fires rapid, straight streams of orange orbs at the target, alternating the angle each stream.'},
+ {id:'slam',name:'BOUNCING SLAM',when:'Always',desc:'Floats above the battlefield and slams repeatedly onto the ground like a heavy weight, scattering bouncing Infection globs on every impact.'}];
+MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forward with three massive, lightning-fast nail arcs covering half the arena with extended soul-blade range.'},
  {id:'lunge',name:'LUNGE THRUST',when:'Always',desc:'Teleports into position and rockets across the arena floor in a near-instantaneous horizontal nail thrust.'},
  {id:'parry',name:'PARRY & RIPOSTE',when:'Always',desc:'Raises its nail in a brief, silent guard stance. Hitting it negates the hit and unleashes an immediate, sweeping soul-enhanced counter-slash.'},
  {id:'daggers',name:'SOUL DAGGERS',when:'Always',desc:'Fans out a wide spread of glowing white soul daggers from its cloak, firing them rapidly in a tight, fan-shaped barrage across the screen.'},
@@ -1154,7 +1154,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V34.16';
+const VERSION='V34.17';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

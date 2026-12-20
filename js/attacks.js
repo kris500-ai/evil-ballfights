@@ -1953,7 +1953,7 @@ function tHidden(f,fin){const S=ST[f.id],cx=AR.x+AR.w/2,cy=AR.y+AR.h/2,[x1,y1]=E
  schedF(f,S.fsT+.2,()=>{ring(x1,y1,60,'#c89a5a',.3);const e=eN(f),a0=e?Math.atan2(e.y-y1,e.x-x1):0;for(let i=0;i<S.tbN;i++)schedF(f,i*S.tbGap,()=>tBomb(f,x1,y1,a0+(i-(S.tbN-1)/2)*.6,i*.25));});
  schedF(f,S.fsT+.4+S.tbN*S.tbGap,()=>{f.hid=0;tShuffle(f,fin,false);});}
 /* Passionate Pyrotechnics (phase 2): five fire pillars, he erupts from the fifth */
-function tPyro(f,fin){const S=ST[f.id];flt(TT(f)?'PROFANE PYROTECHNICS':'PASSIONATE PYROTECHNICS','#ffd84a',{x:f.x,y:f.y,r:f.r});ring(f.x,f.y,50,TRL,.3);f.hid=1;f.vx=f.vy=0;f.frz=T()+S.pyN*S.pyInt+S.pyTel+3.5;let lx=f.x,ly=f.y;
+function tPyro(f,fin){const S=ST[f.id];flt(TT(f)?'PROFANE PYROTECHNICS':'PYROTECHNICS','#ffd84a',{x:f.x,y:f.y,r:f.r});ring(f.x,f.y,50,TRL,.3);f.hid=1;f.vx=f.vy=0;f.frz=T()+S.pyN*S.pyInt+S.pyTel+3.5;let lx=f.x,ly=f.y;
  for(let i=0;i<S.pyN;i++){const [px,py]=i===0?(eN(f)?[eN(f).x,eN(f).y]:tPos(60)):tPos(60),t0=i*S.pyInt,last=i===Math.min(4,S.pyN-1);if(last){lx=px;ly=py;}
   fx({k:'tpyf',dur:t0+S.pyTel+.1,draw:(g,k)=>{if(T()<E.t-0){}const age=(T()-(0))*0;g.save();g.translate(px,py);g.strokeStyle='#ff9d2e';g.globalAlpha=.8;g.lineWidth=3;g.setLineDash([6,6]);g.beginPath();g.arc(0,0,S.pyR*.9,0,7);g.stroke();for(let j=0;j<10;j++){g.fillStyle=j%2?'#ffd84a':TRF;g.fillRect((rnd()-.5)*S.pyR,(rnd()-.5)*S.pyR,4,4);}g.restore();}});
   schedF(f,t0+S.pyTel,()=>{ring(px,py,S.pyR,'#ff9d2e',.45);ring(px,py,S.pyR*1.8,'#ff3b1a',.5);burst(px,py,90,['#ff6a1a','#ffd84a','#fff','#ff3b1a'],820,7,-120,1);burst(px,py,20,['#fff'],1000,3,0,.4);sFlash('#ff6a1a',.18);sh(11);E.thud&&E.thud(1);
