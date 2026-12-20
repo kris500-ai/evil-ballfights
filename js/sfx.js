@@ -50,7 +50,7 @@ Object.assign(window.SFX_DATA,{"heroParry": "data:audio/wav;base64,UklGRoipAwBXQ
   bump:()=>{tone('sine',170,55,.14,.35);noise(.06,900,.2,'lowpass');}};
  const KEY={knTrack:'kTrack',knCut:'kCut',knBox:'kBox',knRot:'kRot',sansImpact:'sImp',sansSummon:'sSum',sansFire:'sFire',sansSoul:'sSoul',swordHit:'m44',parry:'m40',xbowShoot:'m28',xbowHit:'m91',kzBlock:'glass',wShoot:'wShoot',wExpl:'wExpl',wSpawn:'wSpawn',wDeath:'wDeath',wDoor:'wDoor',soulShot:'heartshot',soulHurt:'hurt1',soulSlash:'laz',soulHeal:'heal_c',heroParry:'heroParry'};   /* main44 = Sword hit, main40 = Sword parry */
  for(const id in KEY)R[id]=(v,r)=>S.play(KEY[id],v,r);
- S.fire=(id,a,b)=>{if(!S.live()||!R[id])return false;const g=S.gain(id);if(g<=0)return false;S.m=g;try{R[id](a,b);}finally{S.m=1;}return true;};
+ S.fire=(id,a,b)=>{if(window.E&&E.ff)return false;if(!S.live()||!R[id])return false;const g=S.gain(id);if(g<=0)return false;S.m=g;try{R[id](a,b);}finally{S.m=1;}return true;};
  S.load();window.addEventListener('storage',e=>{if(!e.key||e.key===S.cfgKey)S.load();});
  make();for(const ev of ['pointerdown','mousedown','touchstart','touchend','keydown','click'])window.addEventListener(ev,S.unlock,true);
 })();

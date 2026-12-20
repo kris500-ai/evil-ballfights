@@ -7,7 +7,7 @@ const FFA=['#ff4d4d','#ffd84a','#22d82e','#2f6bff','#ff9a2e','#4ac8ff','#9d6bff'
 const SPRITES={"punch":{"cw":48,"ch":40,"cols":8,"pv":[17,21],"d":[60,60,60,60,60,60,60,60,60,60,60]},"spark":{"cw":64,"ch":64,"cols":8,"pv":[32,32],"d":[80,80,80,80,80,80,80,80]},"ring":{"cw":120,"ch":52,"cols":8,"pv":[60,30],"d":[70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70]},"dust":{"cw":72,"ch":40,"cols":8,"pv":[36,33],"d":[70,70,70,70,70,70,70,70,70,70,70,70,70,70]},"rock":{"cw":64,"ch":56,"cols":8,"pv":[30,44],"d":[60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60,60]},"poof":{"cw":48,"ch":48,"cols":8,"pv":[24,28],"d":[70,70,70,70,70,70,70,70,70,70,70,70,70]},"slam":{"cw":128,"ch":64,"cols":8,"pv":[64,44],"d":[70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70]}};
 /* [key, label, default, unit] */
 const SECTIONS=[
- {id:'match',title:'Match',stats:[['clip','Clip length (shortform)',120,'seconds'],['clipL','Clip length (both Longform arenas)',1200,'seconds'],['clipB','Clip length (boss arena)',1200,'seconds'],['domCd','Domain cooldown (shortform): after a domain ends, Gojo and Sukuna cannot start one',1,'seconds'],['domCdL','Domain cooldown (longform and boss arena)',5,'seconds'],['seed','Random seed',784901230,'number'],
+ {id:'match',title:'Match',stats:[['dnSc','Damage number size scaling (0 keeps every number the old fixed size; higher makes big hits larger)',.6,'x'],['clip','Clip length (shortform)',120,'seconds'],['clipL','Clip length (both Longform arenas)',1200,'seconds'],['clipB','Clip length (boss arena)',1200,'seconds'],['domCd','Domain cooldown (shortform): after a domain ends, Gojo and Sukuna cannot start one',1,'seconds'],['domCdL','Domain cooldown (longform and boss arena)',5,'seconds'],['seed','Random seed',784901230,'number'],
   ['pk','Health pickup (both Longform arenas)',100,'HP'],['pkInt','Health pickup interval (Longform small; first one at the same time)',20,'seconds'],['pkP','Health pickups per end of the plus (Longform)',1,'count'],['pkPInt','Health pickup interval (Longform; first ones at the same time)',30,'seconds'],['pkB','Health packs (boss arena, one per corner)',100,'HP'],['pkBInt','Health pack interval (boss arena)',15,'seconds'],['bk','Boss attack and effect scale (Boss arena)',4,'multiplier'],['bossParty','Party health multiplier (Boss arena)',5,'multiplier']]},
  {id:'wither',title:'Wither',char:true,name:'Wither',fill:'#24252b',line:'#7a7d8a',text:'#fff',stats:[
   ['hp','Health',500,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
@@ -1154,7 +1154,7 @@ MOVES.pv=[{id:'triple',name:'TRIPLE SLASH (SOUL-INFUSED)',when:'Always',desc:'Sw
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V34.12';
+const VERSION='V34.13';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
