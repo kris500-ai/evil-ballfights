@@ -2386,12 +2386,13 @@ E.undyneLS=tg=>{tg.hp=Math.max(1,tg.mx*ST.undyne.udHeal);tg.last=1;tg.flash=0;ri
 function uSpDraw(g2,x,y,ang,len,col,al){g2.save();g2.translate(x,y);g2.rotate(ang);g2.globalAlpha=al===undefined?1:al;g2.lineCap='round';g2.strokeStyle=col;g2.lineWidth=Math.max(3,len*.045);g2.beginPath();g2.moveTo(-len,0);g2.lineTo(-len*.12,0);g2.stroke();
  g2.fillStyle=UW;g2.strokeStyle=col;g2.lineWidth=2;g2.beginPath();g2.moveTo(len*.1,0);g2.lineTo(-len*.16,-len*.085);g2.lineTo(-len*.08,0);g2.lineTo(-len*.16,len*.085);g2.closePath();g2.fill();g2.stroke();g2.restore();}
 function uSpear(f,x,y,ang,sp,dm,o){o=o||{};if(H.length>800)return;const ux=Math.cos(ang),uy=Math.sin(ang),len=o.len||58,t0=T(),R=o.r||13;
- addH({k:'uspear',src:f,x,y,r:R,dmg:dm,life:o.life||7,die:o.pierce?0:1,o:{snd:1},upd:(h,dt)=>{h.x+=ux*sp*dt;h.y+=uy*sp*dt;if(outAR(h,200))h.life=0;},hit:h=>burst(h.x,h.y,6,[UC,'#fff'],240,4,0,.3),
+ addH({k:'uspear',src:f,x,y,r:R,dmg:dm,life:o.life||7,die:o.pierce?0:1,o:{snd:1},upd:(h,dt)=>{h.x+=ux*sp*dt;h.y+=uy*sp*dt;if(outAR(h,200))h.life=0;if(o.trail&&T()>(h.nr||0)){h.nr=T()+.055;ring(h.x,h.y,o.trail,UC,.35);}},hit:h=>burst(h.x,h.y,6,[UC,'#fff'],240,4,0,.3),
   draw:(g2,h)=>uSpDraw(g2,h.x,h.y,ang,len,UC,Math.min(1,(T()-t0)/.12))});}
 L.undyne=f=>{const lp=.5+.5*Math.sin(T()*12),a=aim(f);
  g.save();g.strokeStyle='#c53030';g.lineWidth=Math.max(4,f.r*.2);g.lineCap='round';g.beginPath();g.moveTo(f.x-Math.cos(a)*f.r*.7,f.y-Math.sin(a)*f.r*.7-f.r*.2);g.quadraticCurveTo(f.x-Math.cos(a)*f.r*1.5,f.y-f.r*1.1,f.x-Math.cos(a)*f.r*2.1+Math.sin(T()*5)*5,f.y+f.r*.3);g.stroke();g.restore();   /* ponytail */
  if(T()<f.soul)heart(f);else{g.save();g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fillStyle=T()<f.flash?'#fff':(f.last?'#3f4245':'#3182ce');g.fill();g.lineWidth=f.last?5+3*lp:4;g.strokeStyle=f.last?'rgb('+(170+85*lp|0)+','+(20+30*lp|0)+',20)':'#c53030';g.stroke();g.restore();}
- const k=f.sw&&T()-f.sw.t0<.25?1-(T()-f.sw.t0)/.25:0;uSpDraw(g,f.x+Math.cos(a)*(f.r*.9-k*10),f.y+Math.sin(a)*(f.r*.9-k*10),a,76*f.r/38,UC);hpt(f,'#fff','#000');};
+ const k=f.sw&&T()-f.sw.t0<.25?1-(T()-f.sw.t0)/.25:0;{const sd=a+1.5708,fw=f.r*.55-k*14;uSpDraw(g,f.x+Math.cos(sd)*f.r*.98+Math.cos(a)*fw,f.y+Math.sin(sd)*f.r*.98+Math.sin(a)*fw,a,76*f.r/38,UC);}   /* held at her side, like Frieren's staff */
+ hpt(f,'#fff','#000');};
 IMPL.undyne={};
 const uThrow=(f,a)=>{f.sw={a,t0:T()};whoosh();};
 function uRain(f){const S=ST.undyne,cx=AR.x+AR.w/2,cy=AR.y+AR.h/2,W=Math.max(AR.w,AR.h)*.55;whoosh();
@@ -2405,12 +2406,12 @@ function uColumns(f){const S=ST.undyne,n=Math.round(f.last?S.clN2:S.clN);
   schedF(f,S.clTel,()=>{if(!gOk(f))return;E.sh=Math.max(E.sh||0,3);for(const x of xs)uSpear(f,x,AR.y+AR.h+50,-1.5708,S.clSp,S.clDmg,{len:110,r:15});});});}
 function uThrowBig(f){const S=ST.undyne,t0=T();let a=0;const e0=eN(f);if(!e0)return;a=Math.atan2(e0.y-f.y,e0.x-f.x);
  addH({k:'uthtel',src:f,x:f.x,y:f.y,r:0,life:S.thTel+.1,o:{},upd:()=>{const e=eN(f);if(e&&T()-t0<S.thTel*.7)a=Math.atan2(e.y-f.y,e.x-f.x);f.sw={a,t0:T()-.2};},draw:()=>{const k=Math.min(1,(T()-t0)/S.thTel);g.save();g.globalAlpha=.2+.4*k;g.strokeStyle=UC;g.lineWidth=4+8*k;g.lineCap='round';g.beginPath();g.moveTo(f.x,f.y);g.lineTo(f.x+Math.cos(a)*1800,f.y+Math.sin(a)*1800);g.stroke();g.restore();}});
- schedF(f,S.thTel,()=>{if(!gOk(f))return;uThrow(f,a);sh(5);uSpear(f,f.x+Math.cos(a)*f.r,f.y+Math.sin(a)*f.r,a,S.thSp,S.thDmg,{pierce:1,len:190,r:22,life:3});});}
+ schedF(f,S.thTel,()=>{if(!gOk(f))return;uThrow(f,a);sh(5);const bx=f.x+Math.cos(a)*f.r,by=f.y+Math.sin(a)*f.r;ring(bx,by,90,UC,.4);ring(bx,by,150,'#fff',.3);burst(bx,by,14,[UC,'#fff'],380,4,0,.4);uSpear(f,bx,by,a,S.thSp,S.thDmg,{pierce:1,len:190,r:22,life:3,trail:70});});}
 function uRings(f){const S=ST.undyne;let t=.35,gap=S.rgInt;for(let r=0;r<S.rgRings;r++){schedF(f,t,()=>{const e=eN(f);if(!e||!gOk(f))return;whoosh();const off=rnd()*6.283;for(let k=0;k<6;k++){const a=off+k*1.0472,x=e.x+Math.cos(a)*S.rgR,y=e.y+Math.sin(a)*S.rgR;uSpear(f,x,y,a+3.1416,S.rgSp,S.rgDmg,{life:4});}});t+=gap;gap*=S.rgShrink;}}
 function uSpin(f){const S=ST.undyne;for(let r=0;r<2;r++)schedF(f,.35+r*.5,()=>{const e=eN(f);if(!e||!gOk(f))return;whoosh();const cx=e.x,cy=e.y,dir=r?-1:1,off=rnd()*6.283,t0=T();
   for(let k=0;k<S.rtN;k++){const ph=off+k*6.2832/S.rtN;let ang=ph;
    addH({k:'uspin',src:f,x:cx+Math.cos(ph)*S.rtR0,y:cy+Math.sin(ph)*S.rtR0,r:13,dmg:S.rtDmg,life:S.rtDur+.1,die:1,o:{snd:1},upd:(h)=>{const a=T()-t0,q=Math.min(1,a/S.rtDur);ang=ph+dir*S.rtW*a;const rd=S.rtR0*(1-q);h.x=cx+Math.cos(ang)*rd;h.y=cy+Math.sin(ang)*rd;if(q>=1)h.life=0;},hit:h=>burst(h.x,h.y,6,[UC,'#fff'],240,4,0,.3),
-    draw:(g2,h)=>uSpDraw(g2,h.x,h.y,ang+3.1416+dir*.9,58,UC,Math.min(1,(T()-t0)/.2))});}});}
+    draw:(g2,h)=>uSpDraw(g2,h.x,h.y,Math.atan2(cy-h.y,cx-h.x),58,UC,Math.min(1,(T()-t0)/.2))});}});}
 function uBarrage(f){const S=ST.undyne;for(let i=0;i<S.bgN;i++)schedF(f,.3+i*S.bgInt,()=>{const e=eN(f);if(!e||!gOk(f))return;const sd=(rnd()*4)|0,x=sd===0?AR.x-30:sd===1?AR.x+AR.w+30:AR.x+rnd()*AR.w,y=sd===2?AR.y-30:sd===3?AR.y+AR.h+30:AR.y+rnd()*AR.h,a=Math.atan2(e.y-y,e.x-x)+(rnd()-.5)*.1;uSpear(f,x,y,a,S.bgSp,S.bgDmg);});}
 Object.assign(IMPL.undyne,{rain:[uRain,s=>s.spDur+1.4],volley:[uVolley,s=>.3+s.vlN*s.vlInt+1],columns:[uColumns,s=>.2+s.clWaves*(s.clTel+s.clGap)+1.1],throw:[uThrowBig,s=>s.thTel+1.5],rings:[uRings,s=>{let t=.35,g=s.rgInt;for(let i=0;i<s.rgRings;i++){t+=g;g*=s.rgShrink;}return t+2.2;}],rrings:[uSpin,s=>.85+s.rtDur+1],barrage:[uBarrage,s=>.3+s.bgN*s.bgInt+1.6]});
 /* ---------- Plasmidia (V33): teleports between everything, plasmium needles, a healing bubble and Unlife Redeath ---------- */
