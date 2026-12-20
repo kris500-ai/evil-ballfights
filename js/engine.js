@@ -55,7 +55,7 @@ E.ring=(x,y,r,c,dur)=>fxp({k:'ring',x,y,r,c,dur});
 E.line=(x1,y1,x2,y2,w,c,dur)=>fxp({k:'line',x1,y1,x2,y2,w,c,dur});
 const spr=E.spr=(n,x,y,sc,r)=>fxp({k:'spr',n,x,y,sc,r:r||0,dur:SPRITES[n].tot/1000});
 const FLK=/^(\+|-|\d|STUNNED|CHAOS EMERALD|SUBPHASE|TA-DA|POWER DOWN|NORMAL|SUPER SONIC)/;
-const flt=E.flt=(s,c,b)=>!FLK.test(s)?0:fxp({k:'txt',s,c,x:b.x,y:b.y-b.r-8,dur:.7});
+const flt=E.flt=(s,c,b)=>{if(!FLK.test(s))return 0;let sz=12;const m=/^-(\d+)/.exec(s);if(m){const n=+m[1];sz=Math.min(R0*2*.9,12+1.2*Math.pow(n,.6));const u=Math.min(1,Math.max(0,(n-15)/300)),a=[255,255,255],bb=[255,32,32];c='rgb('+a.map((v,i)=>Math.round(v+(bb[i]-v)*u)).join(',')+')';}return fxp({k:'txt',s,c,sz,x:b.x,y:b.y-b.r-8-(sz-12)/2,dur:.7});};   /* V34.10: bigger hits show larger and redder, capped at 90% of a normal ball */
 const burst=E.burst=(x,y,n,c,sp,sz,gr,life,ang)=>{for(let i=0;i<n&&PT.length<900;i++){const a=ang===undefined?Math.random()*6.283:ang+(Math.random()-.5)*1.6,v=sp*(.3+Math.random());
  PT.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:Array.isArray(c)?c[i%c.length]:c,s:sz*(.5+Math.random()),g:gr||0,l:life||.6,t,r:Math.random()*6});}};
 {const R_=E.ring,L_=E.line,S_=E.spr,B_=E.burst;E.ring=(x,y,r,c,d)=>R_(x,y,r*E.bk,c,d);E.line=(a,b,c,d,w,col,dur)=>L_(a,b,c,d,w*E.bk,col,dur);E.spr=(n,x,y,sc,r)=>S_(n,x,y,sc*E.bk,r);E.burst=(x,y,n,c,sp,sz,gr,life,ang)=>B_(x,y,n,c,sp*Math.sqrt(E.bk),sz*Math.sqrt(E.bk),gr,life,ang);}
@@ -94,7 +94,7 @@ function reset(){
   ro.forEach((r,k)=>{let f;
    if(BOSS&&r.tm===0){f=mkF(r.id,0,'#ff4d4d',cx,cy,rnd()*6.28,5.5);f.hp=f.mx=f.hp*100;f.boss=1;f.name=f.name;}
    else{const pn=BOSS?n-1:n,pk=BOSS?k-1:k,a=6.283*pk/pn-1.57,fx2=BOSS?.42:PLUS?.3:.36,fy2=BOSS?.42:PLUS?.3:.36;
-    f=mkF(r.id,r.tm,BOSS?'#2f6bff':ZL?'#ffffff':TMR?(TTQ?TEAMS[r.team].c:'#ffffff'):(FFAM?FFA[r.i%FFA.length]:TEAMS[r.team].c),ZL?cx+(pk-(pn-1)/2)*Math.min(110,AR.w*.8/pn):cx+Math.cos(a)*AR.w*fx2,ZL?AR.y+AR.h*.82:cy+Math.sin(a)*AR.h*fy2,ZL?-1.57+(rnd()-.5)*1.2:a+3.14+(rnd()-.5)*1.2);if(BOSS){f.hp*=ST.match.bossParty;f.mx=f.hp;}}
+    f=mkF(r.id,r.tm,BOSS?'#2f6bff':ZL?'#ffffff':TMR?(TTQ?TEAMS[r.team===1?3:r.team].c:'#ffffff'):(FFAM?FFA[r.i%FFA.length]:TEAMS[r.team].c),ZL?cx+(pk-(pn-1)/2)*Math.min(110,AR.w*.8/pn):cx+Math.cos(a)*AR.w*fx2,ZL?AR.y+AR.h*.82:cy+Math.sin(a)*AR.h*fy2,ZL?-1.57+(rnd()-.5)*1.2:a+3.14+(rnd()-.5)*1.2);if(BOSS){f.hp*=ST.match.bossParty;f.mx=f.hp;}}
    f.orig=1;if(isF(r)&&E.fInit)E.fInit(f,r.id==='orbislam'?['slammy','orbital']:r.id==='speedy'?['speedy']:r.mods);OR.push(f);if(T1&&E.act[r.tm]){f.bench=1;f.spot=[f.x,f.y];(E.BN[r.tm]=E.BN[r.tm]||[]).push(f);}else{F.push(f);if(T1)E.act[r.tm]=f;}});   /* Teams 1v1: only each team's first fighter starts on the field */
   for(const f of OR)if(!f.bench&&E.onSpawn){E.bk=bsOf(f);E.onSpawn(f);E.bk=1;}
   if(E.soulInit)E.soulInit(OR);}
@@ -227,6 +227,9 @@ function mutate(c,p){const S=ST.mutant,u=(a,b)=>a+(b-a)*rnd(),hm=u(S.hpMin,S.hpM
  if(m.regen){a=tintC(a,[255,225,60],.32);b=tintC(b,[255,225,60],.32);}
  if(m.poison){a=tintC(a,[0,0,0],.38);b=tintC(b,[0,0,0],.38);}
  c.cf='rgb('+a+')';c.cl='rgb('+b+')';c.mp=t+.7;burst(c.x,c.y,14,['#3dff5a','#26c538'],240,4,0,.6);}   /* green pulse whenever a clone mutates */
+const lsb=k=>{try{return localStorage.getItem(k)!=='0';}catch(e){return true;}};
+E.noHp=f=>(TMR&&f.id!=='tball'&&lsb('ballfights.hideHpTimer'))||(EGG&&lsb('ballfights.hideHpEgg'));   /* V34.10: settings, both on by default */
+const MASS=f=>f.id==='speedy'?.04:f.id==='tball'?4:1;
 function dupHit(a,b){if(isF(a)){if(E.fHit)E.fHit(a,b);return;}if(a.id==='dup'){E.dmg(a,b,ST.dup.contact);return;}if(a.id!=='mutant')return;const S=ST.mutant,m=a.mut||{},n=S.contact*a.dm;
  const ok=E.dmg(a,b,n,m.poison?{poison:1}:undefined);if(ok&&m.leech&&!a.dead)a.hp=Math.min(a.mx,a.hp+n*S.leech);}   /* Leech heals the clone by a share of the damage it dealt */
 function cloneAll(id){id=id||'dup';E.cloned=1;for(const q of OR)if(q.id===id&&!q.dead)q.atkN++;let cnt=0;for(const f of F)if(f.id===id&&!f.dead)cnt++;const n=F.length,cap=ST[id].cap;
@@ -292,8 +295,8 @@ function step(dt){
    const dx=b.x-a.x,dy=b.y-a.y,m=a.r+b.r,r2=dx*dx+dy*dy;if(r2>=m*m)continue;
    const d=Math.sqrt(r2)||.01,nx=dx/d,ny=dy/d,ov=(m-d)/2,za=a.domHold&&E.dom&&E.dom.kind==='gojo',zb=b.domHold&&E.dom&&E.dom.kind==='gojo';   /* Gojo's domain: frozen fighters (and clones) are never pushed around */
    if(za&&zb){if(a.tm!==b.tm){dupHit(a,b);dupHit(b,a);}continue;}
-   const ma=za?0:zb?2:1,mb=zb?0:za?2:1;a.x-=nx*ov*ma;a.y-=ny*ov*ma;b.x+=nx*ov*mb;b.y+=ny*ov*mb;
-   const p=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(p>0){if(!za){a.vx-=p*nx;a.vy-=p*ny;}if(!zb){b.vx+=p*nx;b.vy+=p*ny;}E.sp=a;hitSnd();E.sp=null;}
+   const wa=MASS(a),wb=MASS(b),ma=(za?0:zb?2:1)*2*wb/(wa+wb),mb=(zb?0:za?2:1)*2*wa/(wa+wb);a.x-=nx*ov*ma;a.y-=ny*ov*ma;b.x+=nx*ov*mb;b.y+=ny*ov*mb;   /* V34.10: Speedy is very light, the Timer ball heavy */
+   const p=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(p>0){const ia=2*wb/(wa+wb)*p,ib=2*wa/(wa+wb)*p;if(!za){a.vx-=ia*nx;a.vy-=ia*ny;}if(!zb){b.vx+=ib*nx;b.vy+=ib*ny;}E.sp=a;hitSnd();E.sp=null;}
    if(a.tm!==b.tm){dupHit(a,b);dupHit(b,a);}}}
  for(const f of F)if(!f.dead&&!f.hid&&!f.domOut&&!f.noClamp&&isFinite(f.x)&&isFinite(f.y)){const q=E.fit(f.x,f.y,f.r);if(q[0]!==f.x||q[1]!==f.y){f.x=q[0];f.y=q[1];}}   /* V33.1: nobody is ever left outside the arena after a dash, shove or collision */
  if(PLUS)for(const f of F)if(!f.dead&&!f.hid&&!f.domOut)voidPush(f,f.r);   /* plus arena: nobody is left inside a corner notch (collisions can shove frozen balls into one) */
@@ -316,7 +319,7 @@ function drawFx(f){const k=(t-f.t)/f.dur,a=Math.max(0,1-k);if(k<0)return;g.globa
  if(f.k==='ring'){g.lineWidth=5;g.strokeStyle=f.c;g.beginPath();g.arc(f.x,f.y,f.r*(.2+.8*k),0,7);g.stroke();}
  else if(f.k==='line'){g.lineCap='round';g.lineWidth=f.w;g.strokeStyle=f.c;g.beginPath();g.moveTo(f.x1,f.y1);g.lineTo(f.x2,f.y2);g.stroke();}
  else if(f.k==='ghost'){g.globalAlpha=a*.55;g.fillStyle=f.c;g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill();}
- else if(f.k==='txt')txt(f.s,f.x,f.y-k*30,12,f.c,'center','#000');
+ else if(f.k==='txt')txt(f.s,f.x,f.y-k*30,f.sz||12,f.c,'center','#000');
  else if(f.draw)f.draw(g,k,a,f);
  g.globalAlpha=1;}
 function drawSpr(f){const s=SPRITES[f.n],ms=(t-f.t)*1000;let i=0,a=0;while(i<s.d.length-1&&a+s.d[i]<=ms){a+=s.d[i];i++;}
@@ -325,7 +328,7 @@ function drawClones(){const gr={};for(const f of F)if(f.clone&&!f.dead&&!isF(f))
  for(const key in gr){const l=gr[key],[c,cf,cl2]=key.split('|');g.fillStyle=cf;g.beginPath();for(const d of l){if(t<d.flash)continue;g.moveTo(d.x+d.r,d.y);g.arc(d.x,d.y,d.r,0,7);}g.fill();g.lineWidth=3;g.strokeStyle=cl2;g.stroke();
   g.fillStyle='#fff';g.beginPath();for(const d of l){if(t>=d.flash)continue;g.moveTo(d.x+d.r,d.y);g.arc(d.x,d.y,d.r,0,7);}g.fill();
   if(!FFAM){g.strokeStyle=c;g.lineWidth=3;g.beginPath();for(const d of l){g.moveTo(d.x+d.r+4,d.y);g.arc(d.x,d.y,d.r+4,0,7);}g.stroke();}
-  if(F.length<=70){for(const d of l){const nc=E.numCol(d);txt(String(Math.ceil(d.hp)),d.x,d.y+1,8,nc?nc[0]:'#000','center',nc?nc[1]:0);}}}}
+  if(F.length<=70){for(const d of l){if(E.noHp(d))continue;const nc=E.numCol(d);txt(String(Math.ceil(d.hp)),d.x,d.y+1,8,nc?nc[0]:'#000','center',nc?nc[1]:0);}}}}
 function drawF(f){if(f.dead||f.clone||f.hid)return;
  if(!FFAM&&f.id!=='soul'&&f.id!=='psoul'){g.save();g.beginPath();g.arc(f.x,f.y,f.r+6,0,7);g.lineWidth=4;g.strokeStyle=f.ring;g.stroke();g.restore();}   /* team ring (team mode only) */
  E.look[f.id](f);

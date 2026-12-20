@@ -1,9 +1,12 @@
 /* ===== Timer duel (V30): two single-box Timer matches side by side, one per team. They are separate matches, so nothing a team does can touch the other box. ===== */
 (function(){
-const $=id=>document.getElementById(id),cfg=loadCfg()||{roster:[]},TM=[0,1].map(i=>TEAMS[i]);
+const $=id=>document.getElementById(id),cfg=loadCfg()||{roster:[]},TM=[0,3].map(i=>TEAMS[i]);
 const fr=[$('fA'),$('fB')],lab=[$('labA'),$('labB')];
 const SPDS=[.25,.5,1,2,4,8,16],SPC={.25:'#8aa0b8',.5:'#4fc3f7',1:'#ffd84a',2:'#7dff6a',4:'#ff9d2e',8:'#ff4a4a',16:'#d36bff'};
-let speed=1,paused=false,fin=0,ready=0;
+let speed=1,paused=false,fin=0,ready=0,frz=[0,0],dmx=[0,0];
+/* V34.10: a domain in one box freezes the other box while it is active (black tint fades in and out); V34.11: damage bar */
+fr.forEach((f,i)=>{const col=f.parentNode;col.style.position='relative';const v=document.createElement('div');v.className='dfz';col.append(v);});
+const dbar=document.getElementById('dbar');
 fr.forEach((f,i)=>{f.src='fight.html?tt='+i+'&embed=1';});
 lab.forEach((l,i)=>{l.style.color=TM[i].c;l.textContent=TM[i].n.toUpperCase()+' TEAM';});
 const W=i=>fr[i].contentWindow,C=i=>{try{const e=W(i).E;return e&&e.ctl&&e.ctl.time?e:null;}catch(e){return null;}};
@@ -18,7 +21,14 @@ function again(newSeed){unlock();fin=0;paused=false;$('pause').textContent='Paus
 $('rematch').onclick=()=>again(0);$('newseed').onclick=()=>again(1);
 $('skip').onclick=()=>{unlock();if(fin)return;paused=false;all(e=>e.ctl.setPaused(false));for(let i=0;i<2;i++){try{W(i).E.skip();}catch(e){}}};
 const fmt=v=>v==null?'-':v.toFixed(1)+'s';
-setInterval(()=>{const a=C(0),b=C(1);if(!a||!b)return;if(!ready){ready=1;setSpeed();}if(fin)return;
+const domOn=e=>{try{return !!(e.dom&&e.dom.f);}catch(x){return false;}};
+const dmgOf=e=>{try{const b=e.tball&&e.tball();if(!b)return 0;return Math.max(0,(b.mx||b.hp)-(b.hp>0?b.hp:0));}catch(x){return 0;}};
+setInterval(()=>{const a=C(0),b=C(1);if(!a||!b)return;if(!ready){ready=1;setSpeed();}
+ for(let i=0;i<2;i++){const e=i?b:a;dmx[i]=Math.max(dmx[i],dmgOf(e));}
+ if(dbar){const tot=dmx[0]+dmx[1],r=tot>0?dmx[0]/tot*100:50;dbar.firstChild.style.width=r+'%';dbar.lastChild.style.width=(100-r)+'%';dbar.title='Damage: '+TM[0].n+' '+Math.round(dmx[0])+' / '+TM[1].n+' '+Math.round(dmx[1]);}
+ if(fin)return;
+ const dA0=domOn(a),dB0=domOn(b),nf=[dB0&&!dA0,dA0&&!dB0];
+ for(let i=0;i<2;i++){if(nf[i]!==!!frz[i]){frz[i]=nf[i]?1:0;fr[i].parentNode.querySelector('.dfz').style.opacity=nf[i]?.62:0;}const e=i?b:a;e.ctl.setPaused(paused||!!frz[i]);}
  const dA=a.tdone,dB=b.tdone,tA=a.ctl.time(),tB=b.ctl.time();
  lab[0].textContent=TM[0].n.toUpperCase()+' TEAM  '+fmt(dA!=null?dA:tA);lab[1].textContent=TM[1].n.toUpperCase()+' TEAM  '+fmt(dB!=null?dB:tB);
  const aDone=dA!=null,bDone=dB!=null;

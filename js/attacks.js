@@ -18,7 +18,7 @@ const swingOff=(f,k0)=>{if(!f.sw)return 0;const k=(T()-f.sw.t0)/(k0||.14);return
 const aim=f=>f.sw&&f.sw.a!==undefined&&T()-f.sw.t0<.3?f.sw.a:(f.tgt&&!f.tgt.dead?Math.atan2(f.tgt.y-f.y,f.tgt.x-f.x):f.sa);
 const LONG=AR.w>1000;
 const body=(f,fill,ln,lw)=>{g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fillStyle=T()<f.flash?'#fff':fill;g.fill();g.lineWidth=lw||3;g.strokeStyle=ln;g.stroke();};
-const hpt=(f,col,st)=>{const nc=E.numCol(f),str=E.fmt(f.hp);txt(str,f.x,f.y+2,Math.round(Math.min(f.r*.47,f.r*1.7/str.length)),nc?nc[0]:col,'center',nc?nc[1]:st);};
+const hpt=(f,col,st)=>{if(E.noHp&&E.noHp(f))return;const nc=E.numCol(f),str=E.fmt(f.hp);txt(str,f.x,f.y+2,Math.round(Math.min(f.r*.47,f.r*1.7/str.length)),nc?nc[0]:col,'center',nc?nc[1]:st);};
 const heart=f=>{const s=f.r/38;g.drawImage(HEART,f.x-38*s,f.y-34*s,76*s,68*s);};
 /* ---------- looks (colors copied from the shorts) ---------- */
 const L=E.look;
@@ -522,7 +522,7 @@ const IMPL={
 IMPL.kaizo=IMPL.knight;
 IMPL.grimm={bats:[gBats,s=>.55+s.batN*s.batInt+.5],dive:[gDive,s=>.3+s.dvTel+2*s.dvLen/s.dvSp+.7],spikes:[gSpikes,s=>.5+s.spWaves*(s.spTel+.9)+.2],upper:[gUpper,s=>1.2+.6+(s.upRain>0?1.4:0)],pillars:[gPillars,s=>.5+s.flN*s.flInt+1],puffer:[gPuffer,s=>.95+s.pfRings*s.pfInt+.8],tele:[gTele,s=>s.tpN*s.tpInt+.5],swarm:[gSwarm,()=>1]};
 IMPL.ngrimm={...IMPL.grimm,raze:[gRaze,s=>.5+(Math.floor(AR.w/(4*s.rzR))+1)*s.rzInt+s.rzTel+.8]};
-const _tkFace=E.tick;E.tick=dt=>{_tkFace(dt);const t=T();for(const f of F){if(!(f.id==='hk'||f.id==='pv'||f.id==='lace'||f.id==='lostlace')||f.dead||f.dying||f.minion||f.clone)continue;if(f.frz>t||f.pry>t||f.nailUp>t||f.gh>t||f.hid)continue;const e=nearest(f,tgts(f));if(!e)continue;f.fa=(f.fa||0)+rotD(f.fa||0,Math.atan2(e.y-f.y,e.x-f.x))*Math.min(1,dt*10);}};   /* V34.8: when not attacking, the nail points at the nearest enemy */
+const faceTick=dt=>{const t=T();for(const f of F){if(!(f.id==='hk'||f.id==='pv'||f.id==='lace'||f.id==='lostlace')||f.dead||f.dying||f.minion||f.clone)continue;if(f.pry>t||f.nailUp>t||f.gh>t||f.hid)continue;const e=nearest(f,tgts(f));if(!e)continue;f.fa=(f.fa||0)+rotD(f.fa||0,Math.atan2(e.y-f.y,e.x-f.x))*Math.min(1,dt*10);}};   /* V34.8: when not attacking, the nail points at the nearest enemy */
 IMPL.hk={triple:[hkTriple,s=>s.tsN*(s.tsTel+s.tsGap)+.5],lunge:[hkLunge,s=>.4+s.ldTel+AR.w/s.ldSp+.5],parry:[hkParry,s=>s.pyDur+.5],pillars:[hkPillars,s=>.5+s.plTel+(s.plWaves-1)*1.5+1.8],spit:[hkSpit,s=>.4+s.spN*s.spInt+s.spFlight*1.25+.3],volley:[hkVolley,s=>.6+s.vlN*(s.vlPer*s.vlInt+s.vlGapT+.3)+.3],slam:[hkSlam,s=>s.bsN*s.bsInt+.5+s.bsLife*.4]};
 IMPL.pv={triple:[hkTriple,s=>s.tsN*(s.tsTel+s.tsGap)+.4],lunge:[hkLunge,s=>.12+s.ldTel+AR.w/s.ldSp+.3],parry:[hkParry,s=>s.pyDur+.4],daggers:[pvDaggers,s=>.25+s.sdFans*(s.sdN*s.sdInt+s.sdPause)+.3],pillars:[hkPillars,s=>.5+s.plTel+(s.plWaves-1)*1.5+1.6],focus:[pvFocus,s=>s.feCh+.3+s.feN*s.feDel+.8],tendril:[pvTendrils,s=>s.vtTel+s.vtSweep+.8],blitz:[pvBlitz,s=>s.blN*(.5+s.blGap)+.8]};
 IMPL.warden={boom:[wBoom,s=>s.bmN*(s.bmCh+.4)+.6],slam:[wSlam,s=>.35+s.slTel+.5],pulse:[wPulse,s=>s.dpWaves*s.dpInt+.9]};
@@ -625,7 +625,7 @@ function stickTick(dt){for(const f of F){if(f.dead||f.dying)continue;
     burst(e.x,e.y,22,['#a533ff','#c27bff','#e2c0ff'],460,11,0,.7,a);sh(10);   /* purple burst */
     if((!e.minion||e.zom||e.id==='tball')&&!e.dead){if(e.zom)e.in=1;e.kb={n:s.bnc0+s.bncInc*(f.sN-1),v:s.kbV,src:f,wd:s.wallDmg};e.tw=null;e.vx=Math.cos(a)*s.kbV;e.vy=Math.sin(a)*s.kbV;}}}}   /* the stick's own hit count carries over between enemies; no bounce cap */
  }else if(k>st.ch+st.sw+.05)f.stk=null;}}
-const _tk=E.tick;E.tick=dt=>{_tk(dt);stickTick(dt);xbowTick(dt);for(const f of F)if(f.kfix){f.x=f.kfix[0];f.y=f.kfix[1];f.vx=f.vy=0;f.kb=null;}};   /* Kaizo cannot be moved during his desperation */
+const _tk=E.tick;E.tick=dt=>{_tk(dt);faceTick(dt);stickTick(dt);xbowTick(dt);for(const f of F)if(f.kfix){f.x=f.kfix[0];f.y=f.kfix[1];f.vx=f.vy=0;f.kb=null;}};   /* Kaizo cannot be moved during his desperation */
 const _tk2=E.tick;E.tick=dt=>{_tk2(dt);const pv=!!(new URLSearchParams(location.search).get('preview'));
  for(const f of F){if(f.id==='hk'&&!f.dead){if(!f.hkI){f.hkI=1;if(!pv&&E.mv('hk','chains'))hkAnchors(f);}
    if(f.anc&&f.untg){for(const a of f.anc)if(!a.dead&&!a.dying){a.hp-=(ST.anchor.decay||0)*dt;if(a.hp<=0){a.hp=0;E.die(a);}}   /* anchors slowly decay */
@@ -2183,7 +2183,7 @@ const tNum=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
 const tMix=(c,k)=>{const n=parseInt(c.slice(1),16),r=n>>16,gg=(n>>8)&255,b=n&255,m=v=>Math.round(v+(255-v)*k);return'rgb('+m(r)+','+m(gg)+','+m(b)+')';};
 const tTime=(t)=>t.toFixed(1)+' seconds';
 const tLog=(kind,t)=>{try{const sec=CHARS.find(c=>c.id===(E.OR[0]||{}).id);if(!E.TTQ&&loadCfg().roster.length===1&&E.OR[0]&&sec&&!sec.special)lbAdd(E.OR[0].id,Math.round(t*100)/100,0,ST,kind);}catch(e){}};
-L.tball=f=>{const r=f.r,fl=T()<f.flash;g.save();g.beginPath();g.arc(f.x,f.y,r,0,7);g.fillStyle=fl?'#fff':(E.TTQ?tMix(TEAMS[+new URLSearchParams(location.search).get('tt')].c,.8):'#ffffff');g.fill();g.lineWidth=5;g.strokeStyle='#000';g.stroke();g.restore();const s=tNum(Math.max(0,Math.ceil(f.hp)));txt(s,f.x,f.y+2,Math.round(Math.min(r*.5,r*1.75/s.length)),'#000','center');};
+L.tball=f=>{const r=f.r,fl=T()<f.flash;g.save();g.beginPath();g.arc(f.x,f.y,r,0,7);g.fillStyle=fl?'#fff':(E.TTQ?tMix(TEAMS[+new URLSearchParams(location.search).get('tt')===1?3:+new URLSearchParams(location.search).get('tt')].c,.8):'#ffffff');g.fill();g.lineWidth=5;g.strokeStyle='#000';g.stroke();g.restore();const s=tNum(Math.max(0,Math.ceil(f.hp)));txt(s,f.x,f.y+2,Math.round(Math.min(r*.5,r*1.75/s.length)),'#000','center');};
 L.egg=f=>{const r=f.r,fl=T()<f.flash;g.save();g.translate(f.x,f.y);g.rotate(f.rot||0);g.beginPath();g.moveTo(0,-r*1.25);g.bezierCurveTo(r*1.05,-r*1.0,r*1.0,r*1.15,0,r*1.15);g.bezierCurveTo(-r*1.0,r*1.15,-r*1.05,-r*1.0,0,-r*1.25);g.closePath();g.fillStyle=fl?'#fff':'#DED8C2';g.fill();g.lineWidth=2.5;g.strokeStyle='#000';g.stroke();g.fillStyle='#000';g.font='bold '+Math.round(r*.9)+'px '+E.FONT;g.textAlign='center';g.textBaseline='middle';g.fillText('1',0,r*.1);g.restore();};
 if(E.TMR){
  let bl=null,tLast=1e9;const TS=()=>ST.tball;E.tball=()=>bl;   /* the ball is kept by reference: the engine removes dead minions from the field */
@@ -2230,11 +2230,11 @@ function fApply(f){const S=FZ(f);f.sl=f.has.has('slammy')?S.slInc*f.bn:0;if(f.ha
 E.fInit=fInit;
 const FD=(f,base)=>base+f.sl,FDEAL=f=>((f.root||f).dealt||0);
 function fStick(f,e){const S=FZ(f),d=S.st0+S.stInc*f.bn;f.stk={to:e||null,u:T()+d,off:e?Math.atan2(f.y-e.y,f.x-e.x):0};f.frz=Math.max(f.frz,f.stk.u);f.stT=0;ring(f.x,f.y,f.r+14,'#00feff',.3);}
-E.onBounce=(f,hitE)=>{if(!f.fus)return;f.bn++;fApply(f);if(!hitE&&f.has.has('sticky')&&!f.stk&&T()>=f.stkCd)fStick(f,null);
+E.onBounce=(f,hitE)=>{if(!f.fus)return;f.bn++;if(f.id==='speedy'&&!hitE)f.sIg=1;   /* V34.10: after a wall bounce his next hit ignores immunity frames */fApply(f);if(!hitE&&f.has.has('sticky')&&!f.stk&&T()>=f.stkCd)fStick(f,null);
  if(f.has.has('orbital')){const n=Math.floor(FZ(f).or0+FZ(f).orInc*f.bn);if(n>(f.orn||0)){f.orn=n;ring(f.x,f.y,f.r+10,'#00b3b3',.25);}}};
 E.fHit=(a,b)=>{if(!a.fus||a.dead)return;const t=T(),S=FZ(a),h=a.has;if(t>=(a.cbN||0)){a.cbN=t+.25;E.onBounce(a,1);}   /* hitting an enemy counts as a bounce (at most one per 0.25s) */
  
- if(h.has('speedy')||h.has('grower')||h.has('duplicator')||h.has('gravitron')){const ok=E.dmg(a,b,FD(a,S.contact));if(ok&&h.has('grower')&&!b.dead)b.ifr=t+b.ifrd*S.grIfr;}
+ if(h.has('speedy')||h.has('grower')||h.has('duplicator')||h.has('gravitron')){const ig=a.id==='speedy'&&a.sIg;if(ig)a.sIg=0;const ok=E.dmg(a,b,FD(a,S.contact),ig?{noifr:1}:undefined);if(ok&&h.has('grower')&&!b.dead)b.ifr=t+b.ifrd*S.grIfr;}
  if(h.has('sticky')&&!a.stk&&t>=a.stkCd&&!b.untg&&!b.dead)fStick(a,b);};
 function rayEnd(f,L){const dx=Math.cos(f.lzA),dy=Math.sin(f.lzA);let k=L;if(dx>0)k=Math.min(k,(AR.x+AR.w-f.x)/dx);else if(dx<0)k=Math.min(k,(AR.x-f.x)/dx);if(dy>0)k=Math.min(k,(AR.y+AR.h-f.y)/dy);else if(dy<0)k=Math.min(k,(AR.y-f.y)/dy);k=Math.max(k,0);return[f.x+dx*k,f.y+dy*k];}
 function fBomb(f){const S=FZ(f),a=1.5708+(rnd()-.5)*1.9,v=60+rnd()*240;

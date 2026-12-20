@@ -21,16 +21,17 @@ function table0(el,list){el.innerHTML='';const LB=LBS[KIND],tm=KIND!=='z';
 const norm=[],unb=[];for(const c of CHARS){if(c.special||c.bossOnly)continue;((ST[c.id]&&ST[c.id].rndBl)?unb:norm).push(c);}
 const TORD=['SS','S','A','B','C'],SORD=['High','Mid','Low'];
 function legend(){const L=TIERTH.slice().reverse();return'<div class="tleg"><b>Tier thresholds (win rate against the 20 normal characters)</b><div class="tgrid">'+L.map((t,i)=>{const hi=i?L[i-1][2]:null;return`<div class="tchip" style="color:${tierCol(t[0],t[1])}"><span>${t[1]} ${t[0]}</span><i>${hi===null?t[2]+'%+':t[2]+'% to under '+hi+'%'}</i></div>`;}).join('')+'</div></div>';}
-function mainTable(el){const rows=CHARS.filter(c=>TIERS[c.id]).map(c=>({c,t:TIERS[c.id][0],s:TIERS[c.id][1],w:WINRATE[c.id]||0}));
+function mainTable(el){const rows=CHARS.filter(c=>TIERS[c.id]&&((ST[c.id]&&ST[c.id].rndBl)?FL.u:FL.n)).map(c=>({c,t:TIERS[c.id][0],s:TIERS[c.id][1],w:WINRATE[c.id]||0}));
  rows.sort((a,b)=>TORD.indexOf(a.t)-TORD.indexOf(b.t)||SORD.indexOf(a.s)-SORD.indexOf(b.s)||b.w-a.w);
  el.innerHTML=legend()+'<table class="lbt"><thead><tr><th>#</th><th>Character</th><th>Tier</th><th>Win rate</th></tr></thead><tbody>'+rows.map((r,i)=>`<tr${ST[r.c.id]&&ST[r.c.id].rndBl?' class="unbr"':''}><td>${i+1}</td><td><span class="dot" style="background:${r.c.fill};border-color:${r.c.line}"></span> ${r.c.name}</td><td style="color:${tierCol(r.t,r.s)};font-weight:700">${r.s} ${r.t}</td><td>${(r.w*100).toFixed(1)}%</td></tr>`).join('')+'</tbody></table>';}
+function fbar(){const bar=document.createElement('div');bar.className='lbfl';bar.innerHTML='<span>Show:</span>';
+ for(const [k,n] of [['n','Normal'],['u','Unbalanced']]){const b=document.createElement('button');b.textContent=n;b.className=FL[k]?'on':'';b.setAttribute('aria-pressed',FL[k]);b.onclick=()=>{FL[k]=!FL[k];try{localStorage.setItem('ballfights.lbfl',JSON.stringify(FL));}catch(e){}draw();};bar.append(b);}
+ return bar;}
 function draw(){const sg=document.getElementById('lbkind');sg.innerHTML='';for(const [k,n] of [['m','Main'],['z','Zombies'],['t','Timer'],['e','Eggs']]){const b=document.createElement('button');b.textContent=n;b.dataset.k=k;b.className=KIND===k?'on':'';b.onclick=()=>{KIND=k;try{localStorage.setItem('ballfights.lbkind',k);}catch(e){}draw();};sg.append(b);}
  document.getElementById('lbnote').textContent=NOTE[KIND];const sec=document.getElementById('lbU').parentNode,h1=document.getElementById('lbN').parentNode.querySelector('h2');
- if(KIND==='m'){mainTable(document.getElementById('lbN'));document.getElementById('lbU').innerHTML='';sec.style.display='none';h1.textContent='All characters';return;}
+ if(KIND==='m'){mainTable(document.getElementById('lbN'));document.getElementById('lbN').prepend(fbar());document.getElementById('lbU').innerHTML='';sec.style.display='none';h1.textContent='All characters';return;}
  sec.style.display='none';document.getElementById('lbU').innerHTML='';h1.textContent='Characters';
  const el=document.getElementById('lbN'),list=[...norm,...unb].filter(c=>unb.includes(c)?FL.u:FL.n);table(el,list);
- const bar=document.createElement('div');bar.className='lbfl';bar.innerHTML='<span>Show:</span>';
- for(const [k,n] of [['n','Normal'],['u','Unbalanced']]){const b=document.createElement('button');b.textContent=n;b.className=FL[k]?'on':'';b.setAttribute('aria-pressed',FL[k]);b.onclick=()=>{FL[k]=!FL[k];try{localStorage.setItem('ballfights.lbfl',JSON.stringify(FL));}catch(e){}draw();};bar.append(b);}
- el.prepend(bar);}
+ el.prepend(fbar());}
 document.getElementById('clearlb').onclick=()=>{if(confirm('Clear every leaderboard score (Zombies, Timer and Eggs)?')){saveLb({},'z');saveLb({},'t');saveLb({},'e');location.reload();}};
 draw();
