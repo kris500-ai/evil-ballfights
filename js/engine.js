@@ -11,7 +11,7 @@ if(TTQ&&cfg.mode==='timer')cfg.roster=cfg.roster.filter(e=>(e.team||0)===+QS.get
 const ZOM=!PV&&cfg.mode==='zombies',EGG=!PV&&cfg.mode==='eggs',TMR=!PV&&cfg.mode==='timer',T1=!PV&&cfg.mode==='teams1',ZL=ZOM||EGG,FIX=ZL||TMR;E.ZOM=ZOM;E.EGG=EGG;E.TMR=TMR;E.T1=T1;E.TTQ=TTQ;E.BN={};E.act={};
 if(!PV&&(!cfg.roster||cfg.roster.length<(FIX?1:2))){location.replace('index.html');return;}
 const ST=E.ST=loadStats();
-const BOSS=PV?PVB:cfg.mode==='boss',PLUS=PV?PVX:(!FIX&&!BOSS&&cfg.arena==='plus'),LONG=PV?(PVL||PVB||PVX):(BOSS||(!FIX&&cfg.arena!=='short')),SC=LONG?1:2,CW=LONG?1600:540,CH0=ZL?1090:BOSS?1240:(PLUS?1740:(LONG?960:880)),CH=CH0+((LONG&&!PV)?Math.max(0,Math.ceil(cfg.roster.length/6)-2)*58:0),FFAM=cfg.mode==='ffa'&&!BOSS&&!PV&&!FIX;
+const BOSS=PV?PVB:cfg.mode==='boss',PLUS=PV?PVX:(!FIX&&!BOSS&&cfg.arena==='plus'),LONG=PV?(PVL||PVB||PVX):(BOSS||(!FIX&&cfg.arena!=='short')),SC=LONG?1:2,CW=LONG?1600:540,CH0=ZL?1090:BOSS?1240:(PLUS?1740:(LONG?960:880)),CH=CH0+((LONG&&!PV)?Math.max(0,Math.ceil(cfg.roster.length/6)-2)*58:0),FFAM=cfg.mode==='ffa'&&!BOSS&&!PV&&!FIX;E.CW=CW;
 if(CH>CH0)document.body.classList.add('tall');   /* more than 12 fighters: the page scrolls so every bar is reachable */
 const isDup=f=>!!f&&(f.id==='dup'||f.id==='mutant');   /* Duplicator and Mutant share the splitting rules */
 const isF=o=>o.id==='fusion'||o.id==='orbislam'||o.id==='speedy';
