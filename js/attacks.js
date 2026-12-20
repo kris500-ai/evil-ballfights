@@ -429,10 +429,11 @@ function hkLunge(f,e0){const S=ST[f.id],pv=f.id==='pv',P=hkp(f),t0=eN(f)||e0,y=c
   schedF(f,S.ldTel,()=>{whoosh();sh(6);hkRun(f,xs,y,xe,y,S.ldSp,S.ldW,S.ldDmg);});});}
 /* V34.8: every parry plays the hero parry sound (50% volume) and pulses a big curved four-pointed star behind the parrier */
 E.parryFx=f=>{E.sfx('heroParry',.5);const x=f.x,y=f.y,R=f.r*5.5,rot0=rnd()*6.283,dir=rnd()<.5?-1:1;
- E.fx({k:'parstar',low:1,dur:.55,draw:(g,k)=>{const sc=.35+.95*(1-Math.pow(1-k,3)),al=(1-k)*(1-k)*.55,r=R*sc,rot=rot0+dir*k*.7,q=r*.16;g.save();g.translate(f.dead?x:f.x,f.dead?y:f.y);g.rotate(rot);g.globalAlpha=al;g.beginPath();for(let i=0;i<4;i++){const a=i*1.5708,b=a+1.5708;g.lineTo(Math.cos(a)*r,Math.sin(a)*r);g.quadraticCurveTo(Math.cos((a+b)/2)*q*1.4,Math.sin((a+b)/2)*q*1.4,Math.cos(b)*r,Math.sin(b)*r);}g.closePath();g.fillStyle='#e8f4ff';g.shadowColor='#bfe0ff';g.shadowBlur=24;g.fill();g.globalAlpha=al*1.4;g.lineWidth=2;g.strokeStyle='#fff';g.stroke();g.restore();}});};
+ E.fx({k:'parstar',low:1,dur:.55,draw:(g,k)=>{const sc=.35+.95*(1-Math.pow(1-k,3)),al=Math.min(1,(1-k)*1.1)*.7,r=R*sc,rot=rot0+dir*k*.7,q=r*.16;g.save();g.translate(f.dead?x:f.x,f.dead?y:f.y);g.rotate(rot);g.globalAlpha=al;g.beginPath();for(let i=0;i<4;i++){const a=i*1.5708,b=a+1.5708;g.lineTo(Math.cos(a)*r,Math.sin(a)*r);g.quadraticCurveTo(Math.cos((a+b)/2)*q*1.4,Math.sin((a+b)/2)*q*1.4,Math.cos(b)*r,Math.sin(b)*r);}g.closePath();g.fillStyle='#e8f4ff';g.shadowColor='#bfe0ff';g.shadowBlur=24;g.fill();g.globalAlpha=al*1.4;g.lineWidth=2;g.strokeStyle='#fff';g.stroke();g.restore();}});};
 function hkParry(f){const S=ST[f.id],P=hkp(f);f.pry=T()+S.pyDur;f.nailUp=T()+S.pyDur;f.fa=-1.5708;
  fx({k:'hkp',dur:S.pyDur,draw:(g,k)=>{g.save();g.globalAlpha=.25+.2*Math.sin(k*40);g.strokeStyle=P.b;g.lineWidth=3;g.beginPath();g.arc(f.x,f.y,f.r+10+Math.sin(k*30)*3,0,7);g.stroke();g.restore();}});
- schedF(f,S.pyDur,()=>{f.pry=0;f.nailUp=0;});}
+ schedF(f,S.pyDur,()=>{f.pry=0;f.nailUp=0;});
+ if(/[?&]preview=/.test(location.search))schedF(f,S.pyDur*.45,()=>{const d=foes(f)[0];if(d&&f.pry)E.dmg(d,f,1);});}   /* Moves preview: the dummy pokes the raised nail so the parry (and its star) can be seen */
 E.hkRiposte=(f,src)=>{E.parryFx(f);const S=ST[f.id],P=hkp(f),dir=src.x>=f.x?1:-1,y=src.y!==undefined?src.y:f.y;f.pry=0;f.nailUp=0;f.fa=dir>0?0:Math.PI;f.frz=Math.max(f.frz,T()+.35);
  E.sfx&&E.sfx('kzBlock',1,1.2);ring(f.x,f.y,f.r+40,P.b,.25);ring(f.x,f.y,f.r+110,P.a,.4);burst(f.x,f.y,34,[P.a,P.b,'#fff'],560,6,0,.6);sh(12);
  const x0=f.x,L2=S.pyL;fx({k:'hkr',dur:.3,draw:(g,k)=>{g.save();g.globalAlpha=1-k;g.strokeStyle=P.b;g.lineWidth=S.pyW*.3*(1-k*.7);g.beginPath();g.moveTo(x0,y);g.lineTo(x0+dir*L2*Math.min(1,k*5),y);g.stroke();g.restore();}});
@@ -1271,7 +1272,7 @@ function laceBalestra(f){const S=ST.lace,ph=lacePh(f),e=eN(f);if(!e)return;const
 function laceParry(f){const S=ST.lace;f.pry=T()+S.pyDur;f.fa=-1.5708;f.frz=Math.max(f.frz,T()+S.pyDur);
  fx({k:'lpy',dur:S.pyDur,draw:(g,k)=>{g.save();g.globalAlpha=.25+.2*Math.sin(k*40);g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(f.x,f.y,f.r+12+Math.sin(k*30)*3,0,7);g.stroke();g.restore();}});
  schedF(f,S.pyDur,()=>{f.pry=0;});}
-function laceRip(f,src){const S=ST.lace,t=T();f.pry=0;f.flash=t+.2;E.sfx&&E.sfx('kzBlock',1,1.25);ring(f.x,f.y,f.r+40,'#fff',.25);ring(f.x,f.y,f.r+120,'#f4efe6',.4);burst(f.x,f.y,34,['#fff','#f4efe6'],560,6,0,.6);sh(12);
+function laceRip(f,src){const S=ST.lace,t=T();E.parryFx(f);f.pry=0;f.flash=t+.2;E.sfx&&E.sfx('kzBlock',1,1.25);ring(f.x,f.y,f.r+40,'#fff',.25);ring(f.x,f.y,f.r+120,'#f4efe6',.4);burst(f.x,f.y,34,['#fff','#f4efe6'],560,6,0,.6);sh(12);
  const e=src&&src.hp!==undefined&&!src.dead?src:eN(f);if(!e)return;f.frz=Math.max(f.frz,t+.2);
  if(1){f.frz=Math.max(f.frz,t+S.pyN*.13+.25);   /* a forward ground flurry */
   for(let i=0;i<S.pyN;i++)schedF(f,.08+i*.13,()=>{const t2=eN(f)||e,a2=Math.atan2(t2.y-f.y,t2.x-f.x);f.fa=a2;const [px,py]=hkIn(f.x+Math.cos(a2)*50,f.y+Math.sin(a2)*50,f.r);gMove(f,px,py,.1);hkArc(f,a2,S.pyR,.7,S.pyDmg,600,.06,i%2);});}
@@ -1419,7 +1420,7 @@ function lvEnd(f){const S=ST.lostlace,e=eN(f);if(f.dead||f.dying)return;
  lvEnd2(f);}
 function lvEnd2(f){const S=ST.lostlace;if(f.dead||f.dying)return;if(rnd()<S.hopC){vHop(f);return;}voidOut(f);}
 const lvWrap=(fn,dur,noEnd)=>[(f,e)=>{let done=0;const fin=()=>{if(done||f.dead||f.dying)return;done=1;const S=ST.lostlace;if(!noEnd){f.next=Math.min(f.next,T()+S.vaT+S.vaGap+S.gap+.5);f.frz=Math.min(f.frz,T()+.1);lvEnd(f);}};fn(f,fin);if(!noEnd)schedF(f,dur(ST.lostlace)-.05,fin);},s=>dur(s)+(noEnd?0:s.vaT+s.vaGap+s.pyDur+.6)];
-function vRip(f,src){const S=ST.lostlace,t=T();f.pry=0;f.flash=t+.2;E.sfx&&E.sfx('kzBlock',1,1.25);ring(f.x,f.y,f.r+40,VW,.25);ring(f.x,f.y,f.r+120,VV,.4);burst(f.x,f.y,34,[VB,VV,VW],560,6,0,.6);sh(12);
+function vRip(f,src){const S=ST.lostlace,t=T();E.parryFx(f);f.pry=0;f.flash=t+.2;E.sfx&&E.sfx('kzBlock',1,1.25);ring(f.x,f.y,f.r+40,VW,.25);ring(f.x,f.y,f.r+120,VV,.4);burst(f.x,f.y,34,[VB,VV,VW],560,6,0,.6);sh(12);
  const e=src&&src.hp!==undefined&&!src.dead?src:eN(f);if(!e)return;f.frz=Math.max(f.frz,t+.2);
  if(rnd()<.5){f.rip=t+S.pyN*.1+.4;f.frz=Math.max(f.frz,f.rip);   /* dashes forward slightly into a quick flurry */
   for(let i=0;i<S.pyN;i++)schedF(f,.08+i*.1,()=>{const t2=eN(f)||e,a=Math.atan2(t2.y-f.y,t2.x-f.x)+(rnd()-.5)*.5;f.fa=a;const [px,py]=hkIn(f.x+Math.cos(a)*45,f.y+Math.sin(a)*45,f.r);gMove(f,px,py,.08);voidLine(f,f.x,f.y,f.x+Math.cos(a)*S.pyR,f.y+Math.sin(a)*S.pyR,18,S.pyDmg,.18);});}
