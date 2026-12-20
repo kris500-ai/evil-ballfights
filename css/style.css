@@ -1,3 +1,4 @@
+@font-face{font-family:"Press Start 2P";font-style:normal;font-weight:400;font-display:swap;src:local("Press Start 2P"),local("PressStart2P-Regular"),url(../assets/fonts/PressStart2P-Regular.woff2) format("woff2"),url(../assets/fonts/PressStart2P-Regular.ttf) format("truetype")}
 :root{--bg:#000;--fg:#fff;--dim:#9a9cab;--line:#fff;--r:#ff4d4d;--y:#ffd84a;--gr:#22d82e;--b:#2f6bff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:700 13px/1.5 "Courier New",monospace}
