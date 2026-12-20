@@ -217,7 +217,7 @@ const PVON=1;
   ['spNear','Wall-Chase Spiral: used when the target is this close to an arena wall',110,'px'],['spTel','Wall-Chase Spiral: warning time',.3,'seconds'],['spSp','Wall-Chase Spiral: speed',2600,'px/s'],['spDmg','Wall-Chase Spiral: dash damage',30,'damage'],['spN','Wall-Chase Spiral: circular swings',8,'count'],['spR','Wall-Chase Spiral: swing radius',150,'px'],['spSw','Wall-Chase Spiral: damage per swing',15,'damage'],
   ['flR','Flourish: reach',200,'px'],['flDmg','Flourish: damage',25,'damage'],['flKnock','Flourish: knockback speed',700,'px/s'],
   ['rtDist','Evasive Retreat: distance',280,'px'],['lrCd','Ledge Recovery: cooldown',6,'seconds'],
-  ['gap','Time between attacks',3,'seconds']]});}
+  ['gap','Time between attacks',2.2,'seconds']]});}
 /* ===== LOST LACE (V19.2) ===== */
 {SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='lace'))+1,0,{id:'lostlace',title:'Lost Lace',char:true,name:'Lost Lace',fill:'#050508',line:'#e8e4ff',text:'#fff',rndBl:1,stats:[
   ['hp','Health',200*X,'HP'],
@@ -322,7 +322,7 @@ const PVON=1;
   ['lmTR','Lost Moulinet: eruption radius',60,'radius px'],
   ['lmTRange','Lost Moulinet: eruption spread around her',380,'px'],
   ['lmTDmg','Lost Moulinet: eruption damage',24,'damage'],
-  ['gap','Time between attacks',3,'seconds']]});}
+  ['gap','Time between attacks',2.2,'seconds']]});}
 /* ===== ASRIEL (V20) ===== */
 {SECTIONS.splice(SECTIONS.indexOf(SECTIONS.find(s=>s.id==='lostlace'))+1,0,{id:'asriel',title:'Asriel',char:true,name:'Asriel',fill:'#382040',line:'#ffffff',text:'#fff',rndBl:1,stats:[
   ['hp','Health (phase 1)',800,'HP'],
@@ -825,6 +825,17 @@ SECTIONS.push({id:'gerson',title:'Gerson',char:true,name:'Gerson',fill:'#64A926'
  ['sxN','Spiral Blitz: slams',20,'count'],['sxInt','Spiral Blitz: time between afterimages',.1,'seconds'],['sxTel','Spiral Blitz: warning time before each slam',.3,'seconds'],['sxDmg','Spiral Blitz: damage per slam',12,'damage'],
  ['gap','Time between attacks',2.2,'seconds']]});
 {const NORM={"match":{"seed":571416471},"knight":{"dr":30,"gap":3.3},"kaizo":{"fragDmg":5,"swN":6,"swDmg":20,"rsBl":2,"bxN":4,"bxPDmg":5,"blkN":2,"blkDR":80,"dsAbsR":4,"dsRelR":4,"dsW":80},"mah":{"nreg":4,"sz":1.3},"sans":{"bbDmg":10,"krDur":7,"bwDmg":10},"opm":{"lsHeal":0.3,"spDmg":250},"grimm":{"dvTrDmg":2,"spDmg":15},"ngrimm":{"hp":1000,"batN":5,"batInt":0.25,"batSp":900,"dvTrLife":2.4,"spTel":0.5,"spDmg":7.5,"flN":5,"gcN":5,"dmul":2.2},"hk":{"vlDmg":18,"bsGlobs":3,"bsGDmg":8,"bsLife":1.2},"pv":{"dmul":2,"hp":1000,"vtDmg":20,"gap":3},"gojo":{"pDmg":200,"mrDmg":150},"sukuna":{"dfDmg":150,"wcDmg":200},"wither":{"arMul":0.6},"warden":{"dr":0,"rgHits":6,"bmDmg":100},"edragon":{"cExpDmg":30,"cRegen":10},"frieren":{"vzDmg":50,"dmRockDmg":10,"dmExpDmg":50,"zpW":100},"soul":{"yDmg":7,"yRate":0.33,"yVuln":1.5,"ySp":900,"yLife":3}};for(const id in NORM){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM[id][k];}}}
+SECTIONS.push({id:'undyne',title:'Undyne',char:true,name:'Undyne',fill:'#3182ce',line:'#c53030',text:'#fff',stats:[
+ ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',235,'px/s'],
+ ['udHeal','Undying: health restored on rising (fraction of max HP, can be above 1)',.8,'fraction'],['udDR','Undying: damage reduction',60,'%'],
+ ['spN','Spear Rain: spears',18,'count'],['spDur','Spear Rain: duration',2.8,'seconds'],['spSpL','Spear Rain: slowest spear',340,'px/s'],['spSpH','Spear Rain: fastest spear',700,'px/s'],['spDmg','Spear Rain: damage per spear',18,'damage'],
+ ['vlN','Spear Volley: spears',14,'count'],['vlInt','Spear Volley: time between spears',.16,'seconds'],['vlSp','Spear Volley: spear speed',760,'px/s'],['vlSpread','Spear Volley: aim spread',.12,'radians'],['vlDmg','Spear Volley: damage per spear',16,'damage'],
+ ['clN','Spear Columns: columns',3,'count'],['clN2','Spear Columns: columns when Undying',5,'count'],['clWaves','Spear Columns: waves',4,'count'],['clTel','Spear Columns: warning time',.45,'seconds'],['clGap','Spear Columns: time between waves',.5,'seconds'],['clSp','Spear Columns: spear speed',1500,'px/s'],['clSpace','Spear Columns: column spacing',95,'px'],['clDmg','Spear Columns: damage per spear',26,'damage'],
+ ['thTel','Justice Throw: aiming time',.5,'seconds'],['thSp','Justice Throw: spear speed',1200,'px/s'],['thDmg','Justice Throw: damage',60,'damage'],
+ ['rgRings','Spear Rings: rings',5,'count'],['rgInt','Spear Rings: first gap between rings',.75,'seconds'],['rgShrink','Spear Rings: gap multiplier per ring (below 1 = faster)',.82,'multiplier'],['rgSp','Spear Rings: spear speed',360,'px/s'],['rgR','Spear Rings: ring start radius',330,'px'],['rgDmg','Spear Rings: damage per spear',12,'damage'],
+ ['rtN','Spinning Rings: spears per ring',8,'count'],['rtDur','Spinning Rings: time to close in',2.1,'seconds'],['rtR0','Spinning Rings: start radius',340,'px'],['rtW','Spinning Rings: spin speed',2.4,'rad/s'],['rtDmg','Spinning Rings: damage per spear',14,'damage'],
+ ['bgN','Spear Barrage: spears',24,'count'],['bgInt','Spear Barrage: time between spears',.09,'seconds'],['bgSp','Spear Barrage: spear speed',720,'px/s'],['bgDmg','Spear Barrage: damage per spear',11,'damage'],
+ ['gap','Time between attacks',1.6,'seconds']]});
 for(const [id,v] of [['grimm',1.4],['warden',1.5],['flowery',1.3],['knight',1.25]]){const sc=SECTIONS.find(s=>s.id===id);if(sc&&!sc.stats.find(x=>x[0]==='dmul'))sc.stats.push(['dmul','Damage multiplier (everything it deals)',v,'multiplier']);}   /* V25.4: balance knob */
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
 SECTIONS.push({id:'fusion',title:'Fusion',char:true,special:true,name:'Fusion',fill:'#bdbdc6',line:'#ffffff',text:'#000',stats:[
@@ -856,14 +867,14 @@ SECTIONS.push({id:'plasmidia',title:'Plasmidia',char:true,name:'Plasmidia',fill:
  ['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']]});   /* V33 */
 /* V33.4: tiers shown in the inspect menu: id -> [tier, sub-tier]. Measured against the 20 normal characters. */
 /* win rate (0-1) in the V34 balance sweep: each character against the 20 normal characters (unbalanced ones against the same 20) */
-const WINRATE={'speedy':0.281,'gojo':0.743,'sukuna':0.73,'frieren':0.776,'opm':0.789,'flowery':0.803,'knight':0.684,'sonic':0.414,'sans':0.671,'lace':0.421,'grimm':0.579,'hk':0.434,'mah':0.671,'mario':0.368,'wither':0.289,'edragon':0.336,'warden':0.559,'dup':0.197,'stick':0.184,'sword':0.184,'xbow':0.211,'trobbio':0.375,'yharon':0.588,'gerson':0.667,'kaizo':0.975,'pv':0.85,'asriel':0.9,'ngrimm':0.919,'lostlace':0.725,'mutant':0.863,'ssword':0.787,'ttrob':0.75,'calamitas':0.875,'orbislam':0.863,'plasmidia':0.738};
+const WINRATE={'undyne':0.6,'speedy':0.281,'gojo':0.743,'sukuna':0.73,'frieren':0.776,'opm':0.789,'flowery':0.803,'knight':0.684,'sonic':0.414,'sans':0.671,'lace':0.421,'grimm':0.579,'hk':0.434,'mah':0.671,'mario':0.368,'wither':0.289,'edragon':0.336,'warden':0.559,'dup':0.197,'stick':0.184,'sword':0.184,'xbow':0.211,'trobbio':0.375,'yharon':0.588,'gerson':0.667,'kaizo':0.975,'pv':0.85,'asriel':0.9,'ngrimm':0.919,'lostlace':0.725,'mutant':0.863,'ssword':0.787,'ttrob':0.75,'calamitas':0.875,'orbislam':0.863,'plasmidia':0.738};
 /* V34.2: tiers come from the win rate. Each tier is split into thirds (Low, Mid, High). Rows: [tier, sub-tier, lowest win rate % that qualifies] */
 const TIERTH=[['C','Low',0],['C','Mid',24],['C','High',30],['B','Low',35.5],['B','Mid',40.5],['B','High',45],['A','Low',50],['A','Mid',54.5],['A','High',59.5],['S','Low',64],['S','Mid',69],['S','High',75],['SS','Low',80],['SS','Mid',85],['SS','High',90]];
 const TIERBASE={SS:'#ff5fa2',S:'#ee3b3b',A:'#ff9a2e',B:'#ffd93d',C:'#3ecf5a',Special:'#9a9aa8'};
 function tierFor(wr){let r=TIERTH[0];for(const t of TIERTH)if(wr*100>=t[2])r=t;return[r[0],r[1]];}
 function tierCol(tier,sub){const c=TIERBASE[tier]||'#9a9aa8',m=sub==='High'?[255,255,255,.22]:sub==='Low'?[0,0,0,.22]:null;if(!m)return c;const n=[1,3,5].map(i=>parseInt(c.substr(i,2),16));return'#'+n.map(v=>Math.round(v*(1-m[3])+m[0]*m[3]).toString(16).padStart(2,'0')).join('');}   /* High = lighter, Low = darker */
 /* V34.4: franchise each character comes from (used by the character select filter). '?' = not sure yet */
-const FRANCHISE={speedy:'Earclacks',assbear:'?',cybear:'?',orbislam:'Earclacks',plasmidia:'Silksong',wither:'Minecraft',warden:'Minecraft',edragon:'Minecraft',sans:'Undertale',asriel:'Undertale',flowery:'Deltarune',soul:'Undertale',psoul:'Undertale',gerson:'Deltarune',knight:'Deltarune',kaizo:'Deltarune',hk:'Hollow Knight',pv:'Hollow Knight',grimm:'Hollow Knight',ngrimm:'Hollow Knight',lace:'Silksong',lostlace:'Silksong',trobbio:'Silksong',ttrob:'Silksong',gojo:'Jujutsu Kaisen',sukuna:'Jujutsu Kaisen',mah:'Jujutsu Kaisen',opm:'One Punch Man',frieren:'Frieren',sonic:'Sonic',mario:'Mario',yharon:'Terraria',calamitas:'Terraria',dup:'Earclacks',mutant:'?',stick:'Earclacks',sword:'Earclacks',ssword:'Earclacks',xbow:'Earclacks',fusion:'?'};
+const FRANCHISE={speedy:'Earclacks',assbear:'?',cybear:'?',orbislam:'Earclacks',plasmidia:'Silksong',wither:'Minecraft',warden:'Minecraft',edragon:'Minecraft',sans:'Undertale',undyne:'Undertale',asriel:'Undertale',flowery:'Deltarune',soul:'Undertale',psoul:'Undertale',gerson:'Deltarune',knight:'Deltarune',kaizo:'Deltarune',hk:'Hollow Knight',pv:'Hollow Knight',grimm:'Hollow Knight',ngrimm:'Hollow Knight',lace:'Silksong',lostlace:'Silksong',trobbio:'Silksong',ttrob:'Silksong',gojo:'Jujutsu Kaisen',sukuna:'Jujutsu Kaisen',mah:'Jujutsu Kaisen',opm:'One Punch Man',frieren:'Frieren',sonic:'Sonic',mario:'Mario',yharon:'Terraria',calamitas:'Terraria',dup:'Earclacks',mutant:'?',stick:'Earclacks',sword:'Earclacks',ssword:'Earclacks',xbow:'Earclacks',fusion:'?'};
 const TIERS={};for(const k in WINRATE)TIERS[k]=tierFor(WINRATE[k]);
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* ===== MOVES: what the Moves page lists. To add a move: add an entry here, add its stats in SECTIONS, then add
@@ -1052,6 +1063,15 @@ MOVES.gerson=[{id:'dodge',kind:P,name:'ETERNAL DODGE',when:'Passive',desc:'Gerso
  {id:'blitz',name:'HAMMER BLITZ',when:'Always',desc:'Vanishes, then afterimages appear on the four sides of a nearby enemy and slam their hammers down on the spot where it was standing.'},
  {id:'creep',name:'CREEPING RAIN',when:'Always',desc:'Eight-direction arrows again, but far more of them, all at the same slow speed.'},
  {id:'sblitz',name:'SPIRAL BLITZ',when:'Always',desc:'Afterimages spiral in around the enemy, each slamming down in turn.'}];
+ORDER.undyne={pre:['rain','volley','columns','throw'],post:['rings','rrings','barrage','columns','volley']};
+MOVES.undyne=[{id:'undying',kind:P,name:'UNDYING',when:'Passive',desc:'When her health runs out she rises as Undyne the Undying: her ball turns grey, her border pulses red, she is healed by a set fraction of her max health and takes reduced damage. From then on she only uses her Undying attacks.'},
+ {id:'rain',name:'SPEAR RAIN',when:'Always',desc:'Spears of justice fly in from all four sides of the arena, some slow and some fast, many aimed at the nearest enemy.'},
+ {id:'volley',name:'SPEAR VOLLEY',when:'Always',desc:'Hurls a continuous volley of spears straight at the nearest enemy.'},
+ {id:'columns',name:'SPEAR COLUMNS',when:'Always',desc:'Columns around the nearest enemy light up, then spears erupt upward through each one in waves (more columns once she is Undying).'},
+ {id:'throw',name:'JUSTICE THROW',when:'Always',desc:'Takes careful aim, then throws one huge piercing spear at the nearest enemy.'},
+ {id:'rings',name:'SPEAR RINGS',when:'Undying phase',desc:'Rings of six spears appear around the nearest enemy and converge on them. The gap between rings keeps getting shorter.'},
+ {id:'rrings',name:'SPINNING RINGS',when:'Undying phase',desc:'Rings of spears spin around the nearest enemy while closing in on them.'},
+ {id:'barrage',name:'SPEAR BARRAGE',when:'Undying phase',desc:'Rapidly summons individual spears from the edges that each target the enemy.'}];
 MOVES.assbear=[{id:'claw',kind:P,name:'BLACK CLAW',when:'Always',desc:'Rushes the nearest enemy at incredible speed and swings a large black claw again and again for 999 damage. Has takes a flat 1 damage per hit but only has 10 health.'}];
 MOVES.cybear=[{id:'claw',kind:P,name:'METAL CLAW',when:'Always',desc:'A stronger Assassin Bear. Rushes the nearest enemy and swings a metal claw that releases a huge blue arc slash for 999 damage. takes a flat 1 damage per hit and has 100 health.'}];
 ORDER.sonic={pre:['spin','homing','boom','loop','tornado','control','blast']};
@@ -1154,7 +1174,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V34.18';
+const VERSION='V35';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
