@@ -579,7 +579,7 @@ E.tick=dt=>{for(const f of F){if((f.id!=='sword'&&f.id!=='ssword')||f.dead||f.dy
  let w=s.spin;if(f.id==='ssword')w=Math.min(s.maxSpin,s.spin+s.spinGain*f.shits);   /* Super Sword: every hit adds a fixed amount of spin speed */
  const dth=w*f.sdir*dt,reach=f.r*.55+s.len*f.r/38,n=Math.max(1,Math.min(16,Math.ceil(Math.abs(dth)*reach/14))),en=foes(f);
  for(let i=0;i<n;i++){f.sa+=dth/n;const me=wseg(f);let parried=false;
-  if(T()>=f.pcd&&E.mv(f.id,'parry'))for(const o of F){if(o===f||o.tm===f.tm)continue;const ws=wseg(o);if(!ws)continue;if(segHit(me,ws)<me[4]+ws[4]){f.sdir*=-1;f.pcd=T()+s.pcd;f.sa+=dth/n*-2;E.parryFx(f);spr('spark',(me[2]+ws[2])/2,(me[3]+ws[3])/2,1.6);burst((me[2]+ws[2])/2,(me[3]+ws[3])/2,10,['#fff','#ffd84a'],300,4,0,.4);sh(3);parried=true;break;}}
+  if(T()>=f.pcd&&E.mv(f.id,'parry'))for(const o of F){if(o===f||o.tm===f.tm)continue;const ws=wseg(o);if(!ws)continue;if(segHit(me,ws)<me[4]+ws[4]){f.sdir*=-1;f.pcd=T()+s.pcd;f.sa+=dth/n*-2;E.sfx('parry',1);spr('spark',(me[2]+ws[2])/2,(me[3]+ws[3])/2,1.6);burst((me[2]+ws[2])/2,(me[3]+ws[3])/2,10,['#fff','#ffd84a'],300,4,0,.4);sh(3);parried=true;break;}}
   if(parried)break;
   for(const e of en){if(e.dead||e.hid||T()<(f.swHit.get(e)||0))continue;if(segd(e.x,e.y,me[0],me[1],me[2],me[3])<e.r+me[4]*.6){f.swHit.set(e,T()+.3);
    if(E.mv(f.id,'spin')&&dmg(f,e,f.sdmg,{kb:120,snd:1})){f.shits++;f.sdmg+=s.dmgInc;spr('spark',e.x,e.y,1.2);E.sfx('swordHit',1,jit(1,.06));}   /* main44 = successful Sword hit */}}}}};

@@ -20,6 +20,15 @@ function holdAll(b,kind){let t0=0,raf=0,done=0;const HOLD=3000,stop=()=>{cancelA
  b.onclick=()=>{if(done){done=0;return;}for(let i=0;i<(cfg.rndN||1);i++)add(kind);save();render();};}
 function applyFilter(){const g=$('#grid'),q=(window.__q||'').trim().toLowerCase();const F=window.__fl||{};for(const c of g.children){const d=c.dataset;c.hidden=(!!q&&!((d.n||'').includes(q)||(d.f||'').toLowerCase().includes(q)))||(F.t&&d.t!==F.t)||(F.s&&d.s!==F.s)||(F.f&&d.f!==F.f)||(F.u&&F.u!=='sp'&&d.u!==F.u);}
  const f=[...g.children].find(c=>!c.hidden);if(f){const h=f.getBoundingClientRect().height;if(h)g.style.maxHeight=(5*h+4*10+6)+'px';}}   /* the list shows up to five rows and scrolls */
+/* V35.9: character select ordering. Leaderboard orders put placement #1 first when ascending; characters with no score on that board always go last */
+function sortedChars(by,dir){const L=CHARS.slice();if(by==='date'){const ix=c=>{const i=ADDED.indexOf(c.id);return i<0?1e6+CHARS.indexOf(c):i;};L.sort((a,b)=>ix(a)-ix(b));if(dir==='desc')L.reverse();return L;}
+ if(by==='alpha'){L.sort((a,b)=>a.name.localeCompare(b.name));if(dir==='desc')L.reverse();return L;}
+ const rank={};
+ if(by==='main'){const TO=['SS','S','A','B','C'],SO=['High','Mid','Low'];CHARS.filter(c=>TIERS[c.id]).sort((a,b)=>TO.indexOf(TIERS[a.id][0])-TO.indexOf(TIERS[b.id][0])||SO.indexOf(TIERS[a.id][1])-SO.indexOf(TIERS[b.id][1])||(WINRATE[b.id]||0)-(WINRATE[a.id]||0)).forEach((c,i)=>rank[c.id]=i+1);}
+ else{const ST=loadStats(),lb=loadLb(by),av=a=>a.reduce((x,y)=>x+y,0)/a.length,rows=[];for(const c of CHARS){const e=lb[c.id];if(!e||!e.runs||!e.runs.length||lb[c.id].sig!==lbSig(c.id,ST,null,by))continue;rows.push({id:c.id,w:av(e.runs.map(r=>r.w)),d:av(e.runs.map(r=>r.d))});}
+  rows.sort((a,b)=>by==='z'?(b.w-a.w||b.d-a.d):(a.w-b.w));rows.forEach((r,i)=>rank[r.id]=i+1);}
+ const key=c=>rank[c.id]||Infinity,sg=dir==='desc'?-1:1;
+ L.sort((a,b)=>{const ka=key(a),kb=key(b);if(ka===kb)return 0;if(ka===Infinity)return 1;if(kb===Infinity)return -1;return(ka-kb)*sg;});return L;}
 function render(){
  const bossMode=cfg.mode==='boss',zomMode=cfg.mode==='zombies',tmrMode=cfg.mode==='timer',eggMode=cfg.mode==='eggs',tmDuel=tmrMode&&cfg.roster.length>1,soloMode=zomMode||tmrMode||eggMode,fixedAr=bossMode||soloMode;
  if(tmDuel)cfg.roster.forEach(e=>{if(e.team>1)e.team-=2;});
@@ -36,10 +45,13 @@ function render(){
   let fb=$('#cfilt');if(fb)fb.remove();fb=document.createElement('div');fb.id='cfilt';fb.className='cfilt';const FL=window.__fl=window.__fl||{};
   const fr=[...new Set(CHARS.filter(c=>!c.bossOnly).map(c=>FRANCHISE[c.id]||'?'))].sort((a,b)=>a==='?'?1:b==='?'?-1:a.localeCompare(b));
   const sel=(k,label,opts)=>{const l=document.createElement('label');l.textContent=label+' ';const x=document.createElement('select');x.innerHTML='<option value="">All</option>'+opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');x.value=FL[k]||'';const tint=()=>x.classList.toggle('all',!x.value);tint();x.onchange=()=>{FL[k]=x.value;tint();applyFilter();};l.append(x);fb.append(l);};
-  sel('t','Tier',['SS','S','A','B','C'].map(t=>[t,t]));sel('s','Sub-tier',['High','Mid','Low'].map(t=>[t,t]));sel('f','Franchise',fr.map(f=>[f,f==='?'?'Unknown':f]));sel('u','Balance',[['n','Normal'],['u','Unbalanced']]);
+  sel('s','Sub-tier',['High','Mid','Low'].map(t=>[t,t]));sel('t','Tier',['SS','S','A','B','C'].map(t=>[t,t]));sel('f','Franchise',fr.map(f=>[f,f==='?'?'Unknown':f]));sel('u','Balance',[['n','Normal'],['u','Unbalanced']]);
+  {const mk=(k,label,opts,def)=>{const l=document.createElement('label');l.textContent=label+' ';const x=document.createElement('select');x.innerHTML=opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');x.value=FL[k]||def;x.onchange=()=>{FL[k]=x.value;render();};l.append(x);fb.append(l);};
+   mk('sb','Sort by',[['date','Date added'],['main','Main leaderboard'],['z','Zombies leaderboard'],['t','Timer leaderboard'],['e','Eggs leaderboard'],['alpha','Alphabetical']],'date');
+   mk('sd','Order',[['asc','Ascending'],['desc','Descending']],'asc');}
   const cl=document.createElement('button');cl.textContent='Clear';cl.onclick=()=>{window.__fl={};window.__q='';render();};fb.append(cl);sb.after(fb);}
  const SS=loadStats(),hid=c=>!!(SS[c.id]&&SS[c.id].rndBl),mkCard=c=>{const b=document.createElement('button');b.className='card'+(hid(c)?' unb':'');b.dataset.n=c.name.toLowerCase();b.dataset.f=FRANCHISE[c.id]||'?';b.dataset.t=(TIERS[c.id]||['Special'])[0];b.dataset.s=(TIERS[c.id]||['',''])[1];b.dataset.u=c.special?'sp':hid(c)?'u':'n';b.innerHTML=`${ball(c)}<span>${c.name}${c.bossOnly?' (Boss only)':''}</span><i class="inf" role="button" tabindex="0" title="Inspect ${c.name}" aria-label="Inspect ${c.name}">i</i>`;const inf=b.querySelector('.inf');inf.onclick=e=>{e.stopPropagation();e.preventDefault();InspectChar.open(c.id);};inf.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.stopPropagation();e.preventDefault();InspectChar.open(c.id);}};b.onclick=()=>{for(let i=0;i<(cfg.rndN||1);i++)add(c.id);save();render()};return b;};
- const hidden=[],special=[];for(const c of CHARS){if(c.bossOnly&&!bossMode)continue;if(c.special){special.push(c);continue;}grid.append(mkCard(c));}
+ const hidden=[],special=[];for(const c of sortedChars((window.__fl||{}).sb||'date',(window.__fl||{}).sd||'asc')){if(c.bossOnly&&!bossMode)continue;if(c.special){special.push(c);continue;}grid.append(mkCard(c));}
  {let sp=$('#spbox');if(sp)sp.remove();if(special.length){sp=document.createElement('details');sp.id='spbox';sp.className='hidbox';sp.open=!!window.__spOpen;sp.ontoggle=()=>{window.__spOpen=sp.open;};
   const sm=document.createElement('summary');sm.textContent='Special ('+special.length+')';sm.title='Special characters are controlled by the player. They are never picked by Random or True Random.';sp.append(sm);
   const sg=document.createElement('div');sg.className='grid';for(const c of special)sg.append(mkCard(c));sp.append(sg);grid.after(sp);}}

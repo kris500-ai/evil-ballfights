@@ -32,6 +32,13 @@ function draw(){const sg=document.getElementById('lbkind');sg.innerHTML='';for(c
  if(KIND==='m'){mainTable(document.getElementById('lbN'));document.getElementById('lbN').prepend(fbar());document.getElementById('lbU').innerHTML='';sec.style.display='none';h1.textContent='All characters';return;}
  sec.style.display='none';document.getElementById('lbU').innerHTML='';h1.textContent='Characters';
  const el=document.getElementById('lbN'),list=[...norm,...unb].filter(c=>unb.includes(c)?FL.u:FL.n);table(el,list);
- el.prepend(fbar());}
+ el.prepend(fbar());el.append(retestAbsent());}
+/* V35.9: retest every character that has no score on the current board (3 hidden runs of that mode each) */
+function retestAbsent(){const k=KIND,LB=LBS[k],miss=[...norm,...unb].filter(c=>!(LB[c.id]&&LB[c.id].runs.length)),box=document.createElement('div');box.className='row';box.style.marginTop='10px';
+ const b=document.createElement('button');b.id='retestabs';const idle='Retest all Absent ('+miss.length+')';b.textContent=idle;b.disabled=!miss.length;b.title=miss.length?'Runs 3 hidden '+({z:'Zombies',t:'Timer',e:'Eggs'})[k]+' matches for every character that is not on this leaderboard yet':'Every character already has a score here';
+ b.onclick=async()=>{if(b.disabled)return;b.disabled=true;const total=miss.length*3;let done=0;
+  try{for(const c of miss){if(!document.body.contains(b))return;const base=done;await InspectChar.runModes(c.id,[({z:'zombies',t:'timer',e:'eggs'})[k]],3,n=>{b.textContent='Retesting '+c.name+' ('+(base+n)+'/'+total+')';},()=>document.body.contains(b));done+=3;}}
+  finally{const ST2=loadStats();for(const q of ['z','t','e'])LBS[q]=lbClean(ST2,q);if(document.body.contains(b))draw();}};
+ box.append(b);return box;}
 document.getElementById('clearlb').onclick=()=>{if(confirm('Clear every leaderboard score (Zombies, Timer and Eggs)?')){saveLb({},'z');saveLb({},'t');saveLb({},'e');location.reload();}};
 draw();

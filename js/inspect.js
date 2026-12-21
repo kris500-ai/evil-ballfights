@@ -30,21 +30,24 @@ function open(id){const c=CHARS.find(q=>q.id===id);if(!c)return;close();
  ov.querySelectorAll('.instabs button').forEach(b=>b.onclick=()=>{ov.querySelectorAll('.instabs button').forEach(x=>x.classList.toggle('on',x===b));body.src=(b.dataset.p==='editor'?'editor.html':'moves.html')+'?only='+id;});
  addEventListener('keydown',esc);}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-/* Retest: three hidden runs each of Zombies, Eggs and Timer; the engine logs each finished run to the leaderboard itself */
-async function retest(id,btn){if(btn.disabled)return;btn.disabled=true;btn.classList.add('run');
- let old=null;try{old=localStorage.getItem(CFG);}catch(e){}let base={arena:'short'};try{base=JSON.parse(old)||base;}catch(e){}
- const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:0;top:0;width:480px;height:640px;border:0;opacity:0;pointer-events:none;z-index:-1';document.body.append(fr);
- const modes=['zombies','eggs','timer'];let n=0;const label=()=>{btn.innerHTML=RETEST+'<span>'+n+'/9</span>';};label();
- try{for(const m of modes)for(let i=0;i<3;i++){
-   if(!document.body.contains(btn))break;
+/* Retest: hidden runs of Zombies, Eggs and Timer; the engine logs each finished run to the leaderboard itself.
+   runModes is shared with the leaderboard page's "Retest all Absent" button. alive() lets the caller stop it, tick() reports each finished run. */
+async function runModes(id,modes,per,tick,alive){let old=null;try{old=localStorage.getItem(CFG);}catch(e){}let base={arena:'short'};try{base=JSON.parse(old)||base;}catch(e){}
+ const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:0;top:0;width:480px;height:640px;border:0;opacity:0;pointer-events:none;z-index:-1';document.body.append(fr);let n=0;
+ try{for(const m of modes)for(let i=0;i<per;i++){
+   if(!alive())break;
    localStorage.setItem(CFG,JSON.stringify(Object.assign({},base,{mode:m,roster:[{id,team:0}]})));
    await new Promise(r=>{fr.onload=r;fr.src='fight.html?retest='+Date.now();});await wait(300);
    const w=fr.contentWindow;try{w.document.getElementById('newseed').click();w.E.skip();}catch(e){continue;}
    for(let k=0;k<1200;k++){await wait(200);let done=false;try{done=w.E.over();}catch(e){}if(done)break;}
-   await wait(400);n++;label();}
- }finally{try{if(old===null)localStorage.removeItem(CFG);else localStorage.setItem(CFG,old);}catch(e){}fr.remove();btn.classList.remove('run');btn.disabled=false;btn.innerHTML=RETEST;
-  if(document.body.contains(btn)&&n>0)open(id);}}
+   await wait(400);n++;if(tick)tick(n);}
+ }finally{try{if(old===null)localStorage.removeItem(CFG);else localStorage.setItem(CFG,old);}catch(e){}fr.remove();}
+ return n;}
+async function retest(id,btn){if(btn.disabled)return;btn.disabled=true;btn.classList.add('run');
+ const label=n=>{btn.innerHTML=RETEST+'<span>'+n+'/9</span>';};label(0);let n=0;
+ try{n=await runModes(id,['zombies','eggs','timer'],3,label,()=>document.body.contains(btn));}
+ finally{btn.classList.remove('run');btn.disabled=false;btn.innerHTML=RETEST;if(document.body.contains(btn)&&n>0)open(id);}}
 function esc(e){if(e.key==='Escape')close();}
 function close(){const o=document.querySelector('.insov');if(o)o.remove();document.body.classList.remove('insopen');removeEventListener('keydown',esc);}
-window.InspectChar={open,close};
+window.InspectChar={open,close,runModes};
 })();
