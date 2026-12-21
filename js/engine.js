@@ -149,7 +149,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(tg.id==='sans'&&tg.dodges>0&&E.mv('sans','dodge')&&!o.sure&&!inVoid(tg)){tg.dodges--;E.dodge(tg,src||tg,130);return false;}
  if(tg.id==='gerson'&&t>=(tg.gdT||0)&&E.mv('gerson','dodge')&&!o.sure&&!inVoid(tg)&&!tg.hid){tg.gdT=t+ST.gerson.dgCd;E.dodge(tg,src||tg,ST.gerson.dgD);return false;}   /* unlimited dodges on a cooldown */
  const key=o.key||(src&&src.id?src.id+':'+(src.lab||''):'');
- if(tg.id==='opm'&&tg.last)n*=1-ST.opm.lsDR/100;if(tg.id==='undyne'&&tg.last)n*=1-ST.undyne.udDR/100;   /* Serious Mode: damage reduction */
+ if(tg.id==='opm'&&tg.last)n*=1-ST.opm.lsDR/100;if(tg.id==='undyne'&&tg.last)n*=1-ST.undyne.udDR/100;if(tg.id==='zmart'&&!tg.brk)n*=1-ST.zmart.arDR/100;   /* Serious Mode: damage reduction */
  if(tg.pry>t&&!o.sure&&src&&src.id!==tg.id&&E.hkRiposte){E.hkRiposte(tg,src);return false;}   /* Hollow Knight / Pure Vessel: parry */
  if(!o.noifr&&!o.sure&&t<tg.ifr)return false;tg.ifr=t+tg.ifrd;
  if(tg.id==='warden'&&E.wdHit)E.wdHit(tg,src);   /* Warden: counts hits per enemy until it enrages */
@@ -159,7 +159,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  const adapted=!zs&&tg.ad&&tg.seen&&tg.seen.has(key);if(!zs&&tg.seen&&!tg.ad)tg.seen.add(key);
  if(tg.id==='mah'&&!zs){if(adapted)tg.hy=t+.45;else if(tg.ad)tg.hr=t+.45;}   /* yellow flash = adapted, red = not adapted */   /* Mahoraga remembers what hit him */
  if(tg.arm&&!o.pierce)n*=ST.wither.arMul;
- {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;if(sf&&sf.wkN>0&&sf.wkT>t){n*=sf.wkn;sf.wkN--;}}   /* Flowery's Prism Blow: weakened hits */   /* Kaizo Knight: configurable damage multiplier */
+ {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;if(sf&&sf.id==='zmart'&&sf.brk)n*=ST.zmart.brMul;if(sf&&sf.wkN>0&&sf.wkT>t){n*=sf.wkn;sf.wkN--;}}   /* Flowery's Prism Blow: weakened hits */   /* Kaizo Knight: configurable damage multiplier */
  if(tg.pdr&&t<tg.pdr&&ST[tg.id]&&ST[tg.id].pfDR)n*=1-ST[tg.id].pfDR/100;   /* Grimm: damage reduction while puffed up */
  if(tg.id==='soul'&&tg.ym&&ST.soul.yVuln)n*=ST.soul.yVuln;   /* Yellow Soul: optional extra damage taken */
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;if(tg.id==='asriel'&&tg.as2)n*=1-ST.asriel.p2dr/100;   /* Asriel's second phase: heavy damage resistance */   /* innate damage reduction (Knight) */
@@ -174,7 +174,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(o.wither&&E.mv('wither','decay')&&tg.id!=='wither'&&tg.id!=='skel'){tg.wth=t+ST.wfx.dur;tg.wSrc=src&&(src.own||src.root||src.owner||src);}if(o.poison&&E.mv('mutant','poison')){tg.psn=t+ST.pfx.dur;tg.pSrc=src&&(src.own||src.root||src.owner||src);}if(0)tg.wth=0;   /* Withers and Wither Skeletons are immune to the Wither effect */
  if(o.karma&&E.mv('sans','karma')){tg.kSrc=src&&(src.own||src.root||src.owner||src);if(!tg.kr)tg.kt=0;tg.kr=Math.min(ST.sans.krMax,tg.kr+1);tg.krEnd=t+ST.sans.krDur;burst(tg.x,tg.y,12,'#ff00ff',220,4,0,.7);E.ring(tg.x,tg.y,40+tg.kr*6,'#ff00ff',.5);}
  if(o.kb&&src){const a=Math.atan2(tg.y-src.y,tg.x-src.x);tg.vx+=Math.cos(a)*o.kb;tg.vy+=Math.sin(a)*o.kb;}
- if(tg.id==='opm'&&!tg.last&&tg.hp<=1&&E.mv('opm','laststand')){E.opmLS(tg);return true;}if(tg.id==='undyne'&&!tg.last&&tg.hp<=1&&E.mv('undyne','undying')){E.undyneLS(tg);return true;}
+ if(tg.id==='opm'&&!tg.last&&tg.hp<=1&&E.mv('opm','laststand')){E.opmLS(tg);return true;}if(tg.id==='undyne'&&!tg.last&&tg.hp<=1&&E.mv('undyne','undying')){E.undyneLS(tg);return true;}if(tg.id==='zmart'&&!tg.brk&&tg.hp<=1&&E.mv('zmart','armor')){E.zmBreak(tg);return true;}
  if(E.domCheck&&E.domCheck(tg))return true;   /* Gojo / Sukuna: cannot die before their domain */
  if(tg.hp<=0){die(tg);return true;}
  if(E.onHit)E.onHit(tg);return true;};
@@ -275,7 +275,7 @@ function applyPvOv(){try{const o=JSON.parse(localStorage.getItem(PVOV)||'{}')[PV
 function pvStep(){const h=OR[0],d=F.find(f=>f.dummy);
  if(PV.ch==='sword'||PV.ch==='ssword'||PV.ch==='xbow'||PV.ch==='stick'||h.dead)return;   /* weapon previews simply keep fighting; only Restart resets */
  if(pv.ph===0&&t>=pv.t0){pv.ph=1;pv.at=t;const mi=(MOVES[PV.ch]||[]).find(m=>m.id===PV.mv)||{},im=E.IMPL[PV.ch]&&E.IMPL[PV.ch][PV.mv],w=mi.when||'';
-  if(/armor/.test(w))h.arm=1;if(/serious mode|undying phase/i.test(w))h.last=1;if(/adapting/.test(w)){h.ad=t;h.adDone=1;}if(mi.needAtk)h.atkN=mi.needAtk;
+  if(/armor/.test(w))h.arm=1;if(/serious mode|undying phase/i.test(w))h.last=1;if(/plating broken/i.test(w)){h.brk=1;h.rage=1;}if(/adapting/.test(w)){h.ad=t;h.adDone=1;}if(mi.needAtk)h.atkN=mi.needAtk;
   const lowHp=/below (\d+)%/i.exec(w),pvDeath=PV.ch+':'+PV.mv;
   if(lowHp&&!/domain/i.test(w)&&PV.mv!=='domain')h.hp=Math.min(h.hp,h.mx*(+lowHp[1]/100)*.9);else if(/below half/i.test(w))h.hp=Math.min(h.hp,h.mx*.45);   /* moves that only unlock at low health */
   if(pvDeath==='asriel:final'){h.pvk=1;h.pvmx=h.mx;h.as2=1;h.rage=1;h.mx=ST.asriel.p2hp;h.hp=1;h.deathDone=0;pv.dur=ST.asriel.fbT+2;E.die(h);}else if(pvDeath==='flowery:omega'){h.pvk=1;h.deathDone=0;h.hp=1;pv.dur=16;E.die(h);}else
