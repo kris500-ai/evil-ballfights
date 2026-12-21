@@ -425,6 +425,7 @@ const PVON=1;
   ['jaDmg','Jarona: damage',30,'damage'],
   ['jaKb','Jarona: knockback speed',900,'px/s'],
   ['jaGap','Jarona: pause between dashes',.35,'seconds'],
+  ['jbSp','Jarona beta: dash speed',3600,'px/s'],['jbWind','Jarona beta: charge-up (flashes white)',.22,'seconds'],['jbGap','Jarona beta: pause between dashes',.12,'seconds'],
   ['jaOver','Jarona: overshoot past the target',160,'px'],
   ['jaRec','Jarona: recoil of Flowery after a hit',160,'px'],
   ['fanDmg','Fan: damage',16,'damage'],
@@ -875,6 +876,8 @@ function tierFor(wr){let r=TIERTH[0];for(const t of TIERTH)if(wr*100>=t[2])r=t;r
 function tierCol(tier,sub){const c=TIERBASE[tier]||'#9a9aa8',m=sub==='High'?[255,255,255,.22]:sub==='Low'?[0,0,0,.22]:null;if(!m)return c;const n=[1,3,5].map(i=>parseInt(c.substr(i,2),16));return'#'+n.map(v=>Math.round(v*(1-m[3])+m[0]*m[3]).toString(16).padStart(2,'0')).join('');}   /* High = lighter, Low = darker */
 /* V34.4: franchise each character comes from (used by the character select filter). '?' = not sure yet */
 const FRANCHISE={speedy:'Earclacks',assbear:'?',cybear:'?',orbislam:'Earclacks',plasmidia:'Silksong',wither:'Minecraft',warden:'Minecraft',edragon:'Minecraft',sans:'Undertale',undyne:'Undertale',asriel:'Undertale',flowery:'Deltarune',soul:'Undertale',psoul:'Undertale',gerson:'Deltarune',knight:'Deltarune',kaizo:'Deltarune',hk:'Hollow Knight',pv:'Hollow Knight',grimm:'Hollow Knight',ngrimm:'Hollow Knight',lace:'Silksong',lostlace:'Silksong',trobbio:'Silksong',ttrob:'Silksong',gojo:'Jujutsu Kaisen',sukuna:'Jujutsu Kaisen',mah:'Jujutsu Kaisen',opm:'One Punch Man',frieren:'Frieren',sonic:'Sonic',mario:'Mario',yharon:'Terraria',calamitas:'Terraria',dup:'Earclacks',mutant:'?',stick:'Earclacks',sword:'Earclacks',ssword:'Earclacks',xbow:'Earclacks',fusion:'?'};
+/* V35.10: Random / Unbalanced Random / True Random can carry the character-select filters {s:sub-tier,t:tier,f:franchise,u:'n'|'u'} */
+function rndOK(c,fl,ST){if(!fl)return true;const t=TIERS[c.id]||['Special',''];if(fl.t&&t[0]!==fl.t)return false;if(fl.s&&t[1]!==fl.s)return false;if(fl.f&&(FRANCHISE[c.id]||'?')!==fl.f)return false;if(fl.u){const un=!!(ST&&ST[c.id]&&ST[c.id].rndBl);if((fl.u==='u')!==un)return false;}return true;}
 const TIERS={};for(const k in WINRATE)TIERS[k]=tierFor(WINRATE[k]);
 /* V35.8 balance pass (small arena) */
 {const NORM2={"wither":{"bdDmg":80.85,"skDmg":19.4,"sbDmg":25.87,"chDmg":97.02,"dsDmg":64.68,"smDmg":64.68,"ddDmg":80.85,"hp":750,"gap":3.9},"stick":{"dmg":43.28,"wallDmg":14.43,"hp":950},"hk":{"tsDmg":71.87,"ldDmg":111.8,"pyDmg":127.78,"plSDmg":95.83,"plDmg":111.8,"spDmg":63.89,"vlDmg":23.96,"bsDmg":95.83,"bsGDmg":10.65,"hp":750},"mario":{"jsDmg":41.58,"trDmg":19.4,"gpDmg":62.37,"fbDmg":24.95,"lfDmg":47.12,"hmDmg":41.58,"shDmg":41.58,"stDmg":58.21,"sbDmg":33.26,"mgDmg":110.88,"mgCrush":36.04,"hp":700},"warden":{"emDmg":33.26,"bmDmg":133.06,"slDmg":106.44,"dpDmg":7.98},"edragon":{"cExpDmg":41.4,"efDmg":41.4,"efTick":2.76,"bpDmg":2.76,"bfDmg":34.5,"bfFall":96.6,"dvDmg":82.8},"undyne":{"spDmg":38.87,"vlDmg":33.33,"clDmg":52.76,"thDmg":122.2,"rgDmg":16.67,"rtDmg":19.45,"bgDmg":15.29},"plasmidia":{"ndDmg":5.79,"ncDmg":8.27,"nsDmg":6.61,"ddDmg":36.38,"ddSp":49.61,"ebDmg":82.68,"urMin":165.36},"frieren":{"shRef":23,"magDmg":6.9,"zDmg":115,"jdDmg":20.7,"jdSolo":40.25,"vzDmg":57.5,"vzTickDmg":11.5,"dmTick":9.2,"dmRockDmg":11.5,"dmERock":16.1,"dmExpDmg":57.5,"prDmg":80.5,"zpDmg":25.3,"dnDmg":28.75,"dnWd":28.75,"hp":450,"mana":182},"ngrimm":{"dmul":2},"kaizo":{"blkDR":55,"blkN":1,"blkAfter":5,"hp":950},"opm":{"lsHeal":0.45},"mah":{"adSw":44,"adRs":58,"adGap":2.2,"nreg":2.5},"asriel":{"dmul":1.9},"grimm":{"dmul":1.7},"dup":{"contact":14,"int":3.8},"xbow":{"hp":600,"dmg0":3,"dmgInc":3.5},"trobbio":{"wwDmg":63.25,"wsDmg":48.3,"fwDmg":65.55,"tbDmg":55.2,"pyDmg":72.45}};for(const id in NORM2){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM2[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM2[id][k];}}}
@@ -1023,7 +1026,7 @@ MOVES.flowery=[{id:'allies',kind:P,name:'ALLIES',when:'75%, 50% and 25% health',
  {id:'stalks',name:'BAMBOO STALKS',when:'Always',desc:'Thin bamboo stalks rush in from the right, their blue segments (safe gaps) shrinking each wave. A blue lily pad follows the second-to-last wave: touching it makes an enemy airborne briefly, the only way past the final all-white stalks.'},
  {id:'jarona',name:'JARONA',when:'Always',desc:'Dashes at the closest enemy four times. Each time he charges for half a second (flashing white), then dashes, recoiling and knocking the target back.'},
  {id:'prism',name:'PRISM BLOW',when:'Always',desc:'Blows a cone of pink petals. Anyone caught is stunned until the attack ends and has their next hits weakened by 50%.'},
- {id:'jaronab',name:'JARONA BETA',when:'Always',desc:'Like Jarona, but every hit that lands spawns a fan projectile.'},
+ {id:'jaronab',name:'JARONA BETA',when:'Always',desc:'Like Jarona, but every dash is much quicker: a short charge-up, a very fast dash and almost no pause between dashes.'},
  {id:'wind',name:'MYSTERIOUS WIND',when:'Always',desc:'Yellow petals orbit and converge into him, then a large shockwave scatters them and sends nearby enemies flying.'},
  {id:'jaronad',name:'JARONA DELTA',when:'Always',desc:'Splits into four copies that orbit the enemy and Jarona once each. The last one calls a barrage of fans.'},
  {id:'thicket',name:'THORN THICKET',when:'Always',desc:'Thick vines shoot from the ceiling at slight angles. Contact hurts, and the vines act as walls until they dissipate.'},
@@ -1178,7 +1181,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V35.9';
+const VERSION='V35.10';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

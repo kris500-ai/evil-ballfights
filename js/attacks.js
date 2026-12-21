@@ -1597,7 +1597,7 @@ function fwStalks(f,N,lily,done){const S=ST.flowery,e0=eN(f);let gy=e0?e0.y:AR.y
   if(lily&&i===N-2){const e=eN(f);schedF(f,S.stInt*.5,()=>fwPad(f,e?cl(e.y,AR.y+60,AR.y+AR.h-60):gy));}});
  schedF(f,N*S.stInt+(AR.w+S.stW*3)/S.stSp,done);}
 /* --- Jarona: charge up (flashes white), then a blue dash. A hit knocks the target back and recoils Flowery --- */
-function fwDash(f,who,e,fans,cb){const S=ST.flowery,real=who===f,x0=who.x,y0=who.y;let a=Math.atan2(e.y-y0,e.x-x0),ux=Math.cos(a),uy=Math.sin(a),d=Math.hypot(e.x-x0,e.y-y0)+S.jaOver,s=0,done=0;
+function fwDash(f,who,e,fans,cb,S0){const S=S0||ST.flowery,real=who===f,x0=who.x,y0=who.y;let a=Math.atan2(e.y-y0,e.x-x0),ux=Math.cos(a),uy=Math.sin(a),d=Math.hypot(e.x-x0,e.y-y0)+S.jaOver,s=0,done=0;
  who.col='w';f.fa=a;if(real)f.frz=Math.max(f.frz,T()+S.jaWind+d/S.jaSp+1);flt('JARONA!','#fff',{x:who.x,y:who.y,r:f.r});
  const fin=h=>{if(done)return;done=1;who.col=0;cb&&cb(h);};
  schedF(f,S.jaWind,()=>{{const e2=(real?eN(f):nearest(who,tgts(f)))||e;a=Math.atan2(e2.y-y0,e2.x-x0);ux=Math.cos(a);uy=Math.sin(a);d=Math.hypot(e2.x-x0,e2.y-y0)+S.jaOver;f.fa=a;}   /* the target is chosen after the charge-up, not before */
@@ -1607,7 +1607,7 @@ function fwDash(f,who,e,fans,cb){const S=ST.flowery,real=who===f,x0=who.x,y0=who
      if(ok!==false&&!o.dead){o.vx=ux*S.jaKb;o.vy=uy*S.jaKb;for(let k=0;k<fans;k++)fwFan(f,who.x,who.y,o.x,o.y);}   /* knockback and, in Jarona β, a fan for every hit */
      s=Math.max(0,s-S.jaRec);who.x=x0+ux*s;who.y=y0+uy*s;fin(1);return;}}   /* recoil */
    if(s>=d){h.life=0;fin(0);}}});});}
-function fwJarona(f,n,fans,fin){const S=ST.flowery,go=i=>{if(i>=n||f.dead||f.dying){fin();return;}const e=eN(f);if(!e){fin();return;}fwDash(f,f,e,fans,()=>schedF(f,S.jaGap,()=>go(i+1)));};go(0);}
+function fwJarona(f,n,fans,fin,beta){const S0=ST.flowery,S=beta?Object.assign({},S0,{jaSp:S0.jbSp,jaWind:S0.jbWind,jaGap:S0.jbGap}):S0,go=i=>{if(i>=n||f.dead||f.dying){fin();return;}const e=eN(f);if(!e){fin();return;}fwDash(f,f,e,fans,()=>schedF(f,S.jaGap,()=>go(i+1)),S);};go(0);}
 /* --- Jarona Δ: four copies orbit the enemy, then each Jarona once; the last one calls a barrage of fans --- */
 function fwDelta(f,fin){const S=ST.flowery,e=eN(f);if(!e){fin();return;}f.fwHide=T()+60;f.untg=1;f.frz=Math.max(f.frz,T()+60);const base=rnd()*6.283,cs=[];let ce=e;
  for(let i=0;i<4;i++){cs.push({x:e.x,y:e.y,col:0,gone:0,orb:1,a:base+i*Math.PI/2});}
@@ -1718,7 +1718,7 @@ L.fwaqua=L.fwseth=L.fwgreen=L.fworange=L.fwblue=L.fwyellow=q=>{const t=T(),c=FWC
 const fwEnd=f=>{f.frz=T()+.05;f.next=T()+ST.flowery.gap;f.col=0;f.fwHide=0;};
 const fwT=(fn,dur)=>[f=>fn(f,()=>fwEnd(f)),dur];
 const fwJ=s=>s.jaWind+.55+s.jaGap,fwSt=(n,s)=>n*s.stInt+(AR.w+s.stW*3)/s.stSp+.6;
-IMPL.flowery={stalks:fwT((f,fin)=>fwStalks(f,ST.flowery.stN,1,fin),s=>fwSt(s.stN,s)),jarona:fwT((f,fin)=>fwJarona(f,ST.flowery.jaN,0,fin),s=>s.jaN*fwJ(s)+.6),prism:fwT(fwPrism,s=>s.pbTel+s.pbDur+.8),jaronab:fwT((f,fin)=>fwJarona(f,ST.flowery.jaN,1,fin),s=>s.jaN*fwJ(s)+.6),
+IMPL.flowery={stalks:fwT((f,fin)=>fwStalks(f,ST.flowery.stN,1,fin),s=>fwSt(s.stN,s)),jarona:fwT((f,fin)=>fwJarona(f,ST.flowery.jaN,0,fin),s=>s.jaN*fwJ(s)+.6),prism:fwT(fwPrism,s=>s.pbTel+s.pbDur+.8),jaronab:fwT((f,fin)=>fwJarona(f,ST.flowery.jaN,0,fin,1),s=>s.jaN*(s.jbWind+.3+s.jbGap)+.6),
  wind:fwT(fwWind,s=>s.mwCh+1.2),jaronad:fwT(fwDelta,s=>s.clOrb+4*fwJ(s)+1.4),thicket:fwT(fwVines,s=>s.vnN*s.vnInt+s.vnTel+1)};
 
 /* ===================== ASSASSIN BEAR / CYBEAR (V22) ===================== */
