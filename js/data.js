@@ -852,7 +852,7 @@ SECTIONS.push({id:'zmart',title:'Zenith Martlet',char:true,name:'Zenith Martlet'
 SECTIONS.push({id:'dealer',title:'Dealer Guy',char:true,name:'Dealer Guy',fill:'#932838',line:'#EED9D5',text:'#fff',stats:[
  ['hp','Health',650,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',230,'px/s'],
  ['cN','Hand: cards',5,'count'],['cDmg','Hand: base damage per card (High Card)',15,'damage'],['cDraw','Hand: time to draw the cards',.5,'seconds'],['cWait','Hand: pause before the throw',.25,'seconds'],['cSp','Hand: card speed',720,'px/s'],
- ['xPair','Multiplier: Pair',6,'multiplier'],['xTwo','Multiplier: Double Pair',12,'multiplier'],['xTrips','Multiplier: Three Of A Kind',17,'multiplier'],['xStr','Multiplier: Straight',22,'multiplier'],['xFl','Multiplier: Flush',28,'multiplier'],['xFH','Multiplier: Full House',35,'multiplier'],
+ ['xPair','Multiplier: Pair',3,'multiplier'],['xTwo','Multiplier: Double Pair',10,'multiplier'],['xTrips','Multiplier: Three Of A Kind',15,'multiplier'],['xStr','Multiplier: Straight',20,'multiplier'],['xFl','Multiplier: Flush',25,'multiplier'],['xFH','Multiplier: Full House',30,'multiplier'],
  ['gap','Time between attacks',2,'seconds']]});
 
 
@@ -887,7 +887,7 @@ SECTIONS.push({id:'plasmidia',title:'Plasmidia',char:true,name:'Plasmidia',fill:
  ['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']]});   /* V33 */
 /* V33.4: tiers shown in the inspect menu: id -> [tier, sub-tier]. Measured against the 20 normal characters. */
 /* win rate (0-1) in the V34 balance sweep: each character against the 20 normal characters (unbalanced ones against the same 20) */
-const WINRATE={'dealer':0.47,'zmart':0.8,'undyne':0.625,'speedy':0.4,'gojo':0.737,'sukuna':0.737,'frieren':0.796,'opm':0.888,'flowery':0.671,'knight':0.658,'sonic':0.454,'sans':0.586,'lace':0.592,'grimm':0.467,'hk':0.336,'mah':0.6,'mario':0.336,'wither':0.539,'edragon':0.447,'warden':0.336,'dup':0.329,'stick':0.349,'sword':0.447,'xbow':0.362,'trobbio':0.456,'yharon':0.608,'gerson':0.675,'kaizo':0.95,'pv':0.731,'asriel':0.956,'ngrimm':0.819,'lostlace':0.856,'mutant':0.863,'ssword':0.838,'ttrob':0.656,'calamitas':0.844,'orbislam':0.863,'plasmidia':0.756};
+const WINRATE={'dealer':0.278,'zmart':0.8,'undyne':0.625,'speedy':0.4,'gojo':0.737,'sukuna':0.737,'frieren':0.796,'opm':0.888,'flowery':0.671,'knight':0.658,'sonic':0.454,'sans':0.586,'lace':0.592,'grimm':0.467,'hk':0.336,'mah':0.6,'mario':0.336,'wither':0.539,'edragon':0.447,'warden':0.336,'dup':0.329,'stick':0.349,'sword':0.447,'xbow':0.362,'trobbio':0.456,'yharon':0.608,'gerson':0.675,'kaizo':0.95,'pv':0.731,'asriel':0.956,'ngrimm':0.819,'lostlace':0.856,'mutant':0.863,'ssword':0.838,'ttrob':0.656,'calamitas':0.844,'orbislam':0.863,'plasmidia':0.756};
 /* V34.2: tiers come from the win rate. Each tier is split into thirds (Low, Mid, High). Rows: [tier, sub-tier, lowest win rate % that qualifies] */
 const TIERTH=[['C','Low',25],['C','Mid',30],['C','High',35],['B','Low',40],['B','Mid',45],['B','High',50],['A','Low',55],['A','Mid',60],['A','High',65],['S','Low',70],['S','Mid',75],['S','High',80],['SS','Low',85],['SS','Mid',90],['SS','High',95]];
 const TIERBASE={SS:'#ff5fa2',S:'#ee3b3b',A:'#ff9a2e',B:'#ffd93d',C:'#3ecf5a',Special:'#9a9aa8'};
@@ -1094,7 +1094,7 @@ MOVES.gerson=[{id:'dodge',kind:P,name:'ETERNAL DODGE',when:'Passive',desc:'Gerso
  {id:'sblitz',name:'SPIRAL BLITZ',when:'Always',desc:'Afterimages spiral in around the enemy, each slamming down in turn.'}];
 ORDER.zmart={pre:['split','talons','circle','blast','meteors','tornado','dive'],post:['spiral','mfeather','meteors','blast','split','talons','dive','circle']};
 ORDER.dealer={pre:['deal']};
-MOVES.dealer=[{id:'deal',name:'DEAL A HAND',when:'Always',desc:'Every two seconds he draws five random playing cards beneath him, then throws only the cards that make the hand (the middle card for a High Card) at the middle of the nearest enemy, so they converge on it; the rest fade away. The poker hand he draws sets the damage of every card: High Card x1, Pair x6, Double Pair x12, Three Of A Kind x17, Straight x22, Flush x28, Full House x35. The hand name pops up above him, bigger and more golden for better hands.'}];
+MOVES.dealer=[{id:'deal',name:'DEAL A HAND',when:'Always',desc:'Every two seconds he draws five random playing cards beneath him, then throws only the cards that make the hand (the middle card for a High Card) at the middle of the nearest enemy, so they converge on it; the rest fade away. The poker hand he draws sets the damage of every card: High Card x1, Pair x3, Double Pair x10, Three Of A Kind x15, Straight x20, Flush x25, Full House x30. The hand name pops up above him, bigger and more golden for better hands.'}];
 ORDER.undyne={pre:['rain','volley','columns','throw'],post:['rings','rrings','barrage','columns','volley']};
 MOVES.zmart=[{id:'armor',kind:P,name:'ZENITH ARMOR',when:'Passive',desc:'Her first phase is clad in heavy plating that reduces all damage she takes. When her health runs out the plating shatters: she is healed by a set fraction of her max health, loses the damage reduction and deals much more damage, and her pattern changes.'},
  {id:'split',name:'FEATHER SPLIT',when:'Always',desc:'Feathers fly to spots around the nearest enemy and burst into a dense cone aimed at them, or a full circle of feathers.'},
@@ -1216,7 +1216,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V37.1';
+const VERSION='V37.2';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
