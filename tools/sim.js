@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Headless Ball Fights simulator (no browser, no rendering, no waiting).
    Usage:
-     node tools/sim.js match  <idA> <idB> [n=10] [arena=plus|short] [maxSec=240]   1v1 win rate of A
+     node tools/sim.js match  <idA> <idB> [n=10] [arena=short|plus] [maxSec=240]   1v1 win rate of A
      node tools/sim.js field  <id> [n=1] [opponents=20]                           win rate of <id> vs each normal character (round robin)
      node tools/sim.js ffa    <id,id,id,...> [n=1] [maxSec=240]                    free-for-all, prints winners
      node tools/sim.js bench  [fighters=16] [seconds=30]                            speed benchmark (sim seconds per wall second)
@@ -25,7 +25,7 @@ function load(cfg,seed,query){
   return sb;
 }
 const DT=1/120;
-function runMatch(roster,{arena='plus',maxSec=240,seed=Math.floor(Math.random()*1e9),mode='ffa'}={}){
+function runMatch(roster,{arena='short',maxSec=240,seed=Math.floor(Math.random()*1e9),mode='ffa'}={}){
   const sb=load({arena,mode,roster},seed,'');const E=sb.E;let steps=0;const lim=maxSec/DT;
   while(!E.over()&&steps<lim){E.step(DT);steps++;}
   const S=E.state();const alive=S.F.filter(f=>f.orig&&!f.minion&&!f.clone&&!f.dead&&f.hp>0);
@@ -34,7 +34,7 @@ function runMatch(roster,{arena='plus',maxSec=240,seed=Math.floor(Math.random()*
 const NORMAL='gojo,sukuna,frieren,opm,flowery,knight,sonic,sans,lace,grimm,hk,mah,mario,wither,edragon,warden,dup,stick,sword,xbow'.split(',');
 const cmd=A[0];
 function main(){
- if(cmd==='match'){const [a,b]=[A[1],A[2]],n=+A[3]||10,arena=A[4]||'plus',maxSec=+A[5]||240;let wa=0,wb=0,o=0;const t0=Date.now();
+ if(cmd==='match'){const [a,b]=[A[1],A[2]],n=+A[3]||10,arena=A[4]||'short',maxSec=+A[5]||240;let wa=0,wb=0,o=0;const t0=Date.now();
   for(let i=0;i<n;i++){const sw=i%2,r=runMatch(sw?[{id:b,team:1},{id:a,team:0}]:[{id:a,team:0},{id:b,team:1}],{arena,maxSec});if(r.winner===a)wa++;else if(r.winner===b)wb++;else o++;}
   console.log(`${a} vs ${b}: ${a} ${wa}  ${b} ${wb}  other ${o}   (${((Date.now()-t0)/1000).toFixed(1)}s for ${n} matches)`);}
  else if(cmd==='field'){const id=A[1],n=+A[2]||2,t0=Date.now();let w=0,tot=0;const rows=[];

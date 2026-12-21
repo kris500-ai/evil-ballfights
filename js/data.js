@@ -867,7 +867,7 @@ SECTIONS.push({id:'plasmidia',title:'Plasmidia',char:true,name:'Plasmidia',fill:
  ['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']]});   /* V33 */
 /* V33.4: tiers shown in the inspect menu: id -> [tier, sub-tier]. Measured against the 20 normal characters. */
 /* win rate (0-1) in the V34 balance sweep: each character against the 20 normal characters (unbalanced ones against the same 20) */
-const WINRATE={'undyne':0.56,'speedy':0.33,'gojo':0.743,'sukuna':0.73,'frieren':0.776,'opm':0.882,'flowery':0.803,'knight':0.625,'sonic':0.414,'sans':0.671,'lace':0.421,'grimm':0.579,'hk':0.434,'mah':0.908,'mario':0.368,'wither':0.45,'edragon':0.336,'warden':0.2,'dup':0.03,'stick':0.31,'sword':0.35,'xbow':0.45,'trobbio':0.35,'yharon':0.588,'gerson':0.667,'kaizo':0.975,'pv':0.85,'asriel':0.9,'ngrimm':0.713,'lostlace':0.725,'mutant':0.863,'ssword':0.787,'ttrob':0.619,'calamitas':0.831,'orbislam':0.619,'plasmidia':0.738};
+const WINRATE={'undyne':0.494,'speedy':0.663,'gojo':0.849,'sukuna':0.684,'frieren':0.632,'opm':0.816,'flowery':0.809,'knight':0.513,'sonic':0.586,'sans':0.513,'lace':0.75,'grimm':0.329,'hk':0.243,'mah':0.809,'mario':0.243,'wither':0.145,'edragon':0.283,'warden':0.283,'dup':0.395,'stick':0.237,'sword':0.539,'xbow':0.388,'trobbio':0.4,'yharon':0.65,'gerson':0.756,'kaizo':0.994,'pv':0.819,'asriel':0.981,'ngrimm':0.65,'lostlace':0.906,'mutant':0.863,'ssword':0.831,'ttrob':0.744,'calamitas':0.875,'orbislam':0.9,'plasmidia':0.525};
 /* V34.2: tiers come from the win rate. Each tier is split into thirds (Low, Mid, High). Rows: [tier, sub-tier, lowest win rate % that qualifies] */
 const TIERTH=[['C','Low',25],['C','Mid',30],['C','High',35],['B','Low',40],['B','Mid',45],['B','High',50],['A','Low',55],['A','Mid',60],['A','High',65],['S','Low',70],['S','Mid',75],['S','High',80],['SS','Low',85],['SS','Mid',90],['SS','High',95]];
 const TIERBASE={SS:'#ff5fa2',S:'#ee3b3b',A:'#ff9a2e',B:'#ffd93d',C:'#3ecf5a',Special:'#9a9aa8'};
@@ -1174,7 +1174,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V35.6';
+const VERSION='V35.7';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
