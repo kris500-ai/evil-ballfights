@@ -2476,9 +2476,9 @@ function zMFeather(f){const S=ST.zmart;let t=.3;for(let i=0;i<6;i++){schedF(f,t,
 Object.assign(IMPL.zmart,{split:[zSplit,s=>.3+s.sN*.5+1.6],talons:[zTalons,s=>.3+s.tN*.55+s.tTel+.7],circle:[zCircle,s=>s.cOrb+.8+2.8],blast:[zBlast,s=>.3+4*.45+.3+s.bTel*2+.55+1],meteors:[zMeteors,s=>.3+s.mN*.5+2.2],tornado:[zTornado,s=>s.tpDur+1.4],dive:[zDive,s=>s.dTel+1.5],spiral:[zSpiral,s=>.3+s.spRings*s.spInt+.4+2.6],mfeather:[zMFeather,s=>.3+6*.5+1.5]});
 /* ---------- Dealer Guy (V37): five random playing cards, damage set by the poker hand ---------- */
 const DR_=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],DS_=['♠','♥','♦','♣'];
-function dHand(cs,S){const rk=cs.map(c=>c.r).sort((a,b)=>a-b),cnt={};for(const r of rk)cnt[r]=(cnt[r]||0)+1;const v=Object.values(cnt).sort((a,b)=>b-a),fl=cs.every(c=>c.s===cs[0].s);
- let st=new Set(rk).size===5&&(rk[4]-rk[0]===4||rk.join()==='0,1,2,3,12');
- if(v[0]===3&&v[1]===2)return['Full House!',S.xFH,5];if(fl)return['Flush!',S.xFl,4];if(st)return['Straight!',S.xStr,3];if(v[0]>=3)return['Three Of A Kind!',S.xTrips,2.5];if(v[0]===2&&v[1]===2)return['Double Pair!',S.xTwo,2];if(v[0]===2)return['Pair!',S.xPair,1.5];return['High Card!',1,1];}
+function dHand(cs,S){const rk=cs.map(c=>c.r).sort((a,b)=>a-b),cnt={};for(const r of rk)cnt[r]=(cnt[r]||0)+1;const v=Object.values(cnt).sort((a,b)=>b-a),fl=cs.every(c=>c.s===cs[0].s),all=cs.map((c,i)=>i);
+ const st=new Set(rk).size===5&&(rk[4]-rk[0]===4||rk.join()==='0,1,2,3,12'),inR=m=>all.filter(i=>cnt[cs[i].r]>=m);
+ if(v[0]===3&&v[1]===2)return['Full House!',S.xFH,5,all];if(fl)return['Flush!',S.xFl,4,all];if(st)return['Straight!',S.xStr,3,all];if(v[0]>=3)return['Three Of A Kind!',S.xTrips,2.5,inR(3)];if(v[0]===2&&v[1]===2)return['Double Pair!',S.xTwo,2,inR(2)];if(v[0]===2)return['Pair!',S.xPair,1.5,inR(2)];return['High Card!',1,1,[Math.floor(cs.length/2)]];}   /* only the cards that make the hand are thrown (High Card: the middle one) */
 function dCard(g2,x,y,ang,c,al,sc){g2.save();g2.translate(x,y);g2.rotate(ang);g2.scale(sc||1,sc||1);g2.globalAlpha=al===undefined?1:al;g2.fillStyle='#fff';g2.strokeStyle='#EED9D5';g2.lineWidth=2;g2.beginPath();g2.rect(-12,-17,24,34);g2.fill();g2.strokeStyle='#932838';g2.stroke();
  const red=c.s===1||c.s===2;g2.fillStyle=red?'#c8102e':'#111';g2.textAlign='center';g2.textBaseline='middle';g2.font='bold 12px monospace';g2.fillText(DR_[c.r],0,-8);g2.font='16px sans-serif';g2.fillText(DS_[c.s],0,7);g2.restore();}
 L.dealer=f=>{if(T()<f.soul)heart(f);else{body(f,'#932838','#EED9D5');}
@@ -2486,13 +2486,13 @@ L.dealer=f=>{if(T()<f.soul)heart(f);else{body(f,'#932838','#EED9D5');}
  hpt(f,'#fff','#000');};
 IMPL.dealer={};
 function dDeal(f){const S=ST.dealer,deck=[];for(let s=0;s<4;s++)for(let r=0;r<13;r++)deck.push({r,s});for(let i=51;i>0;i--){const j=(rnd()*(i+1))|0;[deck[i],deck[j]]=[deck[j],deck[i]];}
- const cs=deck.slice(0,S.cN),[nm,mul,gl]=dHand(cs,S),t0=T(),n=cs.length;let gone=0;
+ const cs=deck.slice(0,S.cN),[nm,mul,gl,use]=dHand(cs,S),t0=T(),n=cs.length;let gone=0,tL=0;
  const pos=i=>[f.x+(i-(n-1)/2)*30,f.y+f.r+34];
- addH({k:'dcards',src:f,x:f.x,y:f.y,r:0,life:S.cDraw+S.cWait+.1,o:{},draw:g2=>{if(gone)return;for(let i=0;i<n;i++){const k=(T()-t0)/S.cDraw*n-i;if(k<=0)continue;const[x,y]=pos(i);dCard(g2,x,y-(1-Math.min(1,k))*14,0,cs[i],Math.min(1,k));}}});
- schedF(f,S.cDraw+S.cWait,()=>{gone=1;if(!gOk(f))return;const e=eN(f);if(!e)return;whoosh();const a0=Math.atan2(e.y-f.y,e.x-f.x);
-  fx({k:'dtxt',dur:1.3,x:f.x,y:f.y,draw:(g2,k,al)=>{const col=gl>=5?'#ffd700':gl>=4?'#ffd84a':gl>=3?'#ffe27a':gl>=2?'#f3e3b0':'#ffffff';g2.save();g2.globalAlpha=al;txt(nm,f.x,f.y-f.r-26-k*22,Math.round(15+gl*5),col,'center','#000');g2.restore();}});
+ addH({k:'dcards',src:f,x:f.x,y:f.y,r:0,life:S.cDraw+S.cWait+.5,o:{},draw:g2=>{for(let i=0;i<n;i++){const k=(T()-t0)/S.cDraw*n-i;if(k<=0)continue;if(gone&&use.includes(i))continue;let al=Math.min(1,k);if(gone)al*=Math.max(0,1-(T()-tL)/.22);if(al<=0)continue;const[x,y]=pos(i);dCard(g2,x,y-(1-Math.min(1,k))*14+(gone?(T()-tL)*40:0),0,cs[i],al);}}});
+ schedF(f,S.cDraw+S.cWait,()=>{gone=1;tL=T();if(!gOk(f))return;const e=eN(f);if(!e)return;whoosh();
+  fx({k:'dtxt',dur:1.3,x:f.x,y:f.y,draw:(g2,k,al)=>{const col=gl>=5?'#ffd700':gl>=4?'#ffd84a':gl>=3?'#ffe27a':gl>=2?'#f3e3b0':'#ffffff';g2.save();g2.globalAlpha=al;txt(nm,f.x,f.y-f.r-26-k*22,Math.round((15+gl*5)/2),col,'center','#000');g2.restore();}});
   if(gl>=4){ring(f.x,f.y,110,'#ffd700',.4);burst(f.x,f.y+f.r,16,['#ffd700','#fff'],300,4,0,.6);}
-  for(let i=0;i<n;i++){const[x,y]=pos(i),a=a0+(n>1?(i/(n-1)-.5)*S.cSpread*2:0),c=cs[i],t1=T();
+  for(const i of use){const[x,y]=pos(i),a=Math.atan2(e.y-y,e.x-x),c=cs[i],t1=T();
    addH({k:'dcard',src:f,x,y,r:13,dmg:S.cDmg*mul,life:3,die:1,o:{snd:1,noifr:1},upd:(h,dt)=>{h.x+=Math.cos(a)*S.cSp*dt;h.y+=Math.sin(a)*S.cSp*dt;if(outAR(h,120))h.life=0;},hit:h=>burst(h.x,h.y,5,['#fff','#932838'],200,3,0,.3),draw:(g2,h)=>dCard(g2,h.x,h.y,(T()-t1)*14+a,c,1,.85)});}});}
 IMPL.dealer.deal={};
 Object.assign(IMPL.dealer,{deal:[dDeal,s=>s.cDraw+s.cWait+.3]});

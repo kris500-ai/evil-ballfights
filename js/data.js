@@ -851,8 +851,8 @@ SECTIONS.push({id:'zmart',title:'Zenith Martlet',char:true,name:'Zenith Martlet'
  ['gap','Time between attacks',1.2,'seconds']]});
 SECTIONS.push({id:'dealer',title:'Dealer Guy',char:true,name:'Dealer Guy',fill:'#932838',line:'#EED9D5',text:'#fff',stats:[
  ['hp','Health',650,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',230,'px/s'],
- ['cN','Hand: cards',5,'count'],['cDmg','Hand: base damage per card (High Card)',15,'damage'],['cDraw','Hand: time to draw the cards',1,'seconds'],['cWait','Hand: pause before the throw',.25,'seconds'],['cSp','Hand: card speed',720,'px/s'],['cSpread','Hand: card spread',.16,'radians'],
- ['xPair','Multiplier: Pair',5,'multiplier'],['xTwo','Multiplier: Double Pair',10,'multiplier'],['xTrips','Multiplier: Three Of A Kind',15,'multiplier'],['xStr','Multiplier: Straight',20,'multiplier'],['xFl','Multiplier: Flush',25,'multiplier'],['xFH','Multiplier: Full House',30,'multiplier'],
+ ['cN','Hand: cards',5,'count'],['cDmg','Hand: base damage per card (High Card)',15,'damage'],['cDraw','Hand: time to draw the cards',.5,'seconds'],['cWait','Hand: pause before the throw',.25,'seconds'],['cSp','Hand: card speed',720,'px/s'],
+ ['xPair','Multiplier: Pair',6,'multiplier'],['xTwo','Multiplier: Double Pair',12,'multiplier'],['xTrips','Multiplier: Three Of A Kind',17,'multiplier'],['xStr','Multiplier: Straight',22,'multiplier'],['xFl','Multiplier: Flush',28,'multiplier'],['xFH','Multiplier: Full House',35,'multiplier'],
  ['gap','Time between attacks',2,'seconds']]});
 
 
@@ -1094,7 +1094,7 @@ MOVES.gerson=[{id:'dodge',kind:P,name:'ETERNAL DODGE',when:'Passive',desc:'Gerso
  {id:'sblitz',name:'SPIRAL BLITZ',when:'Always',desc:'Afterimages spiral in around the enemy, each slamming down in turn.'}];
 ORDER.zmart={pre:['split','talons','circle','blast','meteors','tornado','dive'],post:['spiral','mfeather','meteors','blast','split','talons','dive','circle']};
 ORDER.dealer={pre:['deal']};
-MOVES.dealer=[{id:'deal',name:'DEAL A HAND',when:'Always',desc:'Every two seconds he draws five random playing cards beneath him, then throws them all at the nearest enemy. The poker hand he draws sets the damage of every card: High Card x1, Pair x5, Double Pair x10, Three Of A Kind x15, Straight x20, Flush x25, Full House x30. The hand name pops up above him, bigger and more golden for better hands.'}];
+MOVES.dealer=[{id:'deal',name:'DEAL A HAND',when:'Always',desc:'Every two seconds he draws five random playing cards beneath him, then throws only the cards that make the hand (the middle card for a High Card) at the middle of the nearest enemy, so they converge on it; the rest fade away. The poker hand he draws sets the damage of every card: High Card x1, Pair x6, Double Pair x12, Three Of A Kind x17, Straight x22, Flush x28, Full House x35. The hand name pops up above him, bigger and more golden for better hands.'}];
 ORDER.undyne={pre:['rain','volley','columns','throw'],post:['rings','rrings','barrage','columns','volley']};
 MOVES.zmart=[{id:'armor',kind:P,name:'ZENITH ARMOR',when:'Passive',desc:'Her first phase is clad in heavy plating that reduces all damage she takes. When her health runs out the plating shatters: she is healed by a set fraction of her max health, loses the damage reduction and deals much more damage, and her pattern changes.'},
  {id:'split',name:'FEATHER SPLIT',when:'Always',desc:'Feathers fly to spots around the nearest enemy and burst into a dense cone aimed at them, or a full circle of feathers.'},
@@ -1216,7 +1216,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V37';
+const VERSION='V37.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
