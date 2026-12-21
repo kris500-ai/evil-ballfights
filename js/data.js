@@ -24,7 +24,7 @@ const SECTIONS=[
  {id:'wfx',title:'Wither effect',stats:[['tick','Decay tick',1*X,'damage'],['int','Tick interval',.66,'seconds'],['dur','Duration after a hit',7,'seconds'],['minions','Tick duplicates and minions',1,'0 or 1']]},
  {id:'skel',title:'Wither Skeleton',stats:[['hp','Health (each)',10*X,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sword','Stone sword',4*X,'damage'],['cd','Sword cooldown',1,'seconds']]},
  {id:'mutant',title:'Mutant',char:true,name:'Mutant',fill:'#26c538',line:'#319a42',text:'#000',rndBl:1,stats:[
-  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['contact','Contact damage (original; clones scale with their damage multiplier)',15,'damage'],
+  ['hp','Health',600,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['contact','Contact damage (original; clones scale with their damage multiplier)',15,'damage'],
   ['per','Mutants made per split',1,'count'],['int','Division interval',7,'seconds'],['cap','Swarm cap',128,'clones'],
   ['hpMin','Clone health: minimum (multiplier of its parent)',.5,'multiplier'],['hpMax','Clone health: maximum (multiplier of its parent)',1.7,'multiplier'],
   ['dmgMin','Clone damage: minimum (multiplier of its parent)',.5,'multiplier'],['dmgMax','Clone damage: maximum (multiplier of its parent)',2,'multiplier'],
@@ -35,7 +35,7 @@ const SECTIONS=[
   ['hp','Health',800,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['contact','Contact damage',12,'damage'],
   ['per','Duplicates made per split',1,'count'],['int','Duplication interval',4,'seconds'],['cap','Swarm cap',128,'clones']]},
  {id:'knight',title:'Roaring Knight',char:true,name:'Roaring Knight',fill:'#000000',line:'#ffffff',text:'#fff',stats:[
-  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dr','Innate damage reduction',40,'%'],
+  ['hp','Health',600,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dr','Innate damage reduction',40,'%'],
   ['starN','Star Storm: stars fired',10,'count'],['starNL','Star Storm: stars fired (longform)',25,'count'],['starVL','Star Storm: speed multiplier (longform)',1.8,'multiplier'],['starDmg','Star Storm: star contact damage',15,'damage'],['fragN','Star Storm: fragments per star',6,'count'],['fragDmg','Star Storm: fragment damage',5,'damage'],
   ['starSwN','Star Storm: stars that also shoot a sword',0,'count'],['starSwDmg','Star Storm: shot sword damage',0,'damage'],
   ['swN','Orbiting Swords: swords',6,'count'],['swDmg','Orbiting Swords: damage each',20,'damage'],['trN','Tracking Swords: swords',12,'count'],['trDmg','Tracking Swords: damage each',4*X,'damage'],['trInt','Tracking Swords: launch interval',0.4,'seconds'],
@@ -44,7 +44,7 @@ const SECTIONS=[
   ['bxN','Box Splitter: cuts',4,'count'],['bxDmg','Box Splitter: cut damage',10*X,'damage'],['bxPN','Box Splitter: projectiles per side',8,'count'],['bxPNL','Box Splitter: projectiles per side (longform)',20,'count'],['bxPDmg','Box Splitter: projectile damage',10,'damage'],
   ['gap','Time between attacks',5,'seconds']]},
  {id:'mah',title:'Mahoraga',char:true,name:'Mahoraga',fill:'#cfcfcf',line:'#777777',text:'#fff',stats:[
-  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],
+  ['hp','Health',600,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],
   ['adAtk','Attacks every other fighter must make before he adapts (shortform)',3,'count'],['adAtkL','Attacks every other fighter must make before he adapts (longform)',2,'count'],['nreg','Base regeneration once adapted (shortform)',2,'HP/s'],['nregL','Base regeneration once adapted (longform)',5,'HP/s'],['regen','Regeneration after taking an adapted attack (heals the damage back)',300,'HP/s'],['dr','Damage reduction (overall, always on)',10,'%'],['adSwHit','Hits from a one-attack fighter (Sword, Super Sword, Crossbow, Speedy, Orbislam) before he adapts in a 1v1',6,'count'],['adDupHit','Hits from Duplicator before he adapts',10,'count'],
   ['swDmg','Sword of Extermination',3.3*X,'damage'],['swN','Sword of Extermination: slashes per use',3,'count'],['spDmg','Sword of Extermination: splash damage',1.8*X,'damage'],['spR','Sword of Extermination: splash radius (radius)',70,'radius px'],
   ['rsDmg','Seismic Rush',4.8*X,'damage'],['rsN','Seismic Rush: rushes per use',2,'count'],['rsR','Seismic Rush: radius (radius)',100,'radius px'],
@@ -87,7 +87,7 @@ const SECTIONS=[
   ['hp','Health',850,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dmg','Stick hit damage (the sweep itself)',30,'damage'],['wallDmg','Damage on every wall hit while flying',10,'damage'],['chg','Charge time',2,'seconds'],['sw','Swing time',.3,'seconds'],
   ['crawl','Creep speed toward the target while charging',330,'px/s'],['kbV','Knockback speed',3200,'px/s'],['bnc0','Bounces on the first hit',1,'count'],['bncInc','Extra bounces added by every further hit',1,'count'],['len','Stick length',100,'px'],['gap','Time between attacks',3.4,'seconds']]},
  {id:'grimm',title:'Grimm',char:true,name:'Grimm',fill:'#2a2d33',line:'#e85a5c',text:'#fff',stats:[
-  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['hp','Health',600,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
   ['batN','Fire Bats: bats in the wave',4,'count'],['batInt','Fire Bats: time between bats',.35,'seconds'],['batDmg','Fire Bats: damage each',6*X,'damage'],['batSp','Fire Bats: bat speed',700,'px/s'],['batGap','Fire Bats: height difference between alternating rows',90,'px'],
   ['dvTel','Dive Dash: warning time',.6,'seconds'],['dvSp','Dive Dash: dash speed',1700,'px/s'],['dvDmg','Dive Dash: damage',8.4*X,'damage'],['dvTrDmg','Dive Dash: flame trail damage per tick',1*X,'damage'],['dvTrLife','Dive Dash: flame trail lifetime',1.2,'seconds'],['dvAng','Dive Dash: angle between the two dashes',45,'degrees'],['dvLen','Dive Dash: maximum length of each dash',650,'px'],
   ['spW','Cloak Spikes: spike width',46,'px'],['spGap','Cloak Spikes: gap between spikes',120,'px'],['spWaves','Cloak Spikes: waves',2,'count'],['spTel','Cloak Spikes: warning time',1,'seconds'],['spDmg','Cloak Spikes: damage',7.2*X,'damage'],['spContact','Cloak Spikes: contact damage while the spikes are out (per tick)',2*X,'damage'],
@@ -164,7 +164,7 @@ const PVON=1;
  if(PVON)SECTIONS.splice(SECTIONS.indexOf(hk)+2,0,z);}
 /* ===== Warden (V15) ===== */
 {const w={id:'warden',title:'Warden',char:true,name:'Warden',fill:'#0c4151',line:'#089e92',text:'#fff',stats:[
-  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dr','Damage reduction',30,'%'],['sz','Size (compared to a normal ball)',1.3,'multiplier'],['mv','Calm movement speed',170,'px/s'],
+  ['hp','Health',600,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dr','Damage reduction',30,'%'],['sz','Size (compared to a normal ball)',1.3,'multiplier'],['mv','Calm movement speed',170,'px/s'],
   ['rgHits','Hits from one enemy before it enrages and locks on',5,'count'],['rgMv','Enraged sprint speed (multiplier of the calm speed)',2.4,'multiplier'],['rgGap','Time between attacks while enraged',2.4,'seconds'],
   ['emT','Sculk Emergence: time spent underground before erupting',.55,'seconds'],['emR','Sculk Emergence: eruption radius',300,'radius px'],['emDmg','Sculk Emergence: eruption damage',25,'damage'],['emPush','Sculk Emergence: push speed',1500,'px/s'],
   ['rrDur','Enraged Roar: duration (frozen)',1.1,'seconds'],
@@ -754,7 +754,7 @@ SECTIONS.push({id:'yharon',title:'Yharon',char:true,name:'Yharon',fill:'#C84A3E'
   ['dtN','Death Ring: flare bombs',16,'count'],['dtSp','Death Ring: speed',260,'px/s'],['dtT','Death Ring: time to detonate',2.5,'seconds'],['dtR','Death Ring: blast radius',90,'radius px'],['dtDmg','Death Ring: damage',35,'damage']]});
 /* ===== SUPREME CALAMITAS (V29) ===== */
 SECTIONS.push({id:'calamitas',title:'Supreme Calamitas',char:true,name:'Calamitas',fill:'#86111D',line:'#B09F5A',text:'#fff',rndBl:1,stats:[
-  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Hover speed',230,'px/s'],['dr','Damage reduction',25,'%'],['dmul','Damage multiplier (applies to everything she deals)',1.7,'multiplier'],['gap','Time between attacks',1.3,'seconds'],
+  ['hp','Health',600,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Hover speed',230,'px/s'],['dr','Damage reduction',25,'%'],['dmul','Damage multiplier (applies to everything she deals)',1.7,'multiplier'],['gap','Time between attacks',1.3,'seconds'],
   ['dbN','Brimstone Darts: bursts',3,'count'],['dbInt','Brimstone Darts: time between bursts',.8,'seconds'],['dtSp','Brimstone Darts: speed',330,'px/s'],['dtDmg','Brimstone Darts: damage',7,'damage'],
   ['fbN','Brimstone Fireblast: darts in its ring',8,'count'],['fbSp','Brimstone Fireblast: speed',300,'px/s'],['fbDmg','Brimstone Fireblast: damage',12,'damage'],
   ['gbN','Brimstone Gigablast: darts in its ring',20,'count'],['gbSp','Brimstone Gigablast: speed',230,'px/s'],['gbDmg','Brimstone Gigablast: damage',16,'damage'],['gbInt','Brimstone Gigablast: time between launches',1,'seconds'],['rgSp','Blast rings: dart speed',300,'px/s'],
@@ -838,18 +838,17 @@ SECTIONS.push({id:'undyne',title:'Undyne',char:true,name:'Undyne',fill:'#3182ce'
  ['bgN','Spear Barrage: spears',24,'count'],['bgInt','Spear Barrage: time between spears',.09,'seconds'],['bgSp','Spear Barrage: spear speed',720,'px/s'],['bgDmg','Spear Barrage: damage per spear',11,'damage'],
  ['gap','Time between attacks',1.1,'seconds']]});
 SECTIONS.push({id:'zmart',title:'Zenith Martlet',char:true,name:'Zenith Martlet',fill:'#060F34',line:'#41BBFF',text:'#fff',rndBl:1,stats:[
- ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',230,'px/s'],
+ ['hp','Health',600,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',230,'px/s'],
  ['arDR','Armor (phase 1): damage reduction',35,'%'],['brHeal','Armor break: health restored (fraction of max HP, can be above 1)',.5,'fraction'],['brMul','Broken armor (phase 2): damage multiplier',1.6,'multiplier'],
- ['sN','Feather Split: bursts',3,'count'],['sK','Feather Split: feathers per burst',7,'count'],['sSpread','Feather Split: cone spread',.9,'radians'],['sSp','Feather Split: feather speed',420,'px/s'],['sDmg','Feather Split: damage per feather',21.5,'damage'],
- ['tN','Talon Slash: talons',3,'count'],['tTel','Talon Slash: warning time',.7,'seconds'],['tDmg','Talon Slash: damage',55.9,'damage'],
- ['wN','Wing Shot: wings',7,'count'],['wTel','Wing Shot: wings appear time',.7,'seconds'],['wDmg','Wing Shot: damage (wing and feather)',25.8,'damage'],['wSp','Wing Shot: feather speed',380,'px/s'],['wDrop','Wing Shot: wing fall speed',170,'px/s'],
- ['cN','Feather Circle: feathers per ring',5,'count'],['cOrb','Feather Circle: orbit time',1.4,'seconds'],['cSp','Feather Circle: charge speed',460,'px/s'],['cDmg','Feather Circle: damage',30.1,'damage'],['cK','Feather Circle: cone feathers on impact',5,'count'],
- ['bTel','Talon Blast: talon warning time',.8,'seconds'],['bDmg','Talon Blast: talon damage',68.8,'damage'],
- ['mN','Falling Meteors: meteors',4,'count'],['mSpL','Falling Meteors: slowest speed',260,'px/s'],['mSpH','Falling Meteors: fastest speed',560,'px/s'],['mDmg','Falling Meteors: damage',51.6,'damage'],
- ['tpDur','Tornado: duration',3,'seconds'],['tpN','Tornado: falling items',26,'count'],['tpSp','Tornado: item speed',760,'px/s'],['tpWind','Tornado: wind strength',520,'px/s²'],['tpDmg','Tornado: item damage',30.1,'damage'],
- ['dTel','Zenith Dive: warning time',.9,'seconds'],['dSp','Zenith Dive: speed',1100,'px/s'],['dDmg','Zenith Dive: damage',86,'damage'],
- ['spRings','Feather Spiral: rings',5,'count'],['spInt','Feather Spiral: time between rings',.45,'seconds'],['spDmg','Feather Spiral: damage per feather',23.65,'damage'],
- ['gap','Time between attacks',1.5,'seconds']]});
+ ['sN','Feather Split: bursts',3,'count'],['sK','Feather Split: feathers per burst',7,'count'],['sSpread','Feather Split: cone spread',.9,'radians'],['sSp','Feather Split: feather speed',420,'px/s'],['sDmg','Feather Split: damage per feather',38.27,'damage'],
+ ['tN','Talon Slash: talons',3,'count'],['tTel','Talon Slash: warning time',.7,'seconds'],['tDmg','Talon Slash: damage',99.5,'damage'],
+ ['cN','Feather Circle: feathers per ring',5,'count'],['cOrb','Feather Circle: orbit time',1.4,'seconds'],['cSp','Feather Circle: charge speed',460,'px/s'],['cDmg','Feather Circle: damage',53.58,'damage'],['cK','Feather Circle: cone feathers on impact',5,'count'],
+ ['bTel','Talon Blast: talon warning time',.8,'seconds'],['bDmg','Talon Blast: talon damage',122.46,'damage'],
+ ['mN','Falling Meteors: meteors',4,'count'],['mSpL','Falling Meteors: slowest speed',260,'px/s'],['mSpH','Falling Meteors: fastest speed',560,'px/s'],['mDmg','Falling Meteors: explosion damage',91.85,'damage'],
+ ['tpDur','Tornado: duration',3,'seconds'],['tpN','Tornado: falling items',26,'count'],['tpSp','Tornado: item speed',760,'px/s'],['tpWind','Tornado: wind strength',520,'px/s²'],['tpDmg','Tornado: item damage',53.58,'damage'],
+ ['dTel','Zenith Dive: warning time',.9,'seconds'],['dSp','Zenith Dive: speed',1100,'px/s'],['dDmg','Zenith Dive: damage',153.08,'damage'],
+ ['spRings','Feather Spiral: rings',5,'count'],['spInt','Feather Spiral: time between rings',.45,'seconds'],['spDmg','Feather Spiral: damage per feather',42.1,'damage'],
+ ['gap','Time between attacks',1.2,'seconds']]});
 
 for(const [id,v] of [['grimm',1.4],['warden',1.5],['flowery',1.3],['knight',1.25]]){const sc=SECTIONS.find(s=>s.id===id);if(sc&&!sc.stats.find(x=>x[0]==='dmul'))sc.stats.push(['dmul','Damage multiplier (everything it deals)',v,'multiplier']);}   /* V25.4: balance knob */
 for(const s of SECTIONS)if(s.char)s.stats.push(['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',s.rndBl?1:0,'toggle']);   /* for balancing random matchups */
@@ -882,7 +881,7 @@ SECTIONS.push({id:'plasmidia',title:'Plasmidia',char:true,name:'Plasmidia',fill:
  ['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']]});   /* V33 */
 /* V33.4: tiers shown in the inspect menu: id -> [tier, sub-tier]. Measured against the 20 normal characters. */
 /* win rate (0-1) in the V34 balance sweep: each character against the 20 normal characters (unbalanced ones against the same 20) */
-const WINRATE={'zmart':0.794,'undyne':0.625,'speedy':0.4,'gojo':0.737,'sukuna':0.737,'frieren':0.796,'opm':0.888,'flowery':0.671,'knight':0.658,'sonic':0.454,'sans':0.586,'lace':0.592,'grimm':0.467,'hk':0.336,'mah':0.6,'mario':0.336,'wither':0.539,'edragon':0.447,'warden':0.336,'dup':0.329,'stick':0.349,'sword':0.447,'xbow':0.362,'trobbio':0.456,'yharon':0.608,'gerson':0.675,'kaizo':0.95,'pv':0.731,'asriel':0.956,'ngrimm':0.819,'lostlace':0.856,'mutant':0.863,'ssword':0.838,'ttrob':0.656,'calamitas':0.844,'orbislam':0.863,'plasmidia':0.756};
+const WINRATE={'zmart':0.8,'undyne':0.625,'speedy':0.4,'gojo':0.737,'sukuna':0.737,'frieren':0.796,'opm':0.888,'flowery':0.671,'knight':0.658,'sonic':0.454,'sans':0.586,'lace':0.592,'grimm':0.467,'hk':0.336,'mah':0.6,'mario':0.336,'wither':0.539,'edragon':0.447,'warden':0.336,'dup':0.329,'stick':0.349,'sword':0.447,'xbow':0.362,'trobbio':0.456,'yharon':0.608,'gerson':0.675,'kaizo':0.95,'pv':0.731,'asriel':0.956,'ngrimm':0.819,'lostlace':0.856,'mutant':0.863,'ssword':0.838,'ttrob':0.656,'calamitas':0.844,'orbislam':0.863,'plasmidia':0.756};
 /* V34.2: tiers come from the win rate. Each tier is split into thirds (Low, Mid, High). Rows: [tier, sub-tier, lowest win rate % that qualifies] */
 const TIERTH=[['C','Low',25],['C','Mid',30],['C','High',35],['B','Low',40],['B','Mid',45],['B','High',50],['A','Low',55],['A','Mid',60],['A','High',65],['S','Low',70],['S','Mid',75],['S','High',80],['SS','Low',85],['SS','Mid',90],['SS','High',95]];
 const TIERBASE={SS:'#ff5fa2',S:'#ee3b3b',A:'#ff9a2e',B:'#ffd93d',C:'#3ecf5a',Special:'#9a9aa8'};
@@ -1087,12 +1086,11 @@ MOVES.gerson=[{id:'dodge',kind:P,name:'ETERNAL DODGE',when:'Passive',desc:'Gerso
  {id:'blitz',name:'HAMMER BLITZ',when:'Always',desc:'Vanishes, then afterimages appear on the four sides of a nearby enemy and slam their hammers down on the spot where it was standing.'},
  {id:'creep',name:'CREEPING RAIN',when:'Always',desc:'Eight-direction arrows again, but far more of them, all at the same slow speed.'},
  {id:'sblitz',name:'SPIRAL BLITZ',when:'Always',desc:'Afterimages spiral in around the enemy, each slamming down in turn.'}];
-ORDER.zmart={pre:['split','talons','wings','circle','blast','meteors','tornado','dive'],post:['spiral','mfeather','meteors','blast','split','talons','dive','wings','circle']};
+ORDER.zmart={pre:['split','talons','circle','blast','meteors','tornado','dive'],post:['spiral','mfeather','meteors','blast','split','talons','dive','circle']};
 ORDER.undyne={pre:['rain','volley','columns','throw'],post:['rings','rrings','barrage','columns','volley']};
 MOVES.zmart=[{id:'armor',kind:P,name:'ZENITH ARMOR',when:'Passive',desc:'Her first phase is clad in heavy plating that reduces all damage she takes. When her health runs out the plating shatters: she is healed by a set fraction of her max health, loses the damage reduction and deals much more damage, and her pattern changes.'},
  {id:'split',name:'FEATHER SPLIT',when:'Always',desc:'Feathers fly to spots around the nearest enemy and burst into a dense cone aimed at them, or a full circle of feathers.'},
  {id:'talons',name:'TALON SLASH',when:'Always',desc:'Talons hover beside the nearest enemy, then slash through them after a short delay.'},
- {id:'wings',name:'WING SHOT',when:'Always',desc:'Seven wings appear along the top of the arena, each firing six feathers downward, then the wings themselves fall.'},
  {id:'circle',name:'FEATHER CIRCLE',when:'Always',desc:'Two rings of feathers circle the arena, then each charges the nearest enemy and bursts into a targeted cone on impact.'},
  {id:'blast',name:'TALON BLAST',when:'Always',desc:'Targeted cones and circular sprays of feathers, ending with two huge talons that rake the left then the right side of the arena.'},
  {id:'meteors',name:'FALLING METEORS',when:'Always',desc:'Four meteors streak diagonally across the arena from alternating sides at different speeds. Once her plating is broken they split in two.'},
@@ -1210,7 +1208,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V36';
+const VERSION='V36.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

@@ -340,12 +340,13 @@ function drawF(f){if(f.dead||f.clone||f.hid)return;
 }
 let HOVF=null;const HUDR=[];E.hudr=HUDR;E.focusOn=()=>!!FOC;   /* clickable cooldown bars (Focus Mode) */
 const fmtDmg=v=>v<1000?String(Math.round(v)):(v<10000?(v/1000).toFixed(1).replace(/\.0$/,''):Math.round(v/1000))+'K';
+const hudDark=f=>{const c=/^#([0-9a-f]{6})$/i.exec(f.fill||'');if(!c)return false;const n=parseInt(c[1],16);return(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))<60;};
 function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=one?[one]:(over&&LONG)?[...OR].sort((a,b)=>(b.dealt||0)-(a.dealt||0)):OR,cols=LONG?6:2,w=LONG?(AR.w-10*(cols-1))/cols:220,y0=AR.y+AR.h+(LONG?34:30),x0=AR.x;HUDR.length=0;
  ors.forEach((f,i)=>{const x=one?CW/2-w/2:x0+(i%cols)*(w+(LONG?10:20)),y=one?CH-72:y0+((i/cols)|0)*(LONG?58:60);   /* Focus Mode: just the focused fighter's bar, bottom centre */
  
   const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):((f.id==='soul'||f.id==='psoul'||isF(f))?cl(f.hp/f.mx,0,1):f.dead?1:cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
   g.save();if(gone&&OR.length>2)g.globalAlpha=.3;   /* defeated fighters fade when there are more than 2 */
-  rr(x,y,w,28,9);g.fillStyle=f.id==='soul'?'#5a000d':f.id==='psoul'?'#2a2a30':'#141414';g.fill();g.save();rr(x,y,w,28,9);g.clip();g.fillStyle=gone?'#333':(f.id==='soul'?'#ffe600':f.id==='psoul'?'#e4e4ee':f.id==='knight'?'#ffffff':f.fill);g.globalAlpha*=.55;g.fillRect(x,y,w*pr,28);g.restore();
+  rr(x,y,w,28,9);g.fillStyle=f.id==='soul'?'#5a000d':f.id==='psoul'?'#2a2a30':hudDark(f)?'#7a7e8a':'#141414';g.fill();g.save();rr(x,y,w,28,9);g.clip();g.fillStyle=gone?'#333':(f.id==='soul'?'#ffe600':f.id==='psoul'?'#e4e4ee':f.id==='knight'?'#ffffff':f.fill);g.globalAlpha*=.55;g.fillRect(x,y,w*pr,28);g.restore();
   if(HOVF===f&&!FOC&&!gone){g.save();rr(x,y,w,28,9);g.clip();g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x,y,w,28);g.restore();}   /* hover = click to focus */
   rr(x,y,w,28,9);g.lineWidth=2;g.strokeStyle=hc(f);g.stroke();
   txt(gone?'DEFEATED':(dd?(f.id==='mutant'?'MULTIPLY':'DUPLICATE'):E.nextName(f)),x+w/2,y+15,LONG?8:9,'#fff','center','#000');

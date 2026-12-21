@@ -339,7 +339,7 @@ body.only main section,body.only main>section{border:0!important;padding:0!impor
 .cfilt select.fsub{background:#3a1212;color:#ffc9c9;border-color:#e0524c}.cfilt select.ftier{background:#3a2410;color:#ffd9b0;border-color:#f0902c}.cfilt select.ffra{background:#38330e;color:#fff3a8;border-color:#e6cf2e}.cfilt select.fbal{background:#10301a;color:#c9ffd6;border-color:#3f9a58}
 .cfilt select.fasc{background:#11223a;color:#c9defe;border-color:#3f7fd9}.cfilt select.fdesc{background:#3a1212;color:#ffc9c9;border-color:#e0524c}
 .cfilt select option{background:#000;color:#fff}.cfilt{align-items:flex-end}.cfilt label{display:flex;flex-direction:column;gap:3px}.cfilt button{height:32px;padding:0 12px}.cfilt select{height:32px}
-.lbt tbody tr:nth-child(even) td{background:rgba(255,255,255,.06)}.lbt tbody tr:nth-child(even).unbr td{background:rgba(150,35,42,.4)}.lbt tbody tr.tsep td{border-top:5px solid #fff}
+.lbt tbody tr.tsep td{border-top:5px solid #fff}
 /* V34.7 */
 .dot.rnd.bg{background:linear-gradient(90deg,#1f7bff,#18d36a,#1f7bff);background-size:300% 100%}
 #timeline{position:fixed;left:14px;top:96px;z-index:40;width:250px;max-height:56vh;display:flex;flex-direction:column;background:rgba(10,10,10,.92);border:3px solid #fff;font-size:10px}
