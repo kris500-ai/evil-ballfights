@@ -10,7 +10,7 @@ const SECTIONS=[
  {id:'match',title:'Match',stats:[['dnSc','Damage number size scaling (0 keeps every number the old fixed size; higher makes big hits larger)',.6,'x'],['clip','Clip length (shortform)',120,'seconds'],['clipL','Clip length (both Longform arenas)',1200,'seconds'],['clipB','Clip length (boss arena)',1200,'seconds'],['domCd','Domain cooldown (shortform): after a domain ends, Gojo and Sukuna cannot start one',1,'seconds'],['domCdL','Domain cooldown (longform and boss arena)',5,'seconds'],['seed','Random seed',784901230,'number'],
   ['pk','Health pickup (both Longform arenas)',100,'HP'],['pkInt','Health pickup interval (Longform small; first one at the same time)',20,'seconds'],['pkP','Health pickups per end of the plus (Longform)',1,'count'],['pkPInt','Health pickup interval (Longform; first ones at the same time)',30,'seconds'],['pkB','Health packs (boss arena, one per corner)',100,'HP'],['pkBInt','Health pack interval (boss arena)',15,'seconds'],['bk','Boss attack and effect scale (Boss arena)',4,'multiplier'],['bossParty','Party health multiplier (Boss arena)',5,'multiplier']]},
  {id:'wither',title:'Wither',char:true,name:'Wither',fill:'#24252b',line:'#7a7d8a',text:'#fff',stats:[
-  ['hp','Health',500,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
+  ['hp','Health',600,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
   ['bdDmg','Birth Detonation',10*X,'damage'],['bdR','Birth Detonation blast (radius)',330,'radius px'],
   ['skDmg','Skull Fire: damage (each)',12,'damage'],['skN','Skull Fire: skulls per barrage',3,'count'],['skWin','Skull Fire: launch window',1.5,'seconds'],['skR','Skull Fire: blast (radius)',70,'radius px'],['skTurn','Skull Fire: homing turn rate',1.1,'radians/s'],
   ['sbV','Skull Barrage: volleys',3,'count'],['sbN','Skull Barrage: skulls per volley',2,'count'],['sbAng','Skull Barrage: divergence angle',90,'degrees'],['sbDmg','Skull Barrage: damage (each)',16,'damage'],['sbTurn','Skull Barrage: homing turn rate',2.2,'radians/s'],
@@ -19,7 +19,7 @@ const SECTIONS=[
   ['dsDmg','Dashing Charge',8*X,'damage'],['dsN','Dashing Charges per use',2,'count'],
   ['smDmg','Skeleton Summon blast',8*X,'damage'],['smN','Wither Skeletons summoned',4,'count'],['smR','Skeleton Summon blast (radius)',115,'radius px'],
   ['ddDmg','Death Detonation',10*X,'damage'],['ddR','Death Detonation blast (radius)',330,'radius px'],['ddT','Death Detonation charge time',3,'seconds'],
-  ['gap','Time between attacks',5,'seconds']]},
+  ['gap','Time between attacks',4.5,'seconds']]},
  {id:'pfx',title:'Poison effect',stats:[['tick','Poison tick',1,'damage'],['int','Tick interval',.66,'seconds'],['dur','Duration after a hit',100,'seconds'],['minions','Tick duplicates and minions',1,'0 or 1']]},
  {id:'wfx',title:'Wither effect',stats:[['tick','Decay tick',1*X,'damage'],['int','Tick interval',.66,'seconds'],['dur','Duration after a hit',7,'seconds'],['minions','Tick duplicates and minions',1,'0 or 1']]},
  {id:'skel',title:'Wither Skeleton',stats:[['hp','Health (each)',10*X,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sword','Stone sword',4*X,'damage'],['cd','Sword cooldown',1,'seconds']]},
@@ -32,8 +32,8 @@ const SECTIONS=[
   ['pLeech','Chance a clone is a Leech',0.01,'fraction'],['pRegen','Chance a clone is a Regen',0.01,'fraction'],['pPoison','Chance a clone is a Poison',0.01,'fraction'],
   ['leech','Leech: share of damage dealt that heals the clone',.5,'fraction'],['regen','Regen: health restored per second',2,'HP/s']]},
  {id:'dup',title:'Duplicator',char:true,name:'Duplicator',fill:'#ff00ff',line:'#000000',text:'#000',stats:[
-  ['hp','Health',800,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['contact','Contact damage',10,'damage'],
-  ['per','Duplicates made per split',1,'count'],['int','Duplication interval',4.5,'seconds'],['cap','Swarm cap',128,'clones']]},
+  ['hp','Health',800,'HP'],['ifr','Immunity frames after a hit',.1,'seconds'],['contact','Contact damage',12,'damage'],
+  ['per','Duplicates made per split',1,'count'],['int','Duplication interval',4,'seconds'],['cap','Swarm cap',128,'clones']]},
  {id:'knight',title:'Roaring Knight',char:true,name:'Roaring Knight',fill:'#000000',line:'#ffffff',text:'#fff',stats:[
   ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dr','Innate damage reduction',40,'%'],
   ['starN','Star Storm: stars fired',10,'count'],['starNL','Star Storm: stars fired (longform)',25,'count'],['starVL','Star Storm: speed multiplier (longform)',1.8,'multiplier'],['starDmg','Star Storm: star contact damage',15,'damage'],['fragN','Star Storm: fragments per star',6,'count'],['fragDmg','Star Storm: fragment damage',5,'damage'],
@@ -75,17 +75,17 @@ const SECTIONS=[
   ['spDmg','Serious Punch',84*X,'damage'],['spCh','Serious Punch: charge time',.66,'seconds'],
   ['gap','Time between attacks',4,'seconds']]},
  {id:'sword',title:'Sword',char:true,name:'Sword',fill:'#ff6666',line:'#000000',text:'#000',stats:[
-  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['dmg0','First hit damage',1*X,'damage'],['dmgInc','Damage added after every hit',6.5,'damage'],
+  ['hp','Health',950,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['dmg0','First hit damage',1*X,'damage'],['dmgInc','Damage added after every hit',8.5,'damage'],
   ['spin','Spin speed',5,'radians/s'],['len','Sword length',100,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s'],['pcd','Parry cooldown (no new parry for this long)',1,'seconds']]},
  {id:'ssword',title:'Super Sword',char:true,name:'Super Sword',fill:'#ffffff',line:'#e0202a',text:'#000',rndBl:1,stats:[
   ['hp','Health',1500,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['dmg0','First hit damage',2.4*X,'damage'],['dmgInc','Damage added after every hit',2.4*X,'damage'],
   ['spin','Base spin speed (scales with damage)',5,'radians/s'],['maxSpin','Max spin speed',30,'radians/s'],['spinGain','Spin speed gained per hit',0.5,'radians/s'],['tint','Hits for the sword to turn fully red',20,'count'],['len','Sword length',100,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s'],['pcd','Parry cooldown (no new parry for this long)',0.2,'seconds']]},
  {id:'xbow',title:'Crossbow',char:true,name:'Crossbow',fill:'#74a02c',line:'#000000',text:'#000',stats:[
-  ['hp','Health',500,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['dmg0','First bolt damage',1,'damage'],['dmgInc','Damage added to the next bolt after every hit',1.5,'damage'],
+  ['hp','Health',550,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['dmg0','First bolt damage',1.5,'damage'],['dmgInc','Damage added to the next bolt after every hit',2.25,'damage'],
   ['rate','Time between bolts',1,'seconds'],['recoil','Recoil: kick-back speed per shot',200,'px/s'],['boltV','Bolt speed',500,'px/s'],['aimTurn','Aiming turn rate',9,'radians/s'],['len','Crossbow size',80,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s']]},
  {id:'stick',title:'Stick',char:true,name:'Stick',fill:'#8a5cc7',line:'#2a1545',text:'#fff',stats:[
-  ['hp','Health',800,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dmg','Stick hit damage (the sweep itself)',25,'damage'],['wallDmg','Damage on every wall hit while flying',10,'damage'],['chg','Charge time',2,'seconds'],['sw','Swing time',.3,'seconds'],
-  ['crawl','Creep speed toward the target while charging',330,'px/s'],['kbV','Knockback speed',3200,'px/s'],['bnc0','Bounces on the first hit',1,'count'],['bncInc','Extra bounces added by every further hit',1,'count'],['len','Stick length',100,'px'],['gap','Time between attacks',3.8,'seconds']]},
+  ['hp','Health',850,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dmg','Stick hit damage (the sweep itself)',30,'damage'],['wallDmg','Damage on every wall hit while flying',10,'damage'],['chg','Charge time',2,'seconds'],['sw','Swing time',.3,'seconds'],
+  ['crawl','Creep speed toward the target while charging',330,'px/s'],['kbV','Knockback speed',3200,'px/s'],['bnc0','Bounces on the first hit',1,'count'],['bncInc','Extra bounces added by every further hit',1,'count'],['len','Stick length',100,'px'],['gap','Time between attacks',3.4,'seconds']]},
  {id:'grimm',title:'Grimm',char:true,name:'Grimm',fill:'#2a2d33',line:'#e85a5c',text:'#fff',stats:[
   ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
   ['batN','Fire Bats: bats in the wave',4,'count'],['batInt','Fire Bats: time between bats',.35,'seconds'],['batDmg','Fire Bats: damage each',6*X,'damage'],['batSp','Fire Bats: bat speed',700,'px/s'],['batGap','Fire Bats: height difference between alternating rows',90,'px'],
@@ -851,7 +851,7 @@ SECTIONS.push({id:'fusion',title:'Fusion',char:true,special:true,name:'Fusion',f
  ['spInt','Splodey: time between bomb drops',1.2,'seconds'],['sp0','Splodey: base bombs per drop',2,'count'],['spN','Splodey: bombs gained per bounce',.5,'count'],['spR','Splodey: bomb blast radius',32,'px'],['spDmg','Splodey: damage per bomb',1,'damage'],
  ['drInt','Drilly: time between drills',1.5,'seconds'],['dr0','Drilly: base drill DPS',6,'damage/s'],['drInc','Drilly: DPS gained per bounce',3,'damage/s'],['drFall','Drilly: drill fall speed',70,'px/s'],['drSz','Drilly: drill size',15,'px'],
  ['or0','Orbital: orbiters at start',0,'count'],['orInc','Orbital: orbiters gained per bounce',1,'count'],['orR','Orbital: orbiter size',9,'px'],['orGap','Orbital: orbit distance from the ball',23,'px'],['orSpd','Orbital: orbit speed',3,'rad/s'],['orDmg','Orbital: damage per hit',1,'damage']]});
-SECTIONS.push({id:'speedy',title:'Speedy',char:true,name:'Speedy',fill:'#ff0000',line:'#000000',text:'#fff',stats:SECTIONS.find(q=>q.id==='fusion').stats.filter(a=>['hp','ifr','sz','mv','contact','spInc','spMax'].includes(a[0])).map(a=>{a=a.slice();if(a[0]==='contact'){a[2]=8;a[1]='Contact damage';}return a;})});   /* V34.6: a fixed Speedy fusion preset */
+SECTIONS.push({id:'speedy',title:'Speedy',char:true,name:'Speedy',fill:'#ff0000',line:'#000000',text:'#fff',stats:SECTIONS.find(q=>q.id==='fusion').stats.filter(a=>['hp','ifr','sz','mv','contact','spInc','spMax'].includes(a[0])).map(a=>{a=a.slice();if(a[0]==='contact'){a[2]=10;a[1]='Contact damage';}return a;})});   /* V34.6: a fixed Speedy fusion preset */
 {const ORBV={orDmg:3,orInc:2,hp:1500,or0:10,orSpd:4,mv:260,slInc:1.5},fu=SECTIONS.find(q=>q.id==='fusion');SECTIONS.push({id:'orbislam',title:'Orbislam',char:true,name:'Orbislam',fill:'#00b3b3',line:'#bd8000',text:'#000',rndBl:1,stats:fu.stats.filter(a=>['hp','ifr','sz','mv','slInc','or0','orInc','orR','orGap','orSpd','orDmg'].includes(a[0])).map(a=>{a=a.slice();if(a[0] in ORBV)a[2]=ORBV[a[0]];return a;}).concat([['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']])});}   /* V31.4: a Slammy + Orbital fusion preset */
 SECTIONS.push({id:'plasmidia',title:'Plasmidia',char:true,name:'Plasmidia',fill:'#4F5B63',line:'#33B6E9',text:'#fff',rndBl:1,stats:[
  ['hp','Health',1000,'HP'],['dr','Damage reduction',10,'%'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1.1,'multiplier'],['mv','Movement speed (floating)',150,'px/s'],['gap','Time between attacks',0.8,'seconds'],
@@ -867,7 +867,7 @@ SECTIONS.push({id:'plasmidia',title:'Plasmidia',char:true,name:'Plasmidia',fill:
  ['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']]});   /* V33 */
 /* V33.4: tiers shown in the inspect menu: id -> [tier, sub-tier]. Measured against the 20 normal characters. */
 /* win rate (0-1) in the V34 balance sweep: each character against the 20 normal characters (unbalanced ones against the same 20) */
-const WINRATE={'undyne':0.56,'speedy':0.281,'gojo':0.743,'sukuna':0.73,'frieren':0.776,'opm':0.789,'flowery':0.803,'knight':0.684,'sonic':0.414,'sans':0.671,'lace':0.421,'grimm':0.579,'hk':0.434,'mah':0.671,'mario':0.368,'wither':0.289,'edragon':0.336,'warden':0.559,'dup':0.197,'stick':0.184,'sword':0.184,'xbow':0.211,'trobbio':0.375,'yharon':0.588,'gerson':0.667,'kaizo':0.975,'pv':0.85,'asriel':0.9,'ngrimm':0.919,'lostlace':0.725,'mutant':0.863,'ssword':0.787,'ttrob':0.75,'calamitas':0.875,'orbislam':0.863,'plasmidia':0.738};
+const WINRATE={'undyne':0.56,'speedy':0.33,'gojo':0.743,'sukuna':0.73,'frieren':0.776,'opm':0.789,'flowery':0.803,'knight':0.684,'sonic':0.414,'sans':0.671,'lace':0.421,'grimm':0.579,'hk':0.434,'mah':0.671,'mario':0.368,'wither':0.45,'edragon':0.336,'warden':0.559,'dup':0.33,'stick':0.31,'sword':0.35,'xbow':0.31,'trobbio':0.375,'yharon':0.588,'gerson':0.667,'kaizo':0.975,'pv':0.85,'asriel':0.9,'ngrimm':0.919,'lostlace':0.725,'mutant':0.863,'ssword':0.787,'ttrob':0.75,'calamitas':0.875,'orbislam':0.863,'plasmidia':0.738};
 /* V34.2: tiers come from the win rate. Each tier is split into thirds (Low, Mid, High). Rows: [tier, sub-tier, lowest win rate % that qualifies] */
 const TIERTH=[['C','Low',0],['C','Mid',24],['C','High',30],['B','Low',35.5],['B','Mid',40.5],['B','High',45],['A','Low',50],['A','Mid',54.5],['A','High',59.5],['S','Low',64],['S','Mid',69],['S','High',75],['SS','Low',80],['SS','Mid',85],['SS','High',90]];
 const TIERBASE={SS:'#ff5fa2',S:'#ee3b3b',A:'#ff9a2e',B:'#ffd93d',C:'#3ecf5a',Special:'#9a9aa8'};
@@ -1174,7 +1174,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V35.2';
+const VERSION='V35.3';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
