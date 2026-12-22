@@ -232,7 +232,7 @@ function mutate(c,p){const S=ST.mutant,u=(a,b)=>a+(b-a)*rnd(),hm=u(S.hpMin,S.hpM
  c.cf='rgb('+a+')';c.cl='rgb('+b+')';c.mp=t+.7;burst(c.x,c.y,14,['#3dff5a','#26c538'],240,4,0,.6);}   /* green pulse whenever a clone mutates */
 const lsb=k=>{try{return localStorage.getItem(k)!=='0';}catch(e){return true;}};
 E.noHp=f=>(TMR&&f.id!=='tball'&&lsb('ballfights.hideHpTimer'))||(EGG&&lsb('ballfights.hideHpEgg'));   /* V34.10: settings, both on by default */
-const MASS=f=>f.id==='speedy'?.04:f.id==='tball'?4:1;
+const MASS=f=>f.id==='speedy'?.005:f.id==='tball'?4:1;
 function dupHit(a,b){if(isF(a)){if(E.fHit)E.fHit(a,b);return;}if(a.id==='dup'){E.dmg(a,b,ST.dup.contact);return;}if(a.id!=='mutant')return;const S=ST.mutant,m=a.mut||{},n=S.contact*a.dm;
  const ok=E.dmg(a,b,n,m.poison?{poison:1}:undefined);if(ok&&m.leech&&!a.dead)a.hp=Math.min(a.mx,a.hp+n*S.leech);}   /* Leech heals the clone by a share of the damage it dealt */
 function cloneAll(id){id=id||'dup';E.cloned=1;for(const q of OR)if(q.id===id&&!q.dead)q.atkN++;let cnt=0;for(const f of F)if(f.id===id&&!f.dead)cnt++;const n=F.length,cap=ST[id].cap;

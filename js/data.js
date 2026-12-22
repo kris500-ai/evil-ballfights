@@ -85,7 +85,7 @@ const SECTIONS=[
   ['rate','Time between bolts',1,'seconds'],['recoil','Recoil: kick-back speed per shot',200,'px/s'],['boltV','Bolt speed',500,'px/s'],['aimTurn','Aiming turn rate',9,'radians/s'],['len','Crossbow size',80,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s']]},
  {id:'stick',title:'Stick',char:true,name:'Stick',fill:'#8a5cc7',line:'#2a1545',text:'#fff',stats:[
   ['hp','Health',850,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['dmg','Stick hit damage (the sweep itself)',30,'damage'],['wallDmg','Damage on every wall hit while flying',10,'damage'],['chg','Charge time',2,'seconds'],['sw','Swing time',.3,'seconds'],
-  ['crawl','Creep speed toward the target while charging',330,'px/s'],['kbV','Knockback speed',3200,'px/s'],['bnc0','Bounces on the first hit',1,'count'],['bncInc','Extra bounces added by every further hit',1,'count'],['len','Stick length',100,'px'],['gap','Time between attacks',3.4,'seconds']]},
+  ['crawl','Creep speed toward the target while charging',330,'px/s'],['kbV','Knockback speed',3200,'px/s'],['bnc0','Bounces on the first hit',1,'count'],['bncInc','Extra bounces added by every further hit',1,'count'],['len','Stick length',100,'px'],['hstop','Hitstop when the sweep connects',0.25,'seconds'],['gap','Time between attacks',3.4,'seconds']]},
  {id:'grimm',title:'Grimm',char:true,name:'Grimm',fill:'#2a2d33',line:'#e85a5c',text:'#fff',stats:[
   ['hp','Health',600,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],
   ['batN','Fire Bats: bats in the wave',4,'count'],['batInt','Fire Bats: time between bats',.35,'seconds'],['batDmg','Fire Bats: damage each',6*X,'damage'],['batSp','Fire Bats: bat speed',700,'px/s'],['batGap','Fire Bats: height difference between alternating rows',90,'px'],
@@ -288,19 +288,23 @@ const PVON=1;
   ['ldvC','Lashing Dive: chance of a column where she sank (always from phase 3)',.5,'fraction'],
   ['ldvW','Lashing Dive: column width',50,'px'],
   ['ldvDmg','Lashing Dive: column damage',28,'damage'],
-  ['prN','Void Projectiles: projectiles',3,'count'],
-  ['prInt','Void Projectiles: time between shots',.35,'seconds'],
-  ['prFlight','Void Projectiles: flight time',.8,'seconds'],
-  ['prR','Void Projectiles: landing radius',70,'radius px'],
-  ['prDmg','Void Projectiles: damage',32,'damage'],
-  ['bbN','Void Blobs: blobs',6,'count'],
-  ['bbSp','Void Blobs: spacing between landing spots',110,'px'],
-  ['bbFly','Void Blobs: flight time',.8,'seconds'],
-  ['bbR0','Void Blobs: size in flight',20,'radius px'],
-  ['bbFlyDmg','Void Blobs: damage if one hits in flight',14,'damage'],
-  ['bbDelay','Void Blobs: delay before bursting',.6,'seconds'],
-  ['bbR','Void Blobs: burst radius',90,'radius px'],
-  ['bbDmg','Void Blobs: burst damage',30,'damage'],
+  ['prN','Void Portals: portals',3,'count'],
+  ['prInt','Void Portals: time between portals opening',.35,'seconds'],
+  ['prWait','Void Portals: time before a portal fires',.5,'seconds'],
+  ['prPR','Void Portals: portal radius',34,'radius px'],
+  ['prR','Void Portals: bolt radius',16,'radius px'],
+  ['prSp','Void Portals: bolt speed',700,'px/s'],
+  ['prRange','Void Portals: range a portal looks for enemies in',420,'px'],
+  ['prDmg','Void Portals: bolt damage',32,'damage'],
+  ['bbN','Void Saws: blobs',6,'count'],
+  ['bbFly','Void Saws: flight time',.8,'seconds'],
+  ['bbR0','Void Saws: size in flight',20,'radius px'],
+  ['bbFlyDmg','Void Saws: damage if one hits in flight',14,'damage'],
+  ['bbDelay','Void Saws: delay before a blob becomes a saw',.5,'seconds'],
+  ['bbSaw','Void Saws: time the saw spins',1,'seconds'],
+  ['bbTick','Void Saws: time between saw hits',.25,'seconds'],
+  ['bbR','Void Saws: saw radius',70,'radius px'],
+  ['bbDmg','Void Saws: damage per saw hit',14,'damage'],
   ['wvTel','Void Waves: warning time',1,'seconds'],
   ['wvSp','Void Waves: speed',1100,'px/s'],
   ['wvW','Void Waves: thickness',160,'px'],
@@ -741,15 +745,15 @@ SECTIONS.push({id:'trobbio',title:'Trobbio',char:true,name:'Trobbio',fill:'#FF33
 SECTIONS.push({id:'yharon',title:'Yharon',char:true,name:'Yharon',fill:'#C84A3E',line:'#4A2E24',text:'#fff',stats:[
   ['hp','Health',700,'HP'],['ifr','Immunity frames after a hit',.33,'seconds'],['sz','Size (compared to a normal ball)',1.5,'multiplier'],['mv','Movement speed',240,'px/s'],
   ['gap','Time between attacks',1.1,'seconds'],['ctDmg','Contact damage (while flying around)',18,'damage'],['pfDR','Roar: damage reduction before a fast charge',40,'%'],
-  ['s2','Subphase 2 begins at or below (fraction of max HP)',.75,'fraction'],['s3','Subphase 3 begins at or below',.625,'fraction'],['p2','Phase 2 begins at or below (subphase 4)',.55,'fraction'],['s5','Subphase 5 begins at or below',.275,'fraction'],['s6','Subphase 6 begins at or below',.138,'fraction'],
+  ['p2','Phase 2 begins at or below (fraction of max HP)',.55,'fraction'],['p3','Phase 3 begins at or below (fraction of max HP)',.25,'fraction'],
   ['p2Mul','Phase 2: damage multiplier',1.25,'multiplier'],
   ['chSp','Charge: speed',1300,'px/s'],['chOver','Charge: distance travelled past the target',260,'px'],['chDmg','Charge: damage',35,'damage'],['chKb','Charge: launch speed',700,'px/s'],
   ['roar','Fast Charge: roar time',.8,'seconds'],['fcSp','Fast Charge: speed',2400,'px/s'],['fcDist','Fast Charge: distance multiplier',2,'multiplier'],['fcDmg','Fast Charge: damage',45,'damage'],
   ['fbN','Flare Bombs: bombs',5,'count'],['fbSp0','Flare Bombs: starting speed',120,'px/s'],['fbAcc','Flare Bombs: acceleration',520,'px/s²'],['fbTurn','Flare Bombs: turn rate',1.1,'rad/s'],['fbDmg','Flare Bombs: damage',28,'damage'],
   ['tnSp','Flare Tornadoes: fall speed',520,'px/s'],['tnLife','Flare Tornadoes: time before they settle',1,'seconds'],['nadoR','Flarenado: radius',110,'radius px'],['nadoDur','Flarenado: duration',4,'seconds'],['nadoDps','Flarenado: damage per second',40,'damage'],
-  ['bgSp','Big Flare Tornado: speed',300,'px/s'],['bgTurn','Big Flare Tornado: turn rate',1.4,'rad/s'],['bgLife','Big Flare Tornado: lifetime',6,'seconds'],['bgDmg','Big Flare Tornado: contact damage',30,'damage'],['infR','Infernado: radius',200,'radius px'],['infDur','Infernado: duration',4,'seconds'],['infDps','Infernado: damage per second',55,'damage'],
+  ['infTel','Infernado: warning time',.7,'seconds'],['infR','Infernado: column half-width',90,'radius px'],['infSeg','Infernado: segments',9,'count'],['infAmp','Infernado: how far the segments sway',14,'px'],['infDur','Infernado: duration',4,'seconds'],['infDps','Infernado: damage per second',55,'damage'],
   ['hlRings','Flare Dust Bullet Hell: rings',6,'count'],['hlInt','Flare Dust Bullet Hell: time between rings',.6,'seconds'],['hlN','Flare Dust Bullet Hell: dusts per ring',30,'count'],['hlSp','Flare Dust Bullet Hell: speed',300,'px/s'],['hlDmg','Flare Dust Bullet Hell: damage',22,'damage'],['hlSelf','Flare Dust Bullet Hell: max health lost (fraction, shrinks near death)',.04,'fraction'],
-  ['rgN','Homing Dust Ring: dusts',20,'count'],['rgDur','Homing Dust Ring: loop time',1.6,'seconds'],['rgDelay','Homing Dust: delay before seeking',1.6,'seconds'],['rgSp','Homing Dust: speed',520,'px/s'],['rgDmg','Homing Dust: damage',20,'damage'],['wlDur','Flare Wall: flight time',1.5,'seconds'],
+  ['rgN','Homing Flare Ring: flares',10,'count'],['rgDur','Homing Flare Ring: loop time',1.6,'seconds'],['rgDelay','Homing Flare Ring: delay before seeking',1.6,'seconds'],['rgDmg','Homing Flare Ring: flare damage',20,'damage'],
   ['dfN','Dragon Fireballs: fireballs',4,'count'],['dfInt','Dragon Fireballs: time between',.5,'seconds'],['dfDelay','Dragon Fireballs: time to land',.9,'seconds'],['dfR','Dragon Fireballs: radius',100,'radius px'],['dfDmg','Dragon Fireballs: damage',40,'damage'],['dfSpread','Dragon Fireballs: rain spread',420,'px'],['dfR2','Dragon Fireballs: rain radius',70,'radius px'],['dfDmg2','Dragon Fireballs: rain damage',25,'damage'],
   ['dtN','Death Ring: flare bombs',16,'count'],['dtSp','Death Ring: speed',260,'px/s'],['dtT','Death Ring: time to detonate',2.5,'seconds'],['dtR','Death Ring: blast radius',90,'radius px'],['dtDmg','Death Ring: damage',35,'damage']]});
 /* ===== SUPREME CALAMITAS (V29) ===== */
@@ -892,7 +896,7 @@ SECTIONS.push({id:'plasmidia',title:'Plasmidia',char:true,name:'Plasmidia',fill:
  ['rndBl','Normal Random blacklist (on = never picked by normal Random; moves the fighter into Unbalanced)',1,'toggle']]});   /* V33 */
 /* V33.4: tiers shown in the inspect menu: id -> [tier, sub-tier]. Measured against the 20 normal characters. */
 /* win rate (0-1) in the V34 balance sweep: each character against the 20 normal characters (unbalanced ones against the same 20) */
-const WINRATE={'axe':0.427,'dealer':0.278,'zmart':0.8,'undyne':0.625,'speedy':0.4,'gojo':0.737,'sukuna':0.747,'frieren':0.796,'opm':0.888,'flowery':0.671,'knight':0.658,'sonic':0.454,'sans':0.586,'lace':0.592,'grimm':0.467,'hk':0.336,'mah':0.6,'mario':0.336,'wither':0.539,'edragon':0.447,'warden':0.336,'dup':0.329,'stick':0.349,'sword':0.447,'xbow':0.362,'trobbio':0.456,'yharon':0.608,'gerson':0.675,'kaizo':0.95,'pv':0.731,'asriel':0.956,'ngrimm':0.819,'lostlace':0.856,'mutant':0.863,'ssword':0.838,'ttrob':0.656,'calamitas':0.844,'orbislam':0.863,'plasmidia':0.756};
+const WINRATE={'axe':0.427,'dealer':0.278,'zmart':0.8,'undyne':0.625,'speedy':0.385,'gojo':0.737,'sukuna':0.747,'frieren':0.796,'opm':0.888,'flowery':0.671,'knight':0.658,'sonic':0.454,'sans':0.586,'lace':0.592,'grimm':0.467,'hk':0.336,'mah':0.6,'mario':0.336,'wither':0.539,'edragon':0.447,'warden':0.336,'dup':0.329,'stick':0.325,'sword':0.447,'xbow':0.362,'trobbio':0.456,'yharon':0.602,'gerson':0.675,'kaizo':0.95,'pv':0.731,'asriel':0.956,'ngrimm':0.819,'lostlace':0.85,'mutant':0.863,'ssword':0.838,'ttrob':0.656,'calamitas':0.844,'orbislam':0.863,'plasmidia':0.767};
 /* V34.2: tiers come from the win rate. Each tier is split into thirds (Low, Mid, High). Rows: [tier, sub-tier, lowest win rate % that qualifies] */
 const TIERTH=[['D','Low',0],['D','Mid',15],['D','High',20],['C','Low',25],['C','Mid',30],['C','High',35],['B','Low',40],['B','Mid',45],['B','High',50],['A','Low',55],['A','Mid',60],['A','High',65],['S','Low',70],['S','Mid',75],['S','High',80],['SS','Low',85],['SS','Mid',90],['SS','High',95]];
 const TIERBASE={SS:'#ff5fa2',S:'#ee3b3b',A:'#ff9a2e',B:'#ffd93d',C:'#3ecf5a',D:'#9a9aa8',Special:'#a35cf0'};
@@ -907,7 +911,7 @@ function rndPool(kind,fl,ST){return CHARS.filter(c=>{if(c.bossOnly||c.special)re
 function rndOK(c,fl,ST){if(!fl)return true;const t=TIERS[c.id]||['Special',''];if(fl.t&&t[0]!==fl.t)return false;if(fl.s&&t[1]!==fl.s)return false;if(fl.f&&(FRANCHISE[c.id]||'?')!==fl.f)return false;if(fl.u){const un=!!(ST&&ST[c.id]&&ST[c.id].rndBl);if((fl.u==='u')!==un)return false;}return true;}
 const TIERS={};for(const k in WINRATE)TIERS[k]=tierFor(WINRATE[k]);
 /* V35.8 balance pass (small arena) */
-{const NORM2={"wither":{"bdDmg":80.85,"skDmg":19.4,"sbDmg":25.87,"chDmg":97.02,"dsDmg":64.68,"smDmg":64.68,"ddDmg":80.85,"hp":750,"gap":3.9},"stick":{"dmg":43.28,"wallDmg":14.43,"hp":950},"hk":{"tsDmg":71.87,"ldDmg":111.8,"pyDmg":127.78,"plSDmg":95.83,"plDmg":111.8,"spDmg":63.89,"vlDmg":23.96,"bsDmg":95.83,"bsGDmg":10.65,"hp":750},"mario":{"jsDmg":41.58,"trDmg":19.4,"gpDmg":62.37,"fbDmg":24.95,"lfDmg":47.12,"hmDmg":41.58,"shDmg":41.58,"stDmg":58.21,"sbDmg":33.26,"mgDmg":110.88,"mgCrush":36.04,"hp":700},"warden":{"emDmg":33.26,"bmDmg":133.06,"slDmg":106.44,"dpDmg":7.98},"edragon":{"cExpDmg":41.4,"efDmg":41.4,"efTick":2.76,"bpDmg":2.76,"bfDmg":34.5,"bfFall":96.6,"dvDmg":82.8},"undyne":{"spDmg":37.67,"vlDmg":32.29,"clDmg":51.12,"thDmg":118.41,"rgDmg":16.16,"rtDmg":18.85,"bgDmg":14.82},"plasmidia":{"ndDmg":5.79,"ncDmg":8.27,"nsDmg":6.61,"ddDmg":36.38,"ddSp":49.61,"ebDmg":82.68,"urMin":165.36},"frieren":{"shRef":23,"magDmg":6.9,"zDmg":115,"jdDmg":20.7,"jdSolo":40.25,"vzDmg":57.5,"vzTickDmg":11.5,"dmTick":9.2,"dmRockDmg":11.5,"dmERock":16.1,"dmExpDmg":57.5,"prDmg":80.5,"zpDmg":25.3,"dnDmg":28.75,"dnWd":28.75,"hp":450,"mana":182},"ngrimm":{"dmul":2},"kaizo":{"blkDR":55,"blkN":1,"blkAfter":5,"hp":950},"opm":{"lsHeal":0.45},"mah":{"adSw":48,"adRs":62,"adGap":2.3,"nreg":2.5},"asriel":{"dmul":1.9},"grimm":{"dmul":1.7},"dup":{"contact":14,"int":3.8},"xbow":{"hp":600,"dmg0":3,"dmgInc":3.5},"trobbio":{"wwDmg":63.25,"wsDmg":48.3,"fwDmg":65.55,"tbDmg":55.2,"pyDmg":72.45},"sukuna":{"dsDmg":17.5,"clDmg":14,"swDmg":56,"dfDmg":210,"dfBurn":7.61,"wcDmg":280,"bfDmg":21,"ltDmg":35,"domDps":80},"gerson":{"arDmg":17.14,"sbDmg":24.1,"sbTrDmg":4.82,"sbSlDmg":36.2,"sbStDmg":4.82,"erDmg":16.07,"hbDmg":11.25,"hbBigDmg":24.1,"axDmg":56.24,"ssDmg":19.28,"srDmg":17.14,"hzDmg":30.53,"crDmg":11.78,"sxDmg":12.85},"sans":{"bbDmg":11.5,"gbDmg":43.7,"gsDmg":28.75,"krTick":1.15,"bwDmg":11.5,"bcDmg":5.75,"gpDmg":57.5},"yharon":{"ctDmg":27.32,"chDmg":53.13,"fcDmg":68.31,"fbDmg":42.5,"nadoDps":60.72,"bgDmg":45.54,"infDps":83.49,"hlDmg":33.4,"rgDmg":30.36,"dfDmg":60.72,"dfDmg2":37.95,"dtDmg":53.13},"knight":{"dmul":1.6,"gap":3.5},"speedy":{"contact":7.8}};for(const id in NORM2){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM2[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM2[id][k];}}}
+{const NORM2={"wither":{"bdDmg":80.85,"skDmg":19.4,"sbDmg":25.87,"chDmg":97.02,"dsDmg":64.68,"smDmg":64.68,"ddDmg":80.85,"hp":750,"gap":3.9},"stick":{"dmg":43.28,"wallDmg":14.43,"hp":950},"hk":{"tsDmg":71.87,"ldDmg":111.8,"pyDmg":127.78,"plSDmg":95.83,"plDmg":111.8,"spDmg":63.89,"vlDmg":23.96,"bsDmg":95.83,"bsGDmg":10.65,"hp":750},"mario":{"jsDmg":41.58,"trDmg":19.4,"gpDmg":62.37,"fbDmg":24.95,"lfDmg":47.12,"hmDmg":41.58,"shDmg":41.58,"stDmg":58.21,"sbDmg":33.26,"mgDmg":110.88,"mgCrush":36.04,"hp":700},"warden":{"emDmg":33.26,"bmDmg":133.06,"slDmg":106.44,"dpDmg":7.98},"edragon":{"cExpDmg":41.4,"efDmg":41.4,"efTick":2.76,"bpDmg":2.76,"bfDmg":34.5,"bfFall":96.6,"dvDmg":82.8},"undyne":{"spDmg":37.67,"vlDmg":32.29,"clDmg":51.12,"thDmg":118.41,"rgDmg":16.16,"rtDmg":18.85,"bgDmg":14.82},"plasmidia":{"ndDmg":5.79,"ncDmg":8.27,"nsDmg":6.61,"ddDmg":36.38,"ddSp":49.61,"ebDmg":82.68,"urMin":165.36},"frieren":{"shRef":23,"magDmg":6.9,"zDmg":115,"jdDmg":20.7,"jdSolo":40.25,"vzDmg":57.5,"vzTickDmg":11.5,"dmTick":9.2,"dmRockDmg":11.5,"dmERock":16.1,"dmExpDmg":57.5,"prDmg":80.5,"zpDmg":25.3,"dnDmg":28.75,"dnWd":28.75,"hp":450,"mana":182},"ngrimm":{"dmul":2},"kaizo":{"blkDR":55,"blkN":1,"blkAfter":5,"hp":950},"opm":{"lsHeal":0.45},"mah":{"adSw":48,"adRs":62,"adGap":2.3,"nreg":2.5},"asriel":{"dmul":1.9},"grimm":{"dmul":1.7},"dup":{"contact":14,"int":3.8},"xbow":{"hp":600,"dmg0":3,"dmgInc":3.5},"trobbio":{"wwDmg":63.25,"wsDmg":48.3,"fwDmg":65.55,"tbDmg":55.2,"pyDmg":72.45},"sukuna":{"dsDmg":17.5,"clDmg":14,"swDmg":56,"dfDmg":210,"dfBurn":7.61,"wcDmg":280,"bfDmg":21,"ltDmg":35,"domDps":80},"gerson":{"arDmg":17.14,"sbDmg":24.1,"sbTrDmg":4.82,"sbSlDmg":36.2,"sbStDmg":4.82,"erDmg":16.07,"hbDmg":11.25,"hbBigDmg":24.1,"axDmg":56.24,"ssDmg":19.28,"srDmg":17.14,"hzDmg":30.53,"crDmg":11.78,"sxDmg":12.85},"sans":{"bbDmg":11.5,"gbDmg":43.7,"gsDmg":28.75,"krTick":1.15,"bwDmg":11.5,"bcDmg":5.75,"gpDmg":57.5},"yharon":{"ctDmg":21.86,"chDmg":42.5,"fcDmg":54.65,"fbDmg":34.0,"nadoDps":48.58,"infDps":66.79,"hlDmg":26.72,"rgDmg":24.29,"dfDmg":48.58,"dfDmg2":30.36,"dtDmg":42.5},"knight":{"dmul":1.6,"gap":3.5},"lostlace":{"pyDmg":17.92,"dbDmg":24.64,"tcDmg":33.6,"tnDmg":31.36,"alDmg":50.4,"bsDmg":31.36,"llDmg":47.04,"llTDmg":17.92,"llSwDmg":39.2,"cvDmg":39.2,"cvTick":5.6,"ldvDmg":31.36,"prDmg":35.84,"bbFlyDmg":15.68,"bbDmg":15.68,"wvDmg":61.6,"lmDmg":26.88,"lmSlDmg":6.72,"lmSlam":56.0,"lmEndDmg":50.4,"lmTDmg":26.88},"speedy":{"contact":6.4}};for(const id in NORM2){const sc=SECTIONS.find(s=>s.id===id);if(sc)for(const k in NORM2[id]){const st=sc.stats.find(a=>a[0]===k);if(st)st[2]=NORM2[id][k];}}}
 const CHARS=SECTIONS.filter(s=>s.char);   /* add bossOnly:true to a character section to make it selectable only as the Boss */
 /* V35.9: order characters were added (oldest first) for the character select's "Date added" sort; append every new character here */
 const ADDED=['wither','mutant','dup','knight','kaizo','mah','sans','opm','sword','ssword','xbow','stick','grimm','ngrimm','hk','pv','warden','edragon','frieren','lace','lostlace','asriel','flowery','gojo','sukuna','assbear','cybear','sonic','mario','trobbio','ttrob','yharon','calamitas','soul','psoul','gerson','fusion','speedy','orbislam','plasmidia','undyne','zmart','dealer','axe'];
@@ -1034,8 +1038,8 @@ MOVES.lostlace=[{id:'void',kind:P,name:'DIVE',when:'After every attack',desc:'Af
  {id:'bal',name:'BALESTRA',when:'Always',desc:'Leaps diagonally toward the target, slashing in a circle. A pin hit ends it with two slashes. At the height of the jump she performs an Aerial Lunge or Aerial Void Tendrils.'},
  {id:'atend',name:'AERIAL VOID TENDRILS',when:'Always',desc:'Leaps, lashes tendrils diagonally down at the target and is propelled backwards.'},
  {id:'cols',name:'VOID COLUMNS',when:'Phase 2+ (opens phase 2)',desc:'Waves her arms and summons four evenly spaced columns of Void tendrils that sprout as she starts an aerial attack.'},
- {id:'proj',name:'VOID PROJECTILES',when:'Phase 2+',desc:'Claps and points her pin, conjuring three glowing circles that fire arcing Void projectiles one after another. Sometimes performed in the air, leaping away afterwards.'},
- {id:'blob',name:'VOID BLOBS',when:'Phase 2+',desc:'Launches six evenly spaced Void blobs that arc out left and right. They burst into small circular slashes after landing. Sometimes performed in the air.'},
+ {id:'proj',name:'VOID PORTALS',when:'Phase 2+',desc:'Summons three void vortex portals in random places across the arena. Each shoots a Void Bolt at a nearby enemy before shrinking away. Sometimes performed in the air.'},
+ {id:'blob',name:'VOID SAWS',when:'Phase 2+',desc:'Scatters six Void blobs randomly around the arena. Half a second after landing each turns into a void vortex sawblade that spins rapidly for a second before shrinking away. Sometimes performed in the air.'},
  {id:'wave',name:'VOID WAVES',when:'Phase 3+ (opens phase 3)',desc:'Dives and stays under while two massive Void waves sweep the arena, first one way and then the other. They destroy thrown tools and projectiles.'},
  {id:'lmou',name:'LOST MOULINET',when:'Phase 4 (opens phase 4)',desc:'Summons two to four circles, one on the target, and teleports through each in a whirlwind of slashes. Anyone caught is slashed and slammed into the floor. Otherwise she ends with a slam and Void tendrils around her.'}];
 ORDER.asriel={pre:['fire','star','galacta','shock','saber','buster'],post:['wings']};
@@ -1145,19 +1149,18 @@ MOVES.mario=[{id:'powerups',kind:P,name:'POWERUPS',when:'Passive',desc:'Powerups
  {id:'sdash',name:'STAR DASH',when:'Super Star',desc:'Invincible and fast. Dashes through the nearest enemy again and again.'},
  {id:'sburst',name:'STARMAN BURST',when:'Super Star',desc:'Fires two rings of stars in every direction.'},
  {id:'mstomp',name:'MEGA STOMP',when:'Mega Mushroom',desc:'Mario becomes a giant who crushes anything he touches, and leaps to land a gigantic shockwave.'}];
-ORDER.yharon={pre:['charge','bombs','fcharge','tornado','hell','ring','bigtor','wall','fireballs']};
+ORDER.yharon={pre:['charge','bombs','fcharge','tornado','hell','ring','bigtor','fireballs']};
 ORDER.calamitas={pre:['darts','hell','giga2','giga4','charge4','charge2']};
 ORDER.trobbio={pre:['whirl','fireworks','bombs','shuffle','hidden','pyro']};
-MOVES.yharon=[{id:'charge',name:'CHARGE',when:'Always',desc:'Two consecutive high-speed charges through the target, dealing heavy contact damage and launching them. From subphase 5 these are fast charges.'},
- {id:'fcharge',name:'ROARING FAST CHARGE',when:'Always',desc:'Stops and roars for 0.8s with 40% damage reduction, then charges at twice the speed and distance. Later subphases chain several; in subphase 6 he teleports beside the target first.'},
- {id:'bombs',name:'FLARE BOMBS',when:'Subphases 1 and 3',desc:'A line of flare bombs that start slow, then accelerate and weakly home in.'},
- {id:'tornado',name:'FLARE TORNADOES',when:'Subphase 1',desc:'Two flare tornadoes fall diagonally away from him. At a wall, or after 1s, each becomes a lingering flarenado.'},
- {id:'bigtor',name:'BIG FLARE TORNADO',when:'Subphase 2+',desc:'A big homing tornado that erupts into an infernado on contact. In phase 2 infernados are smaller but last longer.'},
- {id:'hell',name:'FLARE DUST HELL',when:'Subphase 2+',desc:'Teleports above the target away from where they are moving and becomes an untouchable fireball, firing rings of flare dust with random openings (a star pattern in subphases 3 and 6). Costs him a small amount of max health, less the closer he is to death.'},
- {id:'ring',name:'HOMING FLARE RING',when:'Subphases 2 and 3',desc:'Flies in a loop, leaving a ring of dust that seeks the target\'s original position after a long delay.'},
- {id:'wall',name:'FLARE DUST WALL',when:'Phase 2',desc:'Flies across the arena releasing a wall of homing dust that seeks the target\'s original position after a delay.'},
- {id:'fireballs',name:'DRAGON FIREBALLS',when:'Phase 2',desc:'Fireballs land on the target and each rains five smaller fireballs.'},
- {id:'phase',kind:P,name:'PHASES & DEATH RING',when:'Passive',desc:'Six subphases at 75%, 62.5%, 55% (phase 2: "The air is getting warmer around you." and 25% more damage), 27.5% and 13.8% health. On death he releases a ring of flare bombs that detonate after a few seconds. Contact with him hurts. Skipped from the original: the flame-pillar arena and enrage.'}];
+MOVES.yharon=[{id:'charge',name:'CHARGE',when:'Always',desc:'Two consecutive high-speed charges through the target, dealing heavy contact damage and launching them. In phase 3 these are fast charges.'},
+ {id:'fcharge',name:'ROARING FAST CHARGE',when:'Always',desc:'Stops and roars for 0.8s with 40% damage reduction, then charges at twice the speed and distance. In phase 3 he chains several and teleports beside the target first.'},
+ {id:'bombs',name:'FLARE BOMBS',when:'Phase 1',desc:'A line of flare bombs that start slow, then accelerate and weakly home in.'},
+ {id:'tornado',name:'FLARE TORNADOES',when:'Phase 1',desc:'Two flare tornadoes fall diagonally away from him. At a wall, or after 1s, each becomes a lingering flarenado.'},
+ {id:'bigtor',name:'INFERNADO',when:'Always',desc:'Summons a column of segmented fire on the target. The segments sway slightly left and right in a wave. In phase 2 and 3 the column is narrower but lasts longer.'},
+ {id:'hell',name:'FLARE DUST HELL',when:'Always',desc:'Teleports above the target away from where they are moving and becomes an untouchable fireball, firing rings of flare dust with random openings (a star pattern in phase 3). Costs him a small amount of max health, less the lower he is.'},
+ {id:'ring',name:'HOMING FLARE RING',when:'Phases 1 and 2',desc:'Flies in a loop, leaving a ring of flare bombs that hang in place, then all accelerate at the target\'s original position after a long delay and keep flying.'},
+ {id:'fireballs',name:'DRAGON FIREBALLS',when:'Phases 2 and 3',desc:'Fireballs land on the target and each rains five smaller fireballs.'},
+ {id:'phase',kind:P,name:'PHASES & DEATH RING',when:'Passive',desc:'Three phases: phase 1 until 55% health, phase 2 from 55% ("The air is getting warmer around you." and 25% more damage) and phase 3 from 25% (fast charges, star-pattern flare dust). On death he releases a ring of flare bombs that detonate after a few seconds. Contact with him hurts. Skipped from the original: the flame-pillar arena and enrage.'}];
 MOVES.calamitas=[{id:'darts',name:'BRIMSTONE DARTS',when:'Attack cycle',desc:'Hovers above the target and fires bursts of 8 brimstone darts with even gaps. Some bursts become a homing Fireblast or Gigablast that explodes into a ring of darts.'},
  {id:'hell',name:'HELLBLAST BARRAGE',when:'Attack cycle',desc:'Takes position to one side of the target and fires a horizontal barrage of accelerating hellblasts.'},
  {id:'giga2',name:'2 GIGABLASTS',when:'Attack cycle',desc:'From the target\'s side, launches 2 slow homing gigablasts that burst into large rings of darts.'},
@@ -1224,7 +1227,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V38.4';
+const VERSION='V39';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
