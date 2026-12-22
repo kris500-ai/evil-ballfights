@@ -66,7 +66,7 @@ E.seq=f=>{const ph=(f.ad||f.arm||f.last||f.rage)?'post':'pre',ord=ORDER[f.id]||{
  const need=id=>{const m=ms.find(q=>q.id===id);return !m||!m.needAtk||f.atkN>=m.needAtk;};   /* e.g. Sans' stronger moves unlock after 5 attacks */
  return base.filter(id=>E.mv(f.id,id)&&need(id)&&(!E.cond||E.cond(f,id))&&IMPL[f.id]&&IMPL[f.id][id]).map(id=>{const im=IMPL[f.id][id];return[names[id]||id,im[0],im[1](ST[f.id])];});};
 E.onSpawn=f=>{if(f.id==='wither'&&E.mv('wither','birth')){f.lab='BIRTH DETONATION';f.n0=0;f.frz=3.2;f.next=3.2+ST.wither.gap;wBirth(f);}};
-E.nextName=f=>{if(f.id==='soul'||f.id==='psoul')return'HP '+Math.ceil(f.hp)+' / '+f.mx;if(f.id==='stick'){return 'BOUNCES '+(ST.stick.bnc0+ST.stick.bncInc*(f.sN||0));}if(f.id==='xbow')return 'BOLT '+Math.round(f.xdmg===undefined?ST.xbow.dmg0:f.xdmg);if(f.id==='axe')return 'CRIT '+Math.round(f.crit===undefined?ST.axe.crit0:f.crit)+'%';if(f.id==='sword'||f.id==='ssword')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST[f.id].dmg0:f.sdmg);const q=E.seq(f);return q.length?q[f.qi%q.length][0]:'NO MOVES';};
+E.nextName=f=>{if(f.id==='soul'||f.id==='psoul')return'HP '+Math.ceil(f.hp)+' / '+f.mx;if(f.id==='stick'){return 'BOUNCES '+(ST.stick.bnc0+ST.stick.bncInc*(f.sN||0));}if(f.id==='xbow')return 'BOLT '+Math.round(f.xdmg===undefined?ST.xbow.dmg0:f.xdmg);if(f.id==='lance')return 'JOUST DMG '+Math.round(ST.lance.dmg0+ST.lance.dmgInc*(f.lh||0));if(f.id==='axe')return 'CRIT '+Math.round(f.crit===undefined?ST.axe.crit0:f.crit)+'%';if(f.id==='sword'||f.id==='ssword')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST[f.id].dmg0:f.sdmg);const q=E.seq(f);return q.length?q[f.qi%q.length][0]:'NO MOVES';};
 /* ---------- shared fx ---------- */
 const cres=(f,a,col)=>fx({k:'cres',dur:.2,x:f.x,y:f.y,draw:(g,k,al)=>{g.save();g.translate(f.x,f.y);g.rotate(a);g.lineCap='round';g.strokeStyle=col||'#bfe9ff';g.lineWidth=18*al;g.beginPath();g.arc(-20+k*70,0,110,-.9+k*.3,.9-k*.3);g.stroke();g.strokeStyle='#fff';g.lineWidth=6*al;g.stroke();g.restore();}});
 const wave=(x,y,a,c,dur)=>{for(let w=0;w<3;w++)fx({k:'wave',dur,t:T()+w*.05,draw:(g,k,al)=>{g.globalAlpha=al*(1-w*.25);g.lineWidth=7-w*2;g.strokeStyle=w%2?'#fff':c;g.beginPath();g.arc(x,y,700*Math.pow(k,.8),a-.5,a+.5);g.stroke();}});};
@@ -603,14 +603,17 @@ L.lance=f=>{const s=ST.lance,sc=(s.len*f.r/38)/22.6;
  if(f.jst){const p=Math.max(2,Math.round(f.r*.13)),x0=f.x-3.5*p,y0=f.y-4*p;for(let j=0;j<LN_SH.length;j++)for(let i=0;i<7;i++){const c=LN_SH[j][i];if(c==='.')continue;g.fillStyle=c==='1'?'#000':'#4aa8ff';g.fillRect(Math.round(x0+i*p),Math.round(y0+j*p),p+.5,p+.5);}}
  else hpt(f,'#000');};
 const lnAlive=e=>e&&!e.dead&&!e.dying&&!e.hid;
-function lnHit(f,e,jo){const s=ST.lance;if(dmg(f,e,s.dmg0+s.dmgInc*f.lh,{snd:1,noifr:jo?1:0,kb:jo?0:120})){f.lh++;spr('spark',e.x,e.y,jo?1.8:1.2);if(jo){E.sfx('axeCrit',1,1);burst(e.x,e.y,14,['#fff','#FEE896','#ffd84a'],380,4,0,.45);sh(4);}else E.sfx('xbowHit',1,jit(1,.06));return true;}return false;}
+function lnHit(f,e,jo){const s=ST.lance;if(dmg(f,e,s.dmg0+s.dmgInc*f.lh,{snd:1,noifr:jo?1:0,kb:jo?0:120})){f.lh++;spr('spark',e.x,e.y,jo?1.8:1.2);if(jo){burst(e.x,e.y,14,['#fff','#FEE896','#ffd84a'],380,4,0,.45);sh(4);}else E.sfx('xbowHit',1,jit(1,.06));return true;}return false;}
 function lnEnd(f){const s=ST.lance;f.jst=0;f.jn=f.jt0+s.jint;f.n0=f.jt0;if(f.jn<T()+.3)f.jn=T()+.3;const sp=f.sp||240,a=rnd()*6.283;f.vx=Math.cos(a)*sp;f.vy=Math.sin(a)*sp;f.invT=T();ring(f.x,f.y,f.r*1.5,'#FEE896',.25);}
 const _tkLn=E.tick;E.tick=dt=>{_tkLn(dt);const s=ST.lance;for(const f of F){if(f.id!=='lance'||f.dead||f.dying||f.domHold)continue;
  if(f.lh===undefined){f.lh=0;f.sdir=1;f.pcd=0;f.swHit=new Map();f.sa=rnd()*6.283;f.jn=T()+s.jint;f.n0=T();f.jst=0;}
  f.next=f.jn;const en=foes(f);
- if(f.jst){f.invT=Math.max(f.invT||0,T()+.12);if((f.gh=(f.gh||0)-dt)<=0){f.gh=.022;fx({k:'ghost',x:f.x,y:f.y,r:f.r,c:f.fill,dur:.32});}
-  const me=lnSeg(f);for(const e of en){if(!lnAlive(e)||f.jg.has(e))continue;if(segd(e.x,e.y,me[0],me[1],me[2],me[3])<e.r+me[4]*.6||Math.hypot(e.x-f.x,e.y-f.y)<e.r+f.r){f.jg.add(e);lnHit(f,e,1);}}
-  if(f.jwall||T()-f.jt0>s.jmax)lnEnd(f);continue;}
+ if(f.jst){f.invT=Math.max(f.invT||0,T()+.12);
+  if(T()<f.jhold){f.vx=f.vy=0;f.jt0+=dt;f.frz=Math.max(f.frz||0,T()+.02);continue;}
+  const el=T()-f.jt0,u=Math.max(0,Math.min(1,(el-s.jwind)/s.jacc)),v=s.jsp*(Math.exp(5*u)-1)/(Math.exp(5)-1);f.vx=f.jdx*v;f.vy=f.jdy*v;   /* stands still, then exponential ease-in */
+  if(v>20&&(f.gh=(f.gh||0)-dt)<=0){f.gh=.022;fx({k:'ghost',x:f.x,y:f.y,r:f.r,c:f.fill,dur:.32});}
+  const me=lnSeg(f);for(const e of en){if(!lnAlive(e)||f.jg.has(e))continue;if(segd(e.x,e.y,me[0],me[1],me[2],me[3])<e.r+me[4]*.6||Math.hypot(e.x-f.x,e.y-f.y)<e.r+f.r){f.jg.add(e);const hs=s.jstop||0;f.jhold=T()+hs;e.frz=Math.max(e.frz||0,T()+hs);E.sfx('axeCrit',1,1);ring(e.x,e.y,40,'#fff',hs||.2);ring(e.x,e.y,90,'#FEE896',hs||.2);sh(2);schedF(f,hs,()=>{if(!e.dead)lnHit(f,e,1);});}}
+  if(f.jwall||T()-f.jt0>s.jwind+s.jmax)lnEnd(f);continue;}
  if(f.hs&&T()<f.hs)continue;
  if(s.aim){let b=null,bd=1e9;for(const e of en){if(!lnAlive(e))continue;const d=Math.hypot(e.x-f.x,e.y-f.y);if(d<bd){bd=d;b=e;}}
   if(b){const want=Math.atan2(b.y-f.y,b.x-f.x),df=Math.atan2(Math.sin(want-f.sa),Math.cos(want-f.sa));f.sa+=cl(df,-s.aimTurn*dt,s.aimTurn*dt);}}
@@ -619,7 +622,7 @@ const _tkLn=E.tick;E.tick=dt=>{_tkLn(dt);const s=ST.lance;for(const f of F){if(f
    if(T()>=f.pcd&&E.mv('lance','parry'))for(const o of F){if(o===f||o.tm===f.tm)continue;const ws=wseg(o);if(!ws)continue;if(segHit(me,ws)<me[4]+ws[4]){f.sdir*=-1;f.pcd=T()+s.pcd;f.sa+=dth/n*-2;E.sfx('parry',1);spr('spark',(me[2]+ws[2])/2,(me[3]+ws[3])/2,1.6);burst((me[2]+ws[2])/2,(me[3]+ws[3])/2,10,['#fff','#ffd84a'],300,4,0,.4);sh(3);parried=true;break;}}
    if(parried)break;}}
  if(E.mv('lance','jab')){const me=lnSeg(f);for(const e of en){if(!lnAlive(e)||T()<(f.swHit.get(e)||0))continue;if(segd(e.x,e.y,me[0],me[1],me[2],me[3])<e.r+me[4]*.6){f.swHit.set(e,T()+.3);lnHit(f,e,0);}}}
- if(T()>=f.jn&&f.frz<=T()&&!f.tw&&!f.kb&&E.mv('lance','joust')&&en.some(lnAlive)){f.jst=1;f.jt0=T();f.jg=new Set();f.jwall=0;f.vx=Math.cos(f.sa)*s.jsp;f.vy=Math.sin(f.sa)*s.jsp;f.invT=T()+.2;E.sfx('lanceJoust',1,1);ring(f.x,f.y,f.r*1.7,'#FEE896',.3);burst(f.x,f.y,10,['#fff','#FEE896'],240,3,0,.3);}}};
+ if(T()>=f.jn&&f.frz<=T()&&!f.tw&&!f.kb&&E.mv('lance','joust')&&en.some(lnAlive)){f.jst=1;f.jt0=T();f.jg=new Set();f.jwall=0;f.jhold=0;f.jdx=Math.cos(f.sa);f.jdy=Math.sin(f.sa);f.vx=f.vy=0;f.invT=T()+.2;E.sfx('lanceJoust',1,1);ring(f.x,f.y,f.r*1.7,'#FEE896',.3);burst(f.x,f.y,10,['#fff','#FEE896'],240,3,0,.3);}}};
 /* ===================== STICK ===================== */
 /* Modelled on the reference video: the stick hangs down, glows and vibrates while charging (spark lines at the tip), then sweeps in a wide arc
    leaving an afterimage fan. The hit itself does a little damage; the launched target then takes damage on every wall it hits.
