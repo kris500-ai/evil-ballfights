@@ -604,7 +604,7 @@ L.lance=f=>{const s=ST.lance,sc=(s.len*f.r/38)/22.6;
  else hpt(f,'#000');};
 const lnAlive=e=>e&&!e.dead&&!e.dying&&!e.hid;
 function lnHit(f,e,jo){const s=ST.lance;if(dmg(f,e,jo?s.dmg0+s.dmgInc*f.lh:s.dmg0,{snd:1,noifr:jo?1:0,kb:jo?0:120})){f.lh++;spr('spark',e.x,e.y,jo?1.8:1.2);if(jo){burst(e.x,e.y,14,['#fff','#FEE896','#ffd84a'],380,4,0,.45);sh(4);}else E.sfx('xbowHit',1,jit(1,.06));return true;}return false;}
-function lnEnd(f){const s=ST.lance;f.jst=0;f.jn=f.jt0+s.jint;f.n0=f.jt0;if(f.jn<T()+.3)f.jn=T()+.3;const sp=f.sp||240,a=rnd()*6.283;f.vx=Math.cos(a)*sp;f.vy=Math.sin(a)*sp;f.invT=T();ring(f.x,f.y,f.r*1.5,'#FEE896',.25);}
+function lnEnd(f){const s=ST.lance;f.jst=0;f.jn=f.jt0+s.jint+s.jextra*Math.max(0,(f.jg?f.jg.size:0)-1);f.n0=f.jt0;if(f.jn<T()+.3)f.jn=T()+.3;const sp=f.sp||240,a=rnd()*6.283;f.vx=Math.cos(a)*sp;f.vy=Math.sin(a)*sp;f.invT=T();ring(f.x,f.y,f.r*1.5,'#FEE896',.25);}
 const _tkLn=E.tick;E.tick=dt=>{_tkLn(dt);const s=ST.lance;for(const f of F){if(f.id!=='lance'||f.dead||f.dying||f.domHold)continue;
  if(f.lh===undefined){f.lh=0;f.sdir=1;f.pcd=0;f.swHit=new Map();f.sa=rnd()*6.283;f.jn=T()+s.jint;f.n0=T();f.jst=0;}
  f.next=f.jn;const en=foes(f);
