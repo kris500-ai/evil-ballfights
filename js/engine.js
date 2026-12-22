@@ -144,7 +144,8 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(!o.sure&&(tg.hid||tg.invT>t))return false;   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
  if(tg.bub&&!o.sure&&E.pBub){E.pBub(tg,n);return false;}   /* Plasmidia's bubble takes the hit instead */
  if(tg.id==='sans'&&t<tg.ifr&&!o.sure&&!inVoid(tg))return false;   /* immunity frames after a dash */
- if(tg.id==='frieren'&&!o.tru&&E.frDef&&E.frDef(tg,src,n,o))return false;   /* Frieren: dodges hazards, shields everything else */
+ if(tg.id==='frieren'&&!o.tru&&E.frDef&&E.frDef(tg,src,n,o))return false;
+ if(tg.id==='hornet'&&E.hoDef&&E.hoDef(tg,src,n,o))return false;   /* Hornet's Cross Stitch blocks and counters */   /* Frieren: dodges hazards, shields everything else */
  if(tg.id==='gojo'&&!o.sure&&!o.noinf&&E.infAbsorb){n=E.infAbsorb(tg,n);if(n<=0)return false;}   /* Infinity soaks up damage until it is overloaded; the excess gets through */
  if(tg.id==='sans'&&tg.dodges>0&&E.mv('sans','dodge')&&!o.sure&&!inVoid(tg)){tg.dodges--;E.dodge(tg,src||tg,130);return false;}
  if(tg.id==='gerson'&&t>=(tg.gdT||0)&&E.mv('gerson','dodge')&&!o.sure&&!inVoid(tg)&&!tg.hid){tg.gdT=t+ST.gerson.dgCd;E.dodge(tg,src||tg,ST.gerson.dgD);return false;}   /* unlimited dodges on a cooldown */
@@ -346,7 +347,7 @@ const hudDark=f=>{const c=/^#([0-9a-f]{6})$/i.exec(f.fill||'');if(!c)return fals
 function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=one?[one]:(over&&LONG)?[...OR].sort((a,b)=>(b.dealt||0)-(a.dealt||0)):OR,cols=LONG?6:2,w=LONG?(AR.w-10*(cols-1))/cols:220,y0=AR.y+AR.h+(LONG?34:30),x0=AR.x;HUDR.length=0;
  ors.forEach((f,i)=>{const x=one?CW/2-w/2:x0+(i%cols)*(w+(LONG?10:20)),y=one?CH-72:y0+((i/cols)|0)*(LONG?58:60);   /* Focus Mode: just the focused fighter's bar, bottom centre */
  
-  const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):((f.id==='soul'||f.id==='psoul'||isF(f))?cl(f.hp/f.mx,0,1):f.dead?1:f.id==='axe'?cl((f.crit===undefined?ST.axe.crit0:f.crit)/100,0,1):f.id==='lance'?cl(f.hp/f.mx,0,1):cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
+  const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):((f.id==='soul'||f.id==='psoul'||isF(f))?cl(f.hp/f.mx,0,1):f.dead?1:f.id==='axe'?cl((f.crit===undefined?ST.axe.crit0:f.crit)/100,0,1):f.id==='lance'?cl(f.hp/f.mx,0,1):f.id==='hornet'?cl((f.silk||0)/ST.hornet.silkMax,0,1):cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
   g.save();if(gone&&OR.length>2)g.globalAlpha=.3;   /* defeated fighters fade when there are more than 2 */
   rr(x,y,w,28,9);g.fillStyle=f.id==='soul'?'#5a000d':f.id==='psoul'?'#2a2a30':hudDark(f)?'#7a7e8a':'#141414';g.fill();g.save();rr(x,y,w,28,9);g.clip();g.fillStyle=gone?'#333':(f.id==='soul'?'#ffe600':f.id==='psoul'?'#e4e4ee':f.id==='knight'?'#ffffff':f.fill);g.globalAlpha*=.55;g.fillRect(x,y,w*pr,28);g.restore();
   if(HOVF===f&&!FOC&&!gone){g.save();rr(x,y,w,28,9);g.clip();g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x,y,w,28);g.restore();}   /* hover = click to focus */
