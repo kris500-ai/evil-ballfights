@@ -2499,7 +2499,7 @@ function dDeal(f){const S=ST.dealer,deck=[];for(let s=0;s<4;s++)for(let r=0;r<13
  const cs=deck.slice(0,S.cN),[nm,mul,gl,use]=dHand(cs,S),t0=T(),n=cs.length;let gone=0,tL=0;
  const pos=i=>[f.x+(i-(n-1)/2)*30,f.y+f.r+34];
  addH({k:'dcards',src:f,x:f.x,y:f.y,r:0,life:S.cDraw+S.cWait+.5,o:{},draw:g2=>{for(let i=0;i<n;i++){const k=(T()-t0)/S.cDraw*n-i;if(k<=0)continue;if(gone&&use.includes(i))continue;let al=Math.min(1,k);if(gone)al*=Math.max(0,1-(T()-tL)/.22);if(al<=0)continue;const[x,y]=pos(i);dCard(g2,x,y-(1-Math.min(1,k))*14+(gone?(T()-tL)*40:0),0,cs[i],al);}}});
- schedF(f,S.cDraw+S.cWait,()=>{gone=1;tL=T();if(!gOk(f))return;const e=eN(f);if(!e)return;whoosh();
+ schedF(f,S.cDraw+S.cWait,()=>{gone=1;tL=T();if(!gOk(f))return;f.lab=nm.replace('!','');   /* the kill timeline names the hand */const e=eN(f);if(!e)return;whoosh();
   fx({k:'dtxt',dur:1.3,x:f.x,y:f.y,draw:(g2,k,al)=>{const col=gl>=5?'#ffd700':gl>=4?'#ffd84a':gl>=3?'#ffe27a':gl>=2?'#f3e3b0':'#ffffff';g2.save();g2.globalAlpha=al;txt(nm,f.x,f.y-f.r-26-k*22,Math.round((15+gl*5)/2),col,'center','#000');g2.restore();}});
   if(gl>=4){ring(f.x,f.y,110,'#ffd700',.4);burst(f.x,f.y+f.r,16,['#ffd700','#fff'],300,4,0,.6);}
   for(const i of use){const[x,y]=pos(i),a=Math.atan2(e.y-y,e.x-x),c=cs[i],t1=T();

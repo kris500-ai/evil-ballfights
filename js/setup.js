@@ -44,6 +44,8 @@ function render(){
   const rb=document.createElement('button');rb.className='card';rb.innerHTML=`${ball(null)}<span>Random</span>`;rb.title='A different random character each match (skips the unbalanced characters)';holdAll(rb,'random');rr.append(rb);
   const ub=document.createElement('button');ub.className='card unb';ub.innerHTML=`${ball('ur')}<span>Unbalanced Random</span>`;ub.title='A different random unbalanced character each match';holdAll(ub,'urandom');rr.append(ub);
   const tb=document.createElement('button');tb.className='card';tb.innerHTML=`${ball('tr')}<span>True Random</span>`;tb.title='Picks from every character, including the unbalanced ones';holdAll(tb,'trandom');rr.append(tb);
+  const eb=document.createElement('button');eb.className='card ever';eb.innerHTML='<span class="evstar"></span><span>Everyone</span>';eb.title='Adds every character that fits the current filters to the lineup';
+  eb.onclick=()=>{const SS=loadStats();for(const c of rndPool('trandom',window.__fl,SS))add(c.id);save();render();};rr.append(eb);
   grid.before(rr);}
  {let sb=$('#csearch');if(!sb){sb=document.createElement('input');sb.id='csearch';sb.type='search';sb.placeholder='Search characters';sb.autocomplete='off';sb.oninput=()=>{window.__q=sb.value;applyFilter();};grid.before(sb);}sb.value=window.__q||'';
   let fb=$('#cfilt');if(fb)fb.remove();fb=document.createElement('div');fb.id='cfilt';fb.className='cfilt';const FL=window.__fl=window.__fl||{};

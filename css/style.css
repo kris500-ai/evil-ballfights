@@ -302,7 +302,7 @@ body.only main section,body.only main>section{border:0!important;padding:0!impor
 .tchip{border:2px solid currentColor;border-radius:8px;padding:6px 8px;background:#0b0b0e;display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700}
 .tchip i{font-style:normal;font-weight:400;font-size:10px;color:#c8c8d4}
 /* V34.3 */
-.rndrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.rndrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
 .rndrow .card{justify-content:center;text-align:center;padding:14px 10px}
 #csearch{width:100%;margin-top:10px;padding:10px 12px;background:#000;color:#fff;border:3px solid #fff;font:700 12px "Press Start 2P","Courier New",monospace}
 #csearch:focus{outline:none;border-color:#ffe600}
@@ -371,3 +371,7 @@ body.soulmode #timeline{display:none}
 .insnav.prev{left:34px}.insnav.next{right:34px}.insnav svg{width:22px;height:22px}.insnav.next svg{transform:scaleX(-1)}
 .insnav:hover{background:#fff;color:#000}
 .rost.inval{opacity:.55}.rtag.rtx{background:rgba(160,160,170,.2);color:#c8c8d0;border-color:rgba(160,160,170,.6)}
+
+/* V38.3: Everyone button: a white and gold moving gradient inside a 4 pointed pixel star */
+.card.ever .evstar{display:inline-block;width:26px;height:26px;flex:none;background:linear-gradient(110deg,#fff 0%,#ffe27a 20%,#e0a800 40%,#fff 55%,#ffd84a 75%,#fff 100%);background-size:300% 100%;animation:evmove 2.2s linear infinite;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v2h1v1h1v1h2v1H7v1H6v1H5v2H4V7H3V6H2V5H0V4h2V3h1V2h1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v2h1v1h1v1h2v1H7v1H6v1H5v2H4V7H3V6H2V5H0V4h2V3h1V2h1z'/%3E%3C/svg%3E") center/contain no-repeat;image-rendering:pixelated}
+@keyframes evmove{from{background-position:0 0}to{background-position:300% 0}}
