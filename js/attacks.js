@@ -66,7 +66,7 @@ E.seq=f=>{const ph=(f.ad||f.arm||f.last||f.rage)?'post':'pre',ord=ORDER[f.id]||{
  const need=id=>{const m=ms.find(q=>q.id===id);return !m||!m.needAtk||f.atkN>=m.needAtk;};   /* e.g. Sans' stronger moves unlock after 5 attacks */
  return base.filter(id=>E.mv(f.id,id)&&need(id)&&(!E.cond||E.cond(f,id))&&IMPL[f.id]&&IMPL[f.id][id]).map(id=>{const im=IMPL[f.id][id];return[names[id]||id,im[0],im[1](ST[f.id])];});};
 E.onSpawn=f=>{if(f.id==='wither'&&E.mv('wither','birth')){f.lab='BIRTH DETONATION';f.n0=0;f.frz=3.2;f.next=3.2+ST.wither.gap;wBirth(f);}};
-E.nextName=f=>{if(f.id==='soul'||f.id==='psoul')return'HP '+Math.ceil(f.hp)+' / '+f.mx;if(f.id==='stick'){return 'BOUNCES '+(ST.stick.bnc0+ST.stick.bncInc*(f.sN||0));}if(f.id==='xbow')return 'BOLT '+Math.round(f.xdmg===undefined?ST.xbow.dmg0:f.xdmg);if(f.id==='sword'||f.id==='ssword')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST[f.id].dmg0:f.sdmg);const q=E.seq(f);return q.length?q[f.qi%q.length][0]:'NO MOVES';};
+E.nextName=f=>{if(f.id==='soul'||f.id==='psoul')return'HP '+Math.ceil(f.hp)+' / '+f.mx;if(f.id==='stick'){return 'BOUNCES '+(ST.stick.bnc0+ST.stick.bncInc*(f.sN||0));}if(f.id==='xbow')return 'BOLT '+Math.round(f.xdmg===undefined?ST.xbow.dmg0:f.xdmg);if(f.id==='axe')return 'CRIT '+Math.round(f.crit===undefined?ST.axe.crit0:f.crit)+'%';if(f.id==='sword'||f.id==='ssword')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST[f.id].dmg0:f.sdmg);const q=E.seq(f);return q.length?q[f.qi%q.length][0]:'NO MOVES';};
 /* ---------- shared fx ---------- */
 const cres=(f,a,col)=>fx({k:'cres',dur:.2,x:f.x,y:f.y,draw:(g,k,al)=>{g.save();g.translate(f.x,f.y);g.rotate(a);g.lineCap='round';g.strokeStyle=col||'#bfe9ff';g.lineWidth=18*al;g.beginPath();g.arc(-20+k*70,0,110,-.9+k*.3,.9-k*.3);g.stroke();g.strokeStyle='#fff';g.lineWidth=6*al;g.stroke();g.restore();}});
 const wave=(x,y,a,c,dur)=>{for(let w=0;w<3;w++)fx({k:'wave',dur,t:T()+w*.05,draw:(g,k,al)=>{g.globalAlpha=al*(1-w*.25);g.lineWidth=7-w*2;g.strokeStyle=w%2?'#fff':c;g.beginPath();g.arc(x,y,700*Math.pow(k,.8),a-.5,a+.5);g.stroke();}});};
@@ -538,6 +538,10 @@ function swordLook(f,sup){const s=ST[f.id],sc=(s.len*f.r/38)/18.4,tl=sup?Math.mi
  g.save();g.translate(f.x,f.y);g.rotate(f.sa||0);g.translate(f.r*.55,0);g.rotate(Math.PI/4);g.scale(sc,sc);g.imageSmoothingEnabled=false;g.drawImage(tl>0?tinted(Math.max(1,Math.round(tl*20))):SWSPR,-1.5,-14.5);g.restore();
  body(f,sup?'#ffffff':'#ff6666',sup?'#e0202a':'#000',Math.max(4,f.r*.13));hpt(f,'#000');}
 L.sword=f=>swordLook(f,0);L.ssword=f=>swordLook(f,1);
+const AXI=new Image();AXI.src='assets/axe.png';
+L.axe=f=>{const s=ST.axe,sc=(s.len*f.r/38)/15,hs=f.hs&&T()<f.hs,sh2=hs?(rnd()-.5)*5:0;
+ g.save();g.translate(f.x+sh2,f.y);g.rotate(f.sa||0);g.translate(f.r*.55,0);g.rotate(Math.PI/4);g.scale(sc,sc);g.imageSmoothingEnabled=false;if(AXI.complete&&AXI.naturalWidth)g.drawImage(AXI,-2.5,-14);g.restore();
+ g.save();g.translate(sh2,0);body(f,'#BE0101','#000',Math.max(4,f.r*.13));hpt(f,'#fff','#000');g.restore();};
 /* ===================== CROSSBOW ===================== */
 const XBI=new Image();XBI.src='assets/crossbow.png';
 L.xbow=f=>{const s=ST.xbow,sc=(s.len*f.r/38)/18.4,k=Math.max(0,1-(T()-(f.xrk||-9))/.18),kick=k*k*12*f.r/38;
@@ -564,7 +568,7 @@ function xbowTick(dt){for(const f of F){if(f.id!=='xbow'||f.dead||f.dying||f.dom
 
 function wseg(o){if(o.dead||o.hid||o.dying)return null;
  if(o.id==='stick')return stSeg(o);
- if(o.id==='sword'||o.id==='ssword'){const L2=ST[o.id].len*o.r/38,a=o.sa||0,c=Math.cos(a),sn=Math.sin(a),r0=o.r*.55;return[o.x+c*r0,o.y+sn*r0,o.x+c*(r0+L2),o.y+sn*(r0+L2),11*o.r/38];}
+ if(o.id==='sword'||o.id==='ssword'||o.id==='axe'){const L2=ST[o.id].len*o.r/38,a=o.sa||0,c=Math.cos(a),sn=Math.sin(a),r0=o.r*.55;return[o.x+c*r0,o.y+sn*r0,o.x+c*(r0+L2),o.y+sn*(r0+L2),11*o.r/38];}
  if(o.id==='xbow'){const L2=ST.xbow.len*o.r/38,a=o.sa||0,c=Math.cos(a),sn=Math.sin(a),r0=o.r*.7;return[o.x+c*r0,o.y+sn*r0,o.x+c*(r0+L2*.8),o.y+sn*(r0+L2*.8),9*o.r/38];}   /* swords parry off the crossbow; it does no damage itself */
  if(o.id==='mah'){const a=aim(o)+swingOff(o),s2=o.r/38,c=Math.cos(a),sn=Math.sin(a);return[o.x+c*24*s2,o.y+sn*24*s2,o.x+c*166*s2,o.y+sn*166*s2,10*s2];}
  if(o.id==='knight'||o.id==='kaizo'){const a=aim(o)+swingOff(o,.22)*1.35,s2=o.r/38,c=Math.cos(a),sn=Math.sin(a),r0=o.r*.7;return[o.x+c*r0,o.y+sn*r0,o.x+c*(r0+7+85*s2),o.y+sn*(r0+7+85*s2),7];}
@@ -574,14 +578,20 @@ const ccw=(ax,ay,bx,by,cx,cy)=>(cy-ay)*(bx-ax)>(by-ay)*(cx-ax);
 const segHit=(a,b)=>{if(ccw(a[0],a[1],b[0],b[1],b[2],b[3])!==ccw(a[2],a[3],b[0],b[1],b[2],b[3])&&ccw(a[0],a[1],a[2],a[3],b[0],b[1])!==ccw(a[0],a[1],a[2],a[3],b[2],b[3]))return 0;
  return Math.min(segd(a[0],a[1],b[0],b[1],b[2],b[3]),segd(a[2],a[3],b[0],b[1],b[2],b[3]),segd(b[0],b[1],a[0],a[1],a[2],a[3]),segd(b[2],b[3],a[0],a[1],a[2],a[3]));};
 /* every frame: spin the blade, parry on weapon contact, otherwise hit enemies for n+1 damage */
-E.tick=dt=>{for(const f of F){if((f.id!=='sword'&&f.id!=='ssword')||f.dead||f.dying||f.domHold)continue;const s=ST[f.id];
- if(f.sdmg===undefined){f.sdmg=s.dmg0;f.sdir=1;f.shits=0;f.pcd=0;f.swHit=new Map();f.sa=rnd()*6.283;}
+E.tick=dt=>{for(const f of F){if((f.id!=='sword'&&f.id!=='ssword'&&f.id!=='axe')||f.dead||f.dying||f.domHold)continue;const s=ST[f.id];
+ if(f.sdmg===undefined){f.sdmg=s.dmg0;f.sdir=1;f.shits=0;f.pcd=0;f.swHit=new Map();f.sa=rnd()*6.283;if(f.id==='axe')f.crit=s.crit0;}
+ if(f.hs&&T()<f.hs)continue;   /* crit hitstop: the axe stops spinning */
  let w=s.spin;if(f.id==='ssword')w=Math.min(s.maxSpin,s.spin+s.spinGain*f.shits);   /* Super Sword: every hit adds a fixed amount of spin speed */
  const dth=w*f.sdir*dt,reach=f.r*.55+s.len*f.r/38,n=Math.max(1,Math.min(16,Math.ceil(Math.abs(dth)*reach/14))),en=foes(f);
  for(let i=0;i<n;i++){f.sa+=dth/n;const me=wseg(f);let parried=false;
   if(T()>=f.pcd&&E.mv(f.id,'parry'))for(const o of F){if(o===f||o.tm===f.tm)continue;const ws=wseg(o);if(!ws)continue;if(segHit(me,ws)<me[4]+ws[4]){f.sdir*=-1;f.pcd=T()+s.pcd;f.sa+=dth/n*-2;E.sfx('parry',1);spr('spark',(me[2]+ws[2])/2,(me[3]+ws[3])/2,1.6);burst((me[2]+ws[2])/2,(me[3]+ws[3])/2,10,['#fff','#ffd84a'],300,4,0,.4);sh(3);parried=true;break;}}
   if(parried)break;
   for(const e of en){if(e.dead||e.hid||T()<(f.swHit.get(e)||0))continue;if(segd(e.x,e.y,me[0],me[1],me[2],me[3])<e.r+me[4]*.6){f.swHit.set(e,T()+.3);
+   if(f.id==='axe'&&E.mv('axe','spin')){const cr=E.mv('axe','crit')&&rnd()*100<f.crit;
+    if(cr){const cc=f.crit,tg=e,dm=s.critBase+s.critMul*cc;f.hs=T()+s.stop;f.frz=Math.max(f.frz||0,T()+s.stop);tg.frz=Math.max(tg.frz||0,T()+s.stop);f.crit+=s.critInc;f.shits++;f.swHit.set(tg,T()+s.stop+.3);
+     ring(tg.x,tg.y,40,'#fff',s.stop);ring(tg.x,tg.y,90,'#BE0101',s.stop);sh(2);
+     schedF(f,s.stop,()=>{if(tg.dead)return;if(dmg(f,tg,dm,{kb:260,snd:1,noifr:1})){E.sfx('axeCrit',1,1);spr('spark',tg.x,tg.y,2.2);burst(tg.x,tg.y,22,['#fff','#BE0101','#ffd84a'],460,5,0,.55);ring(tg.x,tg.y,150,'#BE0101',.4);sh(12);}});}
+    else if(dmg(f,e,f.sdmg,{kb:120,snd:1})){f.shits++;f.crit+=s.critInc;spr('spark',e.x,e.y,1.2);E.sfx('xbowHit',1,jit(1,.06));}continue;}
    if(E.mv(f.id,'spin')&&dmg(f,e,f.sdmg,{kb:120,snd:1})){f.shits++;f.sdmg+=s.dmgInc;spr('spark',e.x,e.y,1.2);E.sfx('swordHit',1,jit(1,.06));}   /* main44 = successful Sword hit */}}}}};
 /* ===================== STICK ===================== */
 /* Modelled on the reference video: the stick hangs down, glows and vibrates while charging (spark lines at the tip), then sweeps in a wide arc
