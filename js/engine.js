@@ -144,11 +144,11 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(!o.sure&&(tg.hid||tg.invT>t))return false;   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
  if(tg.bub&&!o.sure&&E.pBub){E.pBub(tg,n);return false;}   /* Plasmidia's bubble takes the hit instead */
  if(tg.id==='sans'&&t<tg.ifr&&!o.sure&&!inVoid(tg))return false;   /* immunity frames after a dash */
- if(tg.id==='frieren'&&E.frDef&&E.frDef(tg,src,n,o))return false;   /* Frieren: dodges hazards, shields everything else */
+ if(tg.id==='frieren'&&!o.tru&&E.frDef&&E.frDef(tg,src,n,o))return false;   /* Frieren: dodges hazards, shields everything else */
  if(tg.id==='gojo'&&!o.sure&&!o.noinf&&E.infAbsorb){n=E.infAbsorb(tg,n);if(n<=0)return false;}   /* Infinity soaks up damage until it is overloaded; the excess gets through */
  if(tg.id==='sans'&&tg.dodges>0&&E.mv('sans','dodge')&&!o.sure&&!inVoid(tg)){tg.dodges--;E.dodge(tg,src||tg,130);return false;}
  if(tg.id==='gerson'&&t>=(tg.gdT||0)&&E.mv('gerson','dodge')&&!o.sure&&!inVoid(tg)&&!tg.hid){tg.gdT=t+ST.gerson.dgCd;E.dodge(tg,src||tg,ST.gerson.dgD);return false;}   /* unlimited dodges on a cooldown */
- const key=o.key||(src&&src.id?src.id+':'+(src.lab||''):'');
+ const n00=n,key=o.key||(src&&src.id?src.id+':'+(src.lab||''):'');
  if(tg.id==='opm'&&tg.last)n*=1-ST.opm.lsDR/100;if(tg.id==='undyne'&&tg.last)n*=1-ST.undyne.udDR/100;if(tg.id==='zmart'&&!tg.brk)n*=1-ST.zmart.arDR/100;   /* Serious Mode: damage reduction */
  if(tg.pry>t&&!o.sure&&src&&src.id!==tg.id&&E.hkRiposte){E.hkRiposte(tg,src);return false;}   /* Hollow Knight / Pure Vessel: parry */
  if(!o.noifr&&!o.sure&&t<tg.ifr)return false;tg.ifr=t+tg.ifrd;
@@ -164,10 +164,11 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(tg.id==='soul'&&tg.ym&&ST.soul.yVuln)n*=ST.soul.yVuln;   /* Yellow Soul: optional extra damage taken */
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;if(tg.id==='asriel'&&tg.as2)n*=1-ST.asriel.p2dr/100;   /* Asriel's second phase: heavy damage resistance */   /* innate damage reduction (Knight) */
  if((tg.id==='assbear'||tg.id==='cybear')&&n>0)n=ST[tg.id].flat;   /* bears take a flat amount per hit */
- let kzb=0;if(tg.id==='kaizo'&&!tg.dying&&ST.kaizo.blkN>0){const K=ST.kaizo;   /* Kaizo Knight block: some hits normally, then the next few at a high damage reduction */
+ let kzb=0;if(tg.id==='kaizo'&&!o.tru&&!tg.dying&&ST.kaizo.blkN>0){const K=ST.kaizo;   /* Kaizo Knight block: some hits normally, then the next few at a high damage reduction */
   if(tg.blk>0){kzb=1;n*=1-K.blkDR/100;tg.blk--;tg.bhit=t+.3;E.ring(tg.x,tg.y,tg.r+22,'#cfe0ff',.3);burst(tg.x,tg.y,10,['#fff','#85a2fd'],260,3,0,.4);E.sfx('kzBlock',1,.92+Math.random()*.16);if(tg.blk<=0){tg.bbrk=t;E.sh=Math.max(E.sh,4);}}
   else{tg.bc=(tg.bc||0)+1;if(tg.bc>=K.blkAfter){tg.bc=0;tg.blk=Math.round(K.blkN);tg.bup=t;E.ring(tg.x,tg.y,tg.r+30,'#85a2fd',.4);}}}
  if(tg.domActive&&ST[tg.id]&&ST[tg.id].domDR)n*=1-ST[tg.id].domDR/100;   /* domain casters take reduced damage instead of being invulnerable */
+ if(o.tru)n=n00;   /* true damage (Unlife Redeath): ignores every damage reduction and block */
  tg.hp-=n;if(tg.zom&&E.zHit)E.zHit(tg,n);if(tg.pl&&E.soulHurt)E.soulHurt(tg);{const ow=src&&(src.own||src.root||src.owner||src);if(ow&&ow.dealt!==undefined)ow.dealt+=n;}   /* damage done this match, shown in the HUD */
  if(adapted){tg.pool+=n;spr('spark',tg.x,tg.y,1.2);}tg.flash=t+.12;if(!o.snd&&!kzb)hitSnd();if(!tg.clone)flt('-'+Math.round(n),'#fff',tg);
  if(tg.dummy&&tg.hp<1)tg.hp=1;
@@ -344,7 +345,7 @@ const hudDark=f=>{const c=/^#([0-9a-f]{6})$/i.exec(f.fill||'');if(!c)return fals
 function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=one?[one]:(over&&LONG)?[...OR].sort((a,b)=>(b.dealt||0)-(a.dealt||0)):OR,cols=LONG?6:2,w=LONG?(AR.w-10*(cols-1))/cols:220,y0=AR.y+AR.h+(LONG?34:30),x0=AR.x;HUDR.length=0;
  ors.forEach((f,i)=>{const x=one?CW/2-w/2:x0+(i%cols)*(w+(LONG?10:20)),y=one?CH-72:y0+((i/cols)|0)*(LONG?58:60);   /* Focus Mode: just the focused fighter's bar, bottom centre */
  
-  const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):((f.id==='soul'||f.id==='psoul'||isF(f))?cl(f.hp/f.mx,0,1):f.dead?1:cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
+  const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):((f.id==='soul'||f.id==='psoul'||isF(f))?cl(f.hp/f.mx,0,1):f.dead?1:f.id==='axe'?cl((f.crit===undefined?ST.axe.crit0:f.crit)/100,0,1):cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
   g.save();if(gone&&OR.length>2)g.globalAlpha=.3;   /* defeated fighters fade when there are more than 2 */
   rr(x,y,w,28,9);g.fillStyle=f.id==='soul'?'#5a000d':f.id==='psoul'?'#2a2a30':hudDark(f)?'#7a7e8a':'#141414';g.fill();g.save();rr(x,y,w,28,9);g.clip();g.fillStyle=gone?'#333':(f.id==='soul'?'#ffe600':f.id==='psoul'?'#e4e4ee':f.id==='knight'?'#ffffff':f.fill);g.globalAlpha*=.55;g.fillRect(x,y,w*pr,28);g.restore();
   if(HOVF===f&&!FOC&&!gone){g.save();rr(x,y,w,28,9);g.clip();g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x,y,w,28);g.restore();}   /* hover = click to focus */

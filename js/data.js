@@ -856,7 +856,7 @@ SECTIONS.push({id:'dealer',title:'Dealer Guy',char:true,name:'Dealer Guy',fill:'
  ['gap','Time between attacks',2,'seconds']]});
 SECTIONS.push({id:'axe',title:'Axe',char:true,name:'Axe',fill:'#BE0101',line:'#000000',text:'#fff',stats:[
  ['hp','Health',950,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['dmg0','Hit damage',5,'damage'],['crit0','Starting crit chance',3,'%'],['critInc','Crit chance gained after every hit',2,'%'],
- ['critBase','Crit damage: flat part',2,'damage'],['critMul','Crit damage: added per 1% crit chance',17,'damage'],['stop','Crit hitstop',0.5,'seconds'],
+ ['critBase','Crit damage: flat part',2,'damage'],['critMul','Crit damage: added per 1% crit chance',17,'damage'],['stop','Crit hitstop',0.25,'seconds'],
  ['spin','Spin speed',5,'radians/s'],['len','Axe length',100,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s'],['pcd','Parry cooldown (no new parry for this long)',1,'seconds']]});
 
 
@@ -894,10 +894,10 @@ SECTIONS.push({id:'plasmidia',title:'Plasmidia',char:true,name:'Plasmidia',fill:
 /* win rate (0-1) in the V34 balance sweep: each character against the 20 normal characters (unbalanced ones against the same 20) */
 const WINRATE={'axe':0.427,'dealer':0.278,'zmart':0.8,'undyne':0.625,'speedy':0.4,'gojo':0.737,'sukuna':0.737,'frieren':0.796,'opm':0.888,'flowery':0.671,'knight':0.658,'sonic':0.454,'sans':0.586,'lace':0.592,'grimm':0.467,'hk':0.336,'mah':0.6,'mario':0.336,'wither':0.539,'edragon':0.447,'warden':0.336,'dup':0.329,'stick':0.349,'sword':0.447,'xbow':0.362,'trobbio':0.456,'yharon':0.608,'gerson':0.675,'kaizo':0.95,'pv':0.731,'asriel':0.956,'ngrimm':0.819,'lostlace':0.856,'mutant':0.863,'ssword':0.838,'ttrob':0.656,'calamitas':0.844,'orbislam':0.863,'plasmidia':0.756};
 /* V34.2: tiers come from the win rate. Each tier is split into thirds (Low, Mid, High). Rows: [tier, sub-tier, lowest win rate % that qualifies] */
-const TIERTH=[['C','Low',25],['C','Mid',30],['C','High',35],['B','Low',40],['B','Mid',45],['B','High',50],['A','Low',55],['A','Mid',60],['A','High',65],['S','Low',70],['S','Mid',75],['S','High',80],['SS','Low',85],['SS','Mid',90],['SS','High',95]];
-const TIERBASE={SS:'#ff5fa2',S:'#ee3b3b',A:'#ff9a2e',B:'#ffd93d',C:'#3ecf5a',Special:'#9a9aa8'};
+const TIERTH=[['D','Low',0],['D','Mid',15],['D','High',20],['C','Low',25],['C','Mid',30],['C','High',35],['B','Low',40],['B','Mid',45],['B','High',50],['A','Low',55],['A','Mid',60],['A','High',65],['S','Low',70],['S','Mid',75],['S','High',80],['SS','Low',85],['SS','Mid',90],['SS','High',95]];
+const TIERBASE={SS:'#ff5fa2',S:'#ee3b3b',A:'#ff9a2e',B:'#ffd93d',C:'#3ecf5a',D:'#9a9aa8',Special:'#a35cf0'};
 function tierFor(wr){let r=TIERTH[0];for(const t of TIERTH)if(wr*100>=t[2])r=t;return[r[0],r[1]];}
-function tierCol(tier,sub){const c=TIERBASE[tier]||'#9a9aa8',m=sub==='High'?[255,255,255,.22]:sub==='Low'?[0,0,0,.22]:null;if(!m)return c;const n=[1,3,5].map(i=>parseInt(c.substr(i,2),16));return'#'+n.map(v=>Math.round(v*(1-m[3])+m[0]*m[3]).toString(16).padStart(2,'0')).join('');}   /* High = lighter, Low = darker */
+function tierCol(tier,sub){const c=TIERBASE[tier]||'#a35cf0',m=sub==='High'?[255,255,255,.22]:sub==='Low'?[0,0,0,.22]:null;if(!m)return c;const n=[1,3,5].map(i=>parseInt(c.substr(i,2),16));return'#'+n.map(v=>Math.round(v*(1-m[3])+m[0]*m[3]).toString(16).padStart(2,'0')).join('');}   /* High = lighter, Low = darker */
 /* V34.4: franchise each character comes from (used by the character select filter). '?' = not sure yet */
 const FRANCHISE={axe:'Earclacks',dealer:'?',zmart:'Undertale',speedy:'Earclacks',assbear:'?',cybear:'?',orbislam:'Earclacks',plasmidia:'Silksong',wither:'Minecraft',warden:'Minecraft',edragon:'Minecraft',sans:'Undertale',undyne:'Undertale',asriel:'Undertale',flowery:'Deltarune',soul:'Undertale',psoul:'Undertale',gerson:'Deltarune',knight:'Deltarune',kaizo:'Deltarune',hk:'Hollow Knight',pv:'Hollow Knight',grimm:'Hollow Knight',ngrimm:'Hollow Knight',lace:'Silksong',lostlace:'Silksong',trobbio:'Silksong',ttrob:'Silksong',gojo:'Jujutsu Kaisen',sukuna:'Jujutsu Kaisen',mah:'Jujutsu Kaisen',opm:'One Punch Man',frieren:'Frieren',sonic:'Sonic',mario:'Mario',yharon:'Terraria',calamitas:'Terraria',dup:'Earclacks',mutant:'?',stick:'Earclacks',sword:'Earclacks',ssword:'Earclacks',xbow:'Earclacks',fusion:'?'};
 /* V35.11: the characters a Random / Unbalanced Random / True Random entry can pick (its kind's pool narrowed by its filters). An empty pool means the entry is not a fighter. */
@@ -1120,7 +1120,7 @@ MOVES.undyne=[{id:'undying',kind:P,name:'UNDYING',when:'Passive',desc:'When her 
  {id:'rrings',name:'SPINNING RINGS',when:'Undying phase',desc:'Rings of spears spin around the nearest enemy while closing in on them.'},
  {id:'barrage',name:'SPEAR BARRAGE',when:'Undying phase',desc:'Rapidly summons individual spears from the edges that each target the enemy.'}];
 MOVES.axe=[{id:'spin',name:'SPIN ATTACK',when:'Always',desc:'Spins and homes in on its target. Every hit does only 5 damage but adds 2% crit chance (it starts at 3%). Preview: it attacks the dummy for 5 seconds, then the dummy dies and it restarts.'},
-  {id:'crit',kind:P,name:'CRITICAL HIT',when:'Passive',desc:'Each hit has a chance to crit. A crit freezes both fighters for 0.5 seconds of hitstop, then deals 2 + 17 x the crit chance in damage (at 20% crit chance, 342).'},
+  {id:'crit',kind:P,name:'CRITICAL HIT',when:'Passive',desc:'Each hit has a chance to crit. A crit freezes both fighters for 0.25 seconds of hitstop, then deals 2 + 17 x the crit chance in damage (at 20% crit chance, 342).'},
   {id:'parry',kind:P,name:'PARRY',when:'Passive',desc:'Touching another weapon (or the Stick) parries the axe and reverses its spin. After a parry it cannot be parried again for the parry cooldown.'}];
 MOVES.assbear=[{id:'claw',kind:P,name:'BLACK CLAW',when:'Always',desc:'Rushes the nearest enemy at incredible speed and swings a large black claw again and again for 999 damage. Has takes a flat 1 damage per hit but only has 10 health.'}];
 MOVES.cybear=[{id:'claw',kind:P,name:'METAL CLAW',when:'Always',desc:'A stronger Assassin Bear. Rushes the nearest enemy and swings a metal claw that releases a huge blue arc slash for 999 damage. takes a flat 1 damage per hit and has 100 health.'}];
@@ -1224,7 +1224,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V38.1';
+const VERSION='V38.2';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

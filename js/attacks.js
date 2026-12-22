@@ -540,7 +540,7 @@ function swordLook(f,sup){const s=ST[f.id],sc=(s.len*f.r/38)/18.4,tl=sup?Math.mi
 L.sword=f=>swordLook(f,0);L.ssword=f=>swordLook(f,1);
 const AXI=new Image();AXI.src='assets/axe.png';
 L.axe=f=>{const s=ST.axe,sc=(s.len*f.r/38)/15,hs=f.hs&&T()<f.hs,sh2=hs?(rnd()-.5)*5:0;
- g.save();g.translate(f.x+sh2,f.y);g.rotate(f.sa||0);g.translate(f.r*.55,0);g.rotate(Math.PI/4);g.scale(sc,sc);g.transform(0,-1,-1,0,0,0);g.imageSmoothingEnabled=false;if(AXI.complete&&AXI.naturalWidth)g.drawImage(AXI,-2.5,-14);   /* mirrored so the head leads the clockwise spin */g.restore();
+ g.save();g.translate(f.x+sh2,f.y);g.rotate(f.sa||0);g.translate(f.r*.55,0);g.rotate(Math.PI/4);g.scale(sc,sc);if((f.sdir||1)>0)g.transform(0,-1,-1,0,0,0);g.imageSmoothingEnabled=false;if(AXI.complete&&AXI.naturalWidth)g.drawImage(AXI,-2.5,-14);   /* mirrored while spinning clockwise so the head leads; flips with every parry */g.restore();
  g.save();g.translate(sh2,0);body(f,'#BE0101','#000',Math.max(4,f.r*.13));hpt(f,'#fff','#000');g.restore();};
 /* ===================== CROSSBOW ===================== */
 const XBI=new Image();XBI.src='assets/crossbow.png';
@@ -2582,7 +2582,7 @@ E.plGo=(f,D)=>{const S=ST.plasmidia,t0=T(),R=D.Rmax;f.gen++;f.urOn=1;f.invT=t0+S
  for(const h of H)if(h.src===f&&h.k==='pneedle')h.life=0;
  sched(S.urFade,()=>{if(!pOkP(f))return;sh(5);ring(D.cx,D.cy,R*.5,PC,.5);});
  sched(S.urFade+S.urDomT,()=>{if(f.dead||f.dying)return;sh(16);thud();whoosh();ring(D.cx,D.cy,R*.7,'#fff',.5);ring(D.cx,D.cy,R*.4,PC,.4);burst(D.cx,D.cy,60,[PC,'#fff',PBL],700,5,0,.8);E.pfl=T();
-  for(const v of vic){if(v.dead||v.dying)continue;const th=v.mx*S.urPct,amt=v.hp<=th?Math.max(v.hp*2+50,S.urMin):Math.max(th,S.urMin);dmg(f,v,amt,{sure:1,noifr:1,snd:1});}
+  for(const v of vic){if(v.dead||v.dying)continue;const th=v.mx*S.urPct,amt=v.hp<=th?Math.max(v.hp*2+50,S.urMin):Math.max(th,S.urMin);dmg(f,v,amt,{sure:1,tru:1,noifr:1,snd:1});}
   f.urV=null;D.end=T()+.5;f.urRingEnd=T()+.2;f.urOn=0;});};
 /* domain backdrop: black, then dark blue, rays and glowing plasmium blobs fade in; trapped enemies sit in bubbles */
 function bgPlasma(g,D){const f=D.f,S=ST.plasmidia,R=D.Rmax,cx=D.cx,cy=D.cy,a=T()-(D.pfT||T()),k=cl(a/S.urFade,0,1),ek=k*k*(3-2*k);g.fillStyle='#000';g.fillRect(cx-R,cy-R,R*2,R*2);if(ek<=0)return;

@@ -24,7 +24,7 @@ function applyFilter(){const g=$('#grid'),q=(window.__q||'').trim().toLowerCase(
 function sortedChars(by,dir){const L=CHARS.slice();if(by==='date'){const ix=c=>{const i=ADDED.indexOf(c.id);return i<0?1e6+CHARS.indexOf(c):i;};L.sort((a,b)=>ix(a)-ix(b));if(dir==='desc')L.reverse();return L;}
  if(by==='alpha'){L.sort((a,b)=>a.name.localeCompare(b.name));if(dir==='desc')L.reverse();return L;}
  const rank={};
- if(by==='main'){const TO=['SS','S','A','B','C'],SO=['High','Mid','Low'];CHARS.filter(c=>TIERS[c.id]).sort((a,b)=>TO.indexOf(TIERS[a.id][0])-TO.indexOf(TIERS[b.id][0])||SO.indexOf(TIERS[a.id][1])-SO.indexOf(TIERS[b.id][1])||(WINRATE[b.id]||0)-(WINRATE[a.id]||0)).forEach((c,i)=>rank[c.id]=i+1);}
+ if(by==='main'){const TO=['SS','S','A','B','C','D'],SO=['High','Mid','Low'];CHARS.filter(c=>TIERS[c.id]).sort((a,b)=>TO.indexOf(TIERS[a.id][0])-TO.indexOf(TIERS[b.id][0])||SO.indexOf(TIERS[a.id][1])-SO.indexOf(TIERS[b.id][1])||(WINRATE[b.id]||0)-(WINRATE[a.id]||0)).forEach((c,i)=>rank[c.id]=i+1);}
  else{const ST=loadStats(),lb=loadLb(by),av=a=>a.reduce((x,y)=>x+y,0)/a.length,rows=[];for(const c of CHARS){const e=lb[c.id];if(!e||!e.runs||!e.runs.length||lb[c.id].sig!==lbSig(c.id,ST,null,by))continue;rows.push({id:c.id,w:av(e.runs.map(r=>r.w)),d:av(e.runs.map(r=>r.d))});}
   rows.sort((a,b)=>by==='z'?(b.w-a.w||b.d-a.d):(a.w-b.w));rows.forEach((r,i)=>rank[r.id]=i+1);}
  const key=c=>rank[c.id]||Infinity,sg=dir==='desc'?-1:1;
@@ -49,7 +49,7 @@ function render(){
   let fb=$('#cfilt');if(fb)fb.remove();fb=document.createElement('div');fb.id='cfilt';fb.className='cfilt';const FL=window.__fl=window.__fl||{};
   const fr=[...new Set(CHARS.filter(c=>!c.bossOnly).map(c=>FRANCHISE[c.id]||'?'))].sort((a,b)=>a==='?'?1:b==='?'?-1:a.localeCompare(b));
   const FCLS={s:'fsub',t:'ftier',f:'ffra',u:'fbal'};const sel=(k,label,opts)=>{const l=document.createElement('label');l.textContent=label+' ';const x=document.createElement('select');x.innerHTML='<option value="">All</option>'+opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');x.value=FL[k]||'';const tint=()=>{x.classList.toggle('all',!x.value);x.classList.toggle(FCLS[k],!!x.value);};tint();x.onchange=()=>{FL[k]=x.value;tint();applyFilter();};l.append(x);fb.append(l);};
-  sel('s','Sub-tier',['High','Mid','Low'].map(t=>[t,t]));sel('t','Tier',['SS','S','A','B','C'].map(t=>[t,t]));sel('f','Franchise',fr.map(f=>[f,f==='?'?'Unknown':f]));sel('u','Balance',[['n','Normal'],['u','Unbalanced']]);
+  sel('s','Sub-tier',['High','Mid','Low'].map(t=>[t,t]));sel('t','Tier',['SS','S','A','B','C','D'].map(t=>[t,t]));sel('f','Franchise',fr.map(f=>[f,f==='?'?'Unknown':f]));sel('u','Balance',[['n','Normal'],['u','Unbalanced']]);
   {const mk=(k,label,opts,def)=>{const l=document.createElement('label');l.textContent=label+' ';const x=document.createElement('select');x.innerHTML=opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');x.value=FL[k]||def;if(k==='sd')x.classList.add(x.value==='desc'?'fdesc':'fasc');x.onchange=()=>{FL[k]=x.value;render();};l.append(x);fb.append(l);};
    mk('sb','Sort by',[['date','Date added'],['main','Main leaderboard'],['z','Zombies leaderboard'],['t','Timer leaderboard'],['e','Eggs leaderboard'],['alpha','Alphabetical']],'date');
    mk('sd','Order',[['asc','Ascending'],['desc','Descending']],'asc');}
@@ -79,6 +79,10 @@ function render(){
  $('#msg').textContent=m;$('#go').disabled=!!m;
 }
 $('#clear').onclick=()=>{cfg.roster=[];save();render()};
-$('#fill').onclick=()=>{const SS=loadStats(),l=CHARS.filter(c=>!c.bossOnly&&!c.special&&!(SS[c.id]&&SS[c.id].rndBl));while(nFight()<8)add(l[(Math.random()*l.length)|0].id);save();render()};
+function fillTo(n,arena){const SS=loadStats(),l=CHARS.filter(c=>!c.bossOnly&&!c.special&&!(SS[c.id]&&SS[c.id].rndBl)),have=new Set(cfg.roster.map(e=>e.id));
+ let pool=l.filter(c=>!have.has(c.id));const sh2=a=>{for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a;};sh2(pool);   /* different characters each time: shuffled, no repeats until the pool runs out */
+ while(nFight()<n){if(!pool.length)pool=sh2(l.slice());add(pool.pop().id);}
+ if(cfg.mode!=='boss'&&cfg.mode!=='zombies')cfg.arena=arena;save();render();}
+$('#fill').onclick=()=>fillTo(8,'long');$('#fill16').onclick=()=>fillTo(16,'plus');
 $('#go').onclick=()=>{fixBoss();save();location.href=(cfg.mode==='timer'&&nFight()>1)?'duel.html':'fight.html'};
 fixBoss();render();
