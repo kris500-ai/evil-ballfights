@@ -32,7 +32,8 @@ function audio(root){
   for(const q of Sfx.SOUNDS)if(q.cat===c.id)det.append(row('snd:'+q.id,q.label,{play:q.id,note:q.note?'('+q.note+')':''}));}
  root.append(det);}
 const LOG=[
-['V38',['New character: Axe (Earclacks). Works like the Sword but swings an axe: every hit does only 5 damage and adds 2% crit chance (starting at 3%). A crit freezes both fighters for 0.5s of hitstop, then deals 2 + 17 x the crit chance in damage. Hits use the crossbow hit sound, crits use the new critical hit sound and parries use the sword parry sound.']],
+['V38.1',['Axe: the critical hit sound now plays at the start of the hitstop, and the axe is flipped so its head leads the clockwise spin.']],
+ ['V38',['New character: Axe (Earclacks). Works like the Sword but swings an axe: every hit does only 5 damage and adds 2% crit chance (starting at 3%). A crit freezes both fighters for 0.5s of hitstop, then deals 2 + 17 x the crit chance in damage. Hits use the crossbow hit sound, crits use the new critical hit sound and parries use the sword parry sound.']],
  ['V37.2.1',['Reverted the inspect-menu top bar flash fix, because it affected the gradient background.']],
  ['V37.2',['Dealer Guy nerfed to Low C: Pair x3, Double Pair x10, Three Of A Kind x15, Straight x20, Flush x25, Full House x30.']],
  ['V37.1',['Dealer Guy: he draws his cards twice as fast, and now only throws the cards that make the hand (just the middle card for a High Card) while the rest fade away. Thrown cards all aim at the middle of the nearest enemy and converge on it. The hand text above him is half the size.','Because fewer cards are thrown, his multipliers went up to keep him at Mid B: Pair x6, Double Pair x12, Three Of A Kind x17, Straight x22, Flush x28, Full House x35.']],

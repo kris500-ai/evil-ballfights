@@ -540,7 +540,7 @@ function swordLook(f,sup){const s=ST[f.id],sc=(s.len*f.r/38)/18.4,tl=sup?Math.mi
 L.sword=f=>swordLook(f,0);L.ssword=f=>swordLook(f,1);
 const AXI=new Image();AXI.src='assets/axe.png';
 L.axe=f=>{const s=ST.axe,sc=(s.len*f.r/38)/15,hs=f.hs&&T()<f.hs,sh2=hs?(rnd()-.5)*5:0;
- g.save();g.translate(f.x+sh2,f.y);g.rotate(f.sa||0);g.translate(f.r*.55,0);g.rotate(Math.PI/4);g.scale(sc,sc);g.imageSmoothingEnabled=false;if(AXI.complete&&AXI.naturalWidth)g.drawImage(AXI,-2.5,-14);g.restore();
+ g.save();g.translate(f.x+sh2,f.y);g.rotate(f.sa||0);g.translate(f.r*.55,0);g.rotate(Math.PI/4);g.scale(sc,sc);g.transform(0,-1,-1,0,0,0);g.imageSmoothingEnabled=false;if(AXI.complete&&AXI.naturalWidth)g.drawImage(AXI,-2.5,-14);   /* mirrored so the head leads the clockwise spin */g.restore();
  g.save();g.translate(sh2,0);body(f,'#BE0101','#000',Math.max(4,f.r*.13));hpt(f,'#fff','#000');g.restore();};
 /* ===================== CROSSBOW ===================== */
 const XBI=new Image();XBI.src='assets/crossbow.png';
@@ -589,8 +589,8 @@ E.tick=dt=>{for(const f of F){if((f.id!=='sword'&&f.id!=='ssword'&&f.id!=='axe')
   for(const e of en){if(e.dead||e.hid||T()<(f.swHit.get(e)||0))continue;if(segd(e.x,e.y,me[0],me[1],me[2],me[3])<e.r+me[4]*.6){f.swHit.set(e,T()+.3);
    if(f.id==='axe'&&E.mv('axe','spin')){const cr=E.mv('axe','crit')&&rnd()*100<f.crit;
     if(cr){const cc=f.crit,tg=e,dm=s.critBase+s.critMul*cc;f.hs=T()+s.stop;f.frz=Math.max(f.frz||0,T()+s.stop);tg.frz=Math.max(tg.frz||0,T()+s.stop);f.crit+=s.critInc;f.shits++;f.swHit.set(tg,T()+s.stop+.3);
-     ring(tg.x,tg.y,40,'#fff',s.stop);ring(tg.x,tg.y,90,'#BE0101',s.stop);sh(2);
-     schedF(f,s.stop,()=>{if(tg.dead)return;if(dmg(f,tg,dm,{kb:260,snd:1,noifr:1})){E.sfx('axeCrit',1,1);spr('spark',tg.x,tg.y,2.2);burst(tg.x,tg.y,22,['#fff','#BE0101','#ffd84a'],460,5,0,.55);ring(tg.x,tg.y,150,'#BE0101',.4);sh(12);}});}
+     E.sfx('axeCrit',1,1);ring(tg.x,tg.y,40,'#fff',s.stop);ring(tg.x,tg.y,90,'#BE0101',s.stop);sh(2);
+     schedF(f,s.stop,()=>{if(tg.dead)return;if(dmg(f,tg,dm,{kb:260,snd:1,noifr:1})){spr('spark',tg.x,tg.y,2.2);burst(tg.x,tg.y,22,['#fff','#BE0101','#ffd84a'],460,5,0,.55);ring(tg.x,tg.y,150,'#BE0101',.4);sh(12);}});}
     else if(dmg(f,e,f.sdmg,{kb:120,snd:1})){f.shits++;f.crit+=s.critInc;spr('spark',e.x,e.y,1.2);E.sfx('xbowHit',1,jit(1,.06));}continue;}
    if(E.mv(f.id,'spin')&&dmg(f,e,f.sdmg,{kb:120,snd:1})){f.shits++;f.sdmg+=s.dmgInc;spr('spark',e.x,e.y,1.2);E.sfx('swordHit',1,jit(1,.06));}   /* main44 = successful Sword hit */}}}}};
 /* ===================== STICK ===================== */
