@@ -608,7 +608,7 @@ function lnEnd(f){const s=ST.lance;f.jst=0;f.jn=f.jt0+s.jint;f.n0=f.jt0;if(f.jn<
 const _tkLn=E.tick;E.tick=dt=>{_tkLn(dt);const s=ST.lance;for(const f of F){if(f.id!=='lance'||f.dead||f.dying||f.domHold)continue;
  if(f.lh===undefined){f.lh=0;f.sdir=1;f.pcd=0;f.swHit=new Map();f.sa=rnd()*6.283;f.jn=T()+s.jint;f.n0=T();f.jst=0;}
  f.next=f.jn;const en=foes(f);
- if(f.jst){f.invT=Math.max(f.invT||0,T()+.12);
+ if(f.jst){if(s.jdr>=100)f.invT=Math.max(f.invT||0,T()+.12);
   if(T()<f.jhold){f.vx=f.vy=0;f.jt0+=dt;f.frz=Math.max(f.frz||0,T()+.02);continue;}
   const el=T()-f.jt0,u=Math.max(0,Math.min(1,(el-s.jwind)/s.jacc)),v=s.jsp*(Math.exp(5*u)-1)/(Math.exp(5)-1);f.vx=f.jdx*v;f.vy=f.jdy*v;   /* stands still, then exponential ease-in */
   if(v>20&&(f.gh=(f.gh||0)-dt)<=0){f.gh=.022;fx({k:'ghost',x:f.x,y:f.y,r:f.r,c:f.fill,dur:.32});}
@@ -622,7 +622,7 @@ const _tkLn=E.tick;E.tick=dt=>{_tkLn(dt);const s=ST.lance;for(const f of F){if(f
    if(T()>=f.pcd&&E.mv('lance','parry'))for(const o of F){if(o===f||o.tm===f.tm)continue;const ws=wseg(o);if(!ws)continue;if(segHit(me,ws)<me[4]+ws[4]){f.sdir*=-1;f.pcd=T()+s.pcd;f.sa+=dth/n*-2;E.sfx('parry',1);spr('spark',(me[2]+ws[2])/2,(me[3]+ws[3])/2,1.6);burst((me[2]+ws[2])/2,(me[3]+ws[3])/2,10,['#fff','#ffd84a'],300,4,0,.4);sh(3);parried=true;break;}}
    if(parried)break;}}
  if(E.mv('lance','jab')){const me=lnSeg(f);for(const e of en){if(!lnAlive(e)||T()<(f.swHit.get(e)||0))continue;if(segd(e.x,e.y,me[0],me[1],me[2],me[3])<e.r+me[4]*.6){f.swHit.set(e,T()+.3);lnHit(f,e,0);}}}
- if(T()>=f.jn&&f.frz<=T()&&!f.tw&&!f.kb&&E.mv('lance','joust')&&en.some(lnAlive)){f.jst=1;f.jt0=T();f.jg=new Set();f.jwall=0;f.jhold=0;f.jdx=Math.cos(f.sa);f.jdy=Math.sin(f.sa);f.vx=f.vy=0;f.invT=T()+.2;E.sfx('lanceJoust',1,1);ring(f.x,f.y,f.r*1.7,'#FEE896',.3);burst(f.x,f.y,10,['#fff','#FEE896'],240,3,0,.3);}}};
+ if(T()>=f.jn&&f.frz<=T()&&!f.tw&&!f.kb&&E.mv('lance','joust')&&en.some(lnAlive)){f.jst=1;f.jt0=T();f.jg=new Set();f.jwall=0;f.jhold=0;f.jdx=Math.cos(f.sa);f.jdy=Math.sin(f.sa);f.vx=f.vy=0;if(s.jdr>=100)f.invT=T()+.2;E.sfx('lanceJoust',1,1);ring(f.x,f.y,f.r*1.7,'#FEE896',.3);burst(f.x,f.y,10,['#fff','#FEE896'],240,3,0,.3);}}};
 /* ===================== STICK ===================== */
 /* Modelled on the reference video: the stick hangs down, glows and vibrates while charging (spark lines at the tip), then sweeps in a wide arc
    leaving an afterimage fan. The hit itself does a little damage; the launched target then takes damage on every wall it hits.
