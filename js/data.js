@@ -867,7 +867,7 @@ SECTIONS.push({id:'lance',title:'Lance',char:true,name:'Lance',fill:'#FEE896',li
  ['aim','Lance aims at the nearest enemy instead of spinning (1 = yes)',0,'toggle'],['spin','Spin speed',5,'radians/s'],['aimTurn','Aiming turn rate',3.5,'radians/s'],['len','Lance length',180,'px'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s'],['pcd','Parry cooldown (no new parry for this long)',1,'seconds'],
  ['jint','Time between jousts',2,'seconds'],['jsp','Joust top speed',1950,'px/s'],['jdr','Joust damage reduction (100 = invincible)',100,'%'],['jwind','Joust: time standing still before moving',0.25,'seconds'],['jacc','Joust: time to reach full speed (exponential ease-in)',0.6,'seconds'],['jstop','Joust hit hitstop',0.25,'seconds'],['jextra','Extra wait before the next joust for every additional enemy hit by one joust',0.5,'seconds'],['jmax','Longest a joust can last once moving',1.2,'seconds']]});
 SECTIONS.push({id:'radiance',title:'Radiance',char:true,name:'Radiance',fill:'#B3ACAD',line:'#7D7779',text:'#2a2628',rndBl:1,stats:[
- ['hp','Health',1100,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['mv','Drift speed',60,'px/s'],['gap','Pause between attacks',0.9,'seconds'],
+ ['hp','Health',1100,'HP'],['sz','Size (compared to a normal ball)',1.5,'multiplier'],['ifr','Immunity frames after a hit',0.33,'seconds'],['mv','Drift speed',60,'px/s'],['gap','Pause between attacks',0.9,'seconds'],
  ['tfAt','Absolute Radiance: health fraction that triggers it',0.5,'fraction'],['tfT','Absolute Radiance: transformation time',2.2,'seconds'],['p2Mul','Absolute Radiance: damage multiplier',2,'multiplier'],['p2Q','Absolute Radiance: attack speed multiplier',1.3,'multiplier'],['p2At','Phase 1 part 2 starts at health fraction',0.75,'fraction'],['p4At','Absolute Radiance final part starts at health fraction',0.5,'fraction'],
  ['bbN','Beam Burst: bursts',3,'count'],['bbGap','Beam Burst: time between bursts',0.9,'seconds'],['bbTel','Beam Burst: warning time',0.45,'seconds'],['bbW','Beam Burst: beam width',34,'px'],['bbDmg','Beam Burst: damage per beam',54.4,'damage'],
  ['sbN','Sword Burst: swords',12,'count'],['sbForm','Sword Burst: time to form each sword',0.07,'seconds'],['sbSp','Sword Burst: sword speed',520,'px/s'],['sbCurve','Sword Burst: sword curve',0.55,'radians/s'],['sbDmg','Sword Burst: damage',51,'damage'],
@@ -1267,7 +1267,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V42';
+const VERSION='V42.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
