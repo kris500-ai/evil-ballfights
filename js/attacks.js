@@ -759,7 +759,7 @@ function rdBlade(x,y,a,len,al){g.save();g.translate(x,y);g.rotate(a);if(al!==und
  g.beginPath();g.moveTo(-h,0);g.lineTo(-h*.72,-w*.9);g.lineTo(-h*.52,-w*1.9);g.lineTo(-h*.44,-w*.8);g.lineTo(h,0);g.lineTo(-h*.44,w*.8);g.lineTo(-h*.52,w*1.9);g.lineTo(-h*.72,w*.9);g.closePath();
  const gd=g.createLinearGradient(-h,0,h,0);gd.addColorStop(0,'#d9d3c0');gd.addColorStop(.4,'#fffdf2');gd.addColorStop(1,'#ffffff');g.fillStyle=gd;g.fill();g.shadowBlur=0;g.lineWidth=2.2;g.strokeStyle='#2a2628';g.stroke();
  g.strokeStyle='rgba(125,119,121,.7)';g.lineWidth=1.4;g.beginPath();g.moveTo(-h*.4,0);g.lineTo(h*.85,0);g.stroke();g.beginPath();g.moveTo(-h*.72,0);g.lineTo(-h*.5,-w*.9);g.moveTo(-h*.72,0);g.lineTo(-h*.5,w*.9);g.stroke();g.restore();}
-const RSL=100;
+const RSL=100,GAP=22;
 function rdSword(f,x,y,a,sp,curve,dm,life){let hit=0;const mid=(h)=>[h.x,h.y];addH({k:'rsw',src:f,x,y,r:0,dmg:0,life,upd:(h,dt)=>{a+=curve*dt;h.x+=Math.cos(a)*sp*dt;h.y+=Math.sin(a)*sp*dt;h.a=a;
   const ca=Math.cos(a),sa=Math.sin(a),x0=h.x-ca*RSL/2,y0=h.y-sa*RSL/2,x1=h.x+ca*RSL/2,y1=h.y+sa*RSL/2;
   for(const o of foes(f)){if(o.dead||o.dying||o.hid)continue;if(segd(o.x,o.y,x0,y0,x1,y1)<9+o.r*.55){rdDmg(f,o,dm);burst(o.x,o.y,6,['#fff','#ffe9a8'],240,3,0,.3);h.life=0;return;}}
@@ -768,9 +768,8 @@ function rdSword(f,x,y,a,sp,curve,dm,life){let hit=0;const mid=(h)=>[h.x,h.y];ad
 function rSwordBurst(f){const S=ST.radiance,q=rdQ(f);rdBlink(f,...rdRnd());sh(3);
  for(let s=0;s<(f.ph2?2:1);s++)rdS(f,.1+s*1.1/q,()=>{const e=eN(f),da=e?Math.atan2(e.y-f.y,e.x-f.x):rnd()*6.283,C=E.fit(f.x+Math.cos(da)*(f.r+75),f.y+Math.sin(da)*(f.r+75),30),cx=C[0],cy=C[1],n=S.sbN,off=rnd()*6.283,dir=rnd()<.5?-1:1,t0=T(),ang=[];
   for(let i=0;i<n;i++)ang.push(off+dir*i*6.2832/n+(rnd()-.5)*.2);
-  fx({k:'rsbf',dur:n*S.sbForm+S.sbHold+.1,draw:(g2,k)=>{const el=T()-t0;for(let i=0;i<n;i++){const al=Math.min(1,Math.max(0,(el-i*S.sbForm)/.12));if(al<=0)continue;rdBlade(cx+Math.cos(ang[i])*RSL*.5,cy+Math.sin(ang[i])*RSL*.5,ang[i],RSL,al);}
-   const gl=g2.createRadialGradient(cx,cy,1,cx,cy,34);gl.addColorStop(0,'rgba(255,255,255,.9)');gl.addColorStop(1,'rgba(255,243,196,0)');g2.fillStyle=gl;g2.beginPath();g2.arc(cx,cy,34,0,7);g2.fill();}});
-  rdS(f,n*S.sbForm+S.sbHold,()=>{whoosh();sh(4);for(let i=0;i<n;i++)rdSword(f,cx+Math.cos(ang[i])*RSL*.5,cy+Math.sin(ang[i])*RSL*.5,ang[i],S.sbSp*q,S.sbCurve,S.sbDmg,3.5);});});}
+  fx({k:'rsbf',top:1,dur:n*S.sbForm+S.sbHold+.1,draw:(g2,k)=>{const el=T()-t0;const gl=g2.createRadialGradient(cx,cy,1,cx,cy,40);gl.addColorStop(0,'rgba(255,255,255,.55)');gl.addColorStop(1,'rgba(255,243,196,0)');g2.fillStyle=gl;g2.beginPath();g2.arc(cx,cy,40,0,7);g2.fill();for(let i=0;i<n;i++){const al=Math.min(1,Math.max(0,(el-i*S.sbForm)/.12));if(al<=0)continue;rdBlade(cx+Math.cos(ang[i])*(RSL*.5+GAP),cy+Math.sin(ang[i])*(RSL*.5+GAP),ang[i],RSL,al);}}});
+  rdS(f,n*S.sbForm+S.sbHold,()=>{whoosh();sh(4);for(let i=0;i<n;i++)rdSword(f,cx+Math.cos(ang[i])*(RSL*.5+GAP),cy+Math.sin(ang[i])*(RSL*.5+GAP),ang[i],S.sbSp*q,S.sbCurve,S.sbDmg,3.5);});});}
 function rRain(f){const S=ST.radiance,q=rdQ(f),G=f.ph2?S.srG2:S.srG;rdBlink(f,AR.x+AR.w*(.3+rnd()*.4),AR.y+AR.h*.3);
  for(let gi=0;gi<G;gi++)rdS(f,.1+gi*S.srGap/q,()=>{const cols=[...Array(S.srCols).keys()].sort(()=>rnd()-.5).slice(0,S.srN),sf=(rnd()-.5)*AR.w/S.srCols;
   for(const c of cols){const x=cl(AR.x+AR.w*(c+.5)/S.srCols+sf,AR.x+14,AR.x+AR.w-14),t0=T();fx({k:'rsg',low:1,dur:.4,draw:(g2,k)=>{g2.save();g2.globalAlpha=.6*(1-k);g2.strokeStyle='#fff3c4';g2.lineWidth=3;g2.beginPath();g2.moveTo(x,AR.y);g2.lineTo(x,AR.y+60+80*k);g2.stroke();g2.restore();}});
