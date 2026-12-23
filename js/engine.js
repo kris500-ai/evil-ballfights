@@ -160,7 +160,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  const adapted=!zs&&tg.ad&&tg.seen&&tg.seen.has(key);if(!zs&&tg.seen&&!tg.ad)tg.seen.add(key);
  if(tg.id==='mah'&&!zs){if(adapted)tg.hy=t+.45;else if(tg.ad)tg.hr=t+.45;}   /* yellow flash = adapted, red = not adapted */   /* Mahoraga remembers what hit him */
  if(tg.arm&&!o.pierce)n*=ST.wither.arMul;
- {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;if(sf&&sf.id==='zmart'&&sf.brk)n*=ST.zmart.brMul;if(sf&&sf.wkN>0&&sf.wkT>t){n*=sf.wkn;sf.wkN--;}}   /* Flowery's Prism Blow: weakened hits */   /* Kaizo Knight: configurable damage multiplier */
+ {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;if(sf&&sf.id==='zmart'&&sf.brk)n*=ST.zmart.brMul;if(sf&&sf.id==='radiance'&&sf.ph2)n*=ST.radiance.p2Mul;if(sf&&sf.wkN>0&&sf.wkT>t){n*=sf.wkn;sf.wkN--;}}   /* Flowery's Prism Blow: weakened hits */   /* Kaizo Knight: configurable damage multiplier */
  if(tg.pdr&&t<tg.pdr&&ST[tg.id]&&ST[tg.id].pfDR)n*=1-ST[tg.id].pfDR/100;   /* Grimm: damage reduction while puffed up */
  if(tg.id==='soul'&&tg.ym&&ST.soul.yVuln)n*=ST.soul.yVuln;   /* Yellow Soul: optional extra damage taken */
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;if(tg.jst&&tg.id==='lance')n*=1-ST.lance.jdr/100;if(tg.id==='asriel'&&tg.as2)n*=1-ST.asriel.p2dr/100;   /* Asriel's second phase: heavy damage resistance */   /* innate damage reduction (Knight) */
