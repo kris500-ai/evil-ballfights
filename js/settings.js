@@ -32,7 +32,8 @@ function audio(root){
   for(const q of Sfx.SOUNDS)if(q.cat===c.id)det.append(row('snd:'+q.id,q.label,{play:q.id,note:q.note?'('+q.note+')':''}));}
  root.append(det);}
 const LOG=[
-['V42.3',['Radiance: Wall of Light lasers are 3x thicker (192 px) and come a bit slower, with only about 1 to 2 warning lines shown ahead of the wall instead of 3 to 4.','Radiance: fixed the Sword Burst starburst drawing behind her. It is now in front of her.']],
+['V42.4',['Radiance: the Sword Burst starburst now forms directly on her, centered on her body and drawn over her, then shoots outward from there.']],
+ ['V42.3',['Radiance: Wall of Light lasers are 3x thicker (192 px) and come a bit slower, with only about 1 to 2 warning lines shown ahead of the wall instead of 3 to 4.','Radiance: fixed the Sword Burst starburst drawing behind her. It is now in front of her.']],
  ['V42.2',['Radiance: Wall of Light reworked into thick white lasers that strike down one after another across the arena, like Asriel Shocker Breaker sweeping wave.','Radiance: all swords are twice as long with a new blade design. Sword Burst now forms a starburst in front of her, drawn over her, before shooting outward.','Radiance: Light Orbs are bigger golden suns that home in hard but not perfectly, and explode on contact with a wall or an enemy.','Radiance: Spike Floor removed. Her first phase second part now just attacks a little faster. All her move names are capitalised.']],
  ['V42.1',['Radiance is now Ender Dragon sized (1.5x), with a new Size stat.']],
  ['V42',['New character: Radiance (Hollow Knight), Unbalanced, Mid SS. Starts as the Radiance with Beam Burst, Sword Burst, Sword Rain, Sword Wall, Wall of Light and Light Orbs, adding Spike Floor in her second part.','At half health she becomes Absolute Radiance: heals fully, deals double damage, attacks faster, and gains a smooth glowing aura. Her final part swaps in Big Beam and Orb Barrage.']],

@@ -766,7 +766,7 @@ function rdSword(f,x,y,a,sp,curve,dm,life){let hit=0;const mid=(h)=>[h.x,h.y];ad
   if(Math.hypot(h.x-(AR.x+AR.w/2),h.y-(AR.y+AR.h/2))>Math.hypot(AR.w,AR.h)/2+RSL+60)h.life=0;},
  draw:(g2,h)=>{rdBlade(h.x,h.y,h.a===undefined?a:h.a,RSL);}});}
 function rSwordBurst(f){const S=ST.radiance,q=rdQ(f);rdBlink(f,...rdRnd());sh(3);
- for(let s=0;s<(f.ph2?2:1);s++)rdS(f,.1+s*1.1/q,()=>{const e=eN(f),da=e?Math.atan2(e.y-f.y,e.x-f.x):rnd()*6.283,C=E.fit(f.x+Math.cos(da)*(f.r+75),f.y+Math.sin(da)*(f.r+75),30),cx=C[0],cy=C[1],n=S.sbN,off=rnd()*6.283,dir=rnd()<.5?-1:1,t0=T(),ang=[];
+ for(let s=0;s<(f.ph2?2:1);s++)rdS(f,.1+s*1.1/q,()=>{const e=eN(f),da=e?Math.atan2(e.y-f.y,e.x-f.x):rnd()*6.283,cx=f.x,cy=f.y,n=S.sbN,off=rnd()*6.283,dir=rnd()<.5?-1:1,t0=T(),ang=[];
   for(let i=0;i<n;i++)ang.push(off+dir*i*6.2832/n+(rnd()-.5)*.2);
   fx({k:'rsbf',top:1,dur:n*S.sbForm+S.sbHold+.1,draw:(g2,k)=>{const el=T()-t0;const gl=g2.createRadialGradient(cx,cy,1,cx,cy,40);gl.addColorStop(0,'rgba(255,255,255,.55)');gl.addColorStop(1,'rgba(255,243,196,0)');g2.fillStyle=gl;g2.beginPath();g2.arc(cx,cy,40,0,7);g2.fill();for(let i=0;i<n;i++){const al=Math.min(1,Math.max(0,(el-i*S.sbForm)/.12));if(al<=0)continue;rdBlade(cx+Math.cos(ang[i])*(RSL*.5+GAP),cy+Math.sin(ang[i])*(RSL*.5+GAP),ang[i],RSL,al);}}});
   rdS(f,n*S.sbForm+S.sbHold,()=>{whoosh();sh(4);for(let i=0;i<n;i++)rdSword(f,cx+Math.cos(ang[i])*(RSL*.5+GAP),cy+Math.sin(ang[i])*(RSL*.5+GAP),ang[i],S.sbSp*q,S.sbCurve,S.sbDmg,3.5);});});}
