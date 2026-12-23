@@ -612,7 +612,7 @@ const _tkLn=E.tick;E.tick=dt=>{_tkLn(dt);const s=ST.lance;for(const f of F){if(f
   if(T()<f.jhold){f.vx=f.vy=0;f.jt0+=dt;f.frz=Math.max(f.frz||0,T()+.02);continue;}
   const el=T()-f.jt0,u=Math.max(0,Math.min(1,(el-s.jwind)/s.jacc)),v=s.jsp*(Math.exp(5*u)-1)/(Math.exp(5)-1);f.vx=f.jdx*v;f.vy=f.jdy*v;   /* stands still, then exponential ease-in */
   if(v>20&&(f.gh=(f.gh||0)-dt)<=0){f.gh=.022;fx({k:'ghost',x:f.x,y:f.y,r:f.r,c:f.fill,dur:.32});}
-  const me=lnSeg(f);for(const e of en){if(!lnAlive(e)||f.jg.has(e))continue;if(segd(e.x,e.y,me[0],me[1],me[2],me[3])<e.r+me[4]*.6||Math.hypot(e.x-f.x,e.y-f.y)<e.r+f.r){f.jg.add(e);const hs=s.jstop||0;f.jhold=T()+hs;e.frz=Math.max(e.frz||0,T()+hs);E.sfx('axeCrit',1,1);ring(e.x,e.y,40,'#fff',hs||.2);ring(e.x,e.y,90,'#FEE896',hs||.2);sh(2);schedF(f,hs,()=>{if(!e.dead)lnHit(f,e,1);});}}
+  const me=lnSeg(f);for(const e of en){if(!lnAlive(e)||f.jg.has(e))continue;if(segd(e.x,e.y,me[0],me[1],me[2],me[3])<e.r+me[4]*.6){f.jg.add(e);const hs=s.jstop||0;f.jhold=T()+hs;e.frz=Math.max(e.frz||0,T()+hs);E.sfx('axeCrit',1,1);ring(e.x,e.y,40,'#fff',hs||.2);ring(e.x,e.y,90,'#FEE896',hs||.2);sh(2);schedF(f,hs,()=>{if(!e.dead)lnHit(f,e,1);});}}
   if(f.jwall||T()-f.jt0>s.jwind+s.jmax)lnEnd(f);continue;}
  if(f.hs&&T()<f.hs)continue;
  if(s.aim){let b=null,bd=1e9;for(const e of en){if(!lnAlive(e))continue;const d=Math.hypot(e.x-f.x,e.y-f.y);if(d<bd){bd=d;b=e;}}
