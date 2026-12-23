@@ -109,7 +109,8 @@ function tlHit(src,tg){const k=tlRoot(src);if(!k||k===tg)return;tg.lk=k;tg.lkT=t
 const tlDot=f=>'<span class="dot'+(f.id==='soul'?' heart':f.id==='psoul'?' heart grey':'')+'" style="background:'+f.fill+';border-color:'+f.line+'"></span>';
 function tlUI(){if(TLUI)return TLUI;TLUI=document.createElement('div');TLUI.id='timeline';TLUI.innerHTML='<button class="tlh" aria-expanded="true"><span class="tlc">\u25BE</span> Timeline</button><div class="tll" aria-live="polite"></div>';document.body.append(TLUI);TLUI.querySelector('.tlh').onclick=()=>{const c=TLUI.classList.toggle('col');TLUI.querySelector('.tlh').setAttribute('aria-expanded',!c);};if(innerWidth<1000)TLUI.classList.add('col');return TLUI;}
 function tlDeath(f){const ui=tlUI(),k=f.lk&&t-f.lkT<12&&f.lk!==f?f.lk:null,box=ui.querySelector('.tll');
- const row=document.createElement('div');row.className='tle';row.innerHTML=tlDot(f)+' <b class="tlv">'+f.name+'</b>'+(k?' was slain by '+tlDot(k)+' <b class="tlk">'+k.name+'</b>'+(f.lkL?' using '+f.lkL:'')+'.':' was eliminated.')+' <i>'+Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+'</i>';
+ const row=document.createElement('div');row.className='tle';const tc=o=>(!FFAM&&!BOSS&&o&&TEAMS[o.tm])?' style="color:'+TEAMS[o.tm].c+'"':'';
+ row.innerHTML=tlDot(f)+' <b class="tlv"'+tc(f)+'>'+f.name+'</b>'+(k?' was slain by '+tlDot(k)+' <b class="tlk"'+tc(k)+'>'+k.name+'</b>'+(f.lkL?' using '+f.lkL:'')+'.':' was eliminated.')+' <i>'+Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+'</i>';
  box.append(row);box.scrollTop=box.scrollHeight;}
 E.tlClear=()=>{if(TLUI)TLUI.querySelector('.tll').innerHTML='';};
 if(TLON)tlUI();
