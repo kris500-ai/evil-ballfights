@@ -658,7 +658,8 @@ const _tkHo=E.tick;E.tick=dt=>{_tkHo(dt);const S=ST.hornet,t=T();for(const f of 
  if(!b)continue;
  const a=Math.atan2(b.y-f.y,b.x-f.x);f.slN=t+S.slCd;f.swT=t;f.swD=-(f.swD||1);f.fa=a;f.lab='NEEDLE';hoSlashFx(f,a,reach,f.swD);let n=0;
  for(const o of foes(f)){if(o.dead||o.dying||o.hid)continue;const d=Math.hypot(o.x-f.x,o.y-f.y);if(d>reach+o.r)continue;const ad=Math.abs(rotD(a,Math.atan2(o.y-f.y,o.x-f.x)));if(ad>S.slArc+Math.asin(Math.min(1,o.r/Math.max(d,1))))continue;
-  if(dmg(f,o,S.nd,{snd:1,kb:70})){n++;hoGain(f);spr('spark',o.x,o.y,.9);E.sfx('swordHit',1,jit(1,.06));}}
+  if(dmg(f,o,S.nd,{snd:1,kb:70})){n++;spr('spark',o.x,o.y,.9);E.sfx('swordHit',1,jit(1,.06));}}
+ if(n)hoGain(f);   /* one silk per swing, however many enemies it hits */
  if(n)burst(f.x+Math.cos(a)*reach*.8,f.y+Math.sin(a)*reach*.8,6,['#fff','#e9d7de'],220,3,0,.3);}};
 /* ---- skills ---- */
 const hoSk=(fn,dur,cost,bind)=>[(f,tg)=>{const S=ST.hornet;f.silk=Math.max(0,(f.silk||0)-cost(S));if(bind)f.skN=0;else f.skN=(f.skN||0)+1;f.skAct=1;f.skMax=T()+dur(S)+2.5;f.qi=(rnd()*97)|0;f.vx=f.vy=0;fn(f,tg||eN(f));},dur];
@@ -732,7 +733,6 @@ function hBind(f){const S=ST.hornet;f.po='bind';f.pb=1;f.frz=T()+S.bindT+.15;con
   if(f.hp<hp0-.1){f.pb=0;h.life=0;flt('INTERRUPTED','#fff',f);hoEnd(f);return;}
   if(T()-t0>=S.bindT){f.pb=0;h.life=0;const n=Math.min(f.mx-f.hp,S.bindHeal);f.hp+=n;if(n>0)flt('+'+Math.round(n),'#fff',f);ring(f.x,f.y,f.r*2.2,'#fff',.35);burst(f.x,f.y,14,['#fff','#e9d7de'],260,4,0,.5);hoEnd(f);}}});}
 IMPL.hornet={spear:hoSk(hSpear,s=>1.6,s=>s.cost),storm:hoSk(hStorm,s=>s.tsN*s.tsInt+.5,s=>s.cost),stitch:hoSk(hStitch,s=>s.csT+.9,s=>s.cost),dart:hoSk(hDart,s=>s.sdWind+s.sdD/s.sdSp+.8,s=>s.cost),rage:hoSk(hRage,s=>s.rrCharge+s.rrDelay+.9,s=>s.cost),nails:hoSk(hNails,s=>s.pnWait+.9,s=>s.cost),bind:hoSk(hBind,s=>s.bindT+.3,s=>s.bindCost,1)};
-{const _hc=E.cond;E.cond=(f,id)=>{if(f.id==='hornet'){const S=ST.hornet;if(id==='bind')return hoBindOK(f);if((f.silk||0)<S.cost)return false;return !(hoBindOK(f)&&f.hp<f.mx*.7);}return _hc?_hc(f,id):true;};}
 /* ===================== STICK ===================== */
 /* Modelled on the reference video: the stick hangs down, glows and vibrates while charging (spark lines at the tip), then sweeps in a wide arc
    leaving an afterimage fan. The hit itself does a little damage; the launched target then takes damage on every wall it hits.
@@ -2270,6 +2270,7 @@ function cMael(f){const S=ST.calamitas;let tk=0,x=f.x,y=f.y;f.mael=1;addH({k:'cm
  draw:(g,h)=>{g.save();const R=S.mlR;const gr=g.createRadialGradient(x,y,6,x,y,R);gr.addColorStop(0,'rgba(20,0,0,.8)');gr.addColorStop(.6,'rgba(160,20,30,.35)');gr.addColorStop(1,'rgba(255,60,60,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,R,0,7);g.fill();g.strokeStyle='rgba(255,120,100,.6)';g.lineWidth=3;for(let i=0;i<4;i++){g.beginPath();g.arc(x,y,R*(.25+i*.2),T()*3+i*1.7,T()*3+i*1.7+3);g.stroke();}g.restore();}});}
 IMPL.calamitas={darts:cT(cDarts,s=>4),hell:cT(cHell,s=>4),giga2:cT((f,fin)=>cGiga(f,fin,2),s=>4),giga4:cT((f,fin)=>cGiga(f,fin,4),s=>6),charge4:cT((f,fin)=>cCharge(f,fin,4),s=>6),charge2:cT((f,fin)=>cCharge(f,fin,2),s=>4)};
 const _cPrev=E.cond;E.cond=(f,id)=>{if(f.id==='calamitas')return !f.atk&&!f.bh&&!f.busy&&CYC[f.ci||0]===id;return _cPrev?_cPrev(f,id):true;};
+{const _hc=E.cond;E.cond=(f,id)=>{if(f.id==='hornet'){const S=ST.hornet;if(id==='bind')return hoBindOK(f);if((f.silk||0)<S.cost)return false;return !(hoBindOK(f)&&f.hp<f.mx*.7);}return _hc?_hc(f,id):true;};}
 /* event queue triggered by health */
 const cEv=[[1.01,'intro'],[.75,'bh1'],[.5,'bh2'],[.3,'bh3'],[.2,'sk'],[.1,'bh4']];
 function cRun(f,k,fin){const S=ST.calamitas;if(k==='intro')cBH(f,0,fin);else if(k==='bh1')cBH(f,1,fin);else if(k==='bh2')cBH(f,2,()=>{cBros(f);fin();});else if(k==='bh3')cBH(f,3,()=>{cMael(f);fin();});else if(k==='sk'){cSeekers(f);fin();}else if(k==='bh4')cBH(f,4,fin);}
