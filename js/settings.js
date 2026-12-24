@@ -5,16 +5,16 @@ const pct=k=>Math.round(Sfx.lv(k)*100);
 function row(key,label,opt){opt=opt||{};
  const r=document.createElement('div');r.className='srow'+(opt.sub?' sub':'');
  const nm=document.createElement('span');nm.className='sn';nm.innerHTML=label+(opt.note?' <em>'+opt.note+'</em>':'');
- const sl=document.createElement('input');sl.type='range';sl.min=0;sl.max=100;sl.step=1;sl.setAttribute('aria-label',label+' volume');
+ const sl=document.createElement('input');sl.type='range';sl.min=0;sl.max=opt.max||100;sl.step=1;sl.setAttribute('aria-label',label+' volume');
  const out=document.createElement('b');out.className='sv';
  const mute=document.createElement('button');mute.textContent='Mute';mute.title='Silence this completely';
  const sys=document.createElement('button');sys.textContent='System';sys.title='Back to the default level (100%, not muted)';
- const refresh=()=>{const m=!!Sfx.cfg.mu[key];sl.value=pct(key);out.textContent=m?'MUTED':pct(key)+'%';mute.className=m?'on':'';r.classList.toggle('muted',m);};
+ const inst=key.slice(0,3)==='ch:';const refresh=()=>{const m=Sfx.muted(key);sl.value=pct(key);out.textContent=m?'MUTED':pct(key)+'%';mute.className=m?'on':'';r.classList.toggle('muted',m);};
  sl.oninput=()=>{Sfx.cfg.lv[key]=sl.value/100;Sfx.save();refresh();};
- mute.onclick=()=>{if(Sfx.cfg.mu[key])delete Sfx.cfg.mu[key];else Sfx.cfg.mu[key]=true;Sfx.save();refresh();};
- sys.onclick=()=>{delete Sfx.cfg.lv[key];delete Sfx.cfg.mu[key];Sfx.save();refresh();};
+ mute.onclick=()=>{if(inst)Sfx.cfg.mu[key]=!Sfx.muted(key);else if(Sfx.cfg.mu[key])delete Sfx.cfg.mu[key];else Sfx.cfg.mu[key]=true;Sfx.save();refresh();};
+ sys.onclick=()=>{if(inst){Sfx.cfg.lv[key]=1;Sfx.cfg.mu[key]=false;}else{delete Sfx.cfg.lv[key];delete Sfx.cfg.mu[key];}Sfx.save();refresh();};
  r.append(nm,sl,out,mute,sys);
- if(opt.play){const p=document.createElement('button');p.textContent='Play';p.className='pl';p.title='Test this sound at its current level';p.onclick=()=>{Sfx.unlock();Sfx.fire(opt.play);};r.append(p);}
+ if(opt.play){const p=document.createElement('button');p.textContent='Play';p.className='pl';p.title='Test this sound at its current level';p.onclick=()=>{Sfx.unlock();Sfx.fire(opt.play,undefined,undefined,opt.owner);};r.append(p);}
  else{const sp=document.createElement('span');r.append(sp);}
  refresh();return r;}
 function audio(root){
@@ -27,12 +27,21 @@ function audio(root){
  for(const c of Sfx.CATS.filter(c=>c.char))root.append(row('cat:'+c.id,c.label,{sub:1}));
  const rs=document.createElement('div');rs.className='row';const b=document.createElement('button');b.textContent='Reset all audio';b.onclick=()=>{if(confirm('Put every audio level back to default?')){Sfx.cfg={lv:{},mu:{}};Sfx.save();render();}};rs.append(b);root.append(rs);
  const det=document.createElement('details');det.className='adv';const sm=document.createElement('summary');sm.textContent='Advanced';det.append(sm);
- const dn=document.createElement('p');dn.className='note';dn.textContent='Every sound effect in the game, with its own level.';det.append(dn);
- let sepDone=false;for(const c of [...Sfx.CATS.filter(c=>!c.char),...Sfx.CATS.filter(c=>c.char)]){if(c.char&&!sepDone){sepDone=true;det.append(sep('Characters'));}const hh=document.createElement('h3');hh.textContent=c.label;det.append(hh);
-  for(const q of Sfx.SOUNDS)if(q.cat===c.id)det.append(row('snd:'+q.id,q.label,{play:q.id,note:q.note?'('+q.note+')':''}));}
+ const dn=document.createElement('p');dn.className='note';dn.textContent='Every sound in the game with its own level, up to 300%. Shared sounds come first, then one section per character listing the sounds that character uses. A sound used by several characters has a separate slider in each of their sections, so you can tune one character without touching the others.';det.append(dn);
+ const own=new Set();for(const c in Sfx.USE)for(const i of Sfx.USE[c])own.add(i);
+ const GEN=new Set(['hit','thudS','thudB','bump','wall','tick','zap','whoosh','slash','clone','ratchet','parry']);
+ det.append(sep('Shared sounds'));
+ for(const c of Sfx.CATS.filter(c=>!c.char)){const list=Sfx.SOUNDS.filter(q=>q.cat===c.id&&(GEN.has(q.id)||!own.has(q.id)));if(!list.length)continue;const hh=document.createElement('h3');hh.textContent=c.label;det.append(hh);
+  for(const q of list)det.append(row('snd:'+q.id,q.label,{play:q.id,max:300,note:q.note?'('+q.note+')':''}));}
+ det.append(sep('Characters'));
+ for(const sc of SECTIONS.filter(x=>x.char)){const ids=Sfx.USE[sc.id]||[];const cd=document.createElement('details');cd.className='chd';const cs=document.createElement('summary');cs.textContent=sc.title+' ('+ids.length+')';cd.append(cs);
+  if(!ids.length){const p=document.createElement('p');p.className='note';p.textContent='No sounds of its own yet. It only uses the shared sounds above.';cd.append(p);}
+  for(const id of ids){const q=Sfx.byId[id];if(q)cd.append(row(Sfx.inst(id,sc.id),q.label,{play:id,owner:sc.id,max:300,note:q.note?'('+q.note+')':''}));}
+  det.append(cd);}
  root.append(det);}
 const LOG=[
-['V44.3',['Sisyphus Prime: Clap shockwave now starts translucent and fades out as it travels, has rounded ends, and its ends fade to transparent.']],
+['V45',['Roaring Knight and Kaizo Knight: Star Storm now has its own sounds from your clip: the purple beam plays as the storm opens, and every exploding star plays one explosion.','Audio settings, Advanced: the sliders now go up to 300%. After the shared sounds there is one section per character listing the sounds it uses; a sound used by several characters has a separate slider in each character section. Until you move a character slider it follows the old shared level of that sound.','New audio is now added at 30% volume.']],
+ ['V44.3',['Sisyphus Prime: Clap shockwave now starts translucent and fades out as it travels, has rounded ends, and its ends fade to transparent.']],
  ['V44.2',['Minos Prime and Sisyphus Prime: Ground Slam shockwave is much thicker, crosses the whole arena, and deals damage plus noticeable knockback.','Sisyphus Prime: Clap shockwave reworked into a thick curved wave, like the one in Ultrakill, that travels toward the enemy across the arena with damage and knockback.','Sisyphus Prime: Explosion is far bigger and more intense, in yellow, covering almost the whole arena. The glint explosion is also much bigger, and his uppercut throws enemies farther.']],
  ['V44.1',['Sisyphus Prime: Roundhouse Kick reach is much bigger (3.2x his size, was 1.7x).','Minos Prime and Sisyphus Prime: Ground Slam shockwaves are now an expanding white ring with a very thick border that starts translucent and fades as it grows.','Sisyphus Prime: Clap now sends a large vertical shockwave that sweeps across the arena toward the enemy, like a wall of light.']],
  ['V44',['New character: Sisyphus Prime (Ultrakill), Unbalanced, Mid S. A bigger, tougher Minos Prime at 75% opacity: Uppercut Combo with a predicted glint explosion, four-hit Sumo Combo, Clap, two-stage Explosion, Overhead, Ground Slam and Roundhouse Kick.','Below half health he shouts YES! THAT IS IT!, gains orange flames and a pulsing red aura, and attacks 35% faster.','Pure Vessel buffed to Mid S (damage +15%). Plasmidia nerfed to Low S (damage -4.5%). Minos Prime nerfed to Low S (damage -5%) and is now 75% opacity.']],

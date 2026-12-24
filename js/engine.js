@@ -43,7 +43,7 @@ const rnd=E.rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let x=Math.imul(seed^seed>>>
 const IM={};for(const k in SPRITES){const s=SPRITES[k];s.tot=s.d.reduce((a,b)=>a+b,0);IM[k]=new Image();IM[k].src='assets/'+k+'.png';}
 /* ---- audio: every effect has an id in sfx.js (levels are set on settings.html) ---- */
 const live=()=>Sfx.live(),jit=(b,w)=>b+(Math.random()-.5)*w;
-const snd=(id,a,b)=>{if(!E.ff&&live()&&t-(LS[id]??-1)>.05){LS[id]=t;Sfx.fire(id,a,b);}};
+const snd=(id,a,b)=>{const o=E.so;E.so=null;if(!E.ff&&live()&&t-(LS[id]??-1)>.05){LS[id]=t;Sfx.fire(id,a,b,o);}};   /* E.so = the character that owns this sound (set just before the call) */
 E.thud=big=>snd(big?'thudB':'thudS');E.zap=()=>snd('zap');E.whoosh=()=>snd('whoosh');E.ratchet=()=>snd('ratchet');E.slash=v=>snd('slash',v);
 const cloneSnd=()=>snd('clone'),wallSnd=()=>snd('wall'),hitSnd=()=>snd('hit'),tickSnd=()=>snd('tick');
 E.parry=()=>snd('parry');E.bump=()=>snd('bump');E.sfx=(id,v,r)=>snd(id,v,r);
@@ -119,7 +119,7 @@ function die(f){if(f.dead||f.dying)return;if(PV&&f.pvk&&f.deathDone){f.pvk=0;f.d
  if(f.id==='flowery'&&!f.deathDone&&!over&&!f.minion&&E.fwDeath&&E.fwDeath(f))return;   /* Flowery becomes Omega Flowery */
 if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo and Sukuna cannot die while their domain is ready */
  if(f.id==='kaizo'&&!f.deathDone&&!over&&!f.minion&&E.mv('kaizo','desp')&&!E.dom&&t>=E.domCdEnd&&E.kDomain){E.kDomain(f);return;}   /* Kaizo Knight: Starfall (a domain) opens when he is killed */
- if(f.id==='wither'&&!f.deathDone&&!over&&!f.minion&&E.mv('wither','death')){f.dying=1;f.hp=0;f.gen++;f.frz=t+ST.wither.ddT+.3;f.chg=t;f.chgT=ST.wither.ddT;f.vx=f.vy=0;f.wth=0;E.sfx('wDeath',1,1,'wd');
+ if(f.id==='wither'&&!f.deathDone&&!over&&!f.minion&&E.mv('wither','death')){f.dying=1;f.hp=0;f.gen++;f.frz=t+ST.wither.ddT+.3;f.chg=t;f.chgT=ST.wither.ddT;f.vx=f.vy=0;f.wth=0;(E.so='wither',E.sfx('wDeath',1,1,'wd'));
   E.bk=bsOf(f);sched(ST.wither.ddT,()=>{if(f.dead)return;E.expl(f,f.x,f.y,ST.wither.ddR,ST.wither.ddDmg,1);f.dying=0;f.deathDone=1;die(f);});E.bk=1;return;}
  if(f.id==='frieren'&&!f.deathDone&&!over&&!f.minion&&E.frDeath&&E.mv('frieren','death')){E.frDeath(f);return;}
  if(f.id==='asriel'&&!f.deathDone&&!over&&!f.minion&&E.asDeath&&E.asDeath(f))return;   /* Asriel: Hyper Goner between phases, Angel of Death before the end */
@@ -167,7 +167,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;if(tg.jst&&tg.id==='lance')n*=1-ST.lance.jdr/100;if(tg.id==='asriel'&&tg.as2)n*=1-ST.asriel.p2dr/100;   /* Asriel's second phase: heavy damage resistance */   /* innate damage reduction (Knight) */
  if((tg.id==='assbear'||tg.id==='cybear')&&n>0)n=ST[tg.id].flat;   /* bears take a flat amount per hit */
  let kzb=0;if(tg.id==='kaizo'&&!o.tru&&!tg.dying&&ST.kaizo.blkN>0){const K=ST.kaizo;   /* Kaizo Knight block: some hits normally, then the next few at a high damage reduction */
-  if(tg.blk>0){kzb=1;n*=1-K.blkDR/100;tg.blk--;tg.bhit=t+.3;E.ring(tg.x,tg.y,tg.r+22,'#cfe0ff',.3);burst(tg.x,tg.y,10,['#fff','#85a2fd'],260,3,0,.4);E.sfx('kzBlock',1,.92+Math.random()*.16);if(tg.blk<=0){tg.bbrk=t;E.sh=Math.max(E.sh,4);}}
+  if(tg.blk>0){kzb=1;n*=1-K.blkDR/100;tg.blk--;tg.bhit=t+.3;E.ring(tg.x,tg.y,tg.r+22,'#cfe0ff',.3);burst(tg.x,tg.y,10,['#fff','#85a2fd'],260,3,0,.4);(E.so='kaizo',E.sfx('kzBlock',1,.92+Math.random()*.16));if(tg.blk<=0){tg.bbrk=t;E.sh=Math.max(E.sh,4);}}
   else{tg.bc=(tg.bc||0)+1;if(tg.bc>=K.blkAfter){tg.bc=0;tg.blk=Math.round(K.blkN);tg.bup=t;E.ring(tg.x,tg.y,tg.r+30,'#85a2fd',.4);}}}
  if(tg.domActive&&ST[tg.id]&&ST[tg.id].domDR)n*=1-ST[tg.id].domDR/100;   /* domain casters take reduced damage instead of being invulnerable */
  if(o.tru)n=n00;   /* true damage (Unlife Redeath): ignores every damage reduction and block */
@@ -387,7 +387,7 @@ function enterFocus(f){if(over||!f)return;FOCBACK=null;FOC=focTarget(f);CAM.x=FO
 function exitFocus(){FOC=null;FOCBACK=null;document.body.classList.remove('focus');document.body.classList.remove('showbar');if(FUI)FUI.style.display='none';}
 /* Focus Mode: sounds get quieter with distance from the focused fighter and are silent far away */
 E.sndGain=()=>{if(!FOC||!E.sp||!isFinite(E.sp.x))return 1;const d=Math.hypot(E.sp.x-FOC.x,E.sp.y-FOC.y),r0=CW/ZOOM*.5,r1=r0*2.6,k=cl((d-r0)/(r1-r0),0,1);return k>=1?0:Math.pow(1-k,2);};
-{const g0=Sfx.gain;if(typeof g0==='function')Sfx.gain=function(id){return g0.call(Sfx,id)*E.sndGain();};}
+{const g0=Sfx.gain;if(typeof g0==='function')Sfx.gain=function(id,o){return g0.call(Sfx,id,o)*E.sndGain();};}
 function focusTick(){if(!FOC)return null;if(over){exitFocus();return null;}   /* match over: full arena comes back */
  const D=E.dom,domIn=(o)=>o===D.f||(D.ph==='active'?D.inside.has(o):Math.hypot(o.x-D.cx,o.y-D.cy)<D.Rmax+o.r*.3);
  if(D&&!D.f.dead){   /* a domain is up: stay with someone inside it; if the focused fighter is outside, watch the caster until it ends */

@@ -375,3 +375,5 @@ body.soulmode #timeline{display:none}
 /* V38.3: Everyone button: a white and gold moving gradient inside a 4 pointed pixel star */
 .card.ever .evstar{display:inline-block;width:26px;height:26px;flex:none;background:linear-gradient(110deg,#fff 0%,#ffe27a 20%,#e0a800 40%,#fff 55%,#ffd84a 75%,#fff 100%);background-size:300% 100%;animation:evmove 2.2s linear infinite;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v2h1v1h1v1h2v1H7v1H6v1H5v2H4V7H3V6H2V5H0V4h2V3h1V2h1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v2h1v1h1v1h2v1H7v1H6v1H5v2H4V7H3V6H2V5H0V4h2V3h1V2h1z'/%3E%3C/svg%3E") center/contain no-repeat;image-rendering:pixelated}
 @keyframes evmove{from{background-position:0 0}to{background-position:300% 0}}
+
+details.chd{margin:8px 0;border:2px solid #444;padding:4px 12px}details.chd summary{cursor:pointer;font:700 10px "Press Start 2P","Courier New",monospace;padding:8px 0}details.chd[open]{border-color:var(--line)}
