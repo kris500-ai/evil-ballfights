@@ -167,7 +167,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;if(tg.jst&&tg.id==='lance')n*=1-ST.lance.jdr/100;if(tg.id==='asriel'&&tg.as2)n*=1-ST.asriel.p2dr/100;   /* Asriel's second phase: heavy damage resistance */   /* innate damage reduction (Knight) */
  if((tg.id==='assbear'||tg.id==='cybear')&&n>0)n=ST[tg.id].flat;   /* bears take a flat amount per hit */
  let kzb=0;if(tg.id==='kaizo'&&!o.tru&&!tg.dying&&ST.kaizo.blkN>0){const K=ST.kaizo;   /* Kaizo Knight block: some hits normally, then the next few at a high damage reduction */
-  if(tg.blk>0){kzb=1;n*=1-K.blkDR/100;tg.blk--;tg.bhit=t+.3;E.ring(tg.x,tg.y,tg.r+22,'#cfe0ff',.3);burst(tg.x,tg.y,10,['#fff','#85a2fd'],260,3,0,.4);(E.so='kaizo',E.sfx('kzBlock',1,.92+Math.random()*.16));if(tg.blk<=0){tg.bbrk=t;E.sh=Math.max(E.sh,4);}}
+  if(tg.blk>0){kzb=1;n*=1-K.blkDR/100;tg.blk--;tg.bhit=t+.3;E.ring(tg.x,tg.y,tg.r+22,'#cfe0ff',.3);burst(tg.x,tg.y,10,['#fff','#85a2fd'],260,3,0,.4);(E.so='kaizo',E.sfx('kzMetal',1,.92+Math.random()*.16));if(tg.blk<=0){tg.bbrk=t;E.sh=Math.max(E.sh,4);}}
   else{tg.bc=(tg.bc||0)+1;if(tg.bc>=K.blkAfter){tg.bc=0;tg.blk=Math.round(K.blkN);tg.bup=t;E.ring(tg.x,tg.y,tg.r+30,'#85a2fd',.4);}}}
  if(tg.domActive&&ST[tg.id]&&ST[tg.id].domDR)n*=1-ST[tg.id].domDR/100;   /* domain casters take reduced damage instead of being invulnerable */
  if(o.tru)n=n00;   /* true damage (Unlife Redeath): ignores every damage reduction and block */

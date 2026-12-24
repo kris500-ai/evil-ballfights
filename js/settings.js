@@ -40,7 +40,8 @@ function audio(root){
   det.append(cd);}
  root.append(det);}
 const LOG=[
-['V45.2',['Roaring Knight and Kaizo Knight: the Star Storm beam sound now fades out right after the last star bursts, so nothing lingers after the storm.']],
+['V45.3',['Kaizo Knight: blocks now play metal_hit (the glass block sound stays for Hollow Knight, Pure Vessel, Lace, Lost Lace and Stick).','Roaring Knight and Kaizo Knight: Sword Tunnel now plays a rapid fallingsword cue as each blade spawns, with cut and cut2 mixed in, and a heavy cut as the finishing slash. New sounds are added at 30% volume.']],
+ ['V45.2',['Roaring Knight and Kaizo Knight: the Star Storm beam sound now fades out right after the last star bursts, so nothing lingers after the storm.']],
  ['V45.1',['Roaring Knight and Kaizo Knight: Star Storm sounds rebuilt from the Deltarune sound files. The beam is the pitched-down star_explosion_close and pulse tones with a bomb rumble under a drawpower charge-up, tuned to match the tones in your clip; each star burst layers boxbreak, bomb and badexplosion. Both are added at 30% volume.']],
  ['V45',['Roaring Knight and Kaizo Knight: Star Storm now has its own sounds from your clip: the purple beam plays as the storm opens, and every exploding star plays one explosion.','Audio settings, Advanced: the sliders now go up to 300%. After the shared sounds there is one section per character listing the sounds it uses; a sound used by several characters has a separate slider in each character section. Until you move a character slider it follows the old shared level of that sound.','New audio is now added at 30% volume.']],
  ['V44.3',['Sisyphus Prime: Clap shockwave now starts translucent and fades out as it travels, has rounded ends, and its ends fade to transparent.']],
