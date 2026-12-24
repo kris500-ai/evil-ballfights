@@ -232,11 +232,13 @@ const swDraw=(g,h)=>{g.save();g.globalAlpha=Math.min(1,(T()-h.t0)*8);{const p=KP
 function kStar(f,e0){const K=KS(f),N=LONG?K.starNL:K.starN,VM=LONG?K.starVL:1,DM=LONG?2.2:1,a0=Math.atan2(e0.y-f.y,e0.x-f.x),kx=f.x,ky=f.y,CL=LONG?1700:1100;
  (E.so=OW(typeof f!=='undefined'?f:0,'knight'),play('knBeam'));   /* purple beam sound as the star storm opens */
  fx({k:'cone',dur:1.9,draw:(g,k)=>{const L2=CL*Math.min(1,k*2.5),al=k<.7?.28:.28*(1-(k-.7)/.3);g.globalAlpha=al;g.fillStyle='#8a3ad8';g.beginPath();g.moveTo(kx,ky);g.lineTo(kx+Math.cos(a0-.6)*L2,ky+Math.sin(a0-.6)*L2);g.lineTo(kx+Math.cos(a0+.6)*L2,ky+Math.sin(a0+.6)*L2);g.closePath();g.fill();g.globalAlpha=Math.min(1,al*2.2);g.strokeStyle='#c07af0';g.lineWidth=2;g.stroke();}});
+ let tEnd=0;
  for(let i=0;i<N;i++){const a=a0+(rnd()-.5)*1.15,v=(580+rnd()*200)*VM,d=(240+rnd()*260)*DM,dl=.12+rnd()*(LONG?1.3:.9),pop=.25+rnd()*.2,ca=Math.cos(a),sa=Math.sin(a);
+  tEnd=Math.max(tEnd,dl+d/v+.2+pop);
   schedF(f,dl,()=>{const s=addH({k:'star',src:f,x:kx,y:ky,vx:ca*v,vy:sa*v,r:34,dmg:K.starDmg,life:8,rot:i,red:0,draw:(g,h)=>{g.fillStyle=KP(f).z?'#fff':'#0b0714';g.strokeStyle=h.red&&Math.floor(T()*18)%2==0?KP(f).hot:KP(f).ln;g.lineWidth=3.5;star6(h.x,h.y,h.r,h.rot+T()*1.2);g.fill();g.stroke();g.fillStyle=g.strokeStyle;g.beginPath();g.arc(h.x,h.y,5,0,7);g.fill();}});
    (E.so=OW(typeof f!=='undefined'?f:0,'knight'),E.slash(.3));sched(d/v,()=>{s.vx=s.vy=0;});sched(d/v+.2,()=>{s.vx=-ca*300;s.vy=-sa*300;s.red=1;});
    sched(d/v+.2+pop,()=>{s.life=0;(E.so=OW(typeof f!=='undefined'?f:0,'knight'),play('knStarExp',1,.94+rnd()*.12));for(let j=0;j<K.fragN;j++){const b=j*6.2832/K.fragN+i;tooth(f,s.x,s.y,b,380*VM,K.fragDmg,.6*(LONG?1.4:1),1.3);}burst(s.x,s.y,10,'#fff',300,4,0,.5);ring(s.x,s.y,50,'#fff',.2);
-    if(i<K.starSwN){const e=eN(f);if(e)tooth(f,s.x,s.y,Math.atan2(e.y-s.y,e.x-s.x),Math.hypot(e.x-s.x,e.y-s.y)/.22+300,K.starSwDmg,.5,1.8);}});});}}
+    if(i<K.starSwN){const e=eN(f);if(e)tooth(f,s.x,s.y,Math.atan2(e.y-s.y,e.x-s.x),Math.hypot(e.x-s.x,e.y-s.y)/.22+300,K.starSwDmg,.5,1.8);}});});} sched(tEnd+.12,()=>{if(window.Sfx&&Sfx.stop)Sfx.stop('knBeam',.3);});}
 /* Orbiting Swords: a huge stationary ring of swords that all lock onto one target */
 function kOrbit(f,e0){const K=KS(f),N=K.swN,RR=LONG?420:220,cx=e0.x,cy=e0.y;kSlash(f,cx,cy);
  fx({k:'orbring',dur:1.1+(N-1)*.22+.15,draw:(g,k,a)=>{g.globalAlpha=Math.min(1,k*8,a*6);for(let i=0;i<14;i++){const an=i*.4488+T()*1.6;spSword(cx+Math.cos(an)*RR,cy+Math.sin(an)*RR,an+1.57,KP(f).ln,45,0,KP(f).z?'#fff':0);}}});
