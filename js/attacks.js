@@ -1079,7 +1079,8 @@ function edCrystals(f,n,half){if(n<=0)return;(E.so='edragon',play('edCrystal'));
 E.cxDie=c=>{const o=c.owner,S=ST.edragon;if(!o)return;sh(14);(E.so='edragon',thud(1));for(let i=0;i<3;i++)ring(c.x,c.y,S.cExpR*(.4+i*.3),i%2?ED.b:ED.d,.4+i*.1);burst(c.x,c.y,40,[ED.a,ED.b,ED.d,'#fff'],520,6,0,.8);
  for(const e of F)if(!e.dead&&!e.dying&&e.tm!==o.tm&&!e.hid&&!e.domOut&&Math.hypot(e.x-c.x,e.y-c.y)<S.cExpR+e.r*.5)dmg(o,e,S.cExpDmg,{noifr:1});};
 function edTick(dt){const S=ST.edragon;for(const f of F){if(f.id!=='edragon'||f.dead)continue;
-  if(!f.edI){f.edI=1;if(!edPrev&&edOn('crystals'))edCrystals(f,S.cN,0);}
+  if(!f.edI){f.edI=1;{const D0=1.8;f.frz=Math.max(f.frz,T()+D0);f.vx=f.vy=0;f.next=Math.max(f.next||0,T()+D0+.3);f.edRoar=T();for(let i=0;i<5;i++)schedF(f,i*.32,()=>{const R=f.r*(5+i*1.6);ring(f.x,f.y,R,i%2?ED.b:ED.d,.7);ring(f.x,f.y,R*.55,ED.a,.55);sh(8);});}   /* spawn roar: stands still while cosmetic shockwaves roll out */
+   if(!edPrev&&edOn('crystals'))edCrystals(f,S.cN,0);}
   const cs=F.filter(c=>c.id==='crystal'&&c.owner===f&&!c.dead&&!c.dying);f.untg=cs.length&&edOn('crystals')?1:0;
   if(!f.halfDone&&!f.untg&&!edPrev&&f.hp>0&&f.hp<=f.mx*S.cFrac&&edOn('crystals')){f.halfDone=1;edCrystals(f,S.cNh,1);}
   if(f.untg&&cs.some(c=>c.half)&&edOn('regen')&&f.hp<f.mx)f.hp=Math.min(f.mx,f.hp+S.cRegen*dt);
@@ -1965,6 +1966,13 @@ function fwDash(f,who,e,fans,cb,S0){const S=S0||ST.flowery,real=who===f,x0=who.x
      if(ok!==false&&!o.dead){o.vx=ux*S.jaKb;o.vy=uy*S.jaKb;for(let k=0;k<fans;k++)fwFan(f,who.x,who.y,o.x,o.y);}   /* knockback and, in Jarona β, a fan for every hit */
      s=Math.max(0,s-S.jaRec);who.x=x0+ux*s;who.y=y0+uy*s;fin(1);return;}}   /* recoil */
    if(s>=d){h.life=0;fin(0);}}});});}
+/* --- Speedblitz (replaces Jarona beta): Gojo's Spatial Teleport, 25% quicker; each strike leaves a translucent afterimage that lingers for one attack --- */
+function fwSpeed(f,fin){const S=ST.flowery;let prev=null;f.frz=Math.max(f.frz,T()+S.sbN*S.sbInt+.25);f.vx=f.vy=0;
+ for(let i=0;i<S.sbN;i++)schedF(f,i*S.sbInt,()=>{const e=eN(f);if(!e)return;const x0=f.x,y0=f.y,rr=f.r,an=pickAround(prev);prev=an;
+  fx({k:'fwafter',low:1,dur:S.sbInt,draw:(g,k)=>{g.save();g.globalAlpha=.4*(1-k*k);g.fillStyle='#F7E86C';g.strokeStyle='#6D5542';g.lineWidth=3;g.beginPath();g.arc(x0,y0,rr,0,7);g.fill();g.stroke();g.restore();}});
+  const [px,py]=jIn(e.x+Math.cos(an)*(e.r+f.r+8),e.y+Math.sin(an)*(e.r+f.r+8),f.r);jump(f,px,py,'#F7E86C',10);const a=Math.atan2(e.y-py,e.x-px);f.fa=a;
+  spr('punch',e.x,e.y,2.2,a);spr('spark',e.x,e.y,1.4);burst(e.x,e.y,10,['#fff','#F7E86C'],360,4,0,.4,a);sh(4);(E.so='flowery',E.thud&&E.thud());dmg(f,e,S.sbDmg,{noifr:1,snd:1});e.vx+=Math.cos(a)*120;e.vy+=Math.sin(a)*120;});
+ schedF(f,S.sbN*S.sbInt+.1,fin);}
 function fwJarona(f,n,fans,fin,beta){const S0=ST.flowery,S=beta?Object.assign({},S0,{jaSp:S0.jbSp,jaWind:S0.jbWind,jaGap:S0.jbGap}):S0,go=i=>{if(i>=n||f.dead||f.dying){fin();return;}const e=eN(f);if(!e){fin();return;}fwDash(f,f,e,fans,()=>schedF(f,S.jaGap,()=>go(i+1)),S);};go(0);}
 /* --- Jarona Δ: four copies orbit the enemy, then each Jarona once; the last one calls a barrage of fans --- */
 function fwDelta(f,fin){const S=ST.flowery,e=eN(f);if(!e){fin();return;}f.fwHide=T()+60;f.untg=1;f.frz=Math.max(f.frz,T()+60);const base=rnd()*6.283,cs=[];let ce=e;
@@ -2076,7 +2084,7 @@ L.fwaqua=L.fwseth=L.fwgreen=L.fworange=L.fwblue=L.fwyellow=q=>{const t=T(),c=FWC
 const fwEnd=f=>{f.frz=T()+.05;f.next=T()+ST.flowery.gap;f.col=0;f.fwHide=0;};
 const fwT=(fn,dur)=>[f=>fn(f,()=>fwEnd(f)),dur];
 const fwJ=s=>s.jaWind+.55+s.jaGap,fwSt=(n,s)=>n*s.stInt+(AR.w+s.stW*3)/s.stSp+.6;
-IMPL.flowery={stalks:fwT((f,fin)=>fwStalks(f,ST.flowery.stN,1,fin),s=>fwSt(s.stN,s)),jarona:fwT((f,fin)=>fwJarona(f,ST.flowery.jaN,0,fin),s=>s.jaN*fwJ(s)+.6),prism:fwT(fwPrism,s=>s.pbTel+s.pbDur+.8),jaronab:fwT((f,fin)=>fwJarona(f,ST.flowery.jaN,0,fin,1),s=>s.jaN*(s.jbWind+.3+s.jbGap)+.6),
+IMPL.flowery={stalks:fwT((f,fin)=>fwStalks(f,ST.flowery.stN,1,fin),s=>fwSt(s.stN,s)),jarona:fwT((f,fin)=>fwJarona(f,ST.flowery.jaN,0,fin),s=>s.jaN*fwJ(s)+.6),prism:fwT(fwPrism,s=>s.pbTel+s.pbDur+.8),jaronab:fwT(fwSpeed,s=>s.sbN*s.sbInt+.6),
  wind:fwT(fwWind,s=>s.mwCh+1.2),jaronad:fwT(fwDelta,s=>s.clOrb+4*fwJ(s)+1.4),thicket:fwT(fwVines,s=>s.vnN*s.vnInt+s.vnTel+1)};
 
 /* ===================== ASSASSIN BEAR / CYBEAR (V22) ===================== */

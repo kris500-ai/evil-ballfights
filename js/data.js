@@ -423,13 +423,13 @@ const PVON=1;
   ['stDmg','Bamboo Stalks: damage',14,'damage'],
   ['stLily','Lily Pad: airborne time (obstacles pass harmlessly)',1.2,'seconds'],
   ['stPad','Lily Pad: radius',42,'radius px'],
-  ['jaN','Jarona: dashes (Jarona and Jarona beta)',4,'count'],
+  ['jaN','Jarona: dashes',4,'count'],
   ['jaWind','Jarona: charge-up (flashes white)',.5,'seconds'],
   ['jaSp','Jarona: dash speed',1500,'px/s'],
   ['jaDmg','Jarona: damage',30,'damage'],
   ['jaKb','Jarona: knockback speed',900,'px/s'],
   ['jaGap','Jarona: pause between dashes',.35,'seconds'],
-  ['jbSp','Jarona beta: dash speed',3600,'px/s'],['jbWind','Jarona beta: charge-up (flashes white)',.22,'seconds'],['jbGap','Jarona beta: pause between dashes',.12,'seconds'],
+  ['sbN','Speedblitz: teleport strikes',5,'count'],['sbInt','Speedblitz: time per strike',.165,'seconds'],['sbDmg','Speedblitz: damage per strike',15,'damage'],
   ['jaOver','Jarona: overshoot past the target',160,'px'],
   ['jaRec','Jarona: recoil of Flowery after a hit',160,'px'],
   ['fanDmg','Fan: damage',16,'damage'],
@@ -1105,7 +1105,7 @@ MOVES.flowery=[{id:'allies',kind:P,name:'ALLIES',when:'75%, 50% and 25% health',
  {id:'stalks',name:'BAMBOO STALKS',when:'Always',desc:'Thin bamboo stalks rush in from the right, their blue segments (safe gaps) shrinking each wave. A blue lily pad follows the second-to-last wave: touching it makes an enemy airborne briefly, the only way past the final all-white stalks.'},
  {id:'jarona',name:'JARONA',when:'Always',desc:'Dashes at the closest enemy four times. Each time he charges for half a second (flashing white), then dashes, recoiling and knocking the target back.'},
  {id:'prism',name:'PRISM BLOW',when:'Always',desc:'Blows a cone of pink petals. Anyone caught is stunned until the attack ends and has their next hits weakened by 50%.'},
- {id:'jaronab',name:'JARONA BETA',when:'Always',desc:'Like Jarona, but every dash is much quicker: a short charge-up, a very fast dash and almost no pause between dashes.'},
+ {id:'jaronab',name:'SPEEDBLITZ',when:'Always',desc:'Teleports around the enemy and strikes again and again, like Spatial Teleport but 25% faster. Each strike leaves a translucent afterimage that lingers for one attack.'},
  {id:'wind',name:'MYSTERIOUS WIND',when:'Always',desc:'Yellow petals orbit and converge into him, then a large shockwave scatters them and sends nearby enemies flying.'},
  {id:'jaronad',name:'JARONA DELTA',when:'Always',desc:'Splits into four copies that orbit the enemy and Jarona once each. The last one calls a barrage of fans.'},
  {id:'thicket',name:'THORN THICKET',when:'Always',desc:'Thick vines shoot from the ceiling at slight angles. Contact hurts, and the vines act as walls until they dissipate.'},
@@ -1289,7 +1289,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V45.8';
+const VERSION='V45.9';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
