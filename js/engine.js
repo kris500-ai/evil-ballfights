@@ -47,7 +47,7 @@ const snd=(id,a,b)=>{const o=E.so;E.so=null;if(!E.ff&&live()&&t-(LS[id]??-1)>.05
 E.thud=big=>snd(big?'thudB':'thudS');E.zap=()=>snd('zap');E.whoosh=()=>snd('whoosh');E.ratchet=()=>snd('ratchet');E.slash=v=>snd('slash',v);
 /* V45.4: every Duplicator / Mutant child bounces at its own pitch: a few semitones away from its parent (a deterministic hash, so the match itself is untouched) */
 const childPitch=p=>{const o=p.bk||0;bpN++;const h=Math.abs(Math.sin(bpN*12.9898+t*78.233)*43758.5453)%1;let d=h<.5?-1:1;if(o+d>2||o+d<-6)d=-d;return o+d;};   /* a child is one semitone above or below its parent, never more than 2 above or 6 below the original sound */
-const bounceSnd=f=>{if(E.ff||!live())return;if(t-(f.bsT===undefined?-9:f.bsT)<.06||t-(LS.dupBounce===undefined?-9:LS.dupBounce)<.015)return;f.bsT=t;LS.dupBounce=t;Sfx.fire('dupBounce',.8,Math.pow(2,(f.bk||0)/12),f.id);};
+const bounceSnd=f=>{if(E.ff||!live())return;if(t-(f.bsT===undefined?-9:f.bsT)<.06||t-(LS.dupBounce===undefined?-9:LS.dupBounce)<.015)return;f.bsT=t;LS.dupBounce=t;Sfx.fire('dupBounce',.8,Math.pow(2,((f.bk||0)-(f.id==='mutant'?4:0))/12),f.id);};
 const cloneSnd=()=>snd('clone'),wallSnd=()=>snd('wall'),hitSnd=()=>snd('hit'),tickSnd=()=>snd('tick');
 E.parry=()=>snd('parry');E.bump=()=>snd('bump');E.sfx=(id,v,r)=>snd(id,v,r);
 function unlock(){Sfx.unlock();}
@@ -208,6 +208,7 @@ function move(f,dt){
  if(f.jst){const ox=f.vx,oy=f.vy;f.x+=f.vx*dt;f.y+=f.vy*dt;wall(f);if(f.vx*ox<0||f.vy*oy<0)f.jwall=1;return;}   /* V40: Lance joust: straight lunge until a wall */
  if(f.kb&&(!f.minion||f.zom||f.id==='tball')){const s0=Math.hypot(f.vx,f.vy)||1;f.vx*=f.kb.v/s0;f.vy*=f.kb.v/s0;f.x+=f.vx*dt;f.y+=f.vy*dt;wall(f);return;}   /* Stick launch: constant speed until the wall count runs out */
  if(f.frz>t||f.minion)return;
+ if((f.id==='plasmidia'||f.id==='radiance')&&!f.kb){f.vx=f.vy=0;return;}   /* V45.10: Plasmidia and the Radiance hold still between attacks */
  if(f.pl&&E.soulIn){const [ix,iy,v]=E.soulIn(f),k=Math.exp(-dt*7);f.vx*=k;f.vy*=k;const kx=f.vx,ky=f.vy;f.x+=(kx+ix*v)*dt;f.y+=(ky+iy*v)*dt;wall(f);f.vx=kx;f.vy=ky;return;}   /* SOUL: moved by the player */
  if(f.sp>0&&!(Math.hypot(f.vx,f.vy)>1)){const a0=rnd()*6.2832;f.vx=Math.cos(a0)*f.sp;f.vy=Math.sin(a0)*f.sp;}   /* never get stuck at zero velocity after a dead-on collision */
  if(f.home&&f.tgt&&!f.tgt.dead){let d=Math.atan2(f.tgt.y-f.y,f.tgt.x-f.x)-Math.atan2(f.vy,f.vx);d=Math.atan2(Math.sin(d),Math.cos(d));const m=f.home*dt,rot=Math.max(-m,Math.min(m,d)),c=Math.cos(rot),s2=Math.sin(rot),ux=f.vx*c-f.vy*s2,uy=f.vx*s2+f.vy*c;f.vx=ux;f.vy=uy;}

@@ -91,10 +91,10 @@ const SECTIONS=[
   ['batN','Fire Bats: bats in the wave',4,'count'],['batInt','Fire Bats: time between bats',.35,'seconds'],['batDmg','Fire Bats: damage each',6*X,'damage'],['batSp','Fire Bats: bat speed',700,'px/s'],['batGap','Fire Bats: height difference between alternating rows',90,'px'],
   ['dvTel','Dive Dash: warning time',.6,'seconds'],['dvSp','Dive Dash: dash speed',1700,'px/s'],['dvDmg','Dive Dash: damage',8.4*X,'damage'],['dvTrDmg','Dive Dash: flame trail damage per tick',1*X,'damage'],['dvTrLife','Dive Dash: flame trail lifetime',1.2,'seconds'],['dvAng','Dive Dash: angle between the two dashes',45,'degrees'],['dvLen','Dive Dash: maximum length of each dash',650,'px'],
   ['spW','Cloak Spikes: spike width',46,'px'],['spGap','Cloak Spikes: gap between spikes',120,'px'],['spWaves','Cloak Spikes: waves',2,'count'],['spTel','Cloak Spikes: warning time',1,'seconds'],['spDmg','Cloak Spikes: damage',7.2*X,'damage'],['spContact','Cloak Spikes: contact damage while the spikes are out (per tick)',2*X,'damage'],
-  ['upDmg','Dash Uppercut: claw slash damage',7*X,'damage'],['upDmg2','Dash Uppercut: uppercut damage',6*X,'damage'],['upRain','Dash Uppercut: fireballs raining down afterwards',0,'count'],['upRainDmg','Dash Uppercut: fireball damage',3*X,'damage'],
+  ['upDmg','Dash Uppercut: huge claw slash damage',7*X,'damage'],['upRain','Dash Uppercut: large fireballs fired after the slash',5,'count'],['upRainDmg','Dash Uppercut: fireball damage',6*X,'damage'],
   ['flN','Flame Pillars: pillars',4,'count'],['flInt','Flame Pillars: time between pillars',.6,'seconds'],['flR','Flame Pillars: pillar radius',60,'radius px'],['flDmg','Flame Pillars: eruption damage',7*X,'damage'],['flLinger','Flame Pillars: how long the fire lingers',1,'seconds'],['flTick','Flame Pillars: lingering damage per tick',1.5*X,'damage'],
   ['pfRings','Pufferfish Bullet Hell: rings',7,'count'],['pfN','Pufferfish Bullet Hell: fireballs per ring',18,'count'],['pfInt','Pufferfish Bullet Hell: time between rings',.55,'seconds'],['pfDmg','Pufferfish Bullet Hell: damage each',3.5*X,'damage'],['pfSp','Pufferfish Bullet Hell: fireball speed',300,'px/s'],['pfDR','Pufferfish Bullet Hell: damage reduction while puffed up',40,'%'],['pfCurve','Pufferfish Bullet Hell: fireball curve (each ring curves the opposite way; 0 = straight)',0,'rad/s'],
-  ['tpN','Scarlet Teleportation: strikes',5,'count'],['tpInt','Scarlet Teleportation: time per strike',.95,'seconds'],['tpMelee','Scarlet Teleportation: claw damage',6*X,'damage'],['tpFire','Scarlet Teleportation: fireball damage',3*X,'damage'],
+  
   ['gcN','Grimmchild Swarm: Grimmkin summoned',4,'count'],['gcDur','Grimmchild Swarm: how long they stay',6,'seconds'],['gcInt','Grimmchild Swarm: time between bursts',1.2,'seconds'],['gcBurst','Grimmchild Swarm: fireballs per burst',3,'count'],['gcDmg','Grimmchild Swarm: fireball damage',2.5*X,'damage'],
   ['gap','Time between attacks',2.4,'seconds']],rndBl:0},
  {id:'gojo',title:'Satoru Gojo',char:true,name:'Gojo',fill:'#cfe9ff',line:'#2a5bff',text:'#000',stats:[
@@ -133,7 +133,7 @@ const SECTIONS=[
  SECTIONS.splice(SECTIONS.indexOf(k)+1,0,z);}
  {const k=SECTIONS.find(s=>s.id==='grimm'),z=JSON.parse(JSON.stringify(k));   /* Nightmare Grimm: a stronger Grimm with its own copy of every Grimm stat */
  z.id='ngrimm';z.title=z.name='Nightmare Grimm';z.fill='#7b1231';z.line='#e85a5c';z.rndBl=1;
- const set=(key,v)=>{z.stats.find(a=>a[0]===key)[2]=v;};set('hp',185*X);set('gap',2);set('upRain',10);set('pfCurve',1);set('pfDR',60);
+ const set=(key,v)=>{z.stats.find(a=>a[0]===key)[2]=v;};set('hp',185*X);set('gap',2);set('upRain',5);set('pfCurve',1.8);set('pfDR',60);
  z.stats.splice(z.stats.findIndex(a=>a[0]==='gap'),0,['dmul','Damage multiplier (applies to everything he deals)',2.5,'multiplier'],
   ['rzR','Raze: pillar radius (gaps between pillars are the same size)',60,'radius px'],['rzInt','Raze: time between columns',.3,'seconds'],['rzTel','Raze: warning time',.8,'seconds'],['rzDmg','Raze: eruption damage',6*X,'damage'],['rzLinger','Raze: how long the fire lingers',1,'seconds'],['rzTick','Raze: lingering damage per tick',1.5*X,'damage']);
  SECTIONS.splice(SECTIONS.indexOf(k)+1,0,z);}
@@ -389,16 +389,11 @@ const PVON=1;
   ['cbDmg2','Chaos Buster: laser damage per tick (0.1s)',9,'damage'],
   ['cbTurn','Chaos Buster: laser tracking speed',.6,'rad/s'],
   ['hgT','Hyper Goner: duration',5,'seconds'],['domExp','Hyper Goner: expansion time (game time)',.6,'seconds'],['domSlow','Hyper Goner: time scale while expanding',.5,'multiplier'],['hgR','Hyper Goner: domain radius (longform; shortform covers the whole arena)',600,'radius px'],['hgPull','Hyper Goner: pull speed on enemies',140,'px/s'],['hgInt','Hyper Goner: time between sucked-in diamonds',.09,'seconds'],['hgDDmg','Hyper Goner: diamond damage',14,'damage'],['hgDSp','Hyper Goner: diamond starting speed',140,'px/s'],['hgEnd','Hyper Goner: shatter damage (inside the domain)',30,'damage'],
-  ['wgDur','Wing-Sweeps: duration',6,'seconds'],
-  ['wgInt','Wing-Sweeps: time between star volleys',.45,'seconds'],
-  ['wgN','Wing-Sweeps: star missiles per volley',3,'count'],
-  ['wgSp','Wing-Sweeps: missile speed',360,'px/s'],
-  ['wgDmg','Wing-Sweeps: missile damage',12,'damage'],
-  ['wgBeam','Wing-Sweeps: time between rainbow beams',.8,'seconds'],
-  ['wgTel','Wing-Sweeps: beam warning time',.6,'seconds'],
-  ['wgW','Wing-Sweeps: beam width',60,'px'],
-  ['wgBeamDmg','Wing-Sweeps: beam damage',28,'damage'],
-  ['wgHold','Wing-Sweeps: beam linger time',.35,'seconds'],
+  ['wgDur','Rainbow Bolts: duration',6,'seconds'],
+  ['wgInt','Rainbow Bolts: time between volleys',.45,'seconds'],
+  ['wgN','Rainbow Bolts: bolts per volley',3,'count'],
+  ['wgTurn','Rainbow Bolts: homing turn rate (light)',1.3,'rad/s'],['wgTrail','Rainbow Bolts: trail length',1,'seconds'],['wgR','Rainbow Bolts: size',9,'px'],['wgSp','Rainbow Bolts: speed',360,'px/s'],
+  ['wgDmg','Rainbow Bolts: damage',12,'damage'],
   ['fbT','Angel of Death: total duration (he dies afterwards)',5,'seconds'],
   ['fbCh','Angel of Death: charge time',1.2,'seconds'],
   ['fbW','Angel of Death: beam width',130,'px'],
@@ -429,7 +424,7 @@ const PVON=1;
   ['jaDmg','Jarona: damage',30,'damage'],
   ['jaKb','Jarona: knockback speed',900,'px/s'],
   ['jaGap','Jarona: pause between dashes',.35,'seconds'],
-  ['sbN','Speedblitz: teleport strikes',5,'count'],['sbInt','Speedblitz: time per strike',.165,'seconds'],['sbDmg','Speedblitz: damage per strike',15,'damage'],
+  ['sbN','Speedblitz: teleport strikes',10,'count'],['sbInt','Speedblitz: time per strike',.165,'seconds'],['sbDmg','Speedblitz: damage per strike',15,'damage'],
   ['jaOver','Jarona: overshoot past the target',160,'px'],
   ['jaRec','Jarona: recoil of Flowery after a hit',160,'px'],
   ['fanDmg','Fan: damage',16,'damage'],
@@ -935,7 +930,7 @@ SECTIONS.push({id:'plasmidia',title:'Plasmidia',char:true,name:'Plasmidia',fill:
  ['ndGap','Plasmium Needles: time between clusters',0.7,'seconds'],['ndN','Plasmium Needles: needles per cluster',4,'count'],['ndTel','Plasmium Needles: warning beam time',.45,'seconds'],['ndSp','Plasmium Needles: speed',600,'px/s'],['ndTurn','Plasmium Needles: homing turn rate',.9,'rad/s'],['ndDmg','Plasmium Needles: damage',3.5,'damage'],['ndDbl','Plasmium Needles: chance of a double cluster in phase 2',.25,'fraction'],
  ['ncN','Needle Cloud: needles',15,'count'],['ncDmg','Needle Cloud: damage per needle',5,'damage'],
  ['nsC','Needle Streams: clusters',4,'count'],['nsN','Needle Streams: needles per stream',12,'count'],['nsInt','Needle Streams: time between needles',.09,'seconds'],['nsDmg','Needle Streams: damage per needle',4,'damage'],
- ['ddCov','Deep Dive: share of the arena width the boulders cover',.5,'fraction'],['ddTel','Deep Dive: warning time before the boulders fall',.8,'seconds'],['ddR','Deep Dive: boulder radius',48,'px'],['ddDmg','Deep Dive: boulder damage',22,'damage'],['ddSp','Deep Dive: damage of the splash where she resurfaces',30,'damage'],
+ ['ddFall','Deep Dive: damage to anyone she lands on',40,'damage'],['ddCov','Deep Dive: share of the arena width the boulders cover',.5,'fraction'],['ddTel','Deep Dive: warning time before the boulders fall',.8,'seconds'],['ddR','Deep Dive: boulder radius',48,'px'],['ddDmg','Deep Dive: boulder damage',22,'damage'],['ddSp','Deep Dive: damage of the splash where she resurfaces',30,'damage'],
  ['ebTel','Expelling Burst: charge time',1.0,'seconds'],['ebR','Expelling Burst: explosion radius',210,'px'],['ebDmg','Expelling Burst: damage',50,'damage'],
  ['pbHp','Plasmium Bubble: bubble health',100,'HP'],['pbHeal','Plasmium Bubble: healing per tick',7,'HP'],['pbInt','Plasmium Bubble: time between heals',.4,'seconds'],['pbN','Plasmium Bubble: heals before it pops',19,'count'],['pbStun','Plasmium Bubble: stun when the bubble is broken',.6,'seconds'],
  ['urN','Unlife Redeath: rings',3,'count'],['urR','Unlife Redeath: capture radius',125,'px'],['urT','Unlife Redeath: time for the rings to close in',1.7,'seconds'],['urDomR','Unlife Redeath: domain radius (longform; shortform covers the whole arena)',420,'px'],['domExp','Unlife Redeath: expansion time (game time)',.6,'seconds'],['domSlow','Unlife Redeath: time scale while expanding',.5,'multiplier'],['urFade','Unlife Redeath: time for the plasmium visuals to fade in from black',1.2,'seconds'],['urDomT','Unlife Redeath: time trapped before the final blow (after the fade-in)',1.8,'seconds'],['urPct','Unlife Redeath: damage as a fraction of max health (below this fraction they die instantly)',.5,'fraction'],['urMin','Unlife Redeath: minimum damage',100,'damage'],
@@ -1039,18 +1034,17 @@ const MOVES={
 const ORDER={sans:{pre:['barrage','blaster','slam','wall']},mah:{pre:['sword','rush','shadow','eslash'],post:['sword','adSword','rush','adRush','shadow','eslash']},dup:{pre:[]},mutant:{pre:[]},fusion:{pre:[]},speedy:{pre:[]},orbislam:{pre:[]},
  wither:{pre:['barrage','charged','barrage','charged'],post:['dash','volley','barrage','dash','charged','volley']},
  opm:{pre:['punches','nPunch','hops','jumps'],post:['shops','flip','omni','serious']},
- radiance:{pre:['beams','orbs','sburst','rain','wall','light','big','barrage']},hornet:{pre:['spear','storm','stitch','dart','rage','nails','bind']},knight:{pre:['star','orbit','track','rot','tunnel','box']},kaizo:{pre:['star','orbit','track','rot','tunnel','box']},grimm:{pre:['bats','dive','spikes','upper','pillars','puffer','tele','swarm']},ngrimm:{pre:['bats','dive','spikes','upper','pillars','puffer','tele','swarm','raze']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
+ radiance:{pre:['beams','orbs','sburst','rain','wall','light','big','barrage']},hornet:{pre:['spear','storm','stitch','dart','rage','nails','bind']},knight:{pre:['star','orbit','track','rot','tunnel','box']},kaizo:{pre:['star','orbit','track','rot','tunnel','box']},grimm:{pre:['bats','dive','spikes','upper','pillars','puffer','swarm']},ngrimm:{pre:['bats','dive','spikes','upper','pillars','puffer','swarm','raze']},gojo:{pre:['blue','red','tp','maxRed','purple','tp','red','blueMax','purple200']},sukuna:{pre:['dismantle','cleave','spiderweb','divine','blackflash','lightning','wcs']},sword:{pre:[]},ssword:{pre:[]},stick:{pre:['swing']},xbow:{pre:[]}};
 MOVES.grimm=[{id:'bats',name:'FIRE BATS',when:'Always',desc:'Opens his cloak and launches a horizontal wave of flaming bats across the arena, one after another, at alternating heights around the target.'},
  {id:'dive',name:'DIVE DASH',when:'Always',desc:'Teleports next to the target and dashes through it, then turns sharply and dashes a second time at an acute angle, like a V. Both dashes leave trails of scarlet flames.'},
  {id:'spikes',name:'CLOAK SPIKES',when:'Always',desc:'Plunges his cloak into the ground and thorny spikes erupt in columns across the whole arena, leaving narrow gaps to stand in. A second wave shifts the gaps.'},
- {id:'upper',name:'DASH UPPERCUT',when:'Always',desc:'Dashes at the target with a flaming claw slash, then launches into a fiery uppercut. The rain of fireballs afterwards is a stat (off for Grimm, used by Nightmare Grimm).'},
+ {id:'upper',name:'DASH UPPERCUT',when:'Always',desc:'Dashes at the target with a huge flaming claw slash, then dashes back and fires five large red fireballs with long trails, fanned out like a five-pronged candelabra.'},
  {id:'pillars',name:'FLAME PILLARS',when:'Always',desc:'Hovers across the top of the arena and summons sequential geysers of scarlet fire right under the target. The fire lingers briefly.'},
  {id:'puffer',name:'PUFFER BULLET HELL',when:'Always',desc:'Teleports to the centre, inflates, and unleashes dense rhythmic rings of red fireballs in every direction.'},
- {id:'tele',name:'SCARLET TELEPORT',when:'Always',desc:'Vanishes in crimson smoke between every strike, reappearing around the target to chain claw slashes and fireballs.'},
  {id:'swarm',name:'GRIMMCHILD SWARM',when:'Always',desc:'Summons winged Grimmkin around the edge of the arena that fire angled bursts of flame towards the centre.'}];
 MOVES.kaizo=[...MOVES.knight.map(m=>({...m})),{id:'desp',dom:1,name:'STARFALL',when:'On death (domain)',desc:'When killed he teleports to the arena centre and opens a domain (time slows, everything outside freezes and fades to black). Inside, the Star Storm stars spiral into his body (absorbed stars hurt on contact), he pauses, roars and fires stars out one by one that slow down gradually, then they drift back and explode into fragments that only vanish when they hit an enemy. He then marks a thin slash across the whole arena and slashes for massive damage. The domain ends a second later: if every enemy inside is dead he lives on 1 health, otherwise he dies. He cannot be moved and takes no damage throughout.'}];
 MOVES.ngrimm=[...MOVES.grimm.map(m=>({...m})),{id:'raze',name:'RAZE',when:'Always',desc:'Like Flame Pillars but untargeted: columns of fire geysers sweep across the whole arena, with gaps between the pillars the same size as the pillars.'}];
-MOVES.ngrimm.find(m=>m.id==='dive').desc+='';MOVES.ngrimm.find(m=>m.id==='upper').desc='Dashes at the target with a flaming claw slash, launches into a fiery uppercut, then fireballs rain down across the arena.';
+MOVES.ngrimm.find(m=>m.id==='dive').desc+='';
 
 ORDER.warden={pre:['pulse','slam','boom'],post:['boom','slam','boom','pulse']};
 ORDER.frieren={pre:['magic','zoltraak'],post:['judradjim','vollzanbel','doom','plasma','golem','zprime']};
@@ -1098,7 +1092,7 @@ MOVES.asriel=[{id:'fire',name:'FIRE MAGIC',when:'Phase 1',desc:'Twin streams of 
  {id:'saber',name:'CHAOS SABER',when:'Phase 1',desc:'Dual rainbow blades cleave across the arena in alternating slashes, scattering sparks across the center lane after each cut.'},
  {id:'buster',name:'CHAOS BUSTER',when:'Phase 1',desc:'His arm becomes a cannon that fires rapid energy bullets, then a massive rainbow laser that tracks slowly across the arena.'},
  {id:'goner',kind:P,name:'HYPER GONER',when:'At 0 HP in phase 1 (domain)',desc:'He cannot die yet. A domain opens in the middle of the arena (limited range in longform arenas) with a goat-skull vortex that slowly pulls enemies in and sucks in damaging diamonds, then the timeline shatters and he enters phase 2: far less health, heavy damage resistance.'},
- {id:'wings',name:'WING LASER SWEEPS',when:'Phase 2',desc:'Spreads colossal prismatic wings across the background and fires overlapping volleys of star missiles and vertical rainbow beams from above.'},
+ {id:'wings',name:'RAINBOW BOLTS',when:'Phase 2',desc:'Spreads colossal prismatic wings and fires rainbow bolts with long trails that curve in on the enemies with very light homing.'},
  {id:'final',kind:P,name:'ANGEL OF DEATH',when:'At 0 HP in phase 2 (5 seconds)',desc:'Before dying he charges a massive rainbow beam from his chest that locks targets in place and surges in intensity for five seconds. Then he dies if enemies remain.'}];
 ORDER.flowery={pre:['stalks','jarona','prism','jaronab','wind','jaronad','thicket']};
 MOVES.flowery=[{id:'allies',kind:P,name:'ALLIES',when:'75%, 50% and 25% health',desc:'Summons Seth + Aqua, then Green + Orange, then Blue + Yellow (0.75x size). While both allies of a pair live he is invincible and untargetable.'},
@@ -1289,7 +1283,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V45.9';
+const VERSION='V45.10';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
