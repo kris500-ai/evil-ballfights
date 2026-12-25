@@ -948,10 +948,17 @@ L.stick=f=>{const r=f.r,L2=ST.stick.len*r/38,sw=f.stk,k=sw?T()-sw.t0:0,chg=sw&&k
  if(chg>0){const tx=h[0]+Math.cos(w0)*L2,ty=h[1]+Math.sin(w0)*L2;g.save();g.strokeStyle='#e2c0ff';g.lineWidth=2;g.lineCap='round';g.globalAlpha=.4+.6*chg;
   for(let i=0;i<8;i++){const a=T()*9+i*.785,l1=(5+8*Math.random())*(r/38),l2=l1+(6+14*Math.random())*chg*(r/38);g.beginPath();g.moveTo(tx+Math.cos(a)*l1,ty+Math.sin(a)*l1);g.lineTo(tx+Math.cos(a)*l2,ty+Math.sin(a)*l2);g.stroke();}g.restore();}
  hand(h[0],h[1]);hpt(f,'#fff','#000');};
-function stSwing(f){f.stk={t0:T(),ch:ST.stick.chg,sw:ST.stick.sw,grp:new Set(),a0:f.sa||0};}
+let humN=0;
+function stSwing(f){f.stk={t0:T(),ch:ST.stick.chg,sw:ST.stick.sw,grp:new Set(),a0:f.sa||0};
+ f.hk=++humN;if(window.Sfx&&Sfx.hum)Sfx.hum('stHum'+f.hk,ST.stick.chg,1,'stick');   /* low hum, pitch rising linearly over the charge */
+ fx({k:'stglow',low:1,dur:ST.stick.chg+.02,draw:g=>{const st=f.stk;if(!st||f.dead||f.dying)return;const k=T()-st.t0;if(k<0||k>=st.ch)return;const u=Math.min(1,k/st.ch),q=stSeg(f),sc=f.r/38,pul=.8+.2*Math.sin(T()*16);   /* purple glow around the stick that builds as he charges */
+  g.save();g.globalCompositeOperation='lighter';g.lineCap='round';g.shadowColor='#b04dff';g.shadowBlur=8+30*u;
+  for(const [wd,al] of [[64,.16],[42,.26],[22,.42]]){g.strokeStyle='rgba(176,77,255,'+(al*u*pul)+')';g.lineWidth=wd*sc*(.5+.5*u);g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[2],q[3]);g.stroke();}
+  g.fillStyle='rgba(200,130,255,'+(.35*u*pul)+')';g.beginPath();g.arc(q[2],q[3],(12+30*u)*sc,0,7);g.fill();g.restore();}});}
 IMPL.stick={swing:[stSwing,s=>s.chg+s.sw+.5]};
 function stickTick(dt){for(const f of F){if(f.dead||f.dying)continue;
  if(f.kb){f.next+=dt;f.kg=(f.kg||0)-dt;if(f.kg<=0){f.kg=.03;fx({k:'ghost',x:f.x,y:f.y,r:f.r,c:f.fill,dur:.28});}}   /* launched: attack cooldown paused, afterimages trail */
+ if(f.id==='stick'&&f.hk&&(!f.stk||f.dead||f.dying||T()-f.stk.t0>=f.stk.ch)){Sfx.stop&&Sfx.stop('stHum'+f.hk,.06);f.hk=0;}   /* the hum ends when the charge does, or is cut off */
  if(f.id!=='stick')continue;const s=ST.stick,st=f.stk;
  if(!(st&&T()-st.t0>=st.ch)&&f.tgt&&!f.tgt.dead)f.sa=Math.atan2(f.tgt.y-f.y,f.tgt.x-f.x);
  if(!st)continue;const k=T()-st.t0;
@@ -959,10 +966,10 @@ function stickTick(dt){for(const f of F){if(f.dead||f.dying)continue;
   const e=f.tgt;if(e&&!e.dead){const reach=(s.len*f.r/38+f.r*1.4+e.r)*.85,dx=e.x-f.x,dy=e.y-f.y,d=Math.hypot(dx,dy);   /* creeps toward its target while charging */
    if(d>reach){const m=Math.min(d-reach,s.crawl*dt);f.x=cl(f.x+dx/d*m,AR.x+f.r,AR.x+AR.w-f.r);f.y=cl(f.y+dy/d*m,AR.y+f.r,AR.y+AR.h-f.r);{const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}}}continue;}
  if(k<st.ch+st.sw){if(!st.go){st.go=1;const e0=f.tgt;if(e0&&!e0.dead){const reach=s.len*f.r/38+f.r*1.4+e0.r,d0=Math.hypot(e0.x-f.x,e0.y-f.y);if(d0>reach*1.1){const a1=Math.atan2(f.y-e0.y,f.x-e0.x);jump(f,e0.x+Math.cos(a1)*reach*.8,e0.y+Math.sin(a1)*reach*.8,f.fill,8);}}   /* lunges into range if still too far */
-   f.sa=e0&&!e0.dead?Math.atan2(e0.y-f.y,e0.x-f.x):f.sa;st.a0=f.sa||0;(E.so='stick',E.slash(1.3));sh(4);}
+   f.sa=e0&&!e0.dead?Math.atan2(e0.y-f.y,e0.x-f.x):f.sa;st.a0=f.sa||0;(E.so='stick',play('stSwing'));sh(4);}
   const q=stSeg(f);
   for(const e of foes(f)){if(st.grp.has(e)||e.hid)continue;if(segd(e.x,e.y,q[0],q[1],q[2],q[3])<e.r+q[4]){st.grp.add(e);
-   if(dmg(f,e,s.dmg,{snd:1})){f.sN=(f.sN||0)+1;const a=Math.atan2(e.y-f.y,e.x-f.x);(E.so='stick',E.thud(1));spr('punch',e.x,e.y,2.4,a);spr('spark',e.x,e.y,1.6);
+   if(dmg(f,e,s.dmg,{snd:1})){f.sN=(f.sN||0)+1;const a=Math.atan2(e.y-f.y,e.x-f.x);(E.so='stick',play('stBat'));spr('punch',e.x,e.y,2.4,a);spr('spark',e.x,e.y,1.6);
     burst(e.x,e.y,22,['#a533ff','#c27bff','#e2c0ff'],460,11,0,.7,a);sh(10);   /* purple burst */
     if((!e.minion||e.zom||e.id==='tball')&&!e.dead){const hs=s.hstop||0,kn=s.bnc0+s.bncInc*(f.sN-1);e.tw=null;e.vx=e.vy=0;
      if(hs>0){f.frz=Math.max(f.frz||0,T()+hs);e.frz=Math.max(e.frz||0,T()+hs);st.t0+=hs;e.kbW=1;}   /* hitstop: both freeze, then the launch */
@@ -972,8 +979,8 @@ const _tk=E.tick;E.tick=dt=>{_tk(dt);faceTick(dt);stickTick(dt);xbowTick(dt);for
 const _tk2=E.tick;E.tick=dt=>{_tk2(dt);const pv=!!(new URLSearchParams(location.search).get('preview'));
  for(const f of F){if(f.id==='hk'&&!f.dead){if(!f.hkI){f.hkI=1;if(!pv&&E.mv('hk','chains'))hkAnchors(f);}
    if(f.anc&&f.untg){for(const a of f.anc)if(!a.dead&&!a.dying){a.hp-=(ST.anchor.decay||0)*dt;if(a.hp<=0){a.hp=0;E.die(a);}}   /* anchors slowly decay */
-   f.x=f.hcx;f.y=f.hcy;f.vx=f.vy=0;f.frz=T()+.3;f.next=T()+1;for(const a of f.anc)if(!a.dead&&!a.dying){a.x=a.hx;a.y=a.hy2;a.vx=a.vy=0;}else if(!a.brk){a.brk=1;for(let i=0;i<12;i++)burst(f.x+(a.hx-f.x)*i/11,f.y+(a.hy2-f.y)*i/11,3,['#9aa0a6','#e37d40'],160,3,0,.5);E.sfx&&(E.so='stick',E.sfx('kzBlock',1,.7));sh(6);}
-    if(f.anc.every(a=>a.dead||a.dying)){f.untg=0;f.roarT=T();f.frz=T()+ST.hk.roar;f.next=T()+ST.hk.roar+.4;sh(18);(E.so='stick',thud(1));for(let i=0;i<4;i++)ring(f.x,f.y,160+i*90,'#e37d40',.8+i*.1);burst(f.x,f.y,40,['#e37d40','#ffb070','#2b332e'],520,6,0,.9);}}}
+   f.x=f.hcx;f.y=f.hcy;f.vx=f.vy=0;f.frz=T()+.3;f.next=T()+1;for(const a of f.anc)if(!a.dead&&!a.dying){a.x=a.hx;a.y=a.hy2;a.vx=a.vy=0;}else if(!a.brk){a.brk=1;for(let i=0;i<12;i++)burst(f.x+(a.hx-f.x)*i/11,f.y+(a.hy2-f.y)*i/11,3,['#9aa0a6','#e37d40'],160,3,0,.5);E.sfx&&(E.so='hk',E.sfx('kzBlock',1,.7));sh(6);}
+    if(f.anc.every(a=>a.dead||a.dying)){f.untg=0;f.roarT=T();f.frz=T()+ST.hk.roar;f.next=T()+ST.hk.roar+.4;sh(18);(E.so='hk',thud(1));for(let i=0;i<4;i++)ring(f.x,f.y,160+i*90,'#e37d40',.8+i*.1);burst(f.x,f.y,40,['#e37d40','#ffb070','#2b332e'],520,6,0,.9);}}}
   if(f.id==='pv'||f.id==='hk'){if(f.pry&&T()>f.pry)f.pry=0;}}};
 /* ===================== WARDEN ===================== */
 const WD={a:'#089e92',b:'#2de3d1',c:'#0c4151',d:'#9ff7ee'};
