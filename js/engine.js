@@ -36,7 +36,7 @@ const CLIP=()=>FIX?1e12:BOSS?ST.match.clipB:LONG?ST.match.clipL:ST.match.clip,PK
 const cv=document.getElementById('c'),g=E.g=cv.getContext('2d');cv.width=CW*SC;cv.height=CH*SC;
 const FONT=E.FONT='"Press Start 2P","Courier New",monospace',DT=1/120,SP=260;
 const F=E.F=[],H=E.H=[],FX=E.FX=[],PT=E.PT=[],Q=E.Q=[],OR=E.OR=[];
-let t=0,seed=1,over=0,win=null,ended=false,acc=0,last=0,speed=1,paused=false,LS={},dupT=0,dupTs={},R0=38;
+let t=0,seed=1,over=0,win=null,ended=false,acc=0,last=0,speed=1,paused=false,LS={},dupT=0,dupTs={},R0=38,bpN=0;
 const cl=E.cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 const rnd=E.rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let x=Math.imul(seed^seed>>>15,1|seed);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296;};
 /* ---- sprites (the effect sheets from the PVFX pack, same ones the shorts use) ---- */
@@ -45,6 +45,9 @@ const IM={};for(const k in SPRITES){const s=SPRITES[k];s.tot=s.d.reduce((a,b)=>a
 const live=()=>Sfx.live(),jit=(b,w)=>b+(Math.random()-.5)*w;
 const snd=(id,a,b)=>{const o=E.so;E.so=null;if(!E.ff&&live()&&t-(LS[id]??-1)>.05){LS[id]=t;Sfx.fire(id,a,b,o);}};   /* E.so = the character that owns this sound (set just before the call) */
 E.thud=big=>snd(big?'thudB':'thudS');E.zap=()=>snd('zap');E.whoosh=()=>snd('whoosh');E.ratchet=()=>snd('ratchet');E.slash=v=>snd('slash',v);
+/* V45.4: every Duplicator / Mutant child bounces at its own pitch: a few semitones away from its parent (a deterministic hash, so the match itself is untouched) */
+const childPitch=p=>{const base=p.bp||1;bpN++;const h=Math.abs(Math.sin(bpN*12.9898+t*78.233)*43758.5453)%1,k=[2,3,4,5,-2,-3,-4,-5,6,-6][Math.floor(h*10)];let r=base*Math.pow(2,k/12);if(r>2.2||r<.5)r=base*Math.pow(2,-k/12);return r;};
+const bounceSnd=f=>{if(E.ff||!live())return;if(t-(f.bsT===undefined?-9:f.bsT)<.06||t-(LS.dupBounce===undefined?-9:LS.dupBounce)<.015)return;f.bsT=t;LS.dupBounce=t;Sfx.fire('dupBounce',.8,f.bp||1,f.id);};
 const cloneSnd=()=>snd('clone'),wallSnd=()=>snd('wall'),hitSnd=()=>snd('hit'),tickSnd=()=>snd('tick');
 E.parry=()=>snd('parry');E.bump=()=>snd('bump');E.sfx=(id,v,r)=>snd(id,v,r);
 function unlock(){Sfx.unlock();}
@@ -83,7 +86,7 @@ E.mkF=mkF;
 let RNDP=[];   /* random characters stay the same on Rematch; Rematch with new seed rerolls them */
 const pickRandom=(kind,fl)=>{const l=rndPool(kind,fl,ST);return l.length?l[(Math.random()*l.length)|0].id:null;};   /* normal Random skips characters with the blacklist toggle on; True Random picks from everyone */
 function reset(){
- if(E.tlClear)E.tlClear();t=0;E.t=0;E.sh=0;E.ts=1;E.ff=0;E.BN={};E.act={};E.tdone=null;E.dom=null;E.domFirst=null;E.domCdEnd=0;E.domCdLen=0;oaT=-1;for(const a of [F,H,FX,PT,Q,OR])a.length=0;over=0;win=null;ended=false;acc=0;LS={};seed=ST.match.seed|0;
+ if(E.tlClear)E.tlClear();t=0;bpN=0;E.t=0;E.sh=0;E.ts=1;E.ff=0;E.BN={};E.act={};E.tdone=null;E.dom=null;E.domFirst=null;E.domCdEnd=0;E.domCdLen=0;oaT=-1;for(const a of [F,H,FX,PT,Q,OR])a.length=0;over=0;win=null;ended=false;acc=0;LS={};seed=ST.match.seed|0;
  const cx=AR.x+AR.w/2,cy=AR.y+AR.h/2;
  if(INSP){R0=E.R0=38;cv.width=cv.height=420;const h=mkF(INSP,0,'#fff',cx,cy,Math.PI/2);h.sa=Math.PI/2;h.fa=Math.PI/2;h.orig=1;h.next=1e9;F.push(h);OR.push(h);E.insH=h;return;}   /* V33.4: ?inspect=id draws one character for the inspect menu */
  if(PV){applyPvOv();R0=E.R0=BOSS?34:(LONG?34:38);let h;if(BOSS){h=mkF(PV.ch,0,'#ff4d4d',cx,cy,rnd()*6.28,5.5);h.hp=h.mx=h.hp*100;h.boss=1;}else h=mkF(PV.ch,0,'#ffffff',AR.x+110,cy,0);h.orig=1;h.next=PV.ch==='stick'?.8:1e9;const d=mkF('dummy',1,'#888888',BOSS?AR.x+AR.w-150:(PV.ch==='sword'||PV.ch==='ssword'||PV.ch==='axe'||PV.ch==='lance'||PV.ch==='xbow')?cx+AR.w*.1:AR.x+AR.w-110,cy,0);d.vx=d.vy=0;d.sp=0;d.home=0;d.next=1e9;F.push(h,d);OR.push(h);pv={ph:0,at:0,dur:0,t0:.8};}
@@ -199,7 +202,7 @@ function wall(f){let h=0,r=f.r;
  if(h&&f.kb){E.sh=Math.max(E.sh,5);burst(f.x,f.y,12,['#ff3b3b','#ff8a8a','#fff'],300,4,200,.6);E.bump();E.dmg(f.kb.src,f,f.kb.wd,{noifr:1,snd:1});   /* each wall hit hurts */
   if(f.dead||f.dying)f.kb=null;}
  if(h&&f.kb){f.kb.n--;if(f.kb.n<=0){f.kb=null;const s1=Math.hypot(f.vx,f.vy)||1;f.vx*=f.sp/s1;f.vy*=f.sp/s1;E.thud(1);}}
- if(h){wallSnd();if(isF(f)&&E.onBounce)E.onBounce(f);if(f.clone){const j=(rnd()-.5)*.14,c=Math.cos(j),s=Math.sin(j),ux=f.vx*c-f.vy*s,uy=f.vx*s+f.vy*c;f.vx=ux;f.vy=uy;}}}
+ if(h){if(f.id==='dup'||f.id==='mutant')bounceSnd(f);else wallSnd();if(isF(f)&&E.onBounce)E.onBounce(f);if(f.clone){const j=(rnd()-.5)*.14,c=Math.cos(j),s=Math.sin(j),ux=f.vx*c-f.vy*s,uy=f.vx*s+f.vy*c;f.vx=ux;f.vy=uy;}}}
 function move(f,dt){
  if(f.tw){let k=(t-f.tw.t0)/f.tw.d;if(k>=1){f.x=f.tw.x1;f.y=f.tw.y1;f.tw=null;}else{k*=k;f.x=f.tw.x0+(f.tw.x1-f.tw.x0)*k;f.y=f.tw.y0+(f.tw.y1-f.tw.y0)*k;}return;}
  if(f.jst){const ox=f.vx,oy=f.vy;f.x+=f.vx*dt;f.y+=f.vy*dt;wall(f);if(f.vx*ox<0||f.vy*oy<0)f.jwall=1;return;}   /* V40: Lance joust: straight lunge until a wall */
@@ -241,9 +244,9 @@ function dupHit(a,b){if(isF(a)){if(E.fHit)E.fHit(a,b);return;}if(a.id==='dup'){E
 function cloneAll(id){id=id||'dup';E.cloned=1;for(const q of OR)if(q.id===id&&!q.dead)q.atkN++;let cnt=0;for(const f of F)if(f.id===id&&!f.dead)cnt++;const n=F.length,cap=ST[id].cap;
  for(let i=0;i<n;i++){const p=F[i];if(p.id!==id||p.dead)continue;
   for(let k=0;k<ST[id].per&&cnt<cap;k++){cnt++;const c=mkF(id,p.tm,p.ring,p.x,p.y,0),a=Math.atan2(p.vy,p.vx),j1=p.orig?0:(rnd()-.5)*.35,j2=(rnd()-.5)*.35;
-   c.hp=p.hp;c.mx=p.mx;c.clone=1;c.root=p.orig?p:p.root;if(id==='mutant'){mutate(c,p);if(c.mut.leech||c.mut.regen||c.mut.poison){c.clone=0;c.orig=1;c.var=1;c.root=null;}}   /* a mutated variant becomes an original of its own (targetable, with its own clones) */p.vx=Math.cos(a+.9+j1)*p.sp;p.vy=Math.sin(a+.9+j1)*p.sp;c.vx=Math.cos(a-.9+j2)*c.sp;c.vy=Math.sin(a-.9+j2)*c.sp;p.born=c.born=t;F.push(c);}
+   c.hp=p.hp;c.mx=p.mx;c.clone=1;c.bp=childPitch(p);c.root=p.orig?p:p.root;if(id==='mutant'){mutate(c,p);if(c.mut.leech||c.mut.regen||c.mut.poison){c.clone=0;c.orig=1;c.var=1;c.root=null;}}   /* a mutated variant becomes an original of its own (targetable, with its own clones) */p.vx=Math.cos(a+.9+j1)*p.sp;p.vy=Math.sin(a+.9+j1)*p.sp;c.vx=Math.cos(a-.9+j2)*c.sp;c.vy=Math.sin(a-.9+j2)*c.sp;p.born=c.born=t;F.push(c);}
   if(i<24){E.ring(p.x,p.y,40,id==='mutant'?'#26c538':'#ff00ff',.35);spr('dust',p.x,p.y,1);}}
- cloneSnd();}
+ (E.so=id,snd('dupFlesh'));}
 E.mv=(c,id)=>moveOn(c,id,E.MV);
 E.cancelAtk=f=>{f.gen++;f.frz=0;f.chg=0;f.hid=0;f.pulse=0;f.stk=null;f.sw=null;};   /* knocked out of whatever it was doing */
 E.SINGLE=new Set(['sword','ssword','axe','lance','xbow','speedy','orbislam']);   /* characters with one way of attacking: Mahoraga counts hits from them instead of attacks */

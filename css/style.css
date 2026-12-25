@@ -377,3 +377,4 @@ body.soulmode #timeline{display:none}
 @keyframes evmove{from{background-position:0 0}to{background-position:300% 0}}
 
 details.chd{margin:8px 0;border:2px solid #444;padding:4px 12px}details.chd summary{cursor:pointer;font:700 10px "Press Start 2P","Courier New",monospace;padding:8px 0}details.chd[open]{border-color:var(--line)}
+details.chd summary{display:flex;align-items:center;gap:10px}details.chd summary .dot{width:16px;height:16px;border-width:3px;margin-left:2px}
