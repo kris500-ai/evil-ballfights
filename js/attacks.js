@@ -992,27 +992,27 @@ const wdTg=(f,e0)=>{const l=E.wdEn(f);return(f.lock&&!f.lock.dead&&!f.lock.dying
 const wdAng=(f,t0)=>Math.atan2(t0.y-f.y,t0.x-f.x);
 function wdPush(f,o,a,v){o.vx=Math.cos(a)*v;o.vy=Math.sin(a)*v;}
 function wdMound(x,y,dur,R){fx({k:'wdm',dur,draw:(g,k)=>{g.save();g.globalAlpha=.5*(1-k*.4);g.fillStyle='#031e26';g.beginPath();g.arc(x,y,R*(.5+.5*Math.min(1,k*3)),0,7);g.fill();g.strokeStyle=WD.b;g.lineWidth=2;g.globalAlpha=.6;for(let i=0;i<8;i++){const a=i*.785+k*2,l=R*(.4+.5*((i*.37+k*2)%1));g.beginPath();g.moveTo(x+Math.cos(a)*R*.3,y+Math.sin(a)*R*.3);g.lineTo(x+Math.cos(a+.2)*l,y+Math.sin(a+.2)*l);g.stroke();}g.restore();}});}
-function wdErupt(f,R,dm,pv){sh(22);(E.so='warden',thud(1));(E.so='warden',whoosh());for(let i=0;i<4;i++)ring(f.x,f.y,R*(.3+i*.25),i%2?WD.b:WD.a,.5+i*.1);burst(f.x,f.y,50,[WD.a,WD.b,'#031e26',WD.d],560,6,300,.9);
+function wdErupt(f,R,dm,pv){sh(22);for(let i=0;i<4;i++)ring(f.x,f.y,R*(.3+i*.25),i%2?WD.b:WD.a,.5+i*.1);burst(f.x,f.y,50,[WD.a,WD.b,'#031e26',WD.d],560,6,300,.9);
  for(const o of wdAll(f)){const d=Math.hypot(o.x-f.x,o.y-f.y);if(d<R+o.r){const a=d<1?rnd()*6.28:Math.atan2(o.y-f.y,o.x-f.x);if(dm>0)wdD(f,o,dm,{noifr:1});wdPush(f,o,a,pv*(1-Math.min(.6,d/R*.6)));}}}
 function wdRage(f,e){const S=ST.warden;f.rage=1;f.lock=e;f.hc.clear();f.gen++;f.qi=0;f.lab='ENRAGED';f.n0=T();f.vx=f.vy=0;f.silT=0;
  const em=E.mv('warden','emerge'),ro=E.mv('warden','roar'),d0=em?S.emT:0;
  f.frz=T()+d0+(ro?S.rrDur:0)+.3;
- if(em){f.hid=1;wdMound(f.x,f.y,d0,f.r*2.2);}
+ if(em){f.hid=1;(E.so='warden',play('wdEmerge'));wdMound(f.x,f.y,d0,f.r*2.2);}
  schedF(f,d0,()=>{f.hid=0;if(em)wdErupt(f,S.emR,S.emDmg,S.emPush);
-  if(ro){f.roarT=T();for(let i=0;i<5;i++)schedF(f,i*.18,()=>{ring(f.x,f.y,80+i*70,WD.d,.6);sh(10);});}
+  if(ro){f.roarT=T();(E.so='warden',play('wdRoar'));for(let i=0;i<5;i++)schedF(f,i*.18,()=>{ring(f.x,f.y,80+i*70,WD.d,.6);sh(10);});}
   schedF(f,ro?S.rrDur:0,()=>{f.sp=f.sp0*S.rgMv;f.home=7;f.frz=0;f.next=T()+S.rgGap*.5;});});}
 function wdBurrow(f){const S=ST.warden;f.silT=0;f.gen++;f.rage=0;f.lock=null;f.hc.clear();f.sp=f.sp0;f.home=0;f.lab='';f.vx=f.vy=0;
  if(!E.mv('warden','emerge')){f.next=T()+S.gap;return;}
- f.hid=1;f.frz=T()+S.bwDur+.4;wdMound(f.x,f.y,S.bwDur,f.r*2);
+ f.hid=1;f.frz=T()+S.bwDur+.4;(E.so='warden',play('wdEmerge'));wdMound(f.x,f.y,S.bwDur,f.r*2);
  schedF(f,S.bwDur,()=>{const q=E.fit(AR.x+AR.w*(.2+rnd()*.6),AR.y+AR.h*(.2+rnd()*.6),f.r);f.x=q[0];f.y=q[1];f.hid=0;wdErupt(f,S.emR*.6,0,S.emPush*.6);const a=rnd()*6.28;f.vx=Math.cos(a)*f.sp;f.vy=Math.sin(a)*f.sp;f.frz=0;f.next=T()+S.gap;});}
 E.wdHit=(tg,src)=>{if(tg.rage||tg.hid||!E.mv('warden','rage'))return;const sf=src&&(src.own||src.root||src.owner||src);if(!sf||sf.tm===undefined||sf.tm===tg.tm||sf.dead||!F.includes(sf))return;
  if(!tg.hc)tg.hc=new Map();const n=(tg.hc.get(sf)||0)+1;tg.hc.set(sf,n);if(n>=ST.warden.rgHits)wdRage(tg,sf);};
 function wdBlind(o,dur){const had=o.blind>T();o.blind=T()+dur;if(had)return;fx({k:'wbl',dur:dur+2,draw:(g,k)=>{const bl=o.blind-T();if(bl<=0||o.dead||o.hid)return;const R=o.r*5,a=Math.min(1,bl/.4)*(.88+.08*Math.sin(T()*9)),gr=g.createRadialGradient(o.x,o.y,0,o.x,o.y,R);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(o.r*1.15/R,'rgba(0,0,0,0)');gr.addColorStop(o.r*1.8/R,'rgba(0,0,0,'+a+')');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(o.x-R,o.y-R,R*2,R*2);}});}
 function wBoom(f,e0){const S=ST.warden;
- for(let n=0;n<S.bmN;n++)schedF(f,n*(S.bmCh+.4),()=>{const t0=wdTg(f,e0);if(!t0)return;const st={a:wdAng(f,t0)};f.fa=st.a;f.glow0=T();f.glowD=S.bmCh;f.frz=Math.max(f.frz,T()+S.bmCh+.1);f.vx=f.vy=0;
+ for(let n=0;n<S.bmN;n++)schedF(f,n*(S.bmCh+.4),()=>{const t0=wdTg(f,e0);if(!t0)return;const st={a:wdAng(f,t0)};f.fa=st.a;f.glow0=T();f.glowD=S.bmCh;(E.so='warden',play('wdCharge'));f.frz=Math.max(f.frz,T()+S.bmCh+.1);f.vx=f.vy=0;
   fx({k:'wbt',dur:S.bmCh,draw:(g,k)=>{if(f.dead)return;if(k<.8&&!t0.dead)st.a=wdAng(f,t0);f.fa=st.a;g.save();g.globalAlpha=.1+.35*k;g.strokeStyle=WD.b;g.lineWidth=2+k*6;g.setLineDash([14,10]);g.beginPath();g.moveTo(f.x,f.y);g.lineTo(f.x+Math.cos(st.a)*2400,f.y+Math.sin(st.a)*2400);g.stroke();g.setLineDash([]);g.globalAlpha=.5*k;g.beginPath();g.arc(f.x,f.y,f.r*(1.1+(1-k)*.9),0,7);g.stroke();g.restore();}});
   schedF(f,S.bmCh,()=>{const a=st.a,dx=Math.cos(a),dy=Math.sin(a),x0=f.x,y0=f.y;let s=1e9;if(dx>1e-6)s=Math.min(s,(AR.x+AR.w-x0)/dx);if(dx<-1e-6)s=Math.min(s,(AR.x-x0)/dx);if(dy>1e-6)s=Math.min(s,(AR.y+AR.h-y0)/dy);if(dy<-1e-6)s=Math.min(s,(AR.y-y0)/dy);const x1=x0+dx*s,y1=y0+dy*s;
-   sh(16);(E.so='warden',thud(1));(E.so='warden',whoosh());f.glow0=T()-S.bmCh;f.glowD=S.bmCh;f.vx-=dx*500;f.vy-=dy*500;
+   sh(16);(E.so='warden',play('wdBoom'));f.glow0=T()-S.bmCh;f.glowD=S.bmCh;f.vx-=dx*500;f.vy-=dy*500;
    for(const o of wdAll(f))if(segd(o.x,o.y,x0,y0,x1,y1)<S.bmW/2+o.r){if(wdD(f,o,S.bmDmg,{noifr:1})!==false){wdPush(f,o,a,900);burst(o.x,o.y,14,[WD.b,'#fff'],320,4,0,.5);}}
    fx({k:'wbm',dur:.55,draw:(g,k)=>{const q=k,w=S.bmW*(1-q*.7);g.save();g.lineCap='round';g.globalAlpha=.35*(1-q);g.strokeStyle=WD.a;g.lineWidth=w*1.8;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.globalAlpha=.9*(1-q);g.strokeStyle=WD.b;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.strokeStyle='#fff';g.lineWidth=w*.3;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
     g.strokeStyle=WD.d;g.lineWidth=3;g.globalAlpha=.8*(1-q);for(let i=0;i<14;i++){const d=((i*.07+q*1.4)%1)*s,cx=x0+dx*d,cy=y0+dy*d,hw=S.bmW*(.7+d/s*.5);g.beginPath();g.arc(cx,cy,hw,a-1.1,a+1.1);g.stroke();}g.restore();}});
@@ -1022,10 +1022,10 @@ function wSlam(f,e0){const S=ST.warden;const t0=wdTg(f,e0);if(!t0)return;
  f.fa=a0;if(step>8)gMove(f,f.x+Math.cos(a0)*step,f.y+Math.sin(a0)*step,.3);
  schedF(f,.32,()=>{const t1=wdTg(f,t0),a=t1?wdAng(f,t1):a0,x=f.x,y=f.y,half=S.slAng*Math.PI/360;f.fa=a;f.slA=T();f.slD=T()+S.slTel;f.frz=Math.max(f.frz,T()+S.slTel+.2);f.vx=f.vy=0;
   fx({k:'wst',dur:S.slTel+.3,draw:(g,k)=>{const tt=S.slTel/(S.slTel+.3);g.save();g.translate(x,y);if(k<tt){g.globalAlpha=.1+.28*(k/tt);g.fillStyle=WD.a;g.beginPath();g.moveTo(0,0);g.arc(0,0,S.slR,a-half,a+half);g.closePath();g.fill();g.globalAlpha=.5*(k/tt);g.strokeStyle=WD.b;g.lineWidth=2;g.stroke();}else{const q=(k-tt)/(1-tt);g.globalAlpha=.8*(1-q);g.strokeStyle='#fff';g.lineWidth=14*(1-q);g.beginPath();g.arc(0,0,S.slR*(.6+.4*q),a-half,a+half);g.stroke();g.strokeStyle=WD.b;g.lineWidth=5;g.globalAlpha=1-q;for(let i=0;i<7;i++){const u=a+(i/6-.5)*2*half;g.beginPath();g.moveTo(Math.cos(u)*f.r,Math.sin(u)*f.r);g.lineTo(Math.cos(u)*S.slR*(.8+.25*q),Math.sin(u)*S.slR*(.8+.25*q));g.stroke();}}g.restore();}});
-  schedF(f,S.slTel,()=>{sh(20);(E.so='warden',thud(1));(E.so='warden',whoosh());f.slD=T();ring(x+Math.cos(a)*S.slR*.6,y+Math.sin(a)*S.slR*.6,S.slR*.7,WD.d,.4);burst(x+Math.cos(a)*S.slR*.7,y+Math.sin(a)*S.slR*.7,34,[WD.a,WD.b,'#031e26'],520,6,300,.8);
+  schedF(f,S.slTel,()=>{sh(20);(E.so='warden',play('wdSlam'));f.slD=T();ring(x+Math.cos(a)*S.slR*.6,y+Math.sin(a)*S.slR*.6,S.slR*.7,WD.d,.4);burst(x+Math.cos(a)*S.slR*.7,y+Math.sin(a)*S.slR*.7,34,[WD.a,WD.b,'#031e26'],520,6,300,.8);
    for(const o of wdAll(f)){const dd=Math.hypot(o.x-x,o.y-y),ao=Math.atan2(o.y-y,o.x-x);let da=Math.abs(ao-a);da=Math.min(da,6.2832-da);if(dd<S.slR+o.r*.5&&da<half+.12){if(wdD(f,o,S.slDmg,{noifr:1})!==false){wdPush(f,o,ao,S.slPush);burst(o.x,o.y,16,['#fff',WD.b],360,4,0,.5);}}}});});}
 function wPulse(f){const S=ST.warden;
- for(let i=0;i<S.dpWaves;i++)schedF(f,i*S.dpInt,()=>{sh(8);(E.so='warden',thud(.6));const x=f.x,y=f.y,R=S.dpR,sp=R/.6;
+ for(let i=0;i<S.dpWaves;i++)schedF(f,i*S.dpInt,()=>{sh(8);(E.so='warden',play('wdBeat'));const x=f.x,y=f.y,R=S.dpR,sp=R/.6;
   fx({k:'wdp',dur:.7,draw:(g,k)=>{const rr=R*Math.min(1,k/.86);g.save();g.globalAlpha=.55*(1-k);g.strokeStyle='#010a0d';g.lineWidth=46*(1-k*.6);g.beginPath();g.arc(x,y,rr,0,7);g.stroke();g.globalAlpha=.8*(1-k);g.strokeStyle=WD.b;g.lineWidth=3;g.beginPath();g.arc(x,y,rr,0,7);g.stroke();g.globalAlpha=.3*(1-k);g.strokeStyle=WD.a;g.lineWidth=2;g.beginPath();g.arc(x,y,rr*.8,0,7);g.stroke();g.restore();}});
   for(const o of wdAll(f)){const d=Math.hypot(o.x-x,o.y-y);if(d<R+o.r)schedF(f,d/sp,()=>{if(o.dead)return;wdD(f,o,S.dpDmg,{noifr:1});wdBlind(o,S.dpBlind);});}});}
 function wdTick(dt){for(const f of F){if(f.id!=='warden'||f.dead)continue;const S=ST.warden;
