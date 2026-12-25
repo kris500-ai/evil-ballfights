@@ -184,7 +184,7 @@ function fistShape(sl){g.fillStyle='#d42a2a';g.beginPath();for(let i=0;i<6;i++){
 const flyFist=(x1,y1,x2,y2,a,s,dur,sl)=>{const K=E.bk;return fx({k:'pf',dur,draw:(g,k,al)=>{const e=Math.min(1,k*1.4);for(let i=2;i>=0;i--){const kk=Math.max(0,e-i*.18);g.save();g.globalAlpha=(k<.7?1:(1-k)/.3)*(1-i*.3);g.translate(x1+(x2-x1)*kk,y1+(y2-y1)*kk);g.rotate(a);g.scale(s*K,s*K);fistShape(sl);g.restore();}}});};
 function oPunch(f,ox,oy,e,dm){if(!e||e.dead)return;const tx=e.x,ty=e.y,a=Math.atan2(ty-oy,tx-ox),ca=Math.cos(a),sa=Math.sin(a);
  flyFist(ox+ca*f.r*.6,oy+sa*f.r*.6,tx-ca*(e.r+16),ty-sa*(e.r+16),a,1.1,.08);
- schedF(f,.07,()=>{spr('punch',tx-ca*(e.r-4),ty-sa*(e.r-4),3.4,a);spr('spark',tx,ty,1.8);burst(tx,ty,18,[YEL,'#fff','#ff5a2a'],380,5,300,.5,a);ring(tx,ty,75,YEL,.18);sh(5);(E.so='opm',thud());if(!e.dead)dmg(f,e,dm);});}
+ schedF(f,.07,()=>{spr('punch',tx-ca*(e.r-4),ty-sa*(e.r-4),3.4,a);spr('spark',tx,ty,1.8);burst(tx,ty,18,[YEL,'#fff','#ff5a2a'],380,5,300,.5,a);ring(tx,ty,75,YEL,.18);sh(5);(E.so='opm',play('opmPunch',1,.94+Math.random()*.12));if(!e.dead)dmg(f,e,dm);});}
 function oReach(f,e){if(Math.hypot(e.x-f.x,e.y-f.y)>190){const a=Math.atan2(f.y-e.y,f.x-e.x);jump(f,e.x+Math.cos(a)*150,e.y+Math.sin(a)*150,YEL);}}
 function oNormal(f){for(let i=0;i<ST.opm.npN;i++)schedF(f,i*.2,()=>{const e=eN(f);if(!e)return;oReach(f,e);oPunch(f,f.x,f.y,e,ST.opm.npDmg);});}
 let hs=1;function oHops(f){for(let i=0;i<ST.opm.hpN;i++)schedF(f,i*.25,()=>{const e=eN(f);if(!e)return;fx({k:'ghost',x:f.x,y:f.y,r:f.r,c:YEL,dur:.4});spr('dust',f.x,f.y+f.r*.6,1.3);
@@ -204,12 +204,12 @@ function oOmni(f){const e0=eN(f);if(!e0)return;oReach(f,e0);vanish(f,.4+ST.opm.o
 function oSerious(f){const o=ST.opm;f.pulse=T()+o.spCh;schedF(f,o.spCh,()=>{f.pulse=0;const e=eN(f);if(!e)return;const a=Math.atan2(e.y-f.y,e.x-f.x),ca=Math.cos(a),sa=Math.sin(a);
  flyFist(f.x,f.y,e.x-ca*55,e.y-sa*55,a,2.8,.1,'#2a4fd0');
  schedF(f,.09,()=>{line(f.x,f.y,f.x+ca*1500,f.y+sa*1500,130,YEL,.5);fx({k:'fist',dur:.6,draw:(g,k,al)=>{g.save();g.translate(e.x,e.y);g.rotate(a);g.scale(1+k*.5,1+k*.5);fistShape('#2a4fd0');g.restore();}});
-  ring(e.x,e.y,300,YEL,.55);ring(e.x,e.y,180,'#fff',.4);spr('slam',e.x,e.y+25,5);spr('ring',e.x,e.y,5);spr('spark',e.x,e.y,4);burst(e.x,e.y,130,[YEL,'#fff','#999','#c9a227'],800,7,500,1.5,a);sh(34);(E.so='opm',thud(1));
+  ring(e.x,e.y,300,YEL,.55);ring(e.x,e.y,180,'#fff',.4);spr('slam',e.x,e.y+25,5);spr('ring',e.x,e.y,5);spr('spark',e.x,e.y,4);burst(e.x,e.y,130,[YEL,'#fff','#999','#c9a227'],800,7,500,1.5,a);sh(34);(E.so='opm',play('opmSerious'));
   for(const t2 of foes(f))if(segd(t2.x,t2.y,f.x,f.y,f.x+ca*1500,f.y+sa*1500)<65+t2.r*.5)dmg(f,t2,o.spDmg);});});}
 /* Normal Punch: a one-off, weaker Serious Punch */
 function oNPunch(f){const o=ST.opm;f.pulse=T()+o.npuCh;schedF(f,o.npuCh,()=>{f.pulse=0;const e=eN(f);if(!e)return;const a=Math.atan2(e.y-f.y,e.x-f.x),ca=Math.cos(a),sa=Math.sin(a);
  flyFist(f.x,f.y,e.x-ca*(e.r+20),e.y-sa*(e.r+20),a,1.6,.09);
- schedF(f,.08,()=>{line(f.x,f.y,f.x+ca*1500,f.y+sa*1500,60,YEL,.35);ring(e.x,e.y,150,YEL,.4);spr('slam',e.x,e.y+20,3);spr('spark',e.x,e.y,2.6);burst(e.x,e.y,50,[YEL,'#fff','#999'],600,6,400,1,a);sh(18);(E.so='opm',thud(1));
+ schedF(f,.08,()=>{line(f.x,f.y,f.x+ca*1500,f.y+sa*1500,60,YEL,.35);ring(e.x,e.y,150,YEL,.4);spr('slam',e.x,e.y+20,3);spr('spark',e.x,e.y,2.6);burst(e.x,e.y,50,[YEL,'#fff','#999'],600,6,400,1,a);sh(18);(E.so='opm',play('opmNormal'));(E.so='opm',play('opmNormalExp'));
   for(const t2 of foes(f))if(segd(t2.x,t2.y,f.x,f.y,f.x+ca*1500,f.y+sa*1500)<30+t2.r*.5)dmg(f,t2,o.npuDmg);});});}
 /* Serious Side Hops: dozens of afterimages race around the arena while normal punches land from random ones */
 function oShops(f){const o=ST.opm,N=o.shN,cx=AR.x+AR.w/2,cy=AR.y+AR.h/2,RR=Math.min(AR.w,AR.h)*.42,D=o.shDur,t0=T(),pos=i=>{const an=i*6.2832/N+(T()-t0)*o.shRot;return[cx+Math.cos(an)*RR,cy+Math.sin(an)*RR];};
@@ -220,7 +220,7 @@ function oOmniX(f){const o=ST.opm,e0=eN(f);if(!e0)return;const N=o.omxN,T0=.5,R1
  const rad=()=>{const u=Math.min(1,(T()-t0)/T0),e=1-Math.pow(1-u,3);return R1+(R2-R1)*e;};
  fx({k:'omx',dur:T0+.9,draw:(g,k)=>{const e=e0.dead?null:e0;if(!e)return;if(T()-t0<T0){g.globalAlpha=.14;g.fillStyle='#6a8cff';g.fillRect(AR.x,AR.y,AR.w,AR.h);}g.globalAlpha=.5;g.fillStyle=YEL;const rr=rad();for(let i=0;i<N;i++){const an=i*6.2832/N;g.beginPath();g.arc(e.x+Math.cos(an)*rr,e.y+Math.sin(an)*rr,f.r*.85,0,7);g.fill();}}});
  sched(T0+.2,()=>{const e=e0.dead?eN(f):e0;if(!e)return;for(let i=0;i<N;i++){const an=i*6.2832/N,ox=e.x+Math.cos(an)*R2,oy=e.y+Math.sin(an)*R2,a=Math.atan2(e.y-oy,e.x-ox);flyFist(ox,oy,e.x-Math.cos(a)*e.r,e.y-Math.sin(a)*e.r,a,2.8,.1,'#2a4fd0');line(ox,oy,e.x,e.y,130,YEL,.3);}
-  schedF(f,.1,()=>{ring(e.x,e.y,300,YEL,.55);ring(e.x,e.y,180,'#fff',.4);spr('slam',e.x,e.y+25,5);spr('ring',e.x,e.y,5);spr('spark',e.x,e.y,4);burst(e.x,e.y,120,[YEL,'#fff','#999'],800,7,500,1.4);sh(34);(E.so='opm',thud(1));blast(f,e.x,e.y,90,o.omxDmg,{noifr:1});});});}
+  schedF(f,.1,()=>{ring(e.x,e.y,300,YEL,.55);ring(e.x,e.y,180,'#fff',.4);spr('slam',e.x,e.y+25,5);spr('ring',e.x,e.y,5);spr('spark',e.x,e.y,4);burst(e.x,e.y,120,[YEL,'#fff','#999'],800,7,500,1.4);sh(34);(E.so='opm',play('opmOmni'));blast(f,e.x,e.y,90,o.omxDmg,{noifr:1});});});}
 /* ===================== ROARING KNIGHT ===================== */
 const LK=LONG?1.6:1,RAY=2600;
 const kSlash=(f,tx,ty,mute)=>{const a=Math.atan2(ty-f.y,tx-f.x);f.sw={t0:T(),dir:rnd()<.5?1:-1,a};cres(f,a,KP(f).ln);if(!mute)(E.so=OW(typeof f!=='undefined'?f:0,'knight'),E.slash(.5));};   /* the Knight physically swings his sword */

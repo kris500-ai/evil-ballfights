@@ -46,8 +46,8 @@ const live=()=>Sfx.live(),jit=(b,w)=>b+(Math.random()-.5)*w;
 const snd=(id,a,b)=>{const o=E.so;E.so=null;if(!E.ff&&live()&&t-(LS[id]??-1)>.05){LS[id]=t;Sfx.fire(id,a,b,o);}};   /* E.so = the character that owns this sound (set just before the call) */
 E.thud=big=>snd(big?'thudB':'thudS');E.zap=()=>snd('zap');E.whoosh=()=>snd('whoosh');E.ratchet=()=>snd('ratchet');E.slash=v=>snd('slash',v);
 /* V45.4: every Duplicator / Mutant child bounces at its own pitch: a few semitones away from its parent (a deterministic hash, so the match itself is untouched) */
-const childPitch=p=>{const base=p.bp||1;bpN++;const h=Math.abs(Math.sin(bpN*12.9898+t*78.233)*43758.5453)%1,k=[2,3,4,5,-2,-3,-4,-5,6,-6][Math.floor(h*10)];let r=base*Math.pow(2,k/12);if(r>2.2||r<.5)r=base*Math.pow(2,-k/12);return r;};
-const bounceSnd=f=>{if(E.ff||!live())return;if(t-(f.bsT===undefined?-9:f.bsT)<.06||t-(LS.dupBounce===undefined?-9:LS.dupBounce)<.015)return;f.bsT=t;LS.dupBounce=t;Sfx.fire('dupBounce',.8,f.bp||1,f.id);};
+const childPitch=p=>{const o=p.bk||0;bpN++;const h=Math.abs(Math.sin(bpN*12.9898+t*78.233)*43758.5453)%1;let d=h<.5?-1:1;if(o+d>2||o+d<-6)d=-d;return o+d;};   /* a child is one semitone above or below its parent, never more than 2 above or 6 below the original sound */
+const bounceSnd=f=>{if(E.ff||!live())return;if(t-(f.bsT===undefined?-9:f.bsT)<.06||t-(LS.dupBounce===undefined?-9:LS.dupBounce)<.015)return;f.bsT=t;LS.dupBounce=t;Sfx.fire('dupBounce',.8,Math.pow(2,(f.bk||0)/12),f.id);};
 const cloneSnd=()=>snd('clone'),wallSnd=()=>snd('wall'),hitSnd=()=>snd('hit'),tickSnd=()=>snd('tick');
 E.parry=()=>snd('parry');E.bump=()=>snd('bump');E.sfx=(id,v,r)=>snd(id,v,r);
 function unlock(){Sfx.unlock();}
@@ -244,7 +244,7 @@ function dupHit(a,b){if(isF(a)){if(E.fHit)E.fHit(a,b);return;}if(a.id==='dup'){E
 function cloneAll(id){id=id||'dup';E.cloned=1;for(const q of OR)if(q.id===id&&!q.dead)q.atkN++;let cnt=0;for(const f of F)if(f.id===id&&!f.dead)cnt++;const n=F.length,cap=ST[id].cap;
  for(let i=0;i<n;i++){const p=F[i];if(p.id!==id||p.dead)continue;
   for(let k=0;k<ST[id].per&&cnt<cap;k++){cnt++;const c=mkF(id,p.tm,p.ring,p.x,p.y,0),a=Math.atan2(p.vy,p.vx),j1=p.orig?0:(rnd()-.5)*.35,j2=(rnd()-.5)*.35;
-   c.hp=p.hp;c.mx=p.mx;c.clone=1;c.bp=childPitch(p);c.root=p.orig?p:p.root;if(id==='mutant'){mutate(c,p);if(c.mut.leech||c.mut.regen||c.mut.poison){c.clone=0;c.orig=1;c.var=1;c.root=null;}}   /* a mutated variant becomes an original of its own (targetable, with its own clones) */p.vx=Math.cos(a+.9+j1)*p.sp;p.vy=Math.sin(a+.9+j1)*p.sp;c.vx=Math.cos(a-.9+j2)*c.sp;c.vy=Math.sin(a-.9+j2)*c.sp;p.born=c.born=t;F.push(c);}
+   c.hp=p.hp;c.mx=p.mx;c.clone=1;c.bk=childPitch(p);c.root=p.orig?p:p.root;if(id==='mutant'){mutate(c,p);if(c.mut.leech||c.mut.regen||c.mut.poison){c.clone=0;c.orig=1;c.var=1;c.root=null;}}   /* a mutated variant becomes an original of its own (targetable, with its own clones) */p.vx=Math.cos(a+.9+j1)*p.sp;p.vy=Math.sin(a+.9+j1)*p.sp;c.vx=Math.cos(a-.9+j2)*c.sp;c.vy=Math.sin(a-.9+j2)*c.sp;p.born=c.born=t;F.push(c);}
   if(i<24){E.ring(p.x,p.y,40,id==='mutant'?'#26c538':'#ff00ff',.35);spr('dust',p.x,p.y,1);}}
  (E.so=id,snd('dupFlesh'));}
 E.mv=(c,id)=>moveOn(c,id,E.MV);
