@@ -22,7 +22,7 @@ function holdAll(b,kind){let t0=0,raf=0,done=0;const HOLD=3000,stop=()=>{cancelA
 function kwParse(txt){const out={},FRS=[...new Set(CHARS.filter(c=>!c.bossOnly).map(c=>FRANCHISE[c.id]||'?'))];
  const rest=txt.replace(/\b(sub|tier|from|is):("[^"]*"|\S*)/gi,(m,k,v)=>{k=k.toLowerCase();v=v.replace(/^"|"$/g,'').replace(/_/g,' ').trim().toLowerCase();if(!v)return m;
   if(k==='sub'){const h=['High','Mid','Low'].find(x=>x.toLowerCase()===v);if(h){out.s=h;return'';}}
-  else if(k==='tier'){const h=['SS','S','A','B','C','D'].find(x=>x.toLowerCase()===v);if(h){out.t=h;return'';}}
+  else if(k==='tier'){const h=['SS','S','A','B','C'].find(x=>x.toLowerCase()===v);if(h){out.t=h;return'';}}
   else if(k==='from'){const nm=x=>x==='?'?'unknown':x.toLowerCase();let h=FRS.find(x=>nm(x)===v);if(!h){const p=FRS.filter(x=>nm(x).startsWith(v));if(p.length===1)h=p[0];}if(h){out.f=h;return'';}}
   else if(k==='is'){if(v==='normal'||v==='n'||v==='balanced'){out.u='n';return'';}if(v==='unbalanced'||v==='u'||v==='unb'){out.u='u';return'';}}
   return m;});
@@ -36,7 +36,7 @@ function applyFilter(){const g=$('#grid'),q=(window.__q||'').trim().toLowerCase(
 function sortedChars(by,dir){const L=CHARS.slice();if(by==='date'){const ix=c=>{const i=ADDED.indexOf(c.id);return i<0?1e6+CHARS.indexOf(c):i;};L.sort((a,b)=>ix(a)-ix(b));if(dir==='desc')L.reverse();return L;}
  if(by==='alpha'){L.sort((a,b)=>a.name.localeCompare(b.name));if(dir==='desc')L.reverse();return L;}
  const rank={};
- if(by==='main'){const TO=['SS','S','A','B','C','D'],SO=['High','Mid','Low'];CHARS.filter(c=>TIERS[c.id]).sort((a,b)=>TO.indexOf(TIERS[a.id][0])-TO.indexOf(TIERS[b.id][0])||SO.indexOf(TIERS[a.id][1])-SO.indexOf(TIERS[b.id][1])||(WINRATE[b.id]||0)-(WINRATE[a.id]||0)).forEach((c,i)=>rank[c.id]=i+1);}
+ if(by==='main'){const TO=['SS','S','A','B','C'],SO=['High','Mid','Low'];CHARS.filter(c=>TIERS[c.id]).sort((a,b)=>TO.indexOf(TIERS[a.id][0])-TO.indexOf(TIERS[b.id][0])||SO.indexOf(TIERS[a.id][1])-SO.indexOf(TIERS[b.id][1])||(WINRATE[b.id]||0)-(WINRATE[a.id]||0)).forEach((c,i)=>rank[c.id]=i+1);}
  else{const ST=loadStats(),lb=loadLb(by),av=a=>a.reduce((x,y)=>x+y,0)/a.length,rows=[];for(const c of CHARS){const e=lb[c.id];if(!e||!e.runs||!e.runs.length||lb[c.id].sig!==lbSig(c.id,ST,null,by))continue;rows.push({id:c.id,w:av(e.runs.map(r=>r.w)),d:av(e.runs.map(r=>r.d))});}
   rows.sort((a,b)=>by==='z'?(b.w-a.w||b.d-a.d):(a.w-b.w));rows.forEach((r,i)=>rank[r.id]=i+1);}
  const key=c=>rank[c.id]||Infinity,sg=dir==='desc'?-1:1;
@@ -63,7 +63,7 @@ function render(){
   let fb=$('#cfilt');if(fb)fb.remove();fb=document.createElement('div');fb.id='cfilt';fb.className='cfilt';const FL=window.__fl=window.__fl||{};
   const fr=[...new Set(CHARS.filter(c=>!c.bossOnly).map(c=>FRANCHISE[c.id]||'?'))].sort((a,b)=>a==='?'?1:b==='?'?-1:a.localeCompare(b));
   const FCLS={s:'fsub',t:'ftier',f:'ffra',u:'fbal'};const sel=(k,label,opts)=>{const l=document.createElement('label');l.textContent=label+' ';const x=document.createElement('select');x.innerHTML='<option value="">All</option>'+opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');x.dataset.k=k;x.value=FL[k]||'';const tint=()=>{x.classList.toggle('all',!x.value);x.classList.toggle(FCLS[k],!!x.value);};tint();x.onchange=()=>{FL[k]=x.value;tint();applyFilter();};l.append(x);fb.append(l);};
-  sel('s','Sub-tier',['High','Mid','Low'].map(t=>[t,t]));sel('t','Tier',['SS','S','A','B','C','D'].map(t=>[t,t]));sel('f','Franchise',fr.map(f=>[f,f==='?'?'Unknown':f]));sel('u','Balance',[['n','Normal'],['u','Unbalanced']]);
+  sel('s','Sub-tier',['High','Mid','Low'].map(t=>[t,t]));sel('t','Tier',['SS','S','A','B','C'].map(t=>[t,t]));sel('f','Franchise',fr.map(f=>[f,f==='?'?'Unknown':f]));sel('u','Balance',[['n','Normal'],['u','Unbalanced']]);
   {const mk=(k,label,opts,def)=>{const l=document.createElement('label');l.textContent=label+' ';const x=document.createElement('select');x.innerHTML=opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');x.value=FL[k]||def;if(k==='sd')x.classList.add(x.value==='desc'?'fdesc':'fasc');x.onchange=()=>{FL[k]=x.value;render();};l.append(x);fb.append(l);};
    mk('sb','Sort by',[['date','Date added'],['main','Main leaderboard'],['z','Zombies leaderboard'],['t','Timer leaderboard'],['e','Eggs leaderboard'],['alpha','Alphabetical']],'date');
    mk('sd','Order',[['asc','Ascending'],['desc','Descending']],'asc');}

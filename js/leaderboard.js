@@ -19,7 +19,7 @@ function table0(el,list){el.innerHTML='';const LB=LBS[KIND],tm=KIND!=='z';
  const tb=document.createElement('tbody');rows.forEach((r,i)=>{const tr=document.createElement('tr');if(ST[r.c.id]&&ST[r.c.id].rndBl)tr.className='unbr';const name=`<td>${i+1}</td><td><span class="dot" style="background:${r.c.fill};border-color:${r.c.line}"></span> ${r.c.name}</td>`;
   tr.innerHTML=tm?`${name}<td><b>${ft(r.aw)}</b></td><td class="g">${ft(r.hw)}</td><td class="r">${ft(r.lw)}</td><td>${r.n}</td>`:`${name}<td><b>${f1(r.aw)}</b></td><td class="g">${r.hw}</td><td class="r">${r.lw}</td><td><b>${f0(r.ad)}</b></td><td class="g">${f0(r.hd)}</td><td class="r">${f0(r.ld)}</td><td>${r.n}</td>`;tb.append(tr);});t.append(tb);el.append(t);}
 const norm=[],unb=[];for(const c of CHARS){if(c.special||c.bossOnly)continue;((ST[c.id]&&ST[c.id].rndBl)?unb:norm).push(c);}
-const TORD=['SS','S','A','B','C','D'],SORD=['High','Mid','Low'];
+const TORD=['SS','S','A','B','C'],SORD=['High','Mid','Low'];
 function legend(){const L=TIERTH.slice().reverse();return'<div class="tleg"><b>Tier thresholds (win rate against the 20 normal characters)</b><div class="tgrid">'+L.map((t,i)=>{const hi=i?L[i-1][2]:null;return`<div class="tchip" style="color:${tierCol(t[0],t[1])}"><span>${t[1]} ${t[0]}</span><i>${hi===null?t[2]+'%+':t[2]+'% to under '+hi+'%'}</i></div>`;}).join('')+'</div></div>';}
 function mainTable(el){const rows=CHARS.filter(c=>TIERS[c.id]&&((ST[c.id]&&ST[c.id].rndBl)?FL.u:FL.n)).map(c=>({c,t:TIERS[c.id][0],s:TIERS[c.id][1],w:WINRATE[c.id]||0}));
  rows.sort((a,b)=>TORD.indexOf(a.t)-TORD.indexOf(b.t)||SORD.indexOf(a.s)-SORD.indexOf(b.s)||b.w-a.w);
