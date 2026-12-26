@@ -40,7 +40,8 @@ function audio(root){
   det.append(cd);}
  root.append(det);}
 const LOG=[
-['V45.10.8',['Crossbow: bolt speed 400, recoil greatly reduced (60), fire rate and rotation speed back to the old values (1 bolt per second, 9 rad/s). Currently very weak (about 1%), tests of further changes to follow.']],
+['V45.10.9',['Crossbow: time between bolts 0.35s (bolt speed 400, low recoil, old rotation speed kept). About 30% win rate in the small arena.']],
+ ['V45.10.8',['Crossbow: bolt speed 400, recoil greatly reduced (60), fire rate and rotation speed back to the old values (1 bolt per second, 9 rad/s). Currently very weak (about 1%), tests of further changes to follow.']],
  ['V45.10.7',['Crossbow rework: it can no longer aim. It keeps rotating and fires a bolt in whatever direction it points.','Crossbow: 9 starting damage, +18 damage per hit, recoil back to the old value. To compensate for the lost aim: time between bolts 0.3s, faster bolts and rotation, move speed 260. About 38% win rate in the small arena.']],
  ['V45.10.6',['No decimals norm: every damage number is now a whole number. All damage stats are rounded, and every hit is rounded to a whole number when it lands.','Balance: Wither, Yharon and Mahoraga health adjusted to keep their leaderboard positions; all win rates retested and tiers recomputed.']],
  ['V45.10.5',['Super Sword: original sword size restored, spin speed lowered to 15 (still well above Sword\'s 5).','Crossbow: original fire rate restored (one bolt per second); to compensate it has slower bolts, slower aiming, a bit more recoil and slower movement, but it is still much stronger than before.','Axe: 3 crit chance gained per hit; slower movement and homing and no starting crit chance to compensate.','Tiers and win rate table updated.']],
