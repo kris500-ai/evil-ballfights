@@ -40,7 +40,8 @@ function audio(root){
   det.append(cd);}
  root.append(det);}
 const LOG=[
-['V45.10.10',['Crossbow rotation speed 4 radians/s (about 36% win rate).','Sword: the weapon now turns red with each hit, like Super Sword.','Super Sword: the weapon has a slight red tint from the start.']],
+['V45.10.11',['Leaderboard swaps: Wither above Crossbow, Yharon above Ender Dragon, Sans above Trobbio, Grimm above Ender Dragon, Undyne above Speedy.','Health changes (all in 100s): Wither 900, Yharon 800, Ender Dragon 800, Trobbio 900, Speedy 900, Undyne 700, Grimm 1400. Crossbow time between bolts 0.37s. Sans dodges 40. Wither time between attacks 4.6s. All win rates retested and tiers recomputed.']],
+ ['V45.10.10',['Crossbow rotation speed 4 radians/s (about 36% win rate).','Sword: the weapon now turns red with each hit, like Super Sword.','Super Sword: the weapon has a slight red tint from the start.']],
  ['V45.10.9',['Crossbow: time between bolts 0.35s (bolt speed 400, low recoil, old rotation speed kept). About 30% win rate in the small arena.']],
  ['V45.10.8',['Crossbow: bolt speed 400, recoil greatly reduced (60), fire rate and rotation speed back to the old values (1 bolt per second, 9 rad/s). Currently very weak (about 1%), tests of further changes to follow.']],
  ['V45.10.7',['Crossbow rework: it can no longer aim. It keeps rotating and fires a bolt in whatever direction it points.','Crossbow: 9 starting damage, +18 damage per hit, recoil back to the old value. To compensate for the lost aim: time between bolts 0.3s, faster bolts and rotation, move speed 260. About 38% win rate in the small arena.']],
