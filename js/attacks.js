@@ -562,10 +562,9 @@ const boltDraw=(g,h)=>{g.save();g.translate(h.x,h.y);g.rotate(h.ang);const L=h.b
 /* every frame: aim at the nearest enemy, fire a piercing bolt on the timer, get knocked back */
 function xbowTick(dt){for(const f of F){if(f.id!=='xbow'||f.dead||f.dying||f.domHold)continue;const s=ST.xbow;
  if(f.xdmg===undefined){f.xdmg=s.dmg0;f.xnext=T()+s.rate;f.n0=T();f.sa=rnd()*6.283;}
- const e=f.tgt&&!f.tgt.dead?f.tgt:null;let diff=0;
- if(e){const want=Math.atan2(e.y-f.y,e.x-f.x);diff=Math.atan2(Math.sin(want-f.sa),Math.cos(want-f.sa));f.sa+=cl(diff,-s.aimTurn*dt,s.aimTurn*dt);}
+ const e=f.tgt&&!f.tgt.dead?f.tgt:null;f.sa+=s.aimTurn*dt;   /* V45.10.7: cannot aim, it just keeps rotating and fires wherever it points */
  f.next=f.xnext;   /* the cooldown bar shows the reload */
- if(!E.mv('xbow','shoot')||!e||T()<f.xnext||Math.abs(diff)>.3)continue;
+ if(!E.mv('xbow','shoot')||!e||T()<f.xnext)continue;
  f.xnext=T()+s.rate;f.n0=T();const a=f.sa,ca=Math.cos(a),sa=Math.sin(a),dm=f.xdmg,bl=34*f.r/38;
  f.vx-=ca*s.recoil;f.vy-=sa*s.recoil;f.xrk=T();   /* recoil */
  const ox=f.x+ca*(f.r*.7+s.len*f.r/38*.8),oy=f.y+sa*(f.r*.7+s.len*f.r/38*.8);spr('spark',ox,oy,1.1);burst(ox,oy,8,['#fff','#cfd6df','#ffd84a'],260,3,0,.35,a);sh(3);(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx('xbowShoot',1,jit(1,.04)));   /* main28 */
