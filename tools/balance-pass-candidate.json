@@ -1,0 +1,141 @@
+{
+"note": "Balance pass candidate (hp/dmul/cooldown overrides) tuned in the small shortform arena 1v1. NOT applied: it left only 17/43 characters within 5 points of the old win-rate table.",
+"bal": {
+"grimm": {
+"hp": 1300,
+"dmul": 1.719
+},
+"knight": {
+"hp": 1000
+},
+"warden": {
+"hp": 950
+},
+"mah": {
+"hp": 950
+},
+"ngrimm": {
+"hp": 1450
+},
+"flowery": {
+"hp": 650
+},
+"ttrob": {
+"hp": 1000
+},
+"hk": {
+"hp": 800
+},
+"kaizo": {
+"hp": 1250
+},
+"xbow": {
+"hp": 850
+},
+"asriel": {
+"hp": 1300
+},
+"sword": {
+"hp": 1200
+},
+"ssword": {
+"hp": 2150
+},
+"mutant": {
+"hp": 1300,
+"per": 2,
+"int": 4,
+"contact": 24
+},
+"lace": {
+"hp": 1050
+},
+"wither": {
+"hp": 1150
+},
+"mario": {
+"hp": 900
+},
+"yharon": {
+"hp": 1050
+},
+"undyne": {
+"hp": 1100
+},
+"sukuna": {
+"hp": 700
+},
+"stick": {
+"hp": 1000
+},
+"gerson": {
+"hp": 1050
+},
+"pv": {
+"hp": 1100
+},
+"dealer": {
+"hp": 850
+},
+"frieren": {
+"hp": 650
+},
+"edragon": {
+"hp": 950
+},
+"trobbio": {
+"hp": 1050
+},
+"speedy": {
+"hp": 1300
+},
+"sonic": {
+"hp": 600
+}
+},
+"measured_after": {
+"kaizo": 0.844,
+"mah": 0.618,
+"minos": 0.625,
+"orbislam": 0.844,
+"stick": 0.237,
+"trobbio": 0.619,
+"lace": 0.651,
+"mutant": 0.413,
+"sans": 0.507,
+"mario": 0.191,
+"axe": 0.381,
+"hornet": 0.569,
+"xbow": 0.27,
+"sisyphus": 0.663,
+"sword": 0.5,
+"calamitas": 0.85,
+"lostlace": 0.825,
+"knight": 0.605,
+"grimm": 0.368,
+"hk": 0.204,
+"undyne": 0.813,
+"asriel": 0.944,
+"lance": 0.294,
+"zmart": 0.719,
+"dup": 0.217,
+"ngrimm": 0.794,
+"opm": 0.908,
+"ttrob": 0.637,
+"yharon": 0.844,
+"frieren": 0.711,
+"dealer": 0.325,
+"sonic": 0.612,
+"radiance": 0.894,
+"warden": 0.309,
+"wither": 0.283,
+"gerson": 0.775,
+"sukuna": 0.783,
+"edragon": 0.513,
+"gojo": 0.75,
+"flowery": 0.533,
+"speedy": 0.481,
+"pv": 0.788,
+"ssword": 0.869
+}
+}
