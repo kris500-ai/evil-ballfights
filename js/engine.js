@@ -174,6 +174,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(tg.dead||tg.dying||over||n<=0||tg.domOut
   else{tg.bc=(tg.bc||0)+1;if(tg.bc>=K.blkAfter){tg.bc=0;tg.blk=Math.round(K.blkN);tg.bup=t;E.ring(tg.x,tg.y,tg.r+30,'#85a2fd',.4);}}}
  if(tg.domActive&&ST[tg.id]&&ST[tg.id].domDR)n*=1-ST[tg.id].domDR/100;   /* domain casters take reduced damage instead of being invulnerable */
  if(o.tru)n=n00;   /* true damage (Unlife Redeath): ignores every damage reduction and block */
+ n=Math.max(1,Math.round(n));   /* V45.10.6: damage is always a whole number */
  tg.hp-=n;if(tg.zom&&E.zHit)E.zHit(tg,n);if(tg.pl&&E.soulHurt)E.soulHurt(tg);{const ow=src&&(src.own||src.root||src.owner||src);if(ow&&ow.dealt!==undefined)ow.dealt+=n;}   /* damage done this match, shown in the HUD */
  if(adapted){tg.pool+=n;spr('spark',tg.x,tg.y,1.2);}tg.flash=t+.12;if(!o.snd&&!kzb)hitSnd();if(!tg.clone)flt('-'+Math.round(n),'#fff',tg);
  if(tg.dummy&&tg.hp<1)tg.hp=1;
