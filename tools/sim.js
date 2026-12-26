@@ -28,8 +28,11 @@ const DT=1/120;
 function runMatch(roster,{arena='short',maxSec=240,seed=Math.floor(Math.random()*1e9),mode='ffa'}={}){
   const sb=load({arena,mode,roster},seed,'');const E=sb.E;let steps=0;const lim=maxSec/DT;
   while(!E.over()&&steps<lim){E.step(DT);steps++;}
-  const S=E.state();const alive=S.F.filter(f=>f.orig&&!f.minion&&!f.clone&&!f.dead&&f.hp>0);
-  return {t:S.t,over:!!E.over(),winner:alive.length===1?alive[0].id:(alive.length?'timeout':'draw'),steps};
+  const S=E.state();
+  /* the winner is the team still standing (as the game itself decides), NOT 'exactly one original': Mutant's mutated clones become originals of their own, so counting originals scored real Mutant wins as timeouts */
+  const alive=S.F.filter(f=>!f.minion&&!f.dead&&f.hp>0&&!f.dying),tms=new Set(alive.map(f=>f.tm));
+  const w=tms.size===1?(alive.find(f=>f.orig)||alive[0]):null;
+  return {t:S.t,over:!!E.over(),winner:w?w.id:(tms.size?'timeout':'draw'),steps};
 }
 const NORMAL='gojo,sukuna,frieren,opm,flowery,knight,sonic,sans,lace,grimm,hk,mah,mario,wither,edragon,warden,dup,stick,sword,xbow'.split(',');
 const cmd=A[0];

@@ -40,7 +40,8 @@ function audio(root){
   det.append(cd);}
  root.append(det);}
 const LOG=[
-['V45.10.11',['Leaderboard swaps: Wither above Crossbow, Yharon above Ender Dragon, Sans above Trobbio, Grimm above Ender Dragon, Undyne above Speedy.','Health changes (all in 100s): Wither 900, Yharon 800, Ender Dragon 800, Trobbio 900, Speedy 900, Undyne 700, Grimm 1400. Crossbow time between bolts 0.37s. Sans dodges 40. Wither time between attacks 4.6s. All win rates retested and tiers recomputed.']],
+['V45.10.12',['Mutant nerf: health 600 (was 1300), contact damage 20, division interval 5s. He is now A tier instead of far above the roster.','Balance simulator fixed: Mutant\'s mutated clones are originals of their own, so the sim was scoring his real wins as timeouts (and showing about 33% when he really won about 90%). Wins are now decided by the team left standing, like the game. All win rates retested and tiers recomputed.']],
+ ['V45.10.11',['Leaderboard swaps: Wither above Crossbow, Yharon above Ender Dragon, Sans above Trobbio, Grimm above Ender Dragon, Undyne above Speedy.','Health changes (all in 100s): Wither 900, Yharon 800, Ender Dragon 800, Trobbio 900, Speedy 900, Undyne 700, Grimm 1400. Crossbow time between bolts 0.37s. Sans dodges 40. Wither time between attacks 4.6s. All win rates retested and tiers recomputed.']],
  ['V45.10.10',['Crossbow rotation speed 4 radians/s (about 36% win rate).','Sword: the weapon now turns red with each hit, like Super Sword.','Super Sword: the weapon has a slight red tint from the start.']],
  ['V45.10.9',['Crossbow: time between bolts 0.35s (bolt speed 400, low recoil, old rotation speed kept). About 30% win rate in the small arena.']],
  ['V45.10.8',['Crossbow: bolt speed 400, recoil greatly reduced (60), fire rate and rotation speed back to the old values (1 bolt per second, 9 rad/s). Currently very weak (about 1%), tests of further changes to follow.']],
