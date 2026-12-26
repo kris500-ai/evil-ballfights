@@ -544,7 +544,7 @@ E.IMPL=IMPL;
 const TC={};
 const SWSPR=document.createElement('canvas');SWSPR.width=SWSPR.height=16;{const im=new Image();im.onload=()=>{SWSPR.getContext('2d').drawImage(im,0,0);for(const k in TC)delete TC[k];};im.src='assets/sword_fancy1.png';}   /* sword_fancy1.png (16x16) */
 const tinted=l=>{if(!TC[l]){const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(SWSPR,0,0);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(255,0,0,'+(l/20*.78)+')';x.fillRect(0,0,16,16);TC[l]=c;}return TC[l];};
-function swordLook(f,sup){const s=ST[f.id],sc=(s.len*f.r/38)/18.4,tl=sup?Math.min(1,(f.shits||0)/Math.max(1,s.tint)):0;
+function swordLook(f,sup){const s=ST[f.id],sc=(s.len*f.r/38)/18.4,tl=Math.min(1,Math.max(sup?.2:0,(f.shits||0)/Math.max(1,s.tint||20)));   /* V45.10.10: both swords redden with every hit; Super Sword starts slightly tinted */
  g.save();g.translate(f.x,f.y);g.rotate(f.sa||0);g.translate(f.r*.55,0);g.rotate(Math.PI/4);g.scale(sc,sc);g.imageSmoothingEnabled=false;g.drawImage(tl>0?tinted(Math.max(1,Math.round(tl*20))):SWSPR,-1.5,-14.5);g.restore();
  body(f,sup?'#ffffff':'#ff6666',sup?'#e0202a':'#000',Math.max(4,f.r*.13));hpt(f,'#000');}
 L.sword=f=>swordLook(f,0);L.ssword=f=>swordLook(f,1);
