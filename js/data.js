@@ -387,7 +387,7 @@ const PVON=1;
   ['wgInt','Rainbow Bolts: time between volleys',.45,'seconds'],
   ['wgN','Rainbow Bolts: bolts per volley',3,'count'],
   ['wgTurn','Rainbow Bolts: starting homing turn rate (grows exponentially once a bolt reaches the end of its path)',1.3,'rad/s'],['wgTrail','Rainbow Bolts: trail length',1,'seconds'],['wgR','Rainbow Bolts: size',9,'px'],['wgSp','Rainbow Bolts: speed',360,'px/s'],
-  ['wgDmg','Rainbow Bolts: damage',12,'damage'],
+  ['wgDmg','Rainbow Bolts: damage',10,'damage'],
   ['fbT','Angel of Death: total duration (he dies afterwards)',5,'seconds'],
   ['fbCh','Angel of Death: charge time',1.2,'seconds'],
   ['fbW','Angel of Death: beam width',130,'px'],
@@ -1281,7 +1281,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V45.12.1';
+const VERSION='V45.12.2';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

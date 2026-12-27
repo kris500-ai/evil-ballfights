@@ -1879,7 +1879,7 @@ function asDia(f,x,y,vx,vy,r,dm){return addH({k:'asp',src:f,x,y,vx,vy,r,dmg:dm,l
 function asBuster(f){const S=ST.asriel,e0=eN(f),left=e0?e0.x>AR.x+AR.w/2:rnd()<.5,bx=left?AR.x+f.r+14:AR.x+AR.w-f.r-14,by=AR.y+AR.h-f.r-10;
  f.cbRb=0;f.cb=T()+.6+S.cbN*S.cbInt+.4+S.cbTel+S.cbDur+1.2;gMove(f,bx,by,.3);(E.so='asriel',whoosh());
  const aimAt=()=>{const e=eN(f);if(e)f.fa=Math.atan2(e.y-f.y,e.x-f.x);};aimAt();
- for(let i=0;i<S.cbN;i++)schedF(f,.6+i*S.cbInt,()=>{const e=eN(f);if(!e)return;aimAt();const mx=f.x+Math.cos(f.fa)*f.r*3.7,my=f.y+Math.sin(f.fa)*f.r*3.7,nl=i%2?4:3,sp=1.5/(nl-1),a0=Math.atan2(AR.y+AR.h/2-my,AR.x+AR.w/2-mx)+(rnd()-.5)*.1;f.fa=a0;   /* the lanes fan out over almost 90 degrees from the corner */
+ for(let i=0;i<S.cbN;i++)schedF(f,.6+i*S.cbInt,()=>{const e=eN(f);if(!e)return;const nl=i%2?4:3,sp=1.5/(nl-1);f.fa=Math.atan2(AR.y+AR.h/2-f.y,AR.x+AR.w/2-f.x)+(rnd()-.5)*.1;const a0=f.fa,mx=f.x+Math.cos(a0)*f.r*3.7,my=f.y+Math.sin(a0)*f.r*3.7;   /* he aims first: the middle of the fan is where the blaster points, and the lanes start at its muzzle */   /* the lanes fan out over almost 90 degrees from the corner */
   const lanes=[];for(let k=0;k<nl;k++)lanes.push(a0+(k-(nl-1)/2)*sp);
   fx({k:'asbl',dur:S.cbTW,draw:(g,k)=>{g.save();E.arPath(g);g.clip();g.globalAlpha=(Math.sin(k*34)>-.2?.75:.25);g.strokeStyle='#ff4a4a';g.lineWidth=3;g.setLineDash([16,10]);for(const a of lanes){g.beginPath();g.moveTo(mx,my);g.lineTo(mx+Math.cos(a)*2600,my+Math.sin(a)*2600);g.stroke();}g.restore();}});
   for(let q=0;q<3;q++)schedF(f,q*S.cbTW/3,()=>asS('asTarget'));   /* the target blips while the lanes flash */
@@ -1923,10 +1923,10 @@ function asWings(f){const S=ST.asriel,cx=AR.x+AR.w/2;asS('asSpell');gMove(f,cx,A
   const rot=(rnd()-.5)*.1,cr=Math.cos(rot),sr=Math.sin(rot),TE=1.75,tr=[];let th=0,hm=-1;   /* hm < 0: still following its path */
   const P=q=>{const ox=side*dx*Math.sin(q),oy=dy*(1-Math.cos(q));return[x0+ox*cr-oy*sr,y0+ox*sr+oy*cr];},D=q=>{const ox=side*dx*Math.cos(q),oy=dy*Math.sin(q);return[ox*cr-oy*sr,ox*sr+oy*cr];};
   const boom=h=>{burst(h.x,h.y,12,RB,320,4,0,.5);ring(h.x,h.y,34,hsl(hue),.3);};
-  addH({k:'asbolt',src:f,x:x0,y:y0,vx:0,vy:0,r:S.wgR,dmg:S.wgDmg,life:7,die:1,o:{snd:1},tr,
+  addH({k:'asbolt',src:f,x:x0,y:y0,vx:0,vy:0,r:S.wgR,dmg:S.wgDmg,life:12,die:1,o:{snd:1},tr,
    upd:(h,dt)=>{if(hm<0){const d=D(th);th+=S.wgSp*dt/Math.max(30,Math.hypot(d[0],d[1]));if(th>=TE){th=TE;hm=0;const a=Math.atan2(D(TE)[1],D(TE)[0]);h.vx=Math.cos(a)*S.wgSp;h.vy=Math.sin(a)*S.wgSp;}const q=P(th);h.x=q[0];h.y=q[1];}
     else{hm+=dt;const e=nearest(h,foes(f).filter(o=>!o.hid));let a=Math.atan2(h.vy,h.vx);if(e){const d=rotD(a,Math.atan2(e.y-h.y,e.x-h.x)),trn=Math.min(18,S.wgTurn*Math.exp(2.2*hm));a+=cl(d,-trn*dt,trn*dt);}h.vx=Math.cos(a)*S.wgSp;h.vy=Math.sin(a)*S.wgSp;h.x+=h.vx*dt;h.y+=h.vy*dt;
-     const q=E.fit(h.x,h.y,3);if(Math.abs(q[0]-h.x)>.5||Math.abs(q[1]-h.y)>.5){if(hm<.5){h.x=q[0];h.y=q[1];}else{boom(h);h.life=0;}}}   /* a short grace period so a bolt finishing its path beside the floor is not lost */   /* reached the far wall */
+     const q=E.fit(h.x,h.y,3),nx=q[0]-h.x,ny=q[1]-h.y,nl=Math.hypot(nx,ny);if(nl>.5){const ux=nx/nl,uy=ny/nl,dv=h.vx*ux+h.vy*uy;if(dv<0){h.vx-=dv*ux;h.vy-=dv*uy;}h.x=q[0];h.y=q[1];}}   /* walls never destroy a bolt: it slides along them until its homing pulls it back toward an enemy */   /* reached the far wall */
     tr.push([h.x,h.y,T()]);while(tr.length&&T()-tr[0][2]>S.wgTrail)tr.shift();},
    hit:h=>boom(h),
    draw:(g,h)=>{g.save();g.lineCap='round';g.lineJoin='round';for(let j=1;j<tr.length;j++){const k=j/tr.length;g.globalAlpha=k*.85;g.strokeStyle=hsl(hue+tr[j][2]*.6);g.lineWidth=2+S.wgR*1.6*k;g.beginPath();g.moveTo(tr[j-1][0],tr[j-1][1]);g.lineTo(tr[j][0],tr[j][1]);g.stroke();}
