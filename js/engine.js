@@ -244,12 +244,12 @@ E.noHp=f=>(TMR&&f.id!=='tball'&&lsb('ballfights.hideHpTimer'))||(EGG&&lsb('ballf
 const MASS=f=>f.id==='speedy'?.005:f.id==='tball'?4:1;
 function dupHit(a,b){if(isF(a)){if(E.fHit)E.fHit(a,b);return;}if(a.id==='dup'){E.dmg(a,b,ST.dup.contact);return;}if(a.id!=='mutant')return;const S=ST.mutant,m=a.mut||{},n=S.contact*a.dm;
  const ok=E.dmg(a,b,n,m.poison?{poison:1}:undefined);if(ok&&m.leech&&!a.dead)a.hp=Math.min(a.mx,a.hp+n*S.leech);}   /* Leech heals the clone by a share of the damage it dealt */
-function cloneAll(id){id=id||'dup';E.cloned=1;for(const q of OR)if(q.id===id&&!q.dead)q.atkN++;let cnt=0;for(const f of F)if(f.id===id&&!f.dead)cnt++;const n=F.length,cap=ST[id].cap;
+function cloneAll(id){id=id||'dup';let made=0;E.cloned=1;for(const q of OR)if(q.id===id&&!q.dead)q.atkN++;let cnt=0;for(const f of F)if(f.id===id&&!f.dead)cnt++;const n=F.length,cap=ST[id].cap;
  for(let i=0;i<n;i++){const p=F[i];if(p.id!==id||p.dead)continue;
   for(let k=0;k<ST[id].per&&cnt<cap;k++){cnt++;const c=mkF(id,p.tm,p.ring,p.x,p.y,0),a=Math.atan2(p.vy,p.vx),j1=p.orig?0:(rnd()-.5)*.35,j2=(rnd()-.5)*.35;
-   c.hp=p.hp;c.mx=p.mx;c.clone=1;c.bk=childPitch(p);c.root=p.orig?p:p.root;if(id==='mutant'){mutate(c,p);if(c.mut.leech||c.mut.regen||c.mut.poison){c.clone=0;c.orig=1;c.var=1;c.root=null;}}   /* a mutated variant becomes an original of its own (targetable, with its own clones) */p.vx=Math.cos(a+.9+j1)*p.sp;p.vy=Math.sin(a+.9+j1)*p.sp;c.vx=Math.cos(a-.9+j2)*c.sp;c.vy=Math.sin(a-.9+j2)*c.sp;p.born=c.born=t;F.push(c);}
+   c.hp=p.hp;c.mx=p.mx;c.clone=1;c.bk=childPitch(p);c.root=p.orig?p:p.root;if(id==='mutant'){mutate(c,p);if(c.mut.leech||c.mut.regen||c.mut.poison){c.clone=0;c.orig=1;c.var=1;c.root=null;}}   /* a mutated variant becomes an original of its own (targetable, with its own clones) */p.vx=Math.cos(a+.9+j1)*p.sp;p.vy=Math.sin(a+.9+j1)*p.sp;c.vx=Math.cos(a-.9+j2)*c.sp;c.vy=Math.sin(a-.9+j2)*c.sp;p.born=c.born=t;F.push(c);made++;}
   if(i<24){E.ring(p.x,p.y,40,id==='mutant'?'#26c538':'#ff00ff',.35);spr('dust',p.x,p.y,1);}}
- (E.so=id,snd('dupFlesh'));}
+ if(made)(E.so=id,snd('dupFlesh'));}   /* V46.1: only when something actually split (not after death, not at the clone cap) */
 E.mv=(c,id)=>moveOn(c,id,E.MV);
 E.cancelAtk=f=>{f.gen++;f.frz=0;f.chg=0;f.hid=0;f.pulse=0;f.stk=null;f.sw=null;};   /* knocked out of whatever it was doing */
 E.SINGLE=new Set(['sword','ssword','axe','lance','dagger','xbow','speedy','orbislam']);   /* characters with one way of attacking: Mahoraga counts hits from them instead of attacks */

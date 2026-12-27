@@ -616,7 +616,7 @@ E.tick=dt=>{for(const f of F){if((f.id!=='sword'&&f.id!=='ssword'&&f.id!=='axe'&
      (E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx('axeCrit',1,1));ring(tg.x,tg.y,40,'#fff',s.stop);ring(tg.x,tg.y,90,'#BE0101',s.stop);sh(2);
      schedF(f,s.stop,()=>{if(tg.dead)return;if(dmg(f,tg,dm,{kb:260,snd:1,noifr:1})){spr('spark',tg.x,tg.y,2.2);burst(tg.x,tg.y,22,['#fff','#BE0101','#ffd84a'],460,5,0,.55);ring(tg.x,tg.y,150,'#BE0101',.4);sh(12);}});}
     else if(dmg(f,e,f.sdmg,{kb:120,snd:1})){f.shits++;f.crit+=s.critInc;spr('spark',e.x,e.y,1.2);(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx('xbowHit',1,jit(1,.06)));}continue;}
-   if(E.mv(f.id,'spin')&&dmg(f,e,f.sdmg,f.id==='dagger'?{kb:60,snd:1,noifr:dgRev(f,e,w)}:{kb:120,snd:1})){f.shits++;f.sdmg+=s.dmgInc||0;spr('spark',e.x,e.y,1.2);(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx('swordHit',1,jit(1,.06)));}   /* main44 = successful Sword hit */}}}}};
+   if(E.mv(f.id,'spin')&&dmg(f,e,f.sdmg,f.id==='dagger'?{kb:60,snd:1,noifr:dgRev(f,e,w)}:{kb:120,snd:1})){f.shits++;f.sdmg+=s.dmgInc||0;spr('spark',e.x,e.y,1.2);(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx(f.id==='dagger'?'dgHit':'swordHit',1,jit(1,.06)));}   /* main44 = successful Sword hit; Dagger plays main43 */}}}}};
 /* ===================== LANCE (V40) ===================== */
 const LNI=new Image();LNI.src='assets/lance.png';
 const lnSeg=f=>{const s=ST.lance,a=f.sa||0,c=Math.cos(a),sn=Math.sin(a),r0=f.r*.55,L2=s.len*f.r/38;return[f.x+c*r0,f.y+sn*r0,f.x+c*(r0+L2),f.y+sn*(r0+L2),11*f.r/38];};
@@ -1235,7 +1235,8 @@ E.infAbsorb=(tg,n)=>{const G=ST.gojo;if(tg.inf===undefined){tg.inf=G.infMax;tg.i
  if(tg.inf<=0){tg.inf=0;tg.infBrk=T()+G.infBreak;burst(tg.x,tg.y,20,['#8fdcff','#fff'],300,4,0,.6);sh(6);}return n-a;};
 /* ---- Domain Expansion ---- */
 const domRad=f=>LONG?ST[f.id].domR:Math.max(...[[AR.x,AR.y],[AR.x+AR.w,AR.y],[AR.x,AR.y+AR.h],[AR.x+AR.w,AR.y+AR.h]].map(c=>Math.hypot(c[0]-f.x,c[1]-f.y)))+12;   /* shortform: covers the whole arena */
-function startDomain(f){const kind=f.id,Rm=domRad(f),cx=f.x,cy=f.y;{const hl=Math.min(f.mx-f.hp,f.mx*(ST[f.id].domHeal||0));if(hl>0){f.hp+=hl;flt('+'+Math.round(hl),'#22d82e',f);spr('spark',f.x,f.y,1.4);}}f.domActive=1;f.frz=T()+1e6;f.vx=f.vy=0;f.lab='DOMAIN EXPANSION';f.casting=0;
+function startDomain(f){const kind=f.id,Rm=domRad(f),cx=f.x,cy=f.y;{const hl=Math.min(f.mx-f.hp,f.mx*(ST[f.id].domHeal||0));if(hl>0){f.hp+=hl;flt('+'+Math.round(hl),'#22d82e',f);spr('spark',f.x,f.y,1.4);}}f.domActive=1;if(f.id==='kaizo')f.untg=1;   /* V46.1: Kaizo Knight cannot be targeted (or hurt) during Starfall */
+ f.frz=T()+1e6;f.vx=f.vy=0;f.lab='DOMAIN EXPANSION';f.casting=0;
  const vx=LONG?cx:AR.x+AR.w/2,vy=LONG?cy:AR.y+AR.h/2,vr=LONG?Rm:Math.max(AR.w,AR.h)*.62;
  E.dom={f,kind,ph:'expand',t0:T(),R:0,Rmax:Rm,cx,cy,vx,vy,vr,end:0,inside:new Set(),acc:0,sl:[],sk:0,start:0};sh(12);(E.so=OW(typeof f!=='undefined'?f:0,'gojo'),E.thud(1));}
 function addSlash(D){const R=D.Rmax,an=rnd()*6.283,off=(rnd()-.5)*R*1.4,dx=Math.cos(an),dy=Math.sin(an),mx=D.cx-dy*off,my=D.cy+dx*off,hl=Math.sqrt(Math.max(0,R*R-off*off));
@@ -1272,7 +1273,7 @@ function shatter(D){const bx=LONG?D.cx-D.Rmax:AR.x,by=LONG?D.cy-D.Rmax:AR.y,bw=L
  ring(D.cx,D.cy,Math.min(D.Rmax,AR.w),'#fff',.5);sh(16);(E.so=OW(typeof f!=='undefined'?f:0,'gojo'),E.thud(1));burst(D.cx,D.cy,40,['#fff','#cfe9ff'],600,4,300,.9);}
 function endDomain(D,empty){const f=D.f;D.ph='done';shatter(D);const el=T()-(D.start||T());
  for(const e of F){if(e.domOut){e.domOut=0;e.next+=el;e.n0+=el;}if(e.domHold){e.domHold=0;e.frz=T();}}   /* everything outside carries on exactly where it stopped */
- f.domActive=0;f.domUsed=f.id!=='kaizo'?1:0;E.domCdLen=LONG?ST.match.domCdL:ST.match.domCd;E.domCdEnd=T()+E.domCdLen;f.frz=T();f.n0=T();f.next=T()+ST[f.id].gap;f.lab='';E.ts=1;E.dom=null;
+ f.domActive=0;if(f.id==='kaizo')f.untg=0;f.domUsed=f.id!=='kaizo'?1:0;E.domCdLen=LONG?ST.match.domCdL:ST.match.domCd;E.domCdEnd=T()+E.domCdLen;f.frz=T();f.n0=T();f.next=T()+ST[f.id].gap;f.lab='';E.ts=1;E.dom=null;
  if(D.kind==='kaizo'){const left=[...D.inside].some(e=>!e.dead&&!e.dying);f.kfix=0;f.dying=0;f.frz=T();for(const h of H)if(h.src===f)h.life=0;
   if(f.pvd){f.pvd=0;f.hp=f.mx;f.deathDone=0;return;}   /* Moves page preview: he comes back so it can repeat */
   f.deathDone=1;if(left){f.hp=0;E.die(f);}else{f.hp=1;ring(f.x,f.y,100,'#85a2fd',.5);burst(f.x,f.y,20,['#fff','#85a2fd'],300,4,0,.6);}return;}   /* enemies left inside: he dies; all dead: he lives */
