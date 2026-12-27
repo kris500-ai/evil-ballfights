@@ -40,7 +40,8 @@ function audio(root){
   det.append(cd);}
  root.append(det);}
 const LOG=[
-['V45.13.2',['Super Sword health back to 1000 (about 78.5% win rate)','Dev tool: new quick mode in tools/sim.js for much faster balance checks']],
+['V45.13.3',['Hornet: new sound whenever she swings her needle (30% volume)']],
+ ['V45.13.2',['Super Sword health back to 1000 (about 78.5% win rate)','Dev tool: new quick mode in tools/sim.js for much faster balance checks']],
  ['V45.13.1',['Reverted the Earclacks projectile parry; instead Earclacks parry any weapon physically held by another character: Undyne spear, Hornet needle, both Lace pins, Hollow Knight and Pure Vessel nails, Frieren staff','Axe move speed restored to 240 (was 120) to fix feeling slow','Super Sword health 1100 to offset the extra parries']],
  ['V45.13',['Gerson nerfed to mid S: health 1050 to 900 with a small damage boost (x1.05) to keep him in the tier','Health rounded to multiples of 100: Kaizo 900, One-Punch Man 500, Hollow Knight 800, Warden 1000, Frieren 500, Lace 1100, Flowery 700, Minos 800, Hornet 800, Dealer 900','Earclacks parry (Sword, Super Sword, Axe, Lance) now also blocks enemy projectiles and thrown weapons such as Undyne spears and Lace pins','Mahoraga blade is about 28% smaller (shorter and thinner, hitbox matches)','Tier thresholds refreshed']],
  ['V45.12.2',['Chaos Buster: he now aims first, so the warning lanes start at the blaster muzzle and the middle of the roughly 90 degree fan is exactly where the blaster points (3-lane waves have a lane straight down the barrel, 4-lane waves have a gap there).','Rainbow Bolts: bolts are never destroyed by walls any more. They slide along the wall or floor until their exponential homing pulls them back toward an enemy (lifetime 12s). Damage 12 -> 10 to compensate.']],

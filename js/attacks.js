@@ -673,7 +673,7 @@ const _tkHo=E.tick;E.tick=dt=>{_tkHo(dt);const S=ST.hornet,t=T();for(const f of 
  if(t<f.slN||f.nd||f.skAct||f.frz>t||f.tw||f.kb||f.hid||f.jst||!E.mv('hornet','needle'))continue;
  const reach=S.nlen*f.r/38+f.r;let b=null,bd=1e9;for(const o of foes(f)){if(o.dead||o.dying||o.hid)continue;const d=Math.hypot(o.x-f.x,o.y-f.y);if(d<reach+o.r*.8&&d<bd){bd=d;b=o;}}
  if(!b)continue;
- const a=Math.atan2(b.y-f.y,b.x-f.x);f.slN=t+S.slCd;f.swT=t;f.swD=-(f.swD||1);f.fa=a;f.lab='NEEDLE';hoSlashFx(f,a,reach,f.swD);let n=0;
+ const a=Math.atan2(b.y-f.y,b.x-f.x);f.slN=t+S.slCd;f.swT=t;f.swD=-(f.swD||1);f.fa=a;f.lab='NEEDLE';hoSlashFx(f,a,reach,f.swD);(E.so='hornet',E.sfx('hoSwing',1,jit(1,.04)));let n=0;
  for(const o of foes(f)){if(o.dead||o.dying||o.hid)continue;const d=Math.hypot(o.x-f.x,o.y-f.y);if(d>reach+o.r)continue;const ad=Math.abs(rotD(a,Math.atan2(o.y-f.y,o.x-f.x)));if(ad>S.slArc+Math.asin(Math.min(1,o.r/Math.max(d,1))))continue;
   if(dmg(f,o,S.nd,{snd:1,kb:70})){n++;spr('spark',o.x,o.y,.9);(E.so='hornet',E.sfx('swordHit',1,jit(1,.06)));}}
  if(n)hoGain(f);   /* one silk per swing, however many enemies it hits */
