@@ -47,7 +47,7 @@ const snd=(id,a,b)=>{const o=E.so;E.so=null;if(!E.ff&&live()&&t-(LS[id]??-1)>.05
 E.thud=big=>snd(big?'thudB':'thudS');E.zap=()=>snd('zap');E.whoosh=()=>snd('whoosh');E.ratchet=()=>snd('ratchet');E.slash=v=>snd('slash',v);
 /* V45.4: every Duplicator / Mutant child bounces at its own pitch: a few semitones away from its parent (a deterministic hash, so the match itself is untouched) */
 const childPitch=p=>{const o=p.bk||0;bpN++;const h=Math.abs(Math.sin(bpN*12.9898+t*78.233)*43758.5453)%1;let d=h<.5?-1:1;if(o+d>2||o+d<-6)d=-d;return o+d;};   /* a child is one semitone above or below its parent, never more than 2 above or 6 below the original sound */
-const slamSnd=f=>{if(E.ff||!live())return;if(t-(f.bsT===undefined?-9:f.bsT)<.06)return;f.bsT=t;Sfx.fire('slSlam',1,1,f.id);};   /* Orbislam: slammy hit on every wall or enemy bounce */
+const slamSnd=f=>{if(E.ff||!live())return;if(t-(f.bsT===undefined?-9:f.bsT)<.06)return;f.bsT=t;Sfx.fire(f.id==='speedy'?'spBounce':'slSlam',1,1,f.id);};   /* Orbislam: slammy hit on every wall or enemy bounce */
 const bounceSnd=f=>{if(E.ff||!live())return;if(t-(f.bsT===undefined?-9:f.bsT)<.06||t-(LS.dupBounce===undefined?-9:LS.dupBounce)<.015)return;f.bsT=t;LS.dupBounce=t;Sfx.fire('dupBounce',.8,Math.pow(2,((f.bk||0)-(f.id==='mutant'?4:0))/12),f.id);};
 const cloneSnd=()=>snd('clone'),wallSnd=()=>snd('wall'),hitSnd=()=>snd('hit'),tickSnd=()=>snd('tick');
 E.parry=()=>snd('parry');E.bump=()=>snd('bump');E.sfx=(id,v,r)=>snd(id,v,r);
@@ -204,7 +204,7 @@ function wall(f){let h=0,r=f.r;
  if(h&&f.kb){E.sh=Math.max(E.sh,5);burst(f.x,f.y,12,['#ff3b3b','#ff8a8a','#fff'],300,4,200,.6);E.bump();E.dmg(f.kb.src,f,f.kb.wd,{noifr:1,snd:1});   /* each wall hit hurts */
   if(f.dead||f.dying)f.kb=null;}
  if(h&&f.kb){f.kb.n--;if(f.kb.n<=0){f.kb=null;const s1=Math.hypot(f.vx,f.vy)||1;f.vx*=f.sp/s1;f.vy*=f.sp/s1;E.thud(1);}}
- if(h){if(f.id==='dup'||f.id==='mutant')bounceSnd(f);else if(f.id==='orbislam')slamSnd(f);else wallSnd();if(isF(f)&&E.onBounce)E.onBounce(f);if(f.clone){const j=(rnd()-.5)*.14,c=Math.cos(j),s=Math.sin(j),ux=f.vx*c-f.vy*s,uy=f.vx*s+f.vy*c;f.vx=ux;f.vy=uy;}}}
+ if(h){if(f.id==='dup'||f.id==='mutant')bounceSnd(f);else if(f.id==='orbislam'||f.id==='speedy')slamSnd(f);else wallSnd();if(isF(f)&&E.onBounce)E.onBounce(f);if(f.clone){const j=(rnd()-.5)*.14,c=Math.cos(j),s=Math.sin(j),ux=f.vx*c-f.vy*s,uy=f.vx*s+f.vy*c;f.vx=ux;f.vy=uy;}}}
 function move(f,dt){
  if(f.tw){let k=(t-f.tw.t0)/f.tw.d;if(k>=1){f.x=f.tw.x1;f.y=f.tw.y1;f.tw=null;}else{k*=k;f.x=f.tw.x0+(f.tw.x1-f.tw.x0)*k;f.y=f.tw.y0+(f.tw.y1-f.tw.y0)*k;}return;}
  if(f.jst){const ox=f.vx,oy=f.vy;f.x+=f.vx*dt;f.y+=f.vy*dt;wall(f);if(f.vx*ox<0||f.vy*oy<0)f.jwall=1;return;}   /* V40: Lance joust: straight lunge until a wall */
@@ -308,7 +308,7 @@ function step(dt){
    const d=Math.sqrt(r2)||.01,nx=dx/d,ny=dy/d,ov=(m-d)/2,za=a.domHold&&E.dom&&E.dom.kind==='gojo',zb=b.domHold&&E.dom&&E.dom.kind==='gojo';   /* Gojo's domain: frozen fighters (and clones) are never pushed around */
    if(za&&zb){if(a.tm!==b.tm){dupHit(a,b);dupHit(b,a);}continue;}
    const wa=MASS(a),wb=MASS(b),ma=(za?0:zb?2:1)*2*wb/(wa+wb),mb=(zb?0:za?2:1)*2*wa/(wa+wb);a.x-=nx*ov*ma;a.y-=ny*ov*ma;b.x+=nx*ov*mb;b.y+=ny*ov*mb;   /* V34.10: Speedy is very light, the Timer ball heavy */
-   const p=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(p>0){const ia=2*wb/(wa+wb)*p,ib=2*wa/(wa+wb)*p;if(!za){a.vx-=ia*nx;a.vy-=ia*ny;}if(!zb){b.vx+=ib*nx;b.vy+=ib*ny;}E.sp=a;if(a.id==='orbislam'||b.id==='orbislam')slamSnd(a.id==='orbislam'?a:b);else hitSnd();E.sp=null;}
+   const p=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(p>0){const ia=2*wb/(wa+wb)*p,ib=2*wa/(wa+wb)*p;if(!za){a.vx-=ia*nx;a.vy-=ia*ny;}if(!zb){b.vx+=ib*nx;b.vy+=ib*ny;}E.sp=a;if(a.id==='orbislam'||a.id==='speedy'||b.id==='orbislam'||b.id==='speedy')slamSnd(a.id==='orbislam'||a.id==='speedy'?a:b);else hitSnd();E.sp=null;}
    if(a.tm!==b.tm){dupHit(a,b);dupHit(b,a);}}}
  for(const f of F)if(!f.dead&&!f.hid&&!f.domOut&&!f.noClamp&&isFinite(f.x)&&isFinite(f.y)){const q=E.fit(f.x,f.y,f.r);if(q[0]!==f.x||q[1]!==f.y){f.x=q[0];f.y=q[1];}}   /* V33.1: nobody is ever left outside the arena after a dash, shove or collision */
  if(PLUS)for(const f of F)if(!f.dead&&!f.hid&&!f.domOut)voidPush(f,f.r);   /* plus arena: nobody is left inside a corner notch (collisions can shove frozen balls into one) */
