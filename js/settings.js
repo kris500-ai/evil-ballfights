@@ -40,7 +40,8 @@ function audio(root){
   det.append(cd);}
  root.append(det);}
 const LOG=[
-['V45.11',['Speedy: health 1000 (was 900), speed gained per bounce lowered to 90 (was 110) to compensate. About 40% win rate.','Speedy sound: your uploaded sound plays whenever he bounces on a wall or an enemy (30% volume).']],
+['V45.11.1',['Asriel sound rework (Undertale sound effects, 30% volume): Fire Magic flame crackle; Star Blazing falling whistle, pop and chime; Galacta Blazing descent and explosion; Shocker Breaker warning beep and lightning crack; Chaos Saber slash, impact and sparkle; Chaos Buster pellets, charge and beam blast; Hyper Goner laugh, vacuum pull and glass shatter; phase 2 power up, save and sparkle; Angel of Death charge, beam drone, soul break and the determination heal if he survives. The old generic thuds were removed from these attacks.']],
+ ['V45.11',['Speedy: health 1000 (was 900), speed gained per bounce lowered to 90 (was 110) to compensate. About 40% win rate.','Speedy sound: your uploaded sound plays whenever he bounces on a wall or an enemy (30% volume).']],
  ['V45.10.14',['Orbislam sounds: slammy hit (30% louder) plays when he bounces on a wall or an enemy; katana vs orbital plays when his orbiters deal damage.']],
  ['V45.10.13',['Mutant: health 1000 (was 600) with contact damage lowered to 8 (was 20) to compensate. Still A tier (about 57%).']],
  ['V45.10.12',['Mutant nerf: health 600 (was 1300), contact damage 20, division interval 5s. He is now A tier instead of far above the roster.','Balance simulator fixed: Mutant\'s mutated clones are originals of their own, so the sim was scoring his real wins as timeouts (and showing about 33% when he really won about 90%). Wins are now decided by the team left standing, like the game. All win rates retested and tiers recomputed.']],
