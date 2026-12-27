@@ -1841,8 +1841,8 @@ function asVolley(f,n,dur){const S=ST.asriel;for(let i=0;i<n;i++)schedF(f,i*dur/
 const AS_PAUSE=1.2;   /* lets the spellcast sound play before any star appears */
 function asStarBlaze(f){const S=ST.asriel;asS('asSpell');gMove(f,AR.x+AR.w/2,AR.y+AR.h*.3,.4);schedF(f,AS_PAUSE,()=>asVolley(f,S.sbN,S.sbDur));}
 /* --- Galacta Blazing: a Star Blazing volley, then a colossal star that explodes into a spiral --- */
-function asGalacta(f){const S=ST.asriel,cx=AR.x+AR.w/2,cy=AR.y+AR.h/2;asS('asSpell');gMove(f,cx,AR.y+AR.h*.3,.4);schedF(f,AS_PAUSE,()=>asVolley(f,S.gaVol,1.6));
- const t0=1.8+AS_PAUSE,hit=new Set();schedF(f,t0,()=>{let ph=0;asS('asStar',1,.4);addH({k:'asmega',src:f,x:cx,y:AR.y-S.gaR,r:0,life:S.gaDesc+.6,
+function asGalacta(f){const S=ST.asriel,cx=AR.x+AR.w/2,cy=AR.y+AR.h/2;asS('asSpell');gMove(f,cx,AR.y+AR.h*.3,.4);schedF(f,AS_PAUSE,()=>asVolley(f,S.gaVol,3.2));
+ const t0=3.4+AS_PAUSE,hit=new Set();schedF(f,t0,()=>{let ph=0;asS('asStar',1,.4);addH({k:'asmega',src:f,x:cx,y:AR.y-S.gaR,r:0,life:S.gaDesc+.6,
   upd:(h,dt)=>{const k=Math.min(1,(T()-h.t0)/S.gaDesc);h.y=AR.y-S.gaR+(cy-(AR.y-S.gaR))*k;for(const o of foes(f))if(!o.hid&&!hit.has(o)&&Math.hypot(o.x-h.x,o.y-h.y)<S.gaR*.8+o.r*.5){hit.add(o);dmg(f,o,S.gaDmg,{noifr:1,snd:1});}
    if(k>=1&&!h.ex){h.ex=1;h.life=0;asS('asBoom',1,.7);sh(24);sFlash('#fff',.4);ring(h.x,h.y,S.gaR*1.4,'#fff',.5);burst(h.x,h.y,60,RB,900,6,0,.8);const n=Math.round(S.gaDur/S.gaInt);   /* a rapid, dense spiral of pellet stars */
     for(let i=0;i<n;i++)sched(i*S.gaInt,()=>{if(asGone(f)&&!f.dying)return;for(let a=0;a<S.gaArms;a++){const b=i*S.gaTurn+a*Math.PI*2/S.gaArms;asShot(f,cx,cy,Math.cos(b)*S.gaSp,Math.sin(b)*S.gaSp,S.gaPR,S.gaPDmg,3.5,i*.02+a/S.gaArms);}});}},
@@ -1854,10 +1854,10 @@ function bolt(f,xs,w,dm){asS((f.litN=(f.litN||0)+1)%2?'asLit1':'asLit2');sh(14);
 /* the warning: a red-bordered square with an exclamation mark at the bottom of the arena, as wide as the bolt that is about to land */
 function warnCols(xs,w,tel){fx({k:'aswn',dur:tel,draw:(g,k)=>{g.save();E.arPath(g);g.clip();const on=Math.sin(k*30)>-.3,bw=Math.max(4,w*.09);for(const x of xs){const y=asBot(x)-w-2;g.globalAlpha=on?1:.45;g.fillStyle='rgba(40,0,0,.55)';g.fillRect(x-w/2,y,w,w);g.strokeStyle='#ff2a2a';g.lineWidth=bw;g.strokeRect(x-w/2+bw/2,y+bw/2,w-bw,w-bw);g.fillStyle='#ff2a2a';g.font='bold '+Math.round(w*.75)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('!',x,y+w/2+2);}g.restore();}});}
 /* seven rounds: two of evenly spaced bolts (a gap as wide as a bolt between them, swapping gaps the second time), three single bolts aimed at the enemy, then two more evenly spaced rounds with bolts 50% wider */
-function asShock(f){const S=ST.asriel,cx=AR.x+AR.w/2;asS('asSpell');f.litN=0;gMove(f,cx,AR.y+AR.h*.25,.4);let t=1.1;
- for(const [off,sc] of [[0,1],[1,1],[-1,1],[-1,1],[-1,1],[0,1.5],[1,1.5]]){const w=S.skW*sc;
-  schedF(f,t,()=>{const xs=[];if(off<0){const e=eN(f);xs.push(e?cl(e.x,AR.x+w/2,AR.x+AR.w-w/2):AR.x+w+rnd()*(AR.w-2*w));}else for(let x=AR.x+w/2+off*w;x<=AR.x+AR.w-w/2+.5;x+=2*w)xs.push(x);
-   warnCols(xs,w,S.skTel);schedF(f,S.skTel,()=>bolt(f,xs,w,S.skDmg));});t+=S.skTel+.6;}}
+function asShock(f){const S=ST.asriel,cx=AR.x+AR.w/2;asS('asSpell');f.litN=0;gMove(f,cx,AR.y+AR.h*.25,.4);const base=1.1+S.skTel;
+ [[0,1,0],[1,1,.33],[-1,1,.99],[-1,1,1.32],[-1,1,1.65],[0,1.5,2.31],[1,1.5,2.64]].forEach(([off,sc,at])=>{const w=S.skW*sc;   /* strikes land .33s apart, with a .66s breather after rounds 2 and 5 */
+  schedF(f,base+at-S.skTel,()=>{const xs=[];if(off<0){const e=eN(f);xs.push(e?cl(e.x,AR.x+w/2,AR.x+AR.w-w/2):AR.x+w+rnd()*(AR.w-2*w));}else for(let x=AR.x+w/2+off*w;x<=AR.x+AR.w-w/2+.5;x+=2*w)xs.push(x);
+   warnCols(xs,w,S.skTel);schedF(f,S.skTel,()=>bolt(f,xs,w,S.skDmg));});});}
 /* --- Chaos Saber: one blade cleaves along the enemy; on the 7th cut a second blade appears and the two cross --- */
 function asSlash(f,a,px,py,S,mute,after){const dx=Math.cos(a),dy=Math.sin(a),L2=2200;
  fx({k:'assw',dur:S.csTel+.4,draw:(g,k)=>{const tt=S.csTel/(S.csTel+.4);g.save();E.arPath(g);g.clip();g.lineCap='round';if(k<tt){g.globalAlpha=.25+.5*(k/tt);g.strokeStyle='#fff';g.lineWidth=3;g.setLineDash([14,10]);g.beginPath();g.moveTo(px-dx*L2,py-dy*L2);g.lineTo(px+dx*L2,py+dy*L2);g.stroke();}else{const q=(k-tt)/(1-tt);g.globalAlpha=1-q;RB.forEach((c,j)=>{g.strokeStyle=c;g.lineWidth=S.csW*(1-j*.14)*(1-q*.5);g.beginPath();g.moveTo(px-dx*L2,py-dy*L2);g.lineTo(px+dx*L2,py+dy*L2);g.stroke();});g.strokeStyle='#fff';g.lineWidth=S.csW*.12;g.beginPath();g.moveTo(px-dx*L2,py-dy*L2);g.lineTo(px+dx*L2,py+dy*L2);g.stroke();}g.restore();}});
@@ -1879,7 +1879,7 @@ function asDia(f,x,y,vx,vy,r,dm){return addH({k:'asp',src:f,x,y,vx,vy,r,dmg:dm,l
 function asBuster(f){const S=ST.asriel,e0=eN(f),left=e0?e0.x>AR.x+AR.w/2:rnd()<.5,bx=left?AR.x+f.r+14:AR.x+AR.w-f.r-14,by=AR.y+AR.h-f.r-10;
  f.cbRb=0;f.cb=T()+.6+S.cbN*S.cbInt+.4+S.cbTel+S.cbDur+1.2;gMove(f,bx,by,.3);(E.so='asriel',whoosh());
  const aimAt=()=>{const e=eN(f);if(e)f.fa=Math.atan2(e.y-f.y,e.x-f.x);};aimAt();
- for(let i=0;i<S.cbN;i++)schedF(f,.6+i*S.cbInt,()=>{const e=eN(f);if(!e)return;aimAt();const mx=f.x+Math.cos(f.fa)*f.r*3.7,my=f.y+Math.sin(f.fa)*f.r*3.7,nl=i%2?4:3,sp=.2,a0=Math.atan2(e.y-my,e.x-mx)+(rnd()-.5)*.12;f.fa=a0;
+ for(let i=0;i<S.cbN;i++)schedF(f,.6+i*S.cbInt,()=>{const e=eN(f);if(!e)return;aimAt();const mx=f.x+Math.cos(f.fa)*f.r*3.7,my=f.y+Math.sin(f.fa)*f.r*3.7,nl=i%2?4:3,sp=1.5/(nl-1),a0=Math.atan2(AR.y+AR.h/2-my,AR.x+AR.w/2-mx)+(rnd()-.5)*.1;f.fa=a0;   /* the lanes fan out over almost 90 degrees from the corner */
   const lanes=[];for(let k=0;k<nl;k++)lanes.push(a0+(k-(nl-1)/2)*sp);
   fx({k:'asbl',dur:S.cbTW,draw:(g,k)=>{g.save();E.arPath(g);g.clip();g.globalAlpha=(Math.sin(k*34)>-.2?.75:.25);g.strokeStyle='#ff4a4a';g.lineWidth=3;g.setLineDash([16,10]);for(const a of lanes){g.beginPath();g.moveTo(mx,my);g.lineTo(mx+Math.cos(a)*2600,my+Math.sin(a)*2600);g.stroke();}g.restore();}});
   for(let q=0;q<3;q++)schedF(f,q*S.cbTW/3,()=>asS('asTarget'));   /* the target blips while the lanes flash */
@@ -1919,14 +1919,14 @@ const asReach=(x,y,ux,uy,r)=>{let d=0;for(;d<2800;d+=8){const px=x+ux*(d+8),py=y
 function asWings(f){const S=ST.asriel,cx=AR.x+AR.w/2;asS('asSpell');gMove(f,cx,AR.y+AR.h*.28,.4);f.wing=T()+S.wgDur+.6;
  const n=Math.round(S.wgDur/S.wgInt);for(let i=0;i<n;i++)schedF(f,.5+i*S.wgInt,()=>{if(asGone(f))return;asS('asStar');for(let k=0;k<S.wgN;k++){
   if(asCnt>380)break;asCnt++;const side=(i+k)%2?1:-1,x0=f.x+side*f.r*3.2,y0=f.y-f.r*.4,hue=rnd();
-  const dx=Math.max(50,asReach(x0,y0,side,0,8)-24)*(.45+.55*rnd()),dy=Math.max(50,asReach(x0+side*dx,y0,0,1,8)-24)*(.5+.5*rnd());   /* each bolt bends down at its own depth, so they fan out */
-  const rot=(rnd()-.5)*.16,cr=Math.cos(rot),sr=Math.sin(rot),TE=1.75,tr=[];let th=0,hm=-1;   /* hm < 0: still following its path */
+  const dx=Math.max(50,asReach(x0,y0,side,0,8)-40)*(.65+.35*rnd()),dy=Math.max(50,asReach(x0+side*dx,y0,0,1,8)-44)*(.7+.3*rnd())/1.18;   /* the hook at the end of the arc dips 18% below dy, so scale it to stay clear of the floor */   /* each bolt bends down at its own depth, so they fan out */
+  const rot=(rnd()-.5)*.1,cr=Math.cos(rot),sr=Math.sin(rot),TE=1.75,tr=[];let th=0,hm=-1;   /* hm < 0: still following its path */
   const P=q=>{const ox=side*dx*Math.sin(q),oy=dy*(1-Math.cos(q));return[x0+ox*cr-oy*sr,y0+ox*sr+oy*cr];},D=q=>{const ox=side*dx*Math.cos(q),oy=dy*Math.sin(q);return[ox*cr-oy*sr,ox*sr+oy*cr];};
   const boom=h=>{burst(h.x,h.y,12,RB,320,4,0,.5);ring(h.x,h.y,34,hsl(hue),.3);};
   addH({k:'asbolt',src:f,x:x0,y:y0,vx:0,vy:0,r:S.wgR,dmg:S.wgDmg,life:7,die:1,o:{snd:1},tr,
    upd:(h,dt)=>{if(hm<0){const d=D(th);th+=S.wgSp*dt/Math.max(30,Math.hypot(d[0],d[1]));if(th>=TE){th=TE;hm=0;const a=Math.atan2(D(TE)[1],D(TE)[0]);h.vx=Math.cos(a)*S.wgSp;h.vy=Math.sin(a)*S.wgSp;}const q=P(th);h.x=q[0];h.y=q[1];}
     else{hm+=dt;const e=nearest(h,foes(f).filter(o=>!o.hid));let a=Math.atan2(h.vy,h.vx);if(e){const d=rotD(a,Math.atan2(e.y-h.y,e.x-h.x)),trn=Math.min(18,S.wgTurn*Math.exp(2.2*hm));a+=cl(d,-trn*dt,trn*dt);}h.vx=Math.cos(a)*S.wgSp;h.vy=Math.sin(a)*S.wgSp;h.x+=h.vx*dt;h.y+=h.vy*dt;
-     const q=E.fit(h.x,h.y,3);if(Math.abs(q[0]-h.x)>.5||Math.abs(q[1]-h.y)>.5){boom(h);h.life=0;}}   /* reached the far wall */
+     const q=E.fit(h.x,h.y,3);if(Math.abs(q[0]-h.x)>.5||Math.abs(q[1]-h.y)>.5){if(hm<.5){h.x=q[0];h.y=q[1];}else{boom(h);h.life=0;}}}   /* a short grace period so a bolt finishing its path beside the floor is not lost */   /* reached the far wall */
     tr.push([h.x,h.y,T()]);while(tr.length&&T()-tr[0][2]>S.wgTrail)tr.shift();},
    hit:h=>boom(h),
    draw:(g,h)=>{g.save();g.lineCap='round';g.lineJoin='round';for(let j=1;j<tr.length;j++){const k=j/tr.length;g.globalAlpha=k*.85;g.strokeStyle=hsl(hue+tr[j][2]*.6);g.lineWidth=2+S.wgR*1.6*k;g.beginPath();g.moveTo(tr[j-1][0],tr[j-1][1]);g.lineTo(tr[j][0],tr[j][1]);g.stroke();}
@@ -1953,7 +1953,7 @@ function drawSaberShape(g,L,t){g.save();g.fillStyle='#fff';g.strokeStyle='#fff';
 function drawBusterShape(g,L,t,rb){const w=L*.2;g.save();g.lineJoin='round';
  g.fillStyle='#fff';g.strokeStyle='#cfd3da';g.lineWidth=2;for(let i=-3;i<=3;i++){g.beginPath();g.moveTo(L*.12,i*w*.18);g.lineTo(-L*.12,i*w*.5-Math.sign(i||1)*w*.1);g.lineTo(L*.1,i*w*.18+w*.12);g.closePath();g.fill();g.stroke();}   /* spiked flare at the back */
  g.beginPath();g.ellipse(L*.5,0,L*.42,w,0,0,7);g.fill();g.stroke();   /* the barrel */
- const cols=['#e63b2e','#ff8f1f','#ffe34a','#d9f56a','#38c25a','#31b5d8','#1fa3c9'];cols.forEach((c,i)=>{if(i>=Math.round((rb||0)*cols.length))return;g.fillStyle=c;g.globalAlpha=.92;g.fillRect(L*(.14+i*.1),-w*.62,L*.075,w*1.24);});g.globalAlpha=1;   /* plain white until it charges; the rainbow panels light up from the back to the muzzle */
+ const cols=['#e63b2e','#ff8f1f','#ffe34a','#d9f56a','#38c25a','#31b5d8','#1fa3c9'];cols.forEach((c,i)=>{g.fillStyle=i>=Math.round((rb||0)*cols.length)?'#9aa0aa':c;g.globalAlpha=.92;g.fillRect(L*(.14+i*.1),-w*.62,L*.075,w*1.24);});g.globalAlpha=1;   /* plain white until it charges; the rainbow panels light up from the back to the muzzle */
  g.fillStyle='#aab0be';g.beginPath();g.moveTo(L*.88,-w*.5);g.lineTo(L*1.12,0);g.lineTo(L*.88,w*.5);g.lineTo(L*.95,0);g.closePath();g.fill();g.strokeStyle='#8a90a0';g.stroke();   /* grey crown */
  g.strokeStyle='#cfd3da';g.lineWidth=3;for(const s of[-1,1]){g.beginPath();g.moveTo(L*.78,s*w*.9);g.quadraticCurveTo(L*.98,s*w*1.6,L*1.04,s*w*1.1);g.stroke();}g.restore();}
 L.asriel=f=>{const t=T(),r=f.r,p2=f.as2;
@@ -1961,13 +1961,14 @@ L.asriel=f=>{const t=T(),r=f.r,p2=f.as2;
  if(p2&&!(f.wing>t))wings(1,.85,1);
  if(f.wing>t){const k=Math.min(1,(f.wing-t)/.5);wings(1.5,.55*k,Math.max(AR.w,AR.h)/(r*4.5));}
  if(f.sab>t){const cp=f.cutT>0&&t>=f.cutT?Math.min(1,(t-f.cutT)/.14):0,sw=f.sw||1,ang=-1.1+2.2*cp;   /* raised while the cut is warned, then it swings through the line */
+  if(f.cutT>0&&t-f.cutT<.4){const fd=1-(t-f.cutT)/.4,R=r*.7+r*4.2*.62;g.save();g.translate(f.x,f.y);g.lineCap='round';for(const s of(f.sab2?[1,-1]:[1])){const a0=(f.fa||0)+s*sw*-1.1,a1=(f.fa||0)+s*sw*ang;for(let w2=0;w2<3;w2++){g.globalAlpha=fd*(w2?.6:.3);g.strokeStyle=w2===0?'#fff':hsl(t*.6+w2*.3,80);g.shadowColor='#fff';g.shadowBlur=w2?0:16;g.lineWidth=r*(w2===0?1.1:.5-w2*.15);g.beginPath();g.arc(0,0,R+w2*r*.25,Math.min(a0,a1),Math.max(a0,a1));g.stroke();}}g.restore();}   /* the cut leaves a glowing crescent behind each blade */
   for(const s of(f.sab2?[1,-1]:[1])){const k2=s<0?Math.min(1,(t-f.sab2)/.5):1;g.save();g.globalAlpha=k2;g.translate(f.x,f.y);g.rotate((f.fa||0)+s*sw*ang);g.translate(r*.7,0);const sc=s<0?.4+.6*k2:1;g.scale(sc,sc);drawSaberShape(g,r*4.2,t);g.restore();}}
  if(f.cb>t){g.save();g.translate(f.x,f.y);g.rotate(f.fa||0);g.translate(r*.5,0);drawBusterShape(g,r*3.4,t,f.cbRb);g.restore();}
  body(f,t<f.flash?'#fff':'#382040','#fff',3);
  g.save();g.globalAlpha=.55;const gr=g.createLinearGradient(f.x-r,f.y-r,f.x+r,f.y+r);for(let i=0;i<=6;i++)gr.addColorStop(i/6,hsl(i/6+t*.25,60));g.strokeStyle=gr;g.lineWidth=3;g.beginPath();g.arc(f.x,f.y,r,0,7);g.stroke();g.restore();   /* a slowly moving rainbow tint on the white rim */
  if(p2&&f.dying){g.save();g.globalAlpha=.35+.2*Math.sin(t*20);g.fillStyle='#fff';g.beginPath();g.arc(f.x,f.y,r*1.4,0,7);g.fill();g.restore();}
  hpt(f,'#fff','#000');};
-IMPL.asriel={fire:[asFire,s=>s.fmDur+.9],star:[asStarBlaze,s=>AS_PAUSE+s.sbDur+2],galacta:[asGalacta,s=>AS_PAUSE+1.8+s.gaDesc+s.gaDur+2],shock:[asShock,s=>1.1+7*(s.skTel+.6)+.8],saber:[asSaber,s=>.5+s.csN*(s.csTel+s.csGap)+1.1+s.csTel+1.4],buster:[asBuster,s=>.6+s.cbN*s.cbInt+.4+s.cbTel+s.cbDur+1.2],wings:[asWings,s=>s.wgDur+1.2]};
+IMPL.asriel={fire:[asFire,s=>s.fmDur+.9],star:[asStarBlaze,s=>AS_PAUSE+s.sbDur+2],galacta:[asGalacta,s=>AS_PAUSE+3.4+s.gaDesc+s.gaDur+2],shock:[asShock,s=>1.1+s.skTel+2.64+.9],saber:[asSaber,s=>.5+s.csN*(s.csTel+s.csGap)+1.1+s.csTel+1.4],buster:[asBuster,s=>.6+s.cbN*s.cbInt+.4+s.cbTel+s.cbDur+1.2],wings:[asWings,s=>s.wgDur+1.2]};
 
 /* ===================== FLOWERY (V21) ===================== */
 const FWI='#F7E86C',FWO='#6D5542',FWB='#4aa3ff',FWPAIR=[['seth','aqua'],['green','orange'],['blue','yellow']],

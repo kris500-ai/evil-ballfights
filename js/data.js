@@ -341,17 +341,17 @@ const PVON=1;
   ['fmAmp','Fire Magic: sway width (fraction of the arena)',.22,'fraction'],
   ['fmR','Fire Magic: fireball size',11,'radius px'],
   ['fmDmg','Fire Magic: damage',14,'damage'],
-  ['sbN','Star Blazing: big stars',12,'count'],
-  ['sbDur','Star Blazing: volley time',2.6,'seconds'],
+  ['sbN','Star Blazing: big stars',8,'count'],
+  ['sbDur','Star Blazing: volley time',5,'seconds'],
   ['sbSp','Star Blazing: star speed',420,'px/s'],
-  ['sbR','Star Blazing: star size',14,'radius px'],
+  ['sbR','Star Blazing: star size',28,'radius px'],
   ['sbDmg','Star Blazing: star damage',22,'damage'],
   ['sbK','Star Blazing: small stars per detonation',12,'count'],
   ['sbSSp','Star Blazing: small star speed',260,'px/s'],
   ['sbSR','Star Blazing: small star size',14,'radius px'],
   ['sbSDmg','Star Blazing: small star damage',9,'damage'],
   ['sbLife','Star Blazing: small star lifetime',4,'seconds'],
-  ['gaVol','Galacta Blazing: opening Star Blazing stars',6,'count'],
+  ['gaVol','Galacta Blazing: opening Star Blazing stars',4,'count'],
   ['gaR','Galacta Blazing: mega star radius',190,'radius px'],
   ['gaDesc','Galacta Blazing: time to descend',1.5,'seconds'],
   ['gaDmg','Galacta Blazing: contact damage while descending',40,'damage'],
@@ -1281,7 +1281,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V45.12';
+const VERSION='V45.12.1';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
