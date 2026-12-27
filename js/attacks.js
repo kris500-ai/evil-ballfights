@@ -714,11 +714,18 @@ function hStitch(f){const S=ST.hornet;f.po='guard';f.csOn=1;f.csT=T()+S.csT;f.fr
  hoS(f,S.csT,()=>{if(f.csOn){f.csOn=0;hoEnd(f);}});
  if(/[?&]preview=/.test(location.search))hoS(f,S.csT*.45,()=>{const d=foes(f)[0];if(d&&f.csOn)E.dmg(d,f,1);});}   /* Moves preview: the dummy pokes her so the parry can be seen */
 E.hoDef=(f,src,n,o)=>{const S=ST.hornet;if(!f.csOn||T()>=f.csT||o.sure||o.tru)return false;f.csOn=0;f.csT=0;E.parryFx(f);
+ let e=src&&(src.own||src.root||src.owner)||src;if(!e||e.hp===undefined||e===f||e.tm===f.tm||e.dead)e=nearest(f,tgts(f))||foes(f)[0];
  sh(10);ring(f.x,f.y,f.r+40,'#fff',.25);ring(f.x,f.y,f.r+110,HC,.4);burst(f.x,f.y,30,['#fff','#e9d7de',HC],540,6,0,.6);
- f.invT=T()+S.csInv+S.csN*.1;f.po='spin';f.frz=T()+S.csN*.1+.35;f.skMax=T()+S.csN*.1+3;const R=S.csR*f.r/38;
- for(let i=0;i<S.csN;i++)hoS(f,.08+i*.1,()=>{for(const q of foes(f)){if(q.dead||q.dying||q.hid)continue;if(Math.hypot(q.x-f.x,q.y-f.y)<R+q.r)hoDmg(f,q,S.nd*S.csMul);}
-  const x=f.x,y=f.y,a0=rnd()*6.28;fx({k:'hcs',low:1,dur:.2,draw:(g2,k)=>{g2.save();g2.globalAlpha=(1-k);g2.strokeStyle='#fff';g2.lineWidth=4;g2.lineCap='round';for(let j=0;j<4;j++){const aa=a0+j*1.5708;g2.beginPath();g2.moveTo(x+Math.cos(aa)*R*.3,y+Math.sin(aa)*R*.3);g2.lineTo(x+Math.cos(aa)*R*(.5+.5*k),y+Math.sin(aa)*R*(.5+.5*k));g2.stroke();}g2.restore();}});(E.so='hornet',whoosh());});
- hoS(f,S.csN*.1+.3,()=>hoEnd(f));return true;};
+ if(!e){f.invT=T()+S.csInv;hoEnd(f);return true;}
+ /* V47.1: she vanishes, flurries the attacker with the same cross-stitch slashes as the Pure Soul, then reappears on the far side of it */
+ const N=S.csN,gp=(ST.psoul&&ST.psoul.csGap)||.07,L=(ST.psoul&&ST.psoul.csLen)||420,tot=.1+N*gp+.1,x0=f.x,y0=f.y;
+ f.invT=T()+tot+S.csInv+.2;f.hid=1;f.po=null;f.frz=T()+tot+.5;f.skMax=T()+tot+3;f.vx=f.vy=0;
+ for(let i=0;i<N;i++)hoS(f,.1+i*gp,()=>{const tg=!e.dead&&!e.dying?e:(nearest(f,tgts(f))||null),ox=tg?tg.x:e.x,oy=tg?tg.y:e.y,sg=i%2?-1:1,an=sg*(rnd()-.5)*.9+(i%2?Math.PI:0)+(rnd()-.5)*.25;
+  if(tg&&tg.hp!==undefined&&!tg.dead)hoDmg(f,tg,S.nd*S.csMul);(E.so='hornet',E.sfx('hoSwing',1,jit(1,.06)));sh(4);burst(ox,oy,8,['#fff','#e8e8f4'],360,3,0,.35);
+  fx({k:'hcs',dur:.28,draw:(g2,k)=>{const c=Math.cos(an),s=Math.sin(an),w=18*(1-k),al=1-k;g2.save();g2.globalAlpha=al;g2.shadowColor='#fff';g2.shadowBlur=24;g2.fillStyle='#fff';g2.beginPath();g2.moveTo(ox-c*L,oy-s*L);g2.lineTo(ox-s*w,oy+c*w);g2.lineTo(ox+c*L,oy+s*L);g2.lineTo(ox+s*w,oy-c*w);g2.closePath();g2.fill();g2.restore();}});});
+ hoS(f,tot,()=>{const tg=!e.dead&&!e.dying?e:(nearest(f,tgts(f))||null);if(tg){let dx=tg.x-x0,dy=tg.y-y0;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;const dist=tg.r+f.r+34,q=E.fit(tg.x+dx*dist,tg.y+dy*dist,f.r);f.x=q[0];f.y=q[1];}
+  f.hid=0;f.vx=f.vy=0;ring(f.x,f.y,f.r+50,'#fff',.25);burst(f.x,f.y,18,['#fff','#e9d7de',HC],420,5,0,.5);(E.so='hornet',whoosh());hoEnd(f);});
+ return true;};
 /* Sharpdart: a dash through enemies, then small slashes on each */
 function hDart(f,e){const S=ST.hornet,a0=e?Math.atan2(e.y-f.y,e.x-f.x):(f.fa||0);f.fa=a0;f.po='dart';f.frz=T()+S.sdWind+.2;f.stfAng=1;ring(f.x,f.y,f.r*1.6,'#fff',S.sdWind);
  hoS(f,S.sdWind,()=>{const e2=eN(f),a=e2?Math.atan2(e2.y-f.y,e2.x-f.x):a0;f.fa=a;f.hab=1;f.hba=a;f.jst=1;f.jwall=0;f.vx=Math.cos(a)*S.sdSp;f.vy=Math.sin(a)*S.sdSp;f.invT=T()+S.sdD/S.sdSp+S.sdInv+.2;(E.so='hornet',whoosh());
@@ -1872,7 +1879,7 @@ function warnCols(xs,w,tel){fx({k:'aswn',dur:tel,draw:(g,k)=>{g.save();E.arPath(
 /* seven rounds: two of evenly spaced bolts (a gap as wide as a bolt between them, swapping gaps the second time), three single bolts aimed at the enemy, then two more evenly spaced rounds with bolts 50% wider */
 function asShock(f){const S=ST.asriel,cx=AR.x+AR.w/2;asS('asSpell');f.litN=0;gMove(f,cx,AR.y+AR.h*.25,.4);const base=1.1+S.skTel;
  [[0,1,0],[1,1,.33],[-1,1,.99],[-1,1,1.32],[-1,1,1.65],[0,1.5,2.31],[1,1.5,2.64]].forEach(([off,sc,at])=>{const w=S.skW*sc;   /* strikes land .33s apart, with a .66s breather after rounds 2 and 5 */
-  schedF(f,base+at-S.skTel,()=>{const xs=[];if(off<0){const e=eN(f);xs.push(e?cl(e.x,AR.x+w/2,AR.x+AR.w-w/2):AR.x+w+rnd()*(AR.w-2*w));}else for(let x=AR.x+w/2+off*w;x<=AR.x+AR.w-w/2+.5;x+=2*w)xs.push(x);
+  schedF(f,base+at-S.skTel,()=>{const xs=[];if(off<0){const e=eN(f);xs.push(e?cl(e.x,AR.x+w/2,AR.x+AR.w-w/2):AR.x+w+rnd()*(AR.w-2*w));}else for(let x=AR.x+w/2+off*w;x<=AR.x+AR.w-w/2+.5;x+=(LONG?3:2)*w)xs.push(x);   /* V47.1: on the medium and large arenas the gaps between the arena-wide beams are twice as wide (2 beam widths instead of 1) */
    warnCols(xs,w,S.skTel);schedF(f,S.skTel,()=>bolt(f,xs,w,S.skDmg));});});}
 /* --- Chaos Saber: one blade cleaves along the enemy; on the 7th cut a second blade appears and the two cross --- */
 function asSlash(f,a,px,py,S,mute,after){const dx=Math.cos(a),dy=Math.sin(a),L2=2200;
@@ -2949,7 +2956,7 @@ const pOkP=f=>!f.dead&&!f.dying;
 /* passive needles + pin for trapped enemies */
 const _tkPl=E.tick;E.tick=dt=>{_tkPl(dt);const t=T();for(const f of F){if(f.id!=='plasmidia'||!pOkP(f))continue;const S=ST.plasmidia;if(f.hid&&t>(f.hidU||0))f.hid=0;
  if(f.urOn&&f.urRingEnd&&t>f.urRingEnd&&!(E.dom&&E.dom.f===f))f.urOn=0;
- if(f.urV){for(const r of f.urV){const v=r.v;if(v.dead||v.dying)continue;v.x=r.x;v.y=r.y;v.vx=v.vy=0;v.frz=Math.max(v.frz,t+.1);}if(t>f.urEnd)f.urV=null;}
+ if(f.urV){for(const r of f.urV){const v=r.v;if(v.dead||v.dying)continue;v.x=r.x;v.y=r.y;v.vx=v.vy=0;v.frz=Math.max(v.frz,t+.1);v.noAtk=t+.25;}   /* V47.1: trapped fighters cannot hurt anyone (their weapons and passives are disabled) */if(t>f.urEnd)f.urV=null;}
  if(f.pnT===undefined)f.pnT=t+.6;const ph=f.hp<=f.mx*S.p3?3:f.hp<=f.mx*S.p2?2:1;if(f.phN===undefined)f.phN=ph;else if(ph>f.phN){f.phN=ph;sh(8);ring(f.x,f.y,f.r*2,PC,.3);ring(f.x,f.y,f.r*5,PBL,.5);ring(f.x,f.y,f.r*9,PC,.7);burst(f.x,f.y,30,[PC,'#fff',PBL],480,4,0,.6);(E.so='gerson',whoosh());}
  if(t>=f.pnT){f.pnT=t+S.ndGap*(.8+rnd()*.4);const busy=(f.frz>t&&!f.bub)||f.urOn||(E.dom&&E.dom.f===f);if(!busy&&!f.hid&&!f.dsh&&E.mv('plasmidia','needles')&&eN(f)){
   const spot=()=>[AR.x+40+rnd()*(AR.w-80),AR.y+40+rnd()*(AR.h-80)],[x,y]=spot();pCluster(f,x,y,S.ndN,S.ndTel,S.ndDmg);
