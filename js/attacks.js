@@ -582,12 +582,18 @@ function wseg(o){if(o.dead||o.hid||o.dying)return null;
  if(o.id==='mah'){const a=aim(o)+swingOff(o),s2=o.r/38,c=Math.cos(a),sn=Math.sin(a);return[o.x+c*24*s2,o.y+sn*24*s2,o.x+c*126*s2,o.y+sn*126*s2,8*s2];}
  if(o.id==='knight'||o.id==='kaizo'){const a=aim(o)+swingOff(o,.22)*1.35,s2=o.r/38,c=Math.cos(a),sn=Math.sin(a),r0=o.r*.7;return[o.x+c*r0,o.y+sn*r0,o.x+c*(r0+7+85*s2),o.y+sn*(r0+7+85*s2),7];}
  if(o.id==='skel'){const a=o.sa+((T()-(o.sw?o.sw.t0:-9))<.2?(1-(T()-o.sw.t0)/.1)*.9:0),c=Math.cos(a),sn=Math.sin(a),r0=o.r*.7+10;return[o.x+c*r0,o.y+sn*r0,o.x+c*(r0+36),o.y+sn*(r0+36),6];}
+ /* V45.13: held weapons can be parried too (poses mirror the draw code) */
+ if(o.id==='undyne'){const a=aim(o),sd=a+1.5708,kk=o.sw&&T()-o.sw.t0<.25?1-(T()-o.sw.t0)/.25:0,fw=o.r*.55-kk*14,ln=76*o.r/38,x=o.x+Math.cos(sd)*o.r*.98+Math.cos(a)*fw,y=o.y+Math.sin(sd)*o.r*.98+Math.sin(a)*fw,c=Math.cos(a),sn=Math.sin(a);return[x-c*ln,y-sn*ln,x+c*ln*.1,y+sn*ln*.1,5];}
+ if(o.id==='lace'||o.id==='lostlace'){const t=T();if(o.id==='lostlace'&&o.vt0!==undefined&&t>=o.vt0+ST.lostlace.vaT&&t<o.vt1)return null;const a=o.pry>t?-1.5708:(o.fa||0),r=o.r,x=o.x+Math.cos(a+.9)*r*.92,y=o.y+Math.sin(a+.9)*r*.92,c=Math.cos(a),sn=Math.sin(a),L2=r*2.7;return[x-c*r*.25,y-sn*r*.25,x+c*L2,y+sn*L2,4];}
+ if(o.id==='frieren'){const r=o.r,fa=o.fa||0,hx=o.x+Math.cos(fa+1.5708)*r*.98+Math.cos(fa)*r*.1,hy=o.y+Math.sin(fa+1.5708)*r*.98+Math.sin(fa)*r*.1,ua=fa+.5,L2=r*3.2,c=Math.cos(ua),sn=Math.sin(ua);return[hx-c*L2*.4,hy-sn*L2*.4,hx+c*L2*.6,hy+sn*L2*.6,Math.max(3,r*.12)];}
+ if(o.id==='hk'||o.id==='pv'){const a=o.nailUp>T()?-1.5708:(o.fa||0),sc=o.nailBig>T()?1.35:1,r=o.r,NL=(110-r*.95)*sc,x0=r*.95,c=Math.cos(a),sn=Math.sin(a);return[o.x+c*r*.45,o.y+sn*r*.45,o.x+c*(x0+NL),o.y+sn*(x0+NL),6*sc];}
+ if(o.id==='hornet'){if(o.nd)return null;const S=ST.hornet,t=T(),r=o.r,fa=o.fa||0,L2=S.nlen*r/38,sw=t-(o.swT||-9);let a=fa,len=L2,hx=o.x+Math.cos(fa+1.5708)*r*.85,hy=o.y+Math.sin(fa+1.5708)*r*.85;
+  if(o.po==='spin'){a=t*22;hx=o.x;hy=o.y;len=L2*1.15;}else if(o.po==='guard'){hx=o.x+Math.cos(fa)*r*.2;hy=o.y+Math.sin(fa)*r*.2;}else if(o.po==='dart'){len=L2*1.3;}else if(sw<.16){a=fa+(o.swD||1)*(1.35-2.7*(sw/.16));}
+  return[hx,hy,hx+Math.cos(a)*len,hy+Math.sin(a)*len,5];}
  return null;}
 const ccw=(ax,ay,bx,by,cx,cy)=>(cy-ay)*(bx-ax)>(by-ay)*(cx-ax);
 const segHit=(a,b)=>{if(ccw(a[0],a[1],b[0],b[1],b[2],b[3])!==ccw(a[2],a[3],b[0],b[1],b[2],b[3])&&ccw(a[0],a[1],a[2],a[3],b[0],b[1])!==ccw(a[0],a[1],a[2],a[3],b[2],b[3]))return 0;
  return Math.min(segd(a[0],a[1],b[0],b[1],b[2],b[3]),segd(a[2],a[3],b[0],b[1],b[2],b[3]),segd(b[0],b[1],a[0],a[1],a[2],a[3]),segd(b[2],b[3],a[0],a[1],a[2],a[3]));};
-/* V45.13: Earclacks parry also stops enemy projectiles / thrown weapons (spears, pins, bolts...) */
-function hzParry(me,f){for(const h of H){if(!h||h.life<=0||h.tm===f.tm||!(h.dmg>0)||!(h.r>0)||h.r>45||h.zone)continue;if(segd(h.x,h.y,me[0],me[1],me[2],me[3])<h.r+me[4]){h.life=0;return h;}}return null;}
 /* every frame: spin the blade, parry on weapon contact, otherwise hit enemies for n+1 damage */
 E.tick=dt=>{for(const f of F){if((f.id!=='sword'&&f.id!=='ssword'&&f.id!=='axe')||f.dead||f.dying||f.domHold)continue;const s=ST[f.id];
  if(f.sdmg===undefined){f.sdmg=s.dmg0;f.sdir=1;f.shits=0;f.pcd=0;f.swHit=new Map();f.sa=rnd()*6.283;if(f.id==='axe')f.crit=s.crit0;}
@@ -596,7 +602,6 @@ E.tick=dt=>{for(const f of F){if((f.id!=='sword'&&f.id!=='ssword'&&f.id!=='axe')
  const dth=w*f.sdir*dt,reach=f.r*.55+s.len*f.r/38,n=Math.max(1,Math.min(16,Math.ceil(Math.abs(dth)*reach/14))),en=foes(f);
  for(let i=0;i<n;i++){f.sa+=dth/n;const me=wseg(f);let parried=false;
   if(T()>=f.pcd&&E.mv(f.id,'parry'))for(const o of F){if(o===f||o.tm===f.tm)continue;const ws=wseg(o);if(!ws)continue;if(segHit(me,ws)<me[4]+ws[4]){f.sdir*=-1;f.pcd=T()+s.pcd;f.sa+=dth/n*-2;(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx('parry',1));spr('spark',(me[2]+ws[2])/2,(me[3]+ws[3])/2,1.6);burst((me[2]+ws[2])/2,(me[3]+ws[3])/2,10,['#fff','#ffd84a'],300,4,0,.4);sh(3);parried=true;break;}}
-  if(!parried&&T()>=f.pcd&&E.mv(f.id,'parry')){const h=hzParry(me,f);if(h){f.sdir*=-1;f.pcd=T()+s.pcd;f.sa+=dth/n*-2;(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx('parry',1));spr('spark',h.x,h.y,1.6);burst(h.x,h.y,10,['#fff','#ffd84a'],300,4,0,.4);sh(3);parried=true;}}
   if(parried)break;
   for(const e of en){if(e.dead||e.hid||T()<(f.swHit.get(e)||0))continue;if(segd(e.x,e.y,me[0],me[1],me[2],me[3])<e.r+me[4]*.6){f.swHit.set(e,T()+.3);
    if(f.id==='axe'&&E.mv('axe','spin')){const cr=E.mv('axe','crit')&&rnd()*100<f.crit;
@@ -632,7 +637,6 @@ const _tkLn=E.tick;E.tick=dt=>{_tkLn(dt);const s=ST.lance;for(const f of F){if(f
  else{const dth=s.spin*f.sdir*dt,reach=f.r*.55+s.len*f.r/38,n=Math.max(1,Math.min(16,Math.ceil(Math.abs(dth)*reach/14)));
   for(let i=0;i<n;i++){f.sa+=dth/n;const me=lnSeg(f);let parried=false;
    if(T()>=f.pcd&&E.mv('lance','parry'))for(const o of F){if(o===f||o.tm===f.tm)continue;const ws=wseg(o);if(!ws)continue;if(segHit(me,ws)<me[4]+ws[4]){f.sdir*=-1;f.pcd=T()+s.pcd;f.sa+=dth/n*-2;(E.so='lance',E.sfx('parry',1));spr('spark',(me[2]+ws[2])/2,(me[3]+ws[3])/2,1.6);burst((me[2]+ws[2])/2,(me[3]+ws[3])/2,10,['#fff','#ffd84a'],300,4,0,.4);sh(3);parried=true;break;}}
-   if(!parried&&T()>=f.pcd&&E.mv('lance','parry')){const h=hzParry(me,f);if(h){f.sdir*=-1;f.pcd=T()+s.pcd;f.sa+=dth/n*-2;(E.so='lance',E.sfx('parry',1));spr('spark',h.x,h.y,1.6);burst(h.x,h.y,10,['#fff','#ffd84a'],300,4,0,.4);sh(3);parried=true;}}
    if(parried)break;}}
  if(E.mv('lance','jab')){const me=lnSeg(f);for(const e of en){if(!lnAlive(e)||T()<(f.swHit.get(e)||0))continue;if(segd(e.x,e.y,me[0],me[1],me[2],me[3])<e.r+me[4]*.6){f.swHit.set(e,T()+.3);lnHit(f,e,0);}}}
  if(T()>=f.jn&&f.frz<=T()&&!f.tw&&!f.kb&&E.mv('lance','joust')&&en.some(lnAlive)){f.jst=1;f.jt0=T();f.jg=new Set();f.jwall=0;f.jhold=0;f.jdx=Math.cos(f.sa);f.jdy=Math.sin(f.sa);f.vx=f.vy=0;if(s.jdr>=100)f.invT=T()+.2;(E.so='lance',E.sfx('lanceJoust',1,1));ring(f.x,f.y,f.r*1.7,'#FEE896',.3);burst(f.x,f.y,10,['#fff','#FEE896'],240,3,0,.3);}}};
