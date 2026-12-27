@@ -40,7 +40,8 @@ function audio(root){
   det.append(cd);}
  root.append(det);}
 const LOG=[
-['V45.13.4',['Hornet: her needle swing no longer plays the sword hit sound on hit (only the new swing sound plays)']],
+['V46',['New character: Dagger (Earclacks). Spins a short dagger like the Sword, with a flat 9 damage per hit. Starts at 1.5x the Sword spin speed and gains spin speed on every hit with no limit. A hit that lands a full revolution after the last one on the same enemy ignores immunity frames, so spin speed becomes damage per second. Health 1000. Cooldown bar shows health, its text shows spin speed. High B tier.']],
+ ['V45.13.4',['Hornet: her needle swing no longer plays the sword hit sound on hit (only the new swing sound plays)']],
  ['V45.13.3',['Hornet: new sound whenever she swings her needle (30% volume)']],
  ['V45.13.2',['Super Sword health back to 1000 (about 78.5% win rate)','Dev tool: new quick mode in tools/sim.js for much faster balance checks']],
  ['V45.13.1',['Reverted the Earclacks projectile parry; instead Earclacks parry any weapon physically held by another character: Undyne spear, Hornet needle, both Lace pins, Hollow Knight and Pure Vessel nails, Frieren staff','Axe move speed restored to 240 (was 120) to fix feeling slow','Super Sword health 1100 to offset the extra parries']],
