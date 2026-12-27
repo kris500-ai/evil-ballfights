@@ -2618,7 +2618,7 @@ E.onBounce=(f,hitE)=>{if(!f.fus)return;f.bn++;if(f.id==='speedy'&&!hitE)f.sIg=1;
  if(f.has.has('orbital')){const n=Math.floor(FZ(f).or0+FZ(f).orInc*f.bn);if(n>(f.orn||0)){f.orn=n;ring(f.x,f.y,f.r+10,'#00b3b3',.25);}}};
 E.fHit=(a,b)=>{if(!a.fus||a.dead)return;const t=T(),S=FZ(a),h=a.has;if(t>=(a.cbN||0)){a.cbN=t+.25;E.onBounce(a,1);}   /* hitting an enemy counts as a bounce (at most one per 0.25s) */
  
- if(h.has('speedy')||h.has('grower')||h.has('duplicator')||h.has('gravitron')){const ig=a.id==='speedy'&&a.sIg;if(ig)a.sIg=0;const ok=E.dmg(a,b,FD(a,S.contact),ig?{noifr:1}:undefined);if(ok&&h.has('grower')&&!b.dead)b.ifr=t+b.ifrd*S.grIfr;}
+ if(h.has('speedy')||h.has('grower')||h.has('duplicator')||h.has('gravitron')){const ig=a.id==='speedy'&&a.sIg;if(ig)a.sIg=0;const ok=E.dmg(a,b,FD(a,S.contact),ig?{noifr:1}:a.id==='orbislam'?{snd:1}:undefined);if(ok&&h.has('grower')&&!b.dead)b.ifr=t+b.ifrd*S.grIfr;}
  if(h.has('sticky')&&!a.stk&&t>=a.stkCd&&!b.untg&&!b.dead)fStick(a,b);};
 function rayEnd(f,L){const dx=Math.cos(f.lzA),dy=Math.sin(f.lzA);let k=L;if(dx>0)k=Math.min(k,(AR.x+AR.w-f.x)/dx);else if(dx<0)k=Math.min(k,(AR.x-f.x)/dx);if(dy>0)k=Math.min(k,(AR.y+AR.h-f.y)/dy);else if(dy<0)k=Math.min(k,(AR.y-f.y)/dy);k=Math.max(k,0);return[f.x+dx*k,f.y+dy*k];}
 function fBomb(f){const S=FZ(f),a=1.5708+(rnd()-.5)*1.9,v=60+rnd()*240;
@@ -2649,7 +2649,7 @@ const _tkFu=E.tick;E.tick=dt=>{_tkFu(dt);const t=T();
   if(h.has('drilly')){f.drT-=dt;if(f.drT<=0){f.drT=S.drInt;fDrill(f);}}
   if(h.has('orbital')){const n=Math.floor(S.or0+S.orInc*f.bn);f.orn=n;f.orA+=S.orSpd*dt;f.orb.length=n;const D=f.r+S.orGap+S.orR;
    for(let i=0;i<n;i++){const a=f.orA+i*6.2832/n,x=f.x+Math.cos(a)*D,y=f.y+Math.sin(a)*D;f.orb[i]=[x,y];const wm=f.oc[i]||(f.oc[i]=new WeakMap);
-    for(const e of foes(f)){if(Math.hypot(e.x-x,e.y-y)<e.r+S.orR&&t>=(wm.get(e)||0)){wm.set(e,t+.35);E.dmg(f,e,FD(f,S.orDmg),{noifr:1,snd:1});}}}}}
+    for(const e of foes(f)){if(Math.hypot(e.x-x,e.y-y)<e.r+S.orR&&t>=(wm.get(e)||0)){wm.set(e,t+.35);if(E.dmg(f,e,FD(f,S.orDmg),{noifr:1,snd:1})&&f.id==='orbislam'&&t>=(f.okT||0)){f.okT=t+.05;E.so=f.id;play('obKatana',1,1);}}}}}}
  for(const o of F.slice()){if(!isF(o)||!o.orig||o.dead||!o.has||!o.has.has('duplicator'))continue;const S=FZ(o);if(o.dpN===undefined)o.dpN=S.dpInt;if(t>=o.dpN){o.dpN+=S.dpInt;fSplit(o);}}};
 function fGhost(f){const t=T();if(!f.tr)return;const c=f.cols;g.save();for(let i=0;i<f.tr.length;i++){const q=f.tr[i],a=.45*(1-(t-q.t)/.28);if(a<=0)continue;g.globalAlpha=a;const n=c.length;if(n===1){g.beginPath();g.arc(q.x,q.y,q.r,0,7);g.fillStyle=c[0];g.fill();}else for(let k=0;k<n;k++){g.beginPath();g.moveTo(q.x,q.y);g.arc(q.x,q.y,q.r,-1.5708+k*6.2832/n,-1.5708+(k+1)*6.2832/n);g.closePath();g.fillStyle=c[k];g.fill();}}g.restore();}
 function fDraw(f){const S=FZ(f);if(!f.has)return;const h=f.has;fGhost(f);g.save();
