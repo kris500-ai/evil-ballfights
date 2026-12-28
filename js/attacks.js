@@ -631,13 +631,13 @@ function flHead(g2,x,y,R,k){g2.save();g2.translate(x,y);const sp=Math.max(8,Math
  g2.beginPath();g2.arc(0,0,R,0,7);g2.fillStyle='#e9eef8';g2.fill();g2.lineWidth=Math.max(2.5,R*.14);g2.strokeStyle='#000';g2.stroke();
  g2.save();g2.rotate(-.7);g2.fillStyle='#bcd0f4';g2.fillRect(-R*.5,-R*.2,R,R*.4);g2.fillStyle='#fff';g2.fillRect(-R*.5,-R*.2,R,R*.14);g2.restore();g2.restore();}
 L.flail=f=>{const s=ST.flail,r=f.r,sc=r/38,[tx,ty,bx,by]=flTip(f),h=f.fh;
- if(h){g.save();E.arPath(g);g.clip();flChain(g,tx,ty,h.x,h.y,s.chain*sc,sc);g.restore();}
  g.save();g.lineCap='round';g.strokeStyle='#000';g.lineWidth=8*sc+3;g.beginPath();g.moveTo(bx,by);g.lineTo(tx,ty);g.stroke();g.strokeStyle='#7a4a2c';g.lineWidth=8*sc;g.beginPath();g.moveTo(bx,by);g.lineTo(tx,ty);g.stroke();g.restore();
  body(f,'#FFAB86','#000000',Math.max(4,r*.13));hpt(f,'#000');
- if(h){g.save();E.arPath(g);g.clip();flHead(g,h.x,h.y,flR(f),(f.sa||0)*.3);g.restore();}};
+};   /* the chain and flailhead are drawn by a low fx (below every fighter, the Flail included): see the tick */
 const flAlive=e=>e&&!e.dead&&!e.dying&&!e.hid;
 const _tkFl=E.tick;E.tick=dt=>{_tkFl(dt);const s=ST.flail;for(const f of F){if(f.id!=='flail'||f.dead||f.dying||f.domHold)continue;
- if(f.fh===undefined){f.sa=rnd()*6.283;f.sdir=1;f.pcd=0;f.sdmg=s.dmg0;f.fhits=0;f.fin=new Map();const q=flTip(f);f.fh={x:q[0],y:q[1]+s.chain,vx:0,vy:0};}
+ if(f.fh===undefined){f.sa=rnd()*6.283;f.sdir=1;f.pcd=0;f.sdmg=s.dmg0;f.fhits=0;f.fin=new Map();const q=flTip(f);f.fh={x:q[0],y:q[1]+s.chain,vx:0,vy:0};
+  fx({k:'flhead',low:1,dur:1e7,draw:g2=>{if(f.dead||!f.fh)return;const sc2=f.r/38,[tx,ty]=flTip(f);g2.save();E.arPath(g2);g2.clip();flChain(g2,tx,ty,f.fh.x,f.fh.y,ST.flail.chain*sc2,sc2);flHead(g2,f.fh.x,f.fh.y,flR(f),(f.sa||0)*.3);g2.restore();}});}
  if(f.hs&&T()<f.hs)continue;   /* parry hitstop */
  const sc=f.r/38,Lc=s.chain*sc,n=3,h=f.fh,sub=dt/n,en=foes(f);
  for(let i=0;i<n;i++){f.sa+=s.spin*f.sdir*sub;const q=flTip(f);
