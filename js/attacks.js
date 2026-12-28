@@ -1904,8 +1904,10 @@ function asFire(f){const S=ST.asriel;gMove(f,AR.x+AR.w/2,AR.y+AR.h*.22,.4);const
   draw:(g,h)=>{g.save();g.globalAlpha=.9;g.fillStyle='#ff9a2e';g.shadowColor='#ff5a1f';g.shadowBlur=16;g.beginPath();g.arc(h.x,AR.y+10,12,0,7);g.fill();g.restore();}});}}
 /* --- Star Blazing: stars from the upper corners that detonate into rings of small stars --- */
 function asVolley(f,n,dur){const S=ST.asriel;for(let i=0;i<n;i++)schedF(f,i*dur/n,()=>{const left=i%2===0,x0=left?AR.x+12:AR.x+AR.w-12,y0=AR.y+12,tx=AR.x+AR.w*(.2+.6*rnd()),ty=AR.y+AR.h*(.35+.4*rnd()),a=Math.atan2(ty-y0,tx-x0),d=Math.hypot(tx-x0,ty-y0),fuse=d/S.sbSp,hue=rnd();asS('asStar',1,Math.pow(.94,Math.floor(i/3)));   /* pitch drops a little every 3 stars */
- asShot(f,x0,y0,Math.cos(a)*S.sbSp,Math.sin(a)*S.sbSp,S.sbR,S.sbDmg,fuse+1,hue,{big:1,
-  upd:(h,dt)=>{h.x+=h.vx*dt;h.y+=h.vy*dt;h.rot+=dt*5;if(T()-h.t0>=fuse){h.life=0;asS('asBoom');ring(h.x,h.y,50,hsl(hue),.3);burst(h.x,h.y,14,RB,320,4,0,.5);const o0=rnd()*6;for(let k=0;k<S.sbK;k++){const b=o0+k*Math.PI*2/S.sbK;asShot(f,h.x,h.y,Math.cos(b)*S.sbSSp,Math.sin(b)*S.sbSSp,S.sbSR,S.sbSDmg,S.sbLife,hue+k/S.sbK*.5);}}}});});}
+ const pop=h=>{if(h.ex1)return;h.ex1=1;h.life=0;asS('asBoom');ring(h.x,h.y,50,hsl(hue),.3);burst(h.x,h.y,14,RB,320,4,0,.5);const o0=rnd()*6;for(let k=0;k<S.sbK;k++){const b=o0+k*Math.PI*2/S.sbK;asShot(f,h.x,h.y,Math.cos(b)*S.sbSSp,Math.sin(b)*S.sbSSp,S.sbSR,S.sbSDmg,S.sbLife,hue+k/S.sbK*.5);}};
+ asShot(f,x0,y0,Math.cos(a)*S.sbSp,Math.sin(a)*S.sbSp,S.sbR,0,fuse+1,hue,{big:1,
+  upd:(h,dt)=>{h.x+=h.vx*dt;h.y+=h.vy*dt;h.rot+=dt*5;if(T()-h.t0>=fuse)pop(h);},
+  hit:h=>{if(h.ex1)return;blast(f,h.x,h.y,S.sbR*2.2,S.sbDmg,{noifr:1,snd:1});pop(h);}});});}   /* V49.2: Star Blazing stars explode on enemy contact */
 const AS_PAUSE=1.2;   /* lets the spellcast sound play before any star appears */
 function asStarBlaze(f){const S=ST.asriel;asS('asSpell');gMove(f,AR.x+AR.w/2,AR.y+AR.h*.3,.4);schedF(f,AS_PAUSE,()=>asVolley(f,S.sbN,S.sbDur));}
 /* --- Galacta Blazing: a Star Blazing volley, then a colossal star that explodes into a spiral --- */
