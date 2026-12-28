@@ -1903,9 +1903,9 @@ function asStarBlaze(f){const S=ST.asriel;asS('asSpell');gMove(f,AR.x+AR.w/2,AR.
 /* --- Galacta Blazing: a Star Blazing volley, then a colossal star that explodes into a spiral --- */
 function asGalacta(f){const S=ST.asriel,cx=AR.x+AR.w/2,cy=AR.y+AR.h/2;asS('asSpell');gMove(f,cx,AR.y+AR.h*.3,.4);schedF(f,AS_PAUSE,()=>asVolley(f,S.gaVol,3.2));
  const t0=3.4+AS_PAUSE,hit=new Set();schedF(f,t0,()=>{let ph=0;asS('asStar',1,.4);addH({k:'asmega',src:f,x:cx,y:AR.y-S.gaR,r:0,life:S.gaDesc+.6,
-  upd:(h,dt)=>{const k=Math.min(1,(T()-h.t0)/S.gaDesc);h.y=AR.y-S.gaR+(cy-(AR.y-S.gaR))*k;let tch=0;for(const o of foes(f))if(!o.hid&&!o.dead&&Math.hypot(o.x-h.x,o.y-h.y)<S.gaR*.8+o.r*.5){tch=1;break;}
-   if((k>=1||tch)&&!h.ex){h.ex=1;h.life=0;asS('asBoom',1,.7);sh(24);sFlash('#fff',.4);ring(h.x,h.y,S.gaR*1.4,'#fff',.5);burst(h.x,h.y,60,RB,900,6,0,.8);const bx=h.x,by=h.y;blast(f,bx,by,S.gaR*1.4,S.gaDmg,{noifr:1,snd:1});const n=Math.round(S.gaDur/S.gaInt);   /* a rapid, dense spiral of pellet stars */
-    for(let i=0;i<n;i++)sched(i*S.gaInt,()=>{if(asGone(f)&&!f.dying)return;for(let a=0;a<S.gaArms;a++){const b=i*S.gaTurn+a*Math.PI*2/S.gaArms;asShot(f,bx,by,Math.cos(b)*S.gaSp,Math.sin(b)*S.gaSp,S.gaPR,S.gaPDmg,3.5,i*.02+a/S.gaArms);}});}},
+  upd:(h,dt)=>{const k=Math.min(1,(T()-h.t0)/S.gaDesc);h.y=AR.y-S.gaR+(cy-(AR.y-S.gaR))*k;for(const o of foes(f))if(!o.hid&&!hit.has(o)&&Math.hypot(o.x-h.x,o.y-h.y)<S.gaR*.8+o.r*.5){hit.add(o);dmg(f,o,S.gaDmg,{noifr:1,snd:1});}
+   if(k>=1&&!h.ex){h.ex=1;h.life=0;asS('asBoom',1,.7);sh(24);sFlash('#fff',.4);ring(h.x,h.y,S.gaR*1.4,'#fff',.5);burst(h.x,h.y,60,RB,900,6,0,.8);const n=Math.round(S.gaDur/S.gaInt);   /* a rapid, dense spiral of pellet stars */
+    for(let i=0;i<n;i++)sched(i*S.gaInt,()=>{if(asGone(f)&&!f.dying)return;for(let a=0;a<S.gaArms;a++){const b=i*S.gaTurn+a*Math.PI*2/S.gaArms;asShot(f,cx,cy,Math.cos(b)*S.gaSp,Math.sin(b)*S.gaSp,S.gaPR,S.gaPDmg,3.5,i*.02+a/S.gaArms);}});}},
   draw:(g,h)=>{g.save();g.globalAlpha=.9;g.shadowColor='#fff';g.shadowBlur=30;asStar(g,h.x,h.y,S.gaR,T()*.6,'rgba(255,230,120,.85)','#fff');asStar(g,h.x,h.y,S.gaR*.55,-T()*.9,'rgba(255,120,220,.8)','#fff');g.restore();}});});}
 /* --- Shocker Breaker: exclamation warnings, then towering lightning and wide sweeping waves --- */
 const asBot=x=>{for(let y=AR.y+AR.h-2;y>AR.y;y-=6){const q=E.fit(x,y,3);if(Math.abs(q[0]-x)<.5&&Math.abs(q[1]-y)<.5)return y;}return AR.y+AR.h;};   /* bottom edge of the arena at this x (the plus arena has notches) */
