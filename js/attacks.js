@@ -795,9 +795,10 @@ function hNails(f,e){const S=ST.hornet;f.po=null;f.frz=T()+.5;const t0=T(),NL=S.
    draw:(g2,h)=>{const a=fired?h.ang:ang;g2.save();g2.shadowColor='#bfe3ff';g2.shadowBlur=12;hoNeedle(h.x-Math.cos(a)*NL*.5,h.y-Math.sin(a)*NL*.5,a,NL,fired?.95:.6);g2.restore();}});}
  hoS(f,.5,()=>hoEnd(f));}
 /* Bind: weave silk to heal (only after every 2 silk skills); a smaller, flatter thread whirl */
+function hoShock(f){const S=ST.hornet,d=S.bindStun===undefined?1.5:S.bindStun;f.gen++;f.vx=f.vy=0;f.frz=T()+d;f.noAtk=T()+d;f.next=Math.max(f.next||0,T()+d+.4);flt('STUNNED','#fff',f);sh(5);burst(f.x,f.y,22,['#fff','#e9d7de'],460,4,0,.5);for(let i=0;i<3;i++)schedF(f,i*.09,()=>{ring(f.x,f.y,f.r*(2.6+i*1.4),i?'#e9d7de':'#fff',.4);});}
 function hBind(f){const S=ST.hornet;f.po='bind';f.pb=1;f.frz=T()+S.bindT+.15;const hp0=f.hp,t0=T();
  addH({k:'hbind',src:f,x:f.x,y:f.y,r:0,life:S.bindT+.4,upd:(h,dt)=>{h.x=f.x;h.y=f.y;if(f.dead||f.dying){f.pb=0;h.life=0;return;}
-  if(f.hp<hp0-.1){f.pb=0;h.life=0;flt('INTERRUPTED','#fff',f);hoEnd(f);return;}
+  if(f.hp<hp0-.1){f.pb=0;h.life=0;flt('INTERRUPTED','#fff',f);hoEnd(f);hoShock(f);return;}
   if(T()-t0>=S.bindT){f.pb=0;h.life=0;const n=Math.min(f.mx-f.hp,S.bindHeal);f.hp+=n;if(n>0)flt('+'+Math.round(n),'#fff',f);ring(f.x,f.y,f.r*2.2,'#fff',.35);burst(f.x,f.y,14,['#fff','#e9d7de'],260,4,0,.5);hoEnd(f);}}});}
 IMPL.hornet={spear:hoSk(hSpear,s=>1.6,s=>s.cost),storm:hoSk(hStorm,s=>s.tsN*s.tsInt+.5,s=>s.cost),stitch:hoSk(hStitch,s=>s.csT+.9,s=>s.cost),dart:hoSk(hDart,s=>s.sdWind+s.sdD/s.sdSp+.8,s=>s.cost),rage:hoSk(hRage,s=>s.rrCharge+s.rrDelay+.9,s=>s.cost),nails:hoSk(hNails,s=>s.pnWait+.9,s=>s.cost),bind:hoSk(hBind,s=>s.bindT+.3,s=>s.bindCost,1)};
 /* ===================== RADIANCE / ABSOLUTE RADIANCE (V42) ===================== */
@@ -2604,7 +2605,7 @@ const _tkC=E.tick;E.tick=dt=>{_tkC(dt);const t=T();for(const f of F){if(f.id!=='
 L.catast=f=>{body(f,f.fill,f.line,4);hpt(f,'#fff','#000');};L.cataclys=L.catast;L.soulsk=L.catast;
 L.calamitas=f=>{const t=T(),r=f.r,fa=f.dsh?'#ff2a2a':CB;g.save();
  /* cosmetic force field */
- const dtk=Math.max(0,Math.min(.1,t-(f.shT===undefined?t:f.shT)));f.shT=t;f.shK=(f.shK||1)+((f.bh?1.2:1)-(f.shK||1))*Math.min(1,dtk*3);   /* the field swells smoothly during a bullet hell and eases back afterwards */
+ const dtk=Math.max(0,Math.min(.1,t-(f.shT===undefined?t:f.shT)));f.shT=t;f.shK=(f.shK||1)+((f.bh?1.5:1)-(f.shK||1))*Math.min(1,dtk*3);   /* the field swells smoothly during a bullet hell and eases back afterwards */
  const R=r*(f.dsh?1.55:1.38)*f.shK*(1+.03*Math.sin(t*4)),gr=g.createRadialGradient(f.x,f.y,r*.85,f.x,f.y,R);gr.addColorStop(0,'rgba(255,40,60,0)');gr.addColorStop(.75,'rgba(255,60,80,.18)');gr.addColorStop(.93,'rgba(255,70,90,'+(f.ph2?.75:.5)+')');gr.addColorStop(1,'rgba(255,70,90,0)');g.fillStyle=gr;g.beginPath();g.arc(f.x,f.y,R,0,7);g.fill();
  if(f.al)g.globalAlpha=.4+.2*Math.sin(t*30);
  g.beginPath();g.arc(f.x,f.y,r,0,7);g.fillStyle=t<f.flash?'#fff':f.fill;g.fill();g.lineWidth=5;g.strokeStyle=f.line;g.stroke();
@@ -3028,8 +3029,8 @@ function pBurst(f){const S=ST.plasmidia,e=eN(f);if(!e)return;const q=E.fit(e.x,e
  addH({k:'pbst',src:f,x:bx,y:by,r:0,life:tot+.3,o:{},draw:(g2,h)=>{const a=T()-t0;if(a<0)return;const k=Math.min(1,a/S.ebTel);if(a<S.ebTel){g2.save();g2.globalAlpha=.3;pBody(bx,by-30,f.r*.8,.35,0,0);g2.globalAlpha=.1+.3*k;g2.fillStyle=PC;g2.beginPath();g2.arc(bx,by,S.ebR*k,0,7);g2.fill();g2.globalAlpha=.7;g2.strokeStyle='#fff';g2.lineWidth=2;g2.beginPath();g2.arc(bx,by,S.ebR,0,7);g2.stroke();g2.restore();}}});
  schedF(f,tot,()=>{sh(10);(E.so='gerson',whoosh());(E.so='gerson',thud());ring(bx,by,S.ebR,PC,.5);ring(bx,by,S.ebR*.6,'#fff',.4);burst(bx,by,40,[PC,'#fff',PBL],560,5,0,.7);blast(f,bx,by,S.ebR,S.ebDmg,{snd:1});const q2=E.fit(bx,by,f.r);f.x=q2[0];f.y=q2[1];f.hid=0;f.vx=f.vy=0;});}
 /* Plasmium Bubble */
-E.pBub=(tg,n)=>{const b=tg.bub;b.hp-=n;burst(tg.x,tg.y,5,[PC,'#fff'],200,3,0,.3);tg.flash=T()+.05;if(b.hp<=0)pEndBub(tg,1);};
-function pEndBub(f,br){if(!f.bub)return;const S=ST.plasmidia;f.bub=null;ring(f.x,f.y,f.r*3,PBL,.4);burst(f.x,f.y,24,[PC,'#fff',PBL],380,4,0,.5);if(br){f.gen++;f.frz=T()+S.pbStun;f.next=T()+Math.max(S[f.id==='plasmidia'?'gap':'gap'],S.pbStun+.4);flt('STUNNED',PC,f);}}
+E.pBub=(tg,n)=>{const b=tg.bub;b.hp-=n;flt('-'+Math.round(n),'#fff',tg,1);burst(tg.x,tg.y,5,[PC,'#fff'],200,3,0,.3);tg.flash=T()+.05;if(b.hp<=0)pEndBub(tg,1);};
+function pEndBub(f,br){if(!f.bub)return;const S=ST.plasmidia;f.bub=null;ring(f.x,f.y,f.r*3,PBL,.4);burst(f.x,f.y,24,[PC,'#fff',PBL],380,4,0,.5);if(br){f.gen++;f.vx=f.vy=0;f.frz=T()+S.pbStun;f.noAtk=T()+S.pbStun;f.next=T()+Math.max(S[f.id==='plasmidia'?'gap':'gap'],S.pbStun+.4);flt('STUNNED',PC,f);}}
 function pBubble(f){const S=ST.plasmidia;pTele(f,AR.x+AR.w/2,AR.y+AR.h*.3,()=>{f.bub={hp:S.pbHp,max:S.pbHp};ring(f.x,f.y,f.r*3,PBL,.4);(E.so='gerson',whoosh());
  for(let k=0;k<S.pbN;k++)schedF(f,.3+k*S.pbInt,()=>{if(!f.bub)return;const h=Math.min(S.pbHeal,f.mx-f.hp);if(h>0){f.hp+=h;flt('+'+Math.round(h),PBL,f);}ring(f.x,f.y,f.r*1.8,PBL,.25);});
  schedF(f,.3+S.pbN*S.pbInt,()=>pEndBub(f,0));});}
