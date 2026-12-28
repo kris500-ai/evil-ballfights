@@ -67,7 +67,7 @@ E.seq=f=>{const ph=(f.ad||f.arm||f.last||f.rage)?'post':'pre',ord=ORDER[f.id]||{
  const need=id=>{const m=ms.find(q=>q.id===id);return !m||!m.needAtk||f.atkN>=m.needAtk;};   /* e.g. Sans' stronger moves unlock after 5 attacks */
  return base.filter(id=>E.mv(f.id,id)&&need(id)&&(!E.cond||E.cond(f,id))&&IMPL[f.id]&&IMPL[f.id][id]).map(id=>{const im=IMPL[f.id][id];return[names[id]||id,im[0],im[1](ST[f.id])];});};
 E.onSpawn=f=>{if(f.id==='wither'&&E.mv('wither','birth')){f.lab='BIRTH DETONATION';f.n0=0;f.frz=3.2;f.next=3.2+ST.wither.gap;wBirth(f);}};
-E.nextName=f=>{if(f.id==='soul'||f.id==='psoul')return'HP '+Math.ceil(f.hp)+' / '+f.mx;if(f.id==='stick'){return 'BOUNCES '+(ST.stick.bnc0+ST.stick.bncInc*(f.sN||0));}if(f.id==='xbow')return 'BOLT '+Math.round(f.xdmg===undefined?ST.xbow.dmg0:f.xdmg);if(f.id==='hornet')return 'SILK '+(f.silk||0)+' / '+ST.hornet.silkMax+(hoBindOK(f)?'  BIND':'');if(f.id==='lance')return 'JOUST DMG '+Math.round(ST.lance.dmg0+ST.lance.dmgInc*(f.lh||0));if(f.id==='axe')return 'CRIT '+Math.round(f.crit===undefined?ST.axe.crit0:f.crit)+'%';if((f.id==='dagger'||f.id==='sdagger'))return 'SPIN '+(ST[f.id].spin+ST[f.id].spinGain*(f.shits||0)).toFixed(1);if(f.id==='sword'||f.id==='ssword')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST[f.id].dmg0:f.sdmg);const q=E.seq(f);return q.length?q[f.qi%q.length][0]:'NO MOVES';};
+E.nextName=f=>{if(f.id==='soul'||f.id==='psoul')return'HP '+Math.ceil(f.hp)+' / '+f.mx;if(f.id==='stick'){return 'BOUNCES '+(ST.stick.bnc0+ST.stick.bncInc*(f.sN||0));}if(f.id==='xbow')return 'BOLT '+Math.round(f.xdmg===undefined?ST.xbow.dmg0:f.xdmg);if(f.id==='hornet')return 'SILK '+(f.silk||0)+' / '+ST.hornet.silkMax+(hoBindOK(f)?'  BIND':'');if(f.id==='lance')return 'JOUST DMG '+Math.round(ST.lance.dmg0+ST.lance.dmgInc*(f.lh||0));if(f.id==='axe')return 'CRIT '+Math.round(f.crit===undefined?ST.axe.crit0:f.crit)+'%';if((f.id==='dagger'||f.id==='sdagger'))return 'SPIN '+(ST[f.id].spin+ST[f.id].spinGain*(f.shits||0)).toFixed(1);if(f.id==='flail')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST.flail.dmg0:f.sdmg);if(f.id==='sword'||f.id==='ssword')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST[f.id].dmg0:f.sdmg);const q=E.seq(f);return q.length?q[f.qi%q.length][0]:'NO MOVES';};
 /* ---------- shared fx ---------- */
 const cres=(f,a,col)=>fx({k:'cres',dur:.2,x:f.x,y:f.y,draw:(g,k,al)=>{g.save();g.translate(f.x,f.y);g.rotate(a);g.lineCap='round';g.strokeStyle=col||'#bfe9ff';g.lineWidth=18*al;g.beginPath();g.arc(-20+k*70,0,110,-.9+k*.3,.9-k*.3);g.stroke();g.strokeStyle='#fff';g.lineWidth=6*al;g.stroke();g.restore();}});
 const wave=(x,y,a,c,dur)=>{for(let w=0;w<3;w++)fx({k:'wave',dur,t:T()+w*.05,draw:(g,k,al)=>{g.globalAlpha=al*(1-w*.25);g.lineWidth=7-w*2;g.strokeStyle=w%2?'#fff':c;g.beginPath();g.arc(x,y,700*Math.pow(k,.8),a-.5,a+.5);g.stroke();}});};
@@ -583,6 +583,7 @@ function xbowTick(dt){for(const f of F){if(f.id!=='xbow'||f.dead||f.dying||f.dom
 function wseg(o){if(o.dead||o.hid||o.dying)return null;
  if(o.id==='stick')return stSeg(o);
  if(o.id==='sword'||o.id==='ssword'||o.id==='axe'||o.id==='lance'||(o.id==='dagger'||o.id==='sdagger')){if(o.jst)return null;const L2=ST[o.id].len*o.r/38,a=o.sa||0,c=Math.cos(a),sn=Math.sin(a),dg=(o.id==='dagger'||o.id==='sdagger'),r0=o.r*(dg?.9:.55);return[o.x+c*r0,o.y+sn*r0,o.x+c*(r0+L2),o.y+sn*(r0+L2),(dg?8*ST[o.id].len/67:11)*o.r/38];}
+ if(o.id==='flail'){const h=o.fh;if(!h)return null;return[h.x,h.y,h.x,h.y,flR(o)];}   /* the flailhead can be parried too */
  if(o.id==='xbow'){const L2=ST.xbow.len*o.r/38,a=o.sa||0,c=Math.cos(a),sn=Math.sin(a),r0=o.r*.7;return[o.x+c*r0,o.y+sn*r0,o.x+c*(r0+L2*.8),o.y+sn*(r0+L2*.8),9*o.r/38];}   /* swords parry off the crossbow; it does no damage itself */
  if(o.id==='mah'){const a=aim(o)+swingOff(o),s2=o.r/38,c=Math.cos(a),sn=Math.sin(a);return[o.x+c*24*s2,o.y+sn*24*s2,o.x+c*126*s2,o.y+sn*126*s2,8*s2];}
  if(o.id==='knight'||o.id==='kaizo'){const a=aim(o)+swingOff(o,.22)*1.35,s2=o.r/38,c=Math.cos(a),sn=Math.sin(a),r0=o.r*.7;return[o.x+c*r0,o.y+sn*r0,o.x+c*(r0+7+85*s2),o.y+sn*(r0+7+85*s2),7];}
@@ -617,6 +618,41 @@ E.tick=dt=>{for(const f of F){if((f.id!=='sword'&&f.id!=='ssword'&&f.id!=='axe'&
      schedF(f,s.stop,()=>{if(tg.dead)return;if(dmg(f,tg,dm,{kb:260,snd:1,noifr:1})){spr('spark',tg.x,tg.y,2.2);burst(tg.x,tg.y,22,['#fff','#BE0101','#ffd84a'],460,5,0,.55);ring(tg.x,tg.y,150,'#BE0101',.4);sh(12);}});}
     else if(dmg(f,e,f.sdmg,{kb:120,snd:1})){f.shits++;f.crit+=s.critInc;spr('spark',e.x,e.y,1.2);(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx('xbowHit',1,jit(1,.06)));}continue;}
    if(E.mv(f.id,'spin')&&dmg(f,e,f.sdmg,(f.id==='dagger'||f.id==='sdagger')?{kb:60,snd:1,noifr:dgRev(f,e,w)}:{kb:120,snd:1})){f.shits++;f.sdmg+=s.dmgInc||0;spr('spark',e.x,e.y,1.2);(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx((f.id==='dagger'||f.id==='sdagger')?'dgHit':'swordHit',1,jit(1,.06)));}   /* main44 = successful Sword hit; Dagger plays main43 */}}}}};
+/* ===================== FLAIL (V48) ===================== */
+/* a handle spins around the ball; a stretchy chain and a heavy flailhead trail from its tip with their own gravity and momentum. Only the head hurts. Every hit: +5 damage and a bigger head. */
+const flR=f=>(ST.flail.hr0*38+ST.flail.grow*(f.fhits||0))*f.r/38;   /* flailhead radius */
+const flTip=f=>{const s=ST.flail,a=f.sa||0,d=f.r*.8+s.hlen*f.r/38;return[f.x+Math.cos(a)*d,f.y+Math.sin(a)*d,f.x+Math.cos(a)*f.r*.8,f.y+Math.sin(a)*f.r*.8];};
+function flChain(g2,x0,y0,x1,y1,L,sc){const d=Math.hypot(x1-x0,y1-y0),sag=d<L?Math.sqrt(L*L-d*d)*.55:0,cx=(x0+x1)/2,cy=(y0+y1)/2+sag;   /* slack chain hangs in a curve */
+ const n=Math.max(4,Math.round(d/(9*sc)));g2.save();const u=Math.max(2.5,3*sc);
+ for(let i=1;i<n;i++){const q=i/n,px=(1-q)*(1-q)*x0+2*q*(1-q)*cx+q*q*x1,py=(1-q)*(1-q)*y0+2*q*(1-q)*cy+q*q*y1;g2.fillStyle='#000';g2.fillRect(Math.round(px-u*2),Math.round(py-u*1),u*4,u*2);g2.fillRect(Math.round(px-u*1),Math.round(py-u*2),u*2,u*4);g2.fillStyle=i%2?'#e4e8ee':'#9aa3b2';g2.fillRect(Math.round(px-u*1.5),Math.round(py-u*.5),u*3,u);g2.fillRect(Math.round(px-u*.5),Math.round(py-u*1.5),u,u*3);}
+ g2.restore();}
+function flHead(g2,x,y,R,k){g2.save();g2.translate(x,y);const sp=Math.max(8,Math.round(R*.5));   /* a pale spiked ball with a light blue glint */
+ g2.fillStyle='#aab3c4';const u=Math.max(2,R*.16);for(let i=0;i<14;i++){const an=i*6.2832/14+(k||0);g2.fillRect(Math.round(Math.cos(an)*(R+u*.6)-u*.8),Math.round(Math.sin(an)*(R+u*.6)-u*.8),u*1.6,u*1.6);}
+ g2.beginPath();g2.arc(0,0,R,0,7);g2.fillStyle='#e9eef8';g2.fill();g2.lineWidth=Math.max(2.5,R*.14);g2.strokeStyle='#000';g2.stroke();
+ g2.save();g2.rotate(-.7);g2.fillStyle='#bcd0f4';g2.fillRect(-R*.5,-R*.2,R,R*.4);g2.fillStyle='#fff';g2.fillRect(-R*.5,-R*.2,R,R*.14);g2.restore();g2.restore();}
+L.flail=f=>{const s=ST.flail,r=f.r,sc=r/38,[tx,ty,bx,by]=flTip(f),h=f.fh;
+ if(h)flChain(g,tx,ty,h.x,h.y,s.chain*sc,sc);
+ g.save();g.lineCap='round';g.strokeStyle='#000';g.lineWidth=8*sc+3;g.beginPath();g.moveTo(bx,by);g.lineTo(tx,ty);g.stroke();g.strokeStyle='#7a4a2c';g.lineWidth=8*sc;g.beginPath();g.moveTo(bx,by);g.lineTo(tx,ty);g.stroke();g.restore();
+ body(f,'#FFAB86','#000000',Math.max(4,r*.13));hpt(f,'#000');
+ if(h)flHead(g,h.x,h.y,flR(f),(f.sa||0)*.3);};
+const flAlive=e=>e&&!e.dead&&!e.dying&&!e.hid;
+const _tkFl=E.tick;E.tick=dt=>{_tkFl(dt);const s=ST.flail;for(const f of F){if(f.id!=='flail'||f.dead||f.dying||f.domHold)continue;
+ if(f.fh===undefined){f.sa=rnd()*6.283;f.sdir=1;f.pcd=0;f.sdmg=s.dmg0;f.fhits=0;f.fin=new Map();const q=flTip(f);f.fh={x:q[0],y:q[1]+s.chain,vx:0,vy:0};}
+ if(f.hs&&T()<f.hs)continue;   /* parry hitstop */
+ const sc=f.r/38,Lc=s.chain*sc,n=3,h=f.fh,sub=dt/n,en=foes(f);
+ for(let i=0;i<n;i++){f.sa+=s.spin*f.sdir*sub;const q=flTip(f);
+  let dx=q[0]-h.x,dy=q[1]-h.y,d=Math.hypot(dx,dy)||1;if(d>Lc*6){h.x=q[0];h.y=q[1]+Lc;h.vx=h.vy=0;dx=q[0]-h.x;dy=q[1]-h.y;d=Math.hypot(dx,dy)||1;}   /* the host jumped away: snap the head back */
+  const ux=dx/d,uy=dy/d;h.vy+=s.grav*sub;
+  if(d>Lc){const ext=d-Lc,rv=h.vx*ux+h.vy*uy,acc=s.stiff*ext-2*Math.sqrt(s.stiff)*.45*rv;h.vx+=ux*acc*sub;h.vy+=uy*acc*sub;}   /* elastic: only pulls the head, never the host */
+  h.vx*=1-.35*sub;h.vy*=1-.35*sub;h.x+=h.vx*sub;h.y+=h.vy*sub;
+  const hr=flR(f),p2=E.fit(h.x,h.y,hr*.7);if(p2[0]!==h.x||p2[1]!==h.y){const nx=p2[0]-h.x,ny=p2[1]-h.y,m=Math.hypot(nx,ny)||1,vn=h.vx*nx/m+h.vy*ny/m;if(vn<0){h.vx-=1.3*vn*nx/m;h.vy-=1.3*vn*ny/m;}h.x=p2[0];h.y=p2[1];}
+  /* parry: the head touches a held weapon */
+  if(T()>=f.pcd&&E.mv('flail','parry'))for(const o of F){if(o===f||o.tm===f.tm)continue;const ws=wseg(o);if(!ws)continue;if(segd(h.x,h.y,ws[0],ws[1],ws[2],ws[3])<hr+ws[4]){f.sdir*=-1;f.pcd=T()+s.pcd;f.hs=T()+.1;(E.so='flail',E.sfx('parry',1));spr('spark',(h.x+ws[2])/2,(h.y+ws[3])/2,1.6);burst(h.x,h.y,10,['#fff','#ffd84a'],300,4,0,.4);sh(3);break;}}
+  /* hits */
+  if(E.mv('flail','spin'))for(const e of en){if(!flAlive(e))continue;const inside=Math.hypot(e.x-h.x,e.y-h.y)<hr+e.r*.9,st=f.fin.get(e);
+   if(inside){if(!st||!st.in){const re=!!st;f.fin.set(e,{in:1,nx:T()+s.tick});if(dmg(f,e,f.sdmg,{kb:40,snd:1,noifr:re?1:0})){f.sdmg+=s.dmgInc;f.fhits++;(E.so='flail',E.sfx('flHit',1,jit(1,.06)));spr('spark',e.x,e.y,1.3);burst(h.x,h.y,10,['#fff','#cfd6df','#FFAB86'],300,4,0,.4);sh(3);}}
+    else if(T()>=st.nx){st.nx=T()+s.tick;if(dmg(f,e,f.sdmg,{kb:0,snd:1,noifr:1})){(E.so='flail',E.sfx('flHit',1,jit(1,.06)));spr('spark',e.x,e.y,1);}}}
+   else if(st&&st.in)st.in=0;}}}};
 /* ===================== LANCE (V40) ===================== */
 const LNI=new Image();LNI.src='assets/lance.png';
 const lnSeg=f=>{const s=ST.lance,a=f.sa||0,c=Math.cos(a),sn=Math.sin(a),r0=f.r*.55,L2=s.len*f.r/38;return[f.x+c*r0,f.y+sn*r0,f.x+c*(r0+L2),f.y+sn*(r0+L2),11*f.r/38];};
