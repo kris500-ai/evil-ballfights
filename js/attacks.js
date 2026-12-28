@@ -1890,8 +1890,8 @@ const asP2=()=>asS('asHeavy');   /* phase 2 transition */
 function asFire(f){const S=ST.asriel;gMove(f,AR.x+AR.w/2,AR.y+AR.h*.22,.4);const t0=T();
  for(let e=0;e<2;e++){addH({k:'asfe',src:f,x:AR.x+AR.w*(e?.7:.3),y:AR.y+6,r:0,life:S.fmDur+.5,nt:.3,
   upd:(h,dt)=>{const el=T()-t0;if(asGone(f)){h.life=0;return;}const ph=el*S.fmSw+e*Math.PI,bx=AR.x+AR.w*(e?.7:.3);h.x=bx+Math.sin(ph)*AR.w*S.fmAmp;h.nt-=dt;if(el>.3&&el<S.fmDur&&h.nt<=0){h.nt=S.fmInt;
-    addH({k:'asfb',src:f,x:h.x,y:AR.y+4,vx:Math.cos(ph)*AR.w*S.fmAmp*S.fmSw*.45,vy:S.fmSp,r:S.fmR,dmg:S.fmDmg,life:3.2,die:1,o:{snd:1},rot:rnd()*6,upd:(q,d2)=>{q.x+=q.vx*d2;q.y+=q.vy*d2;q.rot+=d2*9;if(q.y>AR.y+AR.h+60)q.life=0;},
-     hit:q=>burst(q.x,q.y,6,['#ffb347','#ff5a1f'],240,3,0,.4),
+    addH({k:'asfb',src:f,x:h.x,y:AR.y+4,vx:Math.cos(ph)*AR.w*S.fmAmp*S.fmSw*.45,vy:S.fmSp,r:S.fmR,dmg:0,life:3.2,die:1,o:{snd:1},rot:rnd()*6,upd:(q,d2)=>{q.x+=q.vx*d2;q.y+=q.vy*d2;q.rot+=d2*9;if(q.y>AR.y+AR.h+60)q.life=0;},
+     hit:q=>{burst(q.x,q.y,14,['#ffb347','#ff5a1f','#fff'],320,4,0,.5);ring(q.x,q.y,q.r*3,'#ff9a2e',.3);blast(f,q.x,q.y,q.r*3,S.fmDmg,{noifr:1,snd:1});},   /* V48.5: stars explode on contact */
      draw:(g,q)=>{g.save();g.translate(q.x,q.y);g.rotate(q.rot);const gr=g.createRadialGradient(0,0,1,0,0,q.r*1.5);gr.addColorStop(0,'#fff6c8');gr.addColorStop(.5,'#ff9a2e');gr.addColorStop(1,'rgba(255,60,20,0)');g.fillStyle=gr;g.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3,rr=i%2?q.r*1.5:q.r*.9;g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}g.closePath();g.fill();g.restore();}});}},
   draw:(g,h)=>{g.save();g.globalAlpha=.9;g.fillStyle='#ff9a2e';g.shadowColor='#ff5a1f';g.shadowBlur=16;g.beginPath();g.arc(h.x,AR.y+10,12,0,7);g.fill();g.restore();}});}}
 /* --- Star Blazing: stars from the upper corners that detonate into rings of small stars --- */
@@ -1903,9 +1903,9 @@ function asStarBlaze(f){const S=ST.asriel;asS('asSpell');gMove(f,AR.x+AR.w/2,AR.
 /* --- Galacta Blazing: a Star Blazing volley, then a colossal star that explodes into a spiral --- */
 function asGalacta(f){const S=ST.asriel,cx=AR.x+AR.w/2,cy=AR.y+AR.h/2;asS('asSpell');gMove(f,cx,AR.y+AR.h*.3,.4);schedF(f,AS_PAUSE,()=>asVolley(f,S.gaVol,3.2));
  const t0=3.4+AS_PAUSE,hit=new Set();schedF(f,t0,()=>{let ph=0;asS('asStar',1,.4);addH({k:'asmega',src:f,x:cx,y:AR.y-S.gaR,r:0,life:S.gaDesc+.6,
-  upd:(h,dt)=>{const k=Math.min(1,(T()-h.t0)/S.gaDesc);h.y=AR.y-S.gaR+(cy-(AR.y-S.gaR))*k;for(const o of foes(f))if(!o.hid&&!hit.has(o)&&Math.hypot(o.x-h.x,o.y-h.y)<S.gaR*.8+o.r*.5){hit.add(o);dmg(f,o,S.gaDmg,{noifr:1,snd:1});}
-   if(k>=1&&!h.ex){h.ex=1;h.life=0;asS('asBoom',1,.7);sh(24);sFlash('#fff',.4);ring(h.x,h.y,S.gaR*1.4,'#fff',.5);burst(h.x,h.y,60,RB,900,6,0,.8);const n=Math.round(S.gaDur/S.gaInt);   /* a rapid, dense spiral of pellet stars */
-    for(let i=0;i<n;i++)sched(i*S.gaInt,()=>{if(asGone(f)&&!f.dying)return;for(let a=0;a<S.gaArms;a++){const b=i*S.gaTurn+a*Math.PI*2/S.gaArms;asShot(f,cx,cy,Math.cos(b)*S.gaSp,Math.sin(b)*S.gaSp,S.gaPR,S.gaPDmg,3.5,i*.02+a/S.gaArms);}});}},
+  upd:(h,dt)=>{const k=Math.min(1,(T()-h.t0)/S.gaDesc);h.y=AR.y-S.gaR+(cy-(AR.y-S.gaR))*k;let tch=0;for(const o of foes(f))if(!o.hid&&!o.dead&&Math.hypot(o.x-h.x,o.y-h.y)<S.gaR*.8+o.r*.5){tch=1;break;}
+   if((k>=1||tch)&&!h.ex){h.ex=1;h.life=0;asS('asBoom',1,.7);sh(24);sFlash('#fff',.4);ring(h.x,h.y,S.gaR*1.4,'#fff',.5);burst(h.x,h.y,60,RB,900,6,0,.8);const bx=h.x,by=h.y;blast(f,bx,by,S.gaR*1.4,S.gaDmg,{noifr:1,snd:1});const n=Math.round(S.gaDur/S.gaInt);   /* a rapid, dense spiral of pellet stars */
+    for(let i=0;i<n;i++)sched(i*S.gaInt,()=>{if(asGone(f)&&!f.dying)return;for(let a=0;a<S.gaArms;a++){const b=i*S.gaTurn+a*Math.PI*2/S.gaArms;asShot(f,bx,by,Math.cos(b)*S.gaSp,Math.sin(b)*S.gaSp,S.gaPR,S.gaPDmg,3.5,i*.02+a/S.gaArms);}});}},
   draw:(g,h)=>{g.save();g.globalAlpha=.9;g.shadowColor='#fff';g.shadowBlur=30;asStar(g,h.x,h.y,S.gaR,T()*.6,'rgba(255,230,120,.85)','#fff');asStar(g,h.x,h.y,S.gaR*.55,-T()*.9,'rgba(255,120,220,.8)','#fff');g.restore();}});});}
 /* --- Shocker Breaker: exclamation warnings, then towering lightning and wide sweeping waves --- */
 const asBot=x=>{for(let y=AR.y+AR.h-2;y>AR.y;y-=6){const q=E.fit(x,y,3);if(Math.abs(q[0]-x)<.5&&Math.abs(q[1]-y)<.5)return y;}return AR.y+AR.h;};   /* bottom edge of the arena at this x (the plus arena has notches) */
@@ -2396,7 +2396,7 @@ function tLines(f){const S=ST[f.id],x=f.x,y=f.y,cross=rnd()<.5,L0=Math.hypot(AR.
   for(const o of foes(f)){if(o.hid||o.dead)continue;for(const d of dirs){if(segd(o.x,o.y,x,y,x+Math.cos(d)*L0,y+Math.sin(d)*L0)<o.r+S.flW/2){tDmg(f,o,S.flDmg);break;}}}});}
 /* Glitter Bombs: bounce, prime, then release a pillar of damaging smoke along a row or column */
 function tBomb(f,x,y,a,delay){const S=ST[f.id],horiz=rnd()<.5,cross=rnd()<.5,dirs=TT(f)?(cross?[[.7071,.7071],[.7071,-.7071]]:[[1,0],[0,1]]):[horiz?[1,0]:[0,1]],nb=1+Math.floor(rnd()*S.tbBounce);let vx=Math.cos(a)*S.tbSp,vy=Math.sin(a)*S.tbSp,n=0,st=0,t0=T(),t1=0,t2=0;const hit=new Set();
- addH({k:'tbomb',src:f,x,y,r:0,life:8,upd:(h,dt)=>{if(st===0){h.x+=vx*dt;h.y+=vy*dt;let b=0;if(h.x<AR.x+12||h.x>AR.x+AR.w-12){vx=-vx;h.x=cl(h.x,AR.x+12,AR.x+AR.w-12);b=1;}if(h.y<AR.y+12||h.y>AR.y+AR.h-12){vy=-vy;h.y=cl(h.y,AR.y+12,AR.y+AR.h-12);b=1;}if(b)n++;vx*=Math.exp(-dt*1.4);vy*=Math.exp(-dt*1.4);if(n>=nb||T()-t0>S.tbFly){st=1;t1=T()+delay;}}
+ addH({k:'tbomb',src:f,x,y,r:0,life:8,upd:(h,dt)=>{if(st===0){h.x+=vx*dt;h.y+=vy*dt;let b=0;if(h.x<AR.x+12||h.x>AR.x+AR.w-12){vx=-vx;h.x=cl(h.x,AR.x+12,AR.x+AR.w-12);b=1;}if(h.y<AR.y+12||h.y>AR.y+AR.h-12){vy=-vy;h.y=cl(h.y,AR.y+12,AR.y+AR.h-12);b=1;}if(b)n++;if(!b)for(const o of foes(f)){if(!o.hid&&!o.dead&&Math.hypot(o.x-h.x,o.y-h.y)<o.r+11){h.ctc=1;break;}}vx*=Math.exp(-dt*1.4);vy*=Math.exp(-dt*1.4);if(h.ctc){st=1;t1=T()-S.tbPrime-.01;}else if(n>=nb||T()-t0>S.tbFly){st=1;t1=T()+delay;}}   /* V48.5: detonates on contact with an enemy */
    else if(st===1&&T()>t1+S.tbPrime){st=2;t2=T();sh(9);sFlash('#d9a6c4',.15);ring(h.x,h.y,70,'#fff',.35);burst(h.x,h.y,40,['#d9a6c4','#fff',TRF],600,6,0,.7);E.thud&&(E.so=OW(typeof f!=='undefined'?f:0,'trobbio'),E.thud(1));}
    else if(st===2){const k=T()-t2;if(k>S.tbBurn){h.life=0;return;}for(let j=0;j<4;j++){const u=(rnd()-.5);{const d=dirs[Math.floor(rnd()*dirs.length)],l=(rnd()-.5)*2*Math.hypot(AR.w,AR.h)*.6;burst(h.x+d[0]*l-d[1]*u*S.tbW,h.y+d[1]*l+d[0]*u*S.tbW,1,['#d9a6c4','#fff','#b98aa8'],90,7,-40,.6);}}for(const o of foes(f)){if(hit.has(o)||o.hid||o.dead)continue;let inb=0;for(const d of dirs)if(Math.abs((o.x-h.x)*d[1]-(o.y-h.y)*d[0])<o.r+S.tbW/2)inb=1;if(inb){hit.add(o);tDmg(f,o,S.tbDmg);}}}},
   draw:(g,h)=>{g.save();if(st===2){const k=Math.min(1,(T()-t2)/S.tbBurn);g.globalAlpha=.75*(1-k*.7);g.fillStyle=TT(f)?'#c79bd9':'#d9a6c4';for(const d of dirs){g.save();g.translate(h.x,h.y);g.rotate(Math.atan2(d[1],d[0]));g.fillRect(-Math.hypot(AR.w,AR.h),-S.tbW/2,2*Math.hypot(AR.w,AR.h),S.tbW);g.restore();}g.globalAlpha=1;}
@@ -2530,10 +2530,10 @@ const cS=(f,d,fn)=>sched(d,()=>{if(f.dead||f.dying)return;fn();});   /* not canc
 const cAlive=a=>a&&a.some(m=>!m.dead&&!m.dying);
 const cMk=(f,id,x,y,rm,hp)=>{const m=mkF(id,f.tm,f.ring,x,y,0,rm);m.minion=1;m.noai=1;m.owner=f;m.vx=m.vy=0;m.born=T();F.push(m);spr('poof',x,y,1.2);ring(x,y,60,CB,.4);return m;};
 /* generic brimstone projectile */
-function cP(f,x,y,a,sp,o){if(H.length>420&&!o.big)return;let ang=a,s=sp,age=0;const S=ST.calamitas;addH({k:'cp',src:f,x,y,r:o.r||8,dmg:o.dmg,life:o.life||6,die:1,o:{snd:1},
+function cP(f,x,y,a,sp,o){if(H.length>420&&!o.big)return;let ang=a,s=sp,age=0;const S=ST.calamitas;addH({k:'cp',src:f,x,y,r:o.r||8,dmg:o.boom?0:o.dmg,life:o.life||6,die:1,o:{snd:1},
  upd:(h,dt)=>{age+=dt;if(o.home&&age<(o.homeT||9)){const t=eN(f);if(t){const dd=rotD(ang,Math.atan2(t.y-h.y,t.x-h.x));ang+=cl(dd,-o.home*dt,o.home*dt);}}s+=(o.acc||0)*dt;if(o.wave)ang=a+Math.sin(age*5)*.5;h.x+=Math.cos(ang)*s*dt;h.y+=Math.sin(ang)*s*dt;
   if(o.boom){const t=eN(f);if(age>o.boomT||(t&&Math.hypot(t.x-h.x,t.y-h.y)<o.boomD&&age>.5)){h.life=0;o.boom(h);return;}}if(outAR(h,90))h.life=0;},
- hit:h=>burst(h.x,h.y,8,CF,300,4,0,.4),
+ hit:h=>{burst(h.x,h.y,8,CF,300,4,0,.4);if(o.boom&&!h.bm){h.bm=1;h.life=0;o.boom(h);}},   /* V48.5: exploding shots detonate on contact instead of dealing direct damage */
  draw:(g,h)=>{g.save();g.translate(h.x,h.y);g.rotate(Math.atan2(Math.sin(ang),Math.cos(ang)));g.fillStyle=o.col||CB;g.beginPath();if(o.shape==='slash'){g.arc(0,0,h.r*1.4,-1.2,1.2);g.arc(-h.r*.6,0,h.r*1.1,1.2,-1.2,true);}else if(o.shape==='fist'){g.rect(-h.r,-h.r*.7,h.r*2,h.r*1.4);}else{g.ellipse(0,0,h.r*1.5,h.r*.8,0,0,7);}g.fill();g.fillStyle=o.col2||CB2;g.beginPath();g.arc(h.r*.2,0,h.r*.4,0,7);g.fill();g.restore();}});}
 const cRing=(f,x,y,n,sp,dm,off,acc)=>{for(let i=0;i<n;i++)cP(f,x,y,(off||0)+i*6.2832/n,sp,{r:6,dmg:dm,acc:acc||0,life:5});};
 const cHalf=f=>cAlive(f.sep)?.5:1;
