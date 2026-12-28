@@ -620,7 +620,7 @@ E.tick=dt=>{for(const f of F){if((f.id!=='sword'&&f.id!=='ssword'&&f.id!=='axe'&
    if(E.mv(f.id,'spin')&&dmg(f,e,f.sdmg,(f.id==='dagger'||f.id==='sdagger')?{kb:60,snd:1,noifr:dgRev(f,e,w)}:{kb:120,snd:1})){f.shits++;f.sdmg+=s.dmgInc||0;spr('spark',e.x,e.y,1.2);(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx((f.id==='dagger'||f.id==='sdagger')?'dgHit':'swordHit',1,jit(1,.06)));}   /* main44 = successful Sword hit; Dagger plays main43 */}}}}};
 /* ===================== FLAIL (V48) ===================== */
 /* a handle spins around the ball; a stretchy chain and a heavy flailhead trail from its tip with their own gravity and momentum. Only the head hurts. Every hit: +5 damage and a bigger head. */
-const flR=f=>(ST.flail.hr0*38+ST.flail.grow*(f.fhits||0))*f.r/38;   /* flailhead radius */
+const flR=f=>(ST.flail.hr0*38+ST.flail.grow*(LONG?.66:1)*(f.fhits||0))*f.r/38;   /* medium and large arenas: the head grows at 0.66x the rate */   /* flailhead radius */
 const flTip=f=>{const s=ST.flail,a=f.sa||0,d=f.r*.8+s.hlen*f.r/38;return[f.x+Math.cos(a)*d,f.y+Math.sin(a)*d,f.x+Math.cos(a)*f.r*.8,f.y+Math.sin(a)*f.r*.8];};
 function flChain(g2,x0,y0,x1,y1,L,sc){const d=Math.hypot(x1-x0,y1-y0),sag=d<L?Math.sqrt(L*L-d*d)*.55:0,cx=(x0+x1)/2,cy=(y0+y1)/2+sag;   /* slack chain hangs in a curve */
  const n=Math.max(4,Math.round(d/(9*sc)));g2.save();const u=Math.max(2.5,3*sc);
