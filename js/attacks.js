@@ -67,7 +67,7 @@ E.seq=f=>{const ph=(f.ad||f.arm||f.last||f.rage)?'post':'pre',ord=ORDER[f.id]||{
  const need=id=>{const m=ms.find(q=>q.id===id);return !m||!m.needAtk||f.atkN>=m.needAtk;};   /* e.g. Sans' stronger moves unlock after 5 attacks */
  return base.filter(id=>E.mv(f.id,id)&&need(id)&&(!E.cond||E.cond(f,id))&&IMPL[f.id]&&IMPL[f.id][id]).map(id=>{const im=IMPL[f.id][id];return[names[id]||id,im[0],im[1](ST[f.id])];});};
 E.onSpawn=f=>{if(f.id==='wither'&&E.mv('wither','birth')){f.lab='BIRTH DETONATION';f.n0=0;f.frz=3.2;f.next=3.2+ST.wither.gap;wBirth(f);}};
-E.nextName=f=>{if(f.id==='soul'||f.id==='psoul')return'HP '+Math.ceil(f.hp)+' / '+f.mx;if(f.id==='stick'){return 'BOUNCES '+(ST.stick.bnc0+ST.stick.bncInc*(f.sN||0));}if(f.id==='xbow')return 'BOLT '+Math.round(f.xdmg===undefined?ST.xbow.dmg0:f.xdmg);if(f.id==='hornet')return 'SILK '+(f.silk||0)+' / '+ST.hornet.silkMax+(hoBindOK(f)?'  BIND':'');if(f.id==='lance')return 'JOUST DMG '+Math.round(ST.lance.dmg0+ST.lance.dmgInc*(f.lh||0));if(f.id==='axe')return 'CRIT '+Math.round(f.crit===undefined?ST.axe.crit0:f.crit)+'%';if((f.id==='dagger'||f.id==='sdagger'))return 'SPIN '+(ST[f.id].spin+ST[f.id].spinGain*(f.shits||0)).toFixed(1);if(f.id==='flail')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST.flail.dmg0:f.sdmg);if(f.id==='sword'||f.id==='ssword')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST[f.id].dmg0:f.sdmg);const q=E.seq(f);return q.length?q[f.qi%q.length][0]:'NO MOVES';};
+E.nextName=f=>{if(f.id==='soul'||f.id==='psoul')return'HP '+Math.ceil(f.hp)+' / '+f.mx;if(f.id==='stick'){return 'BOUNCES '+(ST.stick.bnc0+ST.stick.bncInc*(f.sN||0));}if(f.id==='xbow')return 'BOLT '+Math.round(f.xdmg===undefined?ST.xbow.dmg0:f.xdmg);if(f.id==='hornet')return 'SILK '+(f.silk||0)+' / '+ST.hornet.silkMax+(hoBindOK(f)?'  BIND':'');if(f.id==='lance')return 'JOUST DMG '+Math.round(ST.lance.dmg0+ST.lance.dmgInc*(f.lh||0));if(f.id==='axe')return 'CRIT '+Math.round(f.crit===undefined?ST.axe.crit0:f.crit)+'%';if((f.id==='dagger'||f.id==='sdagger'))return 'SPIN '+(ST[f.id].spin+ST[f.id].spinGain*(f.shits||0)).toFixed(1);if(f.id==='flail')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST.flail.dmg0:f.sdmg);if(f.id==='sword'||f.id==='ssword'||f.id==='scepter')return 'DAMAGE '+Math.round(f.sdmg===undefined?ST[f.id].dmg0:f.sdmg);const q=E.seq(f);return q.length?q[f.qi%q.length][0]:'NO MOVES';};
 /* ---------- shared fx ---------- */
 const cres=(f,a,col)=>fx({k:'cres',dur:.2,x:f.x,y:f.y,draw:(g,k,al)=>{g.save();g.translate(f.x,f.y);g.rotate(a);g.lineCap='round';g.strokeStyle=col||'#bfe9ff';g.lineWidth=18*al;g.beginPath();g.arc(-20+k*70,0,110,-.9+k*.3,.9-k*.3);g.stroke();g.strokeStyle='#fff';g.lineWidth=6*al;g.stroke();g.restore();}});
 const wave=(x,y,a,c,dur)=>{for(let w=0;w<3;w++)fx({k:'wave',dur,t:T()+w*.05,draw:(g,k,al)=>{g.globalAlpha=al*(1-w*.25);g.lineWidth=7-w*2;g.strokeStyle=w%2?'#fff':c;g.beginPath();g.arc(x,y,700*Math.pow(k,.8),a-.5,a+.5);g.stroke();}});};
@@ -548,6 +548,11 @@ function swordLook(f,sup){const s=ST[f.id],sc=(s.len*f.r/38)/18.4,tl=Math.min(1,
  g.save();g.translate(f.x,f.y);g.rotate(f.sa||0);g.translate(f.r*.55,0);g.rotate(Math.PI/4);g.scale(sc,sc);g.imageSmoothingEnabled=false;g.drawImage(tl>0?tinted(Math.max(1,Math.round(tl*20))):SWSPR,-1.5,-14.5);g.restore();
  body(f,sup?'#ffffff':'#ff6666',sup?'#e0202a':'#000',Math.max(4,f.r*.13));hpt(f,'#000');}
 L.sword=f=>swordLook(f,0);L.ssword=f=>swordLook(f,1);
+/* V49 Scepter: a pixel scepter (assets/scepter.png, 16x16) spun like the Sword. Lifesteal: every point of damage dealt heals her; hitting a teammate heals them instead */
+const SCSPR=document.createElement('canvas');SCSPR.width=SCSPR.height=16;{const im=new Image();im.onload=()=>{SCSPR.getContext('2d').drawImage(im,0,0);};im.src='assets/scepter.png';}
+L.scepter=f=>{const s=ST.scepter,sc=(s.len*f.r/38)/17;
+ g.save();g.translate(f.x,f.y);g.rotate(f.sa||0);g.translate(f.r*.55,0);g.rotate(Math.PI/4);g.scale(sc,sc);g.imageSmoothingEnabled=false;g.drawImage(SCSPR,-1.5,-14.5);g.restore();
+ body(f,'#FDA7EB','#000000',Math.max(4,f.r*.13));hpt(f,'#000');};
 /* V46 Dagger: a short pixel dagger (assets/dagger.png, 16x16) held further out from the ball than the swords */
 const DGSPR=document.createElement('canvas');DGSPR.width=DGSPR.height=16;{const im=new Image();im.onload=()=>{DGSPR.getContext('2d').drawImage(im,0,0);};im.src='assets/dagger.png';}
 L.dagger=L.sdagger=f=>{const s=ST[f.id],sc=(s.len*f.r/38)/19.1;
@@ -582,7 +587,7 @@ function xbowTick(dt){for(const f of F){if(f.id!=='xbow'||f.dead||f.dying||f.dom
 
 function wseg(o){if(o.dead||o.hid||o.dying)return null;
  if(o.id==='stick')return stSeg(o);
- if(o.id==='sword'||o.id==='ssword'||o.id==='axe'||o.id==='lance'||(o.id==='dagger'||o.id==='sdagger')){if(o.jst)return null;const L2=ST[o.id].len*o.r/38,a=o.sa||0,c=Math.cos(a),sn=Math.sin(a),dg=(o.id==='dagger'||o.id==='sdagger'),r0=o.r*(dg?.9:.55);return[o.x+c*r0,o.y+sn*r0,o.x+c*(r0+L2),o.y+sn*(r0+L2),(dg?8*ST[o.id].len/67:11)*o.r/38];}
+ if(o.id==='sword'||o.id==='ssword'||o.id==='scepter'||o.id==='axe'||o.id==='lance'||(o.id==='dagger'||o.id==='sdagger')){if(o.jst)return null;const L2=ST[o.id].len*o.r/38,a=o.sa||0,c=Math.cos(a),sn=Math.sin(a),dg=(o.id==='dagger'||o.id==='sdagger'),r0=o.r*(dg?.9:.55);return[o.x+c*r0,o.y+sn*r0,o.x+c*(r0+L2),o.y+sn*(r0+L2),(dg?8*ST[o.id].len/67:11)*o.r/38];}
  if(o.id==='flail'){const h=o.fh;if(!h)return null;return[h.x,h.y,h.x,h.y,flR(o)];}   /* the flailhead can be parried too */
  if(o.id==='xbow'){const L2=ST.xbow.len*o.r/38,a=o.sa||0,c=Math.cos(a),sn=Math.sin(a),r0=o.r*.7;return[o.x+c*r0,o.y+sn*r0,o.x+c*(r0+L2*.8),o.y+sn*(r0+L2*.8),9*o.r/38];}   /* swords parry off the crossbow; it does no damage itself */
  if(o.id==='mah'){const a=aim(o)+swingOff(o),s2=o.r/38,c=Math.cos(a),sn=Math.sin(a);return[o.x+c*24*s2,o.y+sn*24*s2,o.x+c*126*s2,o.y+sn*126*s2,8*s2];}
@@ -603,11 +608,11 @@ const segHit=(a,b)=>{if(ccw(a[0],a[1],b[0],b[1],b[2],b[3])!==ccw(a[2],a[3],b[0],
 /* V46 Dagger: normal immunity frames, except a hit that lands a full revolution after the last one on the same enemy ignores them */
 const dgRev=(f,e,w)=>{if(!f.dgLast)f.dgLast=new Map();const p=6.283/Math.max(1,Math.abs(w)),l=f.dgLast.get(e),r=l!==undefined&&T()-l>=p*.85&&T()-l<p*3;f.dgLast.set(e,T());return r?1:0;};
 /* every frame: spin the blade, parry on weapon contact, otherwise hit enemies for n+1 damage */
-E.tick=dt=>{for(const f of F){if((f.id!=='sword'&&f.id!=='ssword'&&f.id!=='axe'&&f.id!=='dagger'&&f.id!=='sdagger')||f.dead||f.dying||f.domHold)continue;const s=ST[f.id];
+E.tick=dt=>{for(const f of F){if((f.id!=='sword'&&f.id!=='ssword'&&f.id!=='scepter'&&f.id!=='axe'&&f.id!=='dagger'&&f.id!=='sdagger')||f.dead||f.dying||f.domHold)continue;const s=ST[f.id];
  if(f.sdmg===undefined){f.sdmg=s.dmg0;f.sdir=1;f.shits=0;f.pcd=0;f.swHit=new Map();f.sa=rnd()*6.283;if(f.id==='axe')f.crit=s.crit0;}
  if(f.hs&&T()<f.hs)continue;   /* crit hitstop: the axe stops spinning */
  let w=s.spin;if(f.id==='ssword')w=Math.min(s.maxSpin,s.spin+s.spinGain*f.shits);if((f.id==='dagger'||f.id==='sdagger'))w=s.spin+s.spinGain*f.shits;   /* Dagger: no spin limit */   /* Super Sword: every hit adds a fixed amount of spin speed */
- const dth=w*f.sdir*dt,reach=f.r*((f.id==='dagger'||f.id==='sdagger')?.9:.55)+s.len*f.r/38,n=Math.max(1,Math.min(16,Math.ceil(Math.abs(dth)*reach/14))),en=foes(f);
+ const dth=w*f.sdir*dt,reach=f.r*((f.id==='dagger'||f.id==='sdagger')?.9:.55)+s.len*f.r/38,n=Math.max(1,Math.min(16,Math.ceil(Math.abs(dth)*reach/14))),en=f.id==='scepter'?foes(f).concat(F.filter(o=>o!==f&&o.tm===f.tm&&!o.dead&&!o.hid&&!o.domOut&&!o.minion&&!o.clone)):foes(f);
  for(let i=0;i<n;i++){f.sa+=dth/n;const me=wseg(f);if(!me)break;let parried=false;
   if(T()>=f.pcd&&E.mv(f.id,'parry'))for(const o of F){if(o===f||o.tm===f.tm)continue;const ws=wseg(o);if(!ws)continue;if(segHit(me,ws)<me[4]+ws[4]){f.sdir*=-1;f.pcd=T()+s.pcd;f.sa+=dth/n*-2;(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx('parry',1));spr('spark',(me[2]+ws[2])/2,(me[3]+ws[3])/2,1.6);burst((me[2]+ws[2])/2,(me[3]+ws[3])/2,10,['#fff','#ffd84a'],300,4,0,.4);sh(3);parried=true;break;}}
   if(parried)break;
@@ -617,6 +622,9 @@ E.tick=dt=>{for(const f of F){if((f.id!=='sword'&&f.id!=='ssword'&&f.id!=='axe'&
      (E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx('axeCrit',1,1));ring(tg.x,tg.y,40,'#fff',s.stop);ring(tg.x,tg.y,90,'#BE0101',s.stop);sh(2);
      schedF(f,s.stop,()=>{if(tg.dead)return;if(dmg(f,tg,dm,{kb:260,snd:1,noifr:1})){spr('spark',tg.x,tg.y,2.2);burst(tg.x,tg.y,22,['#fff','#BE0101','#ffd84a'],460,5,0,.55);ring(tg.x,tg.y,150,'#BE0101',.4);sh(12);}});}
     else if(dmg(f,e,f.sdmg,{kb:120,snd:1})){f.shits++;f.crit+=s.critInc;spr('spark',e.x,e.y,1.2);(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx('xbowHit',1,jit(1,.06)));}continue;}
+   if(f.id==='scepter'&&E.mv('scepter','spin')){const ally=e.tm===f.tm,h0=e.hp;
+    if(ally){if(e.hp<e.mx&&!e.dying){const n2=Math.min(e.mx-e.hp,Math.round(f.sdmg));e.hp+=n2;f.shits++;f.sdmg+=s.dmgInc;if(n2>0)flt('+'+n2,'#fff',e);ring(e.x,e.y,e.r+10,'#FDA7EB',.25);burst(e.x,e.y,8,['#FDA7EB','#fff'],200,3,0,.4);(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx('scHit',1,jit(1,.06)));}continue;}
+    if(dmg(f,e,f.sdmg,{kb:120,snd:1})){const got=Math.max(0,Math.min(h0,h0-Math.max(0,e.hp)));f.shits++;f.sdmg+=s.dmgInc;if(got>0&&f.hp<f.mx&&!f.dead){const n2=Math.min(f.mx-f.hp,got);f.hp+=n2;flt('+'+Math.round(n2),'#fff',f);}spr('spark',e.x,e.y,1.2);burst(e.x,e.y,6,['#FDA7EB','#fff'],240,3,0,.4);(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx('scHit',1,jit(1,.06)));}continue;}
    if(E.mv(f.id,'spin')&&dmg(f,e,f.sdmg,(f.id==='dagger'||f.id==='sdagger')?{kb:60,snd:1,noifr:dgRev(f,e,w)}:{kb:120,snd:1})){f.shits++;f.sdmg+=s.dmgInc||0;spr('spark',e.x,e.y,1.2);(E.so=OW(typeof f!=='undefined'?f:0,'xbow'),E.sfx((f.id==='dagger'||f.id==='sdagger')?'dgHit':'swordHit',1,jit(1,.06)));}   /* main44 = successful Sword hit; Dagger plays main43 */}}}}};
 /* ===================== FLAIL (V48) ===================== */
 /* a handle spins around the ball; a stretchy chain and a heavy flailhead trail from its tip with their own gravity and momentum. Only the head hurts. Every hit: +5 damage and a bigger head. */
