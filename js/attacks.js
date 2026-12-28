@@ -631,10 +631,10 @@ function flHead(g2,x,y,R,k){g2.save();g2.translate(x,y);const sp=Math.max(8,Math
  g2.beginPath();g2.arc(0,0,R,0,7);g2.fillStyle='#e9eef8';g2.fill();g2.lineWidth=Math.max(2.5,R*.14);g2.strokeStyle='#000';g2.stroke();
  g2.save();g2.rotate(-.7);g2.fillStyle='#bcd0f4';g2.fillRect(-R*.5,-R*.2,R,R*.4);g2.fillStyle='#fff';g2.fillRect(-R*.5,-R*.2,R,R*.14);g2.restore();g2.restore();}
 L.flail=f=>{const s=ST.flail,r=f.r,sc=r/38,[tx,ty,bx,by]=flTip(f),h=f.fh;
- if(h)flChain(g,tx,ty,h.x,h.y,s.chain*sc,sc);
+ if(h){g.save();E.arPath(g);g.clip();flChain(g,tx,ty,h.x,h.y,s.chain*sc,sc);g.restore();}
  g.save();g.lineCap='round';g.strokeStyle='#000';g.lineWidth=8*sc+3;g.beginPath();g.moveTo(bx,by);g.lineTo(tx,ty);g.stroke();g.strokeStyle='#7a4a2c';g.lineWidth=8*sc;g.beginPath();g.moveTo(bx,by);g.lineTo(tx,ty);g.stroke();g.restore();
  body(f,'#FFAB86','#000000',Math.max(4,r*.13));hpt(f,'#000');
- if(h)flHead(g,h.x,h.y,flR(f),(f.sa||0)*.3);};
+ if(h){g.save();E.arPath(g);g.clip();flHead(g,h.x,h.y,flR(f),(f.sa||0)*.3);g.restore();}};
 const flAlive=e=>e&&!e.dead&&!e.dying&&!e.hid;
 const _tkFl=E.tick;E.tick=dt=>{_tkFl(dt);const s=ST.flail;for(const f of F){if(f.id!=='flail'||f.dead||f.dying||f.domHold)continue;
  if(f.fh===undefined){f.sa=rnd()*6.283;f.sdir=1;f.pcd=0;f.sdmg=s.dmg0;f.fhits=0;f.fin=new Map();const q=flTip(f);f.fh={x:q[0],y:q[1]+s.chain,vx:0,vy:0};}
@@ -645,7 +645,7 @@ const _tkFl=E.tick;E.tick=dt=>{_tkFl(dt);const s=ST.flail;for(const f of F){if(f
   const ux=dx/d,uy=dy/d;h.vy+=s.grav*sub;
   if(d>Lc){const ext=d-Lc,rv=h.vx*ux+h.vy*uy,acc=s.stiff*ext-2*Math.sqrt(s.stiff)*.45*rv;h.vx+=ux*acc*sub;h.vy+=uy*acc*sub;}   /* elastic: only pulls the head, never the host */
   h.vx*=1-.35*sub;h.vy*=1-.35*sub;h.x+=h.vx*sub;h.y+=h.vy*sub;
-  const hr=flR(f),p2=E.fit(h.x,h.y,hr*.7);if(p2[0]!==h.x||p2[1]!==h.y){const nx=p2[0]-h.x,ny=p2[1]-h.y,m=Math.hypot(nx,ny)||1,vn=h.vx*nx/m+h.vy*ny/m;if(vn<0){h.vx-=1.3*vn*nx/m;h.vy-=1.3*vn*ny/m;}h.x=p2[0];h.y=p2[1];}
+  const hr=flR(f);   /* V48.1: the flailhead is not stopped by walls; it can swing out past the arena edge (hidden under the border) */
   /* parry: the head touches a held weapon */
   if(T()>=f.pcd&&E.mv('flail','parry'))for(const o of F){if(o===f||o.tm===f.tm)continue;const ws=wseg(o);if(!ws)continue;if(segd(h.x,h.y,ws[0],ws[1],ws[2],ws[3])<hr+ws[4]){f.sdir*=-1;f.pcd=T()+s.pcd;f.hs=T()+.1;(E.so='flail',E.sfx('parry',1));spr('spark',(h.x+ws[2])/2,(h.y+ws[3])/2,1.6);burst(h.x,h.y,10,['#fff','#ffd84a'],300,4,0,.4);sh(3);break;}}
   /* hits */
