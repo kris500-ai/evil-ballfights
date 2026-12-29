@@ -14,39 +14,29 @@ const cm=(x,y,s,ms,ease)=>{cam={x,y,s};world.style.transition=ms?`transform ${ms
 const wide=ms=>cm(g.W/2,g.H/2,wideS(),ms);
 const onMatch=(r,m,ms,pad)=>{const p=TOUR.matchPos(g,r,m),cy=p.cy!==undefined?p.cy:p.y,s=Math.min(vw()/p.w,vh()/(p.h*(pad||1)),3.2);return cm(p.x,r===g.R-1?p.y-40:p.y,s,ms);};
 const fadeTo=(v,ms)=>{fade.style.transition=`opacity ${ms}ms`;fade.style.opacity=v;return sleep(ms);};
-const caption=(t,film)=>{cap.textContent=t;cap.className=film?'film':'';sc.className=film?'film':'';};
-const sc=$('#tscore');
-const scoreOf=(r,m,sub)=>{const s=st.score[r][m].slice();if(sub)s[sub.side]--;return s[0]+' \u2013 '+s[1];};   /* gold series score shown above the title */
-const setScore=(t,pop)=>{sc.textContent=t;if(pop){sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop');}};
+const caption=(t,film)=>{cap.textContent=t;cap.className=film?'film':'';};
 const label=(r,m)=>{const bo=TOUR.bestOf(st.size,r);return TOUR.roundName(st.size,r)+(g.nodes[r].length>1?' \u00b7 Match '+(m+1):'')+(bo>1?' \u00b7 Best of '+bo:'');};
 const names=(r,m)=>[0,1].map(s=>{const c=TOUR.char(st,TOUR.part(st,r,m,s));return c?c.name:'?';});
 const rerender=(o)=>{const prev=ctl.el;ctl=TOUR.render(host,st,o||{cur:st.run});return ctl;};
 $('#tskip').onclick=()=>{skip=true;};
 window.addEventListener('resize',()=>cm(cam.x,cam.y,cam.s,0));
-const gotoFight=async(r,m,quick)=>{st.run={r,m};TOUR.save(st);if(!quick)await onMatch(r,m,1100);setScore(scoreOf(r,m));caption(label(r,m)+' \u00b7 Game '+(TOUR.games(st,r,m)+1)+': '+names(r,m).join(' vs '));await sleep(quick?600:900);await fadeTo(1,quick?400:700);location.href='fight.html';};
+const gotoFight=async(r,m)=>{st.run={r,m};TOUR.save(st);await onMatch(r,m,1100);caption(label(r,m)+' \u00b7 Game '+(TOUR.games(st,r,m)+1)+': '+names(r,m).join(' vs '));await sleep(900);await fadeTo(1,700);location.href='fight.html';};
 const flyTo=async(from,to,ms)=>{const f=from.cloneNode(true);f.classList.add('fly');f.classList.remove('lost');f.style.transition='none';world.append(f);const dx=parseFloat(to.style.left)-parseFloat(from.style.left),dy=parseFloat(to.style.top)-parseFloat(from.style.top);
  f.getBoundingClientRect();f.style.transition='';f.style.transform=`translate(${dx}px,${dy}px)`;await sleepRaw(skip?0:ms);return f;};
 /* ---- what just happened ---- */
-const playUpdate=async a=>{const {r,m}=a;
- if(a.kind==='draw'){await onMatch(r,m,0);setScore(scoreOf(r,m));await fadeTo(0,700);caption('Draw: the game is replayed with a new seed');await sleep(1300);return;}
- const win=a.kind==='win';
- /* show the match as it was before the result, camera already on it */
- ctl=TOUR.render(host,st,{cur:{r,m},skip:win?{r,m}:null});await onMatch(r,m,0);
- setScore(scoreOf(r,m,a));caption(label(r,m));
- await fadeTo(0,800);await sleep(350);
- setScore(scoreOf(r,m),1);{const p=ctl.pill(r,m);if(p)p.classList.add('pop');}   /* the point lands */
- if(!win){await sleep(1500);return;}
- await sleep(1000);
- if(win){/* series decided: the winner's number turns gold on the pill, the loser is greyed out and crossed with a red X */
-  ctl=TOUR.render(host,st,{cur:{r,m},hideOcc:{r,m}});ctl.node(r,m,1-a.side).classList.add('lost');const p2=ctl.pill(r,m);if(p2)p2.classList.add('pop');await sleep(1000);}
- const last=r===g.R-1;
- if(last)return;
- if(r>=g.R-2){/* semifinals and finals: no zoom out, just a quick fade out and in to the next round */
-  await fadeTo(1,350);ctl=TOUR.render(host,st,{});const nx=r+1,nmi=m>>1;await onMatch(nx,nmi,0);setScore(scoreOf(nx,nmi));caption(label(nx,nmi));await fadeTo(0,350);a.quick=1;return;}
- /* earlier rounds: the winner moves down the tree into the next round */
- const src=ctl.node(r,m,a.side),dst=ctl.node(r+1,m>>1,m&1);
+/* Only a decided series reaches this page (games inside a series go straight from fight to fight with a quick fade). The fight page already showed the points, so here
+   they are all counted at once, together with the zoom out: the pill goes 0-0 -> final tally and the winner's number turns gold in the same moment. */
+const playUpdate=async a=>{const {r,m}=a;if(a.kind!=='win')return;
+ ctl=TOUR.render(host,st,{cur:{r,m},skip:{r,m},zeroPill:{r,m}});await onMatch(r,m,0);caption(label(r,m));
+ await fadeTo(0,800);await sleep(500);
+ /* loser: greyed out and crossed with a red X */
+ ctl.node(r,m,1-a.side).classList.add('lost');await sleep(900);
+ /* zoom out toward the next round; the points count and the winning number turns gold as it starts */
+ const last=r===g.R-1,src=ctl.node(r,m,a.side),dst=last?ctl.champ:ctl.node(r+1,m>>1,m&1),pill=ctl.pill(r,m);
  const mp=TOUR.matchPos(g,r,m),dx=parseFloat(dst.style.left)+28,dy=parseFloat(dst.style.top)+28;
+ if(pill){const bo=TOUR.bestOf(st.size,r),sc=st.score[r][m];pill.innerHTML=`<span><i class="${a.side===0?'gw':''}">${sc[0]}</i>\u2013<i class="${a.side===1?'gw':''}">${sc[1]}</i></span>${bo>1?'<small>BO'+bo+'</small>':''}`;pill.classList.add('pop');}
  cm((mp.x+dx)/2,(mp.y+dy)/2,Math.min(vw()/(Math.abs(dx-mp.x)+COLW_PAD),vh()/(Math.abs(dy-mp.y)+260),2.4),900);
+ /* the winner moves down the tree into the next round (or the champion box) */
  const fl=await flyTo(src,dst,950);
  ctl=TOUR.render(host,st,{});fl.remove();await sleep(500);
 };
@@ -71,7 +61,7 @@ const confetti=()=>{const cv=$('#tconf'),x=cv.getContext('2d');cv.style.display=
    x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,Math.cos(p.life*p.fl*2+p.ph));x.globalAlpha=p.a*fade;x.fillStyle='rgb('+p.c+')';x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();}
   requestAnimationFrame(tick);};requestAnimationFrame(tick);};
 /* ---- champion ---- */
-const champion=async()=>{$('#tskip').style.display='none';setScore('');await fadeTo(1,450);const c=TOUR.char(st,st.champ);ctl=TOUR.render(host,st,{});await wide(0);await fadeTo(0,800);caption('');await sleep(900);
+const champion=async()=>{$('#tskip').style.display='none';await fadeTo(1,450);const c=TOUR.char(st,st.champ);ctl=TOUR.render(host,st,{});await wide(0);await fadeTo(0,800);caption('');await sleep(900);
  const cp=g.champ;await cm(cp.x+cp.w/2,cp.y+cp.w/2+70,Math.min(vw()/380,vh()/380,3),1800);
  const h=$('#tchn');h.style.color=c?c.fill:'#fff';h.textContent='CHAMPION: '+(c?c.name.toUpperCase():'?');$('#tchamp').style.display='flex';
 confetti();$('#trest').onclick=()=>{TOUR.reset(st);st.started=true;TOUR.save(st);location.reload();};};
@@ -81,13 +71,13 @@ const intro=async()=>{document.body.classList.add('film');const ti=$('#ttitle');
  caption(TOUR.SIZES.find(z=>z[0]===st.size)[1]+' \u00b7 '+st.size+' fighters',1);await sleep(1800);
  st.introDone=true;TOUR.save(st);document.body.classList.remove('film');caption('');};   /* a wide shot of the whole bracket, then the zoom into the first matchup */
 /* ---- main ---- */
-let ak=null,aq=false;if(st.anim){const a=st.anim;ak=a.kind;st.anim=null;TOUR.save(st);await playUpdate(a);aq=!!a.quick;}
+let ak=null;if(st.anim){const a=st.anim;ak=a.kind;st.anim=null;TOUR.save(st);await playUpdate(a);}
 if(st.champ>=0){await champion();return;}
 const nm=st.run&&st.adv[st.run.r][st.run.m]<0?st.run:TOUR.nextMatch(st);
 if(!nm){location.replace('index.html');return;}
 let quick=false;
 if(!st.introDone){await wide(0);await intro();}
-else if(ak==='win'&&!aq){await wide(1000);await sleep(1300);}   /* back to the bracket view, then zoom to the next matchup */
-else if(!ak){await wide(0);await fadeTo(0,700);await sleep(900);}
-await gotoFight(nm.r,nm.m,ak==='win'&&aq);
+else if(ak==='win'){await wide(1000);await sleep(1300);}   /* back to the bracket view, then zoom to the next matchup */
+else if(!ak||ak==='game'||ak==='draw'){await wide(0);await fadeTo(0,700);await sleep(900);}
+await gotoFight(nm.r,nm.m);
 })();

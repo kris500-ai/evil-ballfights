@@ -74,8 +74,8 @@ T.render=(host,st,o)=>{o=o||{};const g=T.geom(st.size),R=g.R;host.innerHTML='';
    w.append(d);ctl.nodes[r][m][s]=d;}
   const bo=T.bestOf(st.size,r),mp=T.matchPos(g,r,m);
   if(bo>1||(!o.edit&&T.games(st,r,m)>0)){const p=document.createElement('div');p.className='tp';p.style.left=(r===R-1?g.cx:mp.x)+'px';p.style.top=(r===R-1?g.fy+NW/2:mp.y)+'px';
-   const wn=st.adv[r][m]>=0&&!hidden(r,m)?(st.adv[r][m]===T.part(st,r,m,0)?0:1):-1;   /* the series winner's number turns gold */
-   p.innerHTML=o.edit?'<small>BO'+bo+'</small>':`<span><i class="${wn===0?'gw':''}">${st.score[r][m][0]}</i>\u2013<i class="${wn===1?'gw':''}">${st.score[r][m][1]}</i></span>${bo>1?'<small>BO'+bo+'</small>':''}`;w.append(p);ctl.pills[r*1000+m]=p;}}}
+   const zp=o.zeroPill&&o.zeroPill.r===r&&o.zeroPill.m===m,sS=zp?[0,0]:st.score[r][m],wn=zp?-1:st.adv[r][m]>=0&&!hidden(r,m)?(st.adv[r][m]===T.part(st,r,m,0)?0:1):-1;   /* the series winner's number turns gold */
+   p.innerHTML=o.edit?'<small>BO'+bo+'</small>':`<span><i class="${wn===0?'gw':''}">${sS[0]}</i>\u2013<i class="${wn===1?'gw':''}">${sS[1]}</i></span>${bo>1?'<small>BO'+bo+'</small>':''}`;w.append(p);ctl.pills[r*1000+m]=p;}}}
  {const ch=T.char(st,(hidden(R-1,0)||(o.hideOcc&&o.hideOcc.r===R-1))?-1:st.champ),d=document.createElement('div');d.className='tn champ'+(ch?' filled':'');d.style.left=g.champ.x+'px';d.style.top=g.champ.y+'px';d.style.width=d.style.height=CW+'px';
   d.innerHTML=ch?inner(ch)+'<em>CHAMPION</em>':'<span class="trophy">\u2605</span><em>CHAMPION</em>';w.append(d);ctl.champ=d;}
  host.append(w);ctl.node=(r,m,s)=>ctl.nodes[r][m][s];ctl.pill=(r,m)=>ctl.pills[r*1000+m];return ctl;};
@@ -139,18 +139,19 @@ if(/fight\.html$/.test(location.pathname)&&!/[?&](preview|inspect)=/.test(locati
    const ca=CHARS.find(c=>c.id===a.id),cb=CHARS.find(c=>c.id===b.id),sc=st.score[r][m],bo=T.bestOf(st.size,r);
    const reseed=st.reseed||T.newSeedRound(st.size,r);   /* new seed for every game from the quarterfinals on, and after every draw */
    if(reseed){if(st.reseed){st.reseed=0;T.save(st);}const _ls=window.loadStats;window.loadStats=function(){const s=_ls.apply(this,arguments);if(s&&s.match)s.match.seed=(Math.random()*1e9)|0;return s;};}
-   const fd=document.createElement('div');fd.style.cssText='position:fixed;inset:0;background:#000;z-index:999;opacity:1;transition:opacity .9s;pointer-events:none';document.body.append(fd);
+   const fd=document.createElement('div');fd.style.cssText='position:fixed;inset:0;background:#000;z-index:999;opacity:1;transition:opacity .6s;pointer-events:none';document.body.append(fd);
    requestAnimationFrame(()=>requestAnimationFrame(()=>{fd.style.opacity='0';}));
    const bn=document.createElement('div');bn.style.cssText='position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:50;font:700 11px/1.4 "Courier New",monospace;color:#fff;background:#000;border:3px solid #fff;padding:6px 12px;text-align:center;pointer-events:none';
-   bn.innerHTML=`<div>${T.roundName(st.size,r).toUpperCase()}${bo>1?' &middot; GAME '+(T.games(st,r,m)+1)+' OF '+bo:''}</div><div id="tsc" style="color:#ffd84a;text-shadow:0 0 8px #ffd84a,0 0 14px rgba(255,216,74,.6)">${sc[0]} &ndash; ${sc[1]}</div><div>${esc(ca?ca.name:a.id)} vs ${esc(cb?cb.name:b.id)}</div>`;document.body.append(bn);
+   bn.innerHTML=`<div style="font-weight:900;font-size:12px;letter-spacing:1px">${T.roundName(st.size,r).toUpperCase()}${bo>1?' &middot; GAME '+(T.games(st,r,m)+1)+' OF '+bo:''}</div><div>${esc(ca?ca.name:a.id)} vs ${esc(cb?cb.name:b.id)}</div>`;document.body.append(bn);
+   const sc0=sc.slice(),setTS=(n,side)=>{window.__tourScore={n,side,t:performance.now()};};setTS(sc0,-1);   /* drawn above the big title by engine.js */
    const who=S=>{const live=S.F.filter(f=>!f.dead&&!f.minion),lab=S.win&&S.win.label||'';return(lab!=='DRAW'&&live.length)?live.reduce((x,y)=>y.hp>x.hp?y:x).tm:-1;};
    let shown=0;
    for(const id of ['rematch','newseed']){const e=document.getElementById(id);if(e)e.style.display='none';}
    let done=0;const iv=setInterval(()=>{const E_=window.E;if(done||!E_||!E_.ctl)return;
-    if(!shown&&E_.state().win){shown=1;const sd=who(E_.state());if(sd===0||sd===1){const n=sc.slice();n[sd]++;const e=document.getElementById('tsc');if(e){e.innerHTML=n[0]+' &ndash; '+n[1];e.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:600,easing:'ease-out'});}}}   /* the gold score updates the moment someone wins */
+    if(!shown&&E_.state().win){shown=1;const sd=who(E_.state());if(sd===0||sd===1){const n=sc.slice();n[sd]++;setTS(n,sd);}}   /* the winner's number flashes gold the moment the point is won */
     if(!E_.ctl.ended())return;done=1;clearInterval(iv);
     const side=who(E_.state());
-    const cur=T.load();if(cur&&cur.run&&cur.run.r===r&&cur.run.m===m){if(side===0||side===1)T.result(cur,r,m,side);else{cur.anim={kind:'draw',r,m};cur.reseed=1;}T.save(cur);}   /* a draw does not count: the game is replayed */
+    const cur=T.load();if(cur&&cur.run&&cur.run.r===r&&cur.run.m===m){let more=0;if(side===0||side===1){more=!T.result(cur,r,m,side);}else{cur.reseed=1;more=1;}if(more)cur.anim=null;T.save(cur);if(more){fd.style.transition='opacity .45s';fd.style.opacity='1';setTimeout(()=>{location.href='fight.html';},480);return;}}   /* inside a series (or after a draw) go straight to the next game with a quick fade */   /* a draw does not count: the game is replayed */
     fd.style.transition='opacity .7s';fd.style.opacity='1';setTimeout(()=>{location.href='tournament.html';},750);},150);
   }}}
 })();

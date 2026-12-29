@@ -381,6 +381,10 @@ function titleDraw(){let segs;
  const len=segs.reduce((a,s)=>a+s[0].length,0),sz=len>36?8:len>26?10:len>18?14:20;g.font=sz+'px '+FONT;
  const ws=segs.map(s=>g.measureText(s[0]).width),tot=ws.reduce((a,b)=>a+b,0);let x=CW/2-tot/2;
  segs.forEach((s,i)=>{txt(s[0],x,60,sz,s[1],'left',lum(s[1])<110?'#fff':0);x+=ws[i];});   /* name colour follows the body colour; dark ones get a white outline */
+ const TS=window.__tourScore;if(TS&&!PV){   /* V51.3 tournament points above the title: same size, white; only the number of whoever just won a point flashes gold and swells */
+  const age=(performance.now()-TS.t)/1000,pu=TS.side>=0?Math.max(0,1-age/1.3):0,mid=' - ';g.font=sz+'px '+FONT;const wn=[0,1].map(i=>g.measureText(String(TS.n[i])).width),wm=g.measureText(mid).width,tw=wn[0]+wm+wn[1];let px=CW/2-tw/2;
+  const num=i=>{const p=TS.side===i?pu:0,ss=sz*(1+.35*p);txt(String(TS.n[i]),px+wn[i]/2,60-sz-12,ss,p>0?'#ffd84a':'#fff','center');px+=wn[i];};
+  num(0);txt(mid,px,60-sz-12,sz,'#fff','left');px+=wm;num(1);}
  if(PV)txt('PREVIEW AGAINST A DUMMY',CW/2,88,9,'#aaa','center');}
 /* ---- Focus Mode: click a cooldown bar to follow one fighter; zoom slider, fighter list and an X to leave ---- */
 let FOC=null,FOCBACK=null,ZOOM=1,FUI=null,focKey='';const CAM={x:0,y:0};
