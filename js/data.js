@@ -858,7 +858,7 @@ SECTIONS.push({id:'zmart',title:'Zenith Martlet',char:true,name:'Zenith Martlet'
  ['gap','Time between attacks',1.2,'seconds']]});
 SECTIONS.push({id:'dealer',title:'Dealer Guy',char:true,name:'Dealer Guy',fill:'#932838',line:'#EED9D5',text:'#fff',stats:[
  ['hp','Health',650,'HP'],['ifr','Immunity frames after a hit',.3,'seconds'],['sz','Size (compared to a normal ball)',1,'multiplier'],['mv','Movement speed',230,'px/s'],
- ['cN','Hand: cards',5,'count'],['cDmg','Hand: base damage per card (High Card)',15,'damage'],['cDraw','Hand: time to draw the cards',.5,'seconds'],['cWait','Hand: pause before the throw',.25,'seconds'],['cSp','Hand: card speed',720,'px/s'],
+ ['cN','Hand: cards',5,'count'],['cDmg','Hand: base damage per card (High Card)',15,'damage'],['cDraw','Hand: time to draw the cards',.7,'seconds'],['cWait','Hand: pause before the throw',.25,'seconds'],['cSp','Hand: card speed',720,'px/s'],
  ['xPair','Multiplier: Pair',3,'multiplier'],['xTwo','Multiplier: Double Pair',10,'multiplier'],['xTrips','Multiplier: Three Of A Kind',15,'multiplier'],['xStr','Multiplier: Straight',20,'multiplier'],['xFl','Multiplier: Flush',25,'multiplier'],['xFH','Multiplier: Full House',30,'multiplier'],
  ['gap','Time between attacks',2,'seconds']]});
 SECTIONS.push({id:'axe',title:'Axe',char:true,name:'Axe',fill:'#BE0101',line:'#000000',text:'#fff',stats:[
@@ -1324,7 +1324,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V51.1';
+const VERSION='V51.2';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
