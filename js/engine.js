@@ -13,6 +13,7 @@ const ZOM=!PV&&cfg.mode==='zombies',EGG=!PV&&cfg.mode==='eggs',TMR=!PV&&cfg.mode
 if(!PV&&(!cfg.roster||cfg.roster.length<(FIX?1:2))){location.replace('index.html');return;}
 const ST=E.ST=loadStats();
 const BOSS=PV?PVB:cfg.mode==='boss',PLUS=PV?PVX:(!FIX&&!BOSS&&cfg.arena==='plus'),LONG=PV?(PVL||PVB||PVX):(BOSS||(!FIX&&cfg.arena!=='short')),SC=LONG?1:2,CW=LONG?1600:540,CH0=ZL?1090:BOSS?1240:(PLUS?1740:(LONG?960:880)),CH=CH0+((LONG&&!PV)?Math.max(0,Math.ceil(cfg.roster.length/6)-2)*58:0),FFAM=cfg.mode==='ffa'&&!BOSS&&!PV&&!FIX;E.CW=CW;
+const D1V1=!PV&&!LONG&&!FIX&&!BOSS&&(cfg.roster||[]).length===2;   /* V51.1: a 1v1 in the small (shortform) arena */
 if(CH>CH0)document.body.classList.add('tall');   /* more than 12 fighters: the page scrolls so every bar is reachable */
 const isDup=f=>!!f&&(f.id==='dup'||f.id==='mutant');   /* Duplicator and Mutant share the splitting rules */
 const isF=o=>o.id==='fusion'||o.id==='orbislam'||o.id==='speedy';
@@ -130,6 +131,7 @@ if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo an
  if(f.egg&&!f.cnt){f.cnt=1;E.egKilled=(E.egKilled||0)+1;}   /* egg counter updates the instant an egg breaks */
  if(E.noDie&&E.noDie(f))return;   /* Timer: the tested character cannot die */
  f.dead=1;f.hp=0;f.gen++;oaT=-1;if(TLON&&f.orig&&!f.minion&&!f.clone)tlDeath(f);
+ if(D1V1&&!f.clone&&!f.minion&&!f.owner&&!f.egg)snd('death1v1');   /* V51.1: death sound in 1v1 shortform matches */
  if(f.clone){if(F.length<250){burst(f.x,f.y,6,[f.fill,'#fff'],200,3,200,.4);}}
  else{spr('poof',f.x,f.y,(f.orig&&!f.var)?3:1.6);E.ring(f.x,f.y,(f.orig&&!f.var)?120:60,f.ring,.35);burst(f.x,f.y,(f.orig&&!f.var)?30:10,[f.ring,'#fff'],320,4,200,.7);E.thud(!!(f.orig&&!f.var));E.sh=Math.max(E.sh,(f.orig&&!f.var)?10:3);}
  if(f.id==='wither')for(const o of F)if(o.owner===f)die(o);

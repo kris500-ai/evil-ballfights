@@ -42,3 +42,20 @@ body.film .cine.t,body.film .cine.b{transform:none}
 #tchamp{position:fixed;inset:0;z-index:75;display:none;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:9vh;gap:16px;text-align:center;pointer-events:none;background:linear-gradient(transparent 40%,rgba(0,0,0,.8))}
 #tchamp h1{margin:0;font-size:clamp(18px,3.4vw,38px);text-shadow:0 0 18px currentColor}
 #tchamp .row{pointer-events:auto}
+
+.tp i{font-style:normal}.tp i.gw{color:#ffd84a;text-shadow:0 0 8px rgba(255,216,74,.8)}
+.tn.st{position:relative;left:auto;top:auto;flex:none}
+.tp.st{position:relative;left:auto;top:auto;transform:none}
+.tw.cmp{display:flex;align-items:center;justify-content:center;padding:18px 10px;box-sizing:border-box}
+.cmp .cb{border:3px dashed #8a8c9c;border-radius:26px;padding:10px 12px 14px;background:rgba(255,255,255,.03)}
+.cmp .cb>small{display:block;text-align:center;font-size:8px;color:var(--dim);margin-bottom:8px}
+.cmp .cg{display:grid;grid-template-columns:repeat(2,auto);gap:8px}
+.cmp .pair{display:flex;gap:4px;padding:5px;border:2px solid #44464f;border-radius:16px}
+.cmp .dl{flex:1;min-width:30px;border-top:3px dashed #8a8c9c}
+.cmp .cm{display:flex;flex-direction:column;align-items:center;gap:26px}
+.cmp .cr{display:flex;align-items:center;gap:10px}
+.cmp .tn.champ{width:84px;height:84px}
+#tscore{position:fixed;left:0;right:0;bottom:38px;text-align:center;z-index:65;font-size:13px;pointer-events:none;color:#ffd84a;text-shadow:0 0 8px #ffd84a,0 0 16px rgba(255,216,74,.6);min-height:16px}
+#tscore.film{bottom:calc(11vh + 38px)}#tscore.pop{animation:spop .7s ease-out}
+@keyframes spop{30%{transform:scale(1.6)}}
+#tconf{position:fixed;inset:0;z-index:72;pointer-events:none;display:none}
