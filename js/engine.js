@@ -304,7 +304,7 @@ function step(dt){
  for(const f of OR)if(f.id==='mah'&&!f.dead&&!f.bench&&!f.ad&&!f.adDone&&t>1&&!PV&&E.mv('mah','adapt')){if(ZOM){if((E.zw||0)>=10)E.adapt(f);}else if(TMR||EGG){if((f.atkN||0)>=ST.mah.adAtk)E.adapt(f);}else{const rq=E.madReq(f);if(rq.length&&rq.every(o=>E.mrd(f,o)))E.adapt(f);}}   /* zombies: he adapts at wave 10 */
  for(let i=0;i<F.length&&i<4096;i++){const a=F[i];if(a.dead||a.hid||a.domOut)continue;const cx=gx(a.x),cy=gy(a.y);
   for(let y=Math.max(0,cy-1);y<=Math.min(GH-1,cy+1);y++)for(let x=Math.max(0,cx-1);x<=Math.min(GW-1,cx+1);x++)for(let j=head[y*GW+x];j>=0;j=nxt[j]){
-   if(j<=i)continue;const b=F[j];if(b.dead||b.hid||b.domOut||a.jst||b.jst)continue;   /* a jousting Lance passes through everyone */if((a.clone||a.var)&&(b.clone||b.var)&&(t-a.born<.4||t-b.born<.4))continue;
+   if(j<=i)continue;const b=F[j];if(b.dead||b.hid||b.domOut||a.jst||b.jst||a.gPass||b.gPass)continue;   /* a jousting Lance passes through everyone */if((a.clone||a.var)&&(b.clone||b.var)&&(t-a.born<.4||t-b.born<.4))continue;
    const dx=b.x-a.x,dy=b.y-a.y,m=a.r+b.r,r2=dx*dx+dy*dy;if(r2>=m*m)continue;
    const d=Math.sqrt(r2)||.01,nx=dx/d,ny=dy/d,ov=(m-d)/2,za=a.domHold&&E.dom&&E.dom.kind==='gojo',zb=b.domHold&&E.dom&&E.dom.kind==='gojo';   /* Gojo's domain: frozen fighters (and clones) are never pushed around */
    if(za&&zb){if(a.tm!==b.tm){dupHit(a,b);dupHit(b,a);}continue;}
