@@ -55,7 +55,7 @@ function unlock(){Sfx.unlock();}
 /* ---- helpers ---- */
 const sched=E.sched=(d,fn)=>{const k=E.bk;Q.push({t:t+d,d:0,f:()=>{const p=E.bk;E.bk=k;fn();E.bk=p;}});};
 E.schedF=(f,d,fn)=>{const g0=f.gen,k=E.bk;Q.push({t:t+d,d:0,o:f,f:()=>{if(f.dead||f.gen!==g0)return;const p=E.bk;E.bk=k;fn();E.bk=p;}});};
-const fxp=E.fx=o=>{if(FX.length<450)FX.push({t,...o});};
+const fxp=E.fx=o=>{if(E.rfx&&o.low)return;if(FX.length<450)FX.push({t,...o});};
 E.ring=(x,y,r,c,dur)=>fxp({k:'ring',x,y,r,c,dur});
 E.line=(x1,y1,x2,y2,w,c,dur)=>fxp({k:'line',x1,y1,x2,y2,w,c,dur});
 const spr=E.spr=(n,x,y,sc,r)=>fxp({k:'spr',n,x,y,sc,r:r||0,dur:SPRITES[n].tot/1000});
@@ -63,7 +63,7 @@ const FLK=/^(\+|-|\d|STUNNED|CHAOS EMERALD|SUBPHASE|TA-DA|POWER DOWN|NORMAL|SUPE
 const flt=E.flt=(s,c,b,blk)=>{if(!FLK.test(s))return 0;let sz=12;const m=/^-(\d+)/.exec(s);if(m){const n=+m[1];sz=Math.max(12,Math.min(R0*2*.9,12+(ST.match.dnSc===undefined?.6:ST.match.dnSc)*Math.pow(n,.6)));const u=Math.min(1,Math.max(0,(n-15)/300)),a=[255,255,255],bb=[255,32,32];c='rgb('+a.map((v,i)=>Math.round(v+(bb[i]-v)*u)).join(',')+')';}const h=/^\+(\d+)/.exec(s);if(h){const n=+h[1];sz=Math.max(12,Math.min(R0*2*.9,12+(ST.match.dnSc===undefined?.6:ST.match.dnSc)*Math.pow(n,.6)));const u=Math.min(1,Math.max(0,(n-5)/120)),a=[190,255,190],bb=[0,215,30];c='rgb('+a.map((v,i)=>Math.round(v+(bb[i]-v)*u)).join(',')+')';}if(blk)c='#34e4ff';return fxp({k:'txt',s,c,sz,x:b.x,y:b.y-b.r-8-(sz-12)/2,dur:.7});};   /* V34.10: bigger hits show larger and redder, capped at 90% of a normal ball */
 const burst=E.burst=(x,y,n,c,sp,sz,gr,life,ang)=>{for(let i=0;i<n&&PT.length<900;i++){const a=ang===undefined?Math.random()*6.283:ang+(Math.random()-.5)*1.6,v=sp*(.3+Math.random());
  PT.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:Array.isArray(c)?c[i%c.length]:c,s:sz*(.5+Math.random()),g:gr||0,l:life||.6,t,r:Math.random()*6});}};
-{const R_=E.ring,L_=E.line,S_=E.spr,B_=E.burst;E.ring=(x,y,r,c,d)=>R_(x,y,r*E.bk,c,d);E.line=(a,b,c,d,w,col,dur)=>L_(a,b,c,d,w*E.bk,col,dur);E.spr=(n,x,y,sc,r)=>S_(n,x,y,sc*E.bk,r);E.burst=(x,y,n,c,sp,sz,gr,life,ang)=>B_(x,y,n,c,sp*Math.sqrt(E.bk),sz*Math.sqrt(E.bk),gr,life,ang);}
+{const R_=E.ring,L_=E.line,S_=E.spr,B_=E.burst;E.ring=(x,y,r,c,d)=>R_(x,y,r*E.bk,c,d);E.line=(a,b,c,d,w,col,dur)=>L_(a,b,c,d,w*E.bk,col,dur);E.spr=(n,x,y,sc,r)=>S_(n,x,y,sc*E.bk,r);E.burst=(x,y,n,c,sp,sz,gr,life,ang)=>B_(x,y,E.rfx?Math.ceil(n*.3):n,c,sp*Math.sqrt(E.bk),sz*Math.sqrt(E.bk),gr,life,ang);}
 const prune=(a,keep)=>{let j=0;for(let i=0;i<a.length;i++)if(keep(a[i]))a[j++]=a[i];a.length=j;};
 const alive=f=>!f.dead;
 E.foes=f=>F.filter(o=>!o.dead&&o.tm!==f.tm&&!o.hid&&!o.domOut);
@@ -293,7 +293,10 @@ function pvStep(){const h=OR[0],d=F.find(f=>f.dummy);
   if(PV.mv==='desp'){if(LONG&&d){d.x=AR.x+AR.w/2+300;d.y=AR.y+AR.h/2;}h.deathDone=0;h.pvd=1;h.hp=1;E.dom=null;E.domCdEnd=0;pv.dur=E.kdTotal()+ST.kaizo.domExp+1.5;E.die(h);}else if(PV.mv==='death'){E.die(h);pv.dur=ST.wither.ddT+1;}else if(im){pv.dur=im[1](ST[PV.ch]);h.lab=mi.name;h.frz=t+pv.dur;E.bk=bsOf(h);im[0](h,d);E.bk=1;}}
  else if(pv.ph===1&&t>pv.at+pv.dur+.4&&!E.dom&&((H.length===0&&Q.length===0)||t>pv.at+pv.dur+9)){pv.ph=0;pv.t0=t+1.2;E.ts=1;}   /* it just keeps repeating the move */
 }
-function step(dt){
+/* Reduced effects: on by hand, or automatically while at least N fighters are alive (0 = never) */
+E.rfxCfg=()=>{let m='0',n=8;try{m=localStorage.getItem('ballfights.rfx')||'0';const v=localStorage.getItem('ballfights.rfxAt');if(v!==null&&v!=='')n=Math.max(0,Math.round(+v)||0);}catch(e){}return{manual:m==='1',at:n};};
+let rfxC=null,rfxN=0;
+function step(dt){if(!rfxC||(rfxN++%60)===0)rfxC=E.rfxCfg();{let n=0;if(rfxC.at>0)for(const f of F)if(!f.dead&&!f.hid)n++;E.rfx=rfxC.manual||(rfxC.at>0&&n>=rfxC.at);}if(E.rfx&&E.sh>4)E.sh=4;
  t+=dt;E.t=t;E.bk=1;E.sp=null;   /* E.sp = where the current sound comes from (Focus Mode volume) */
  for(const e of Q)if(!e.d&&t>=e.t){if(e.o&&e.o.domHold){e.t+=dt;continue;}e.d=1;E.sp=e.o||null;e.f();}   /* time is stopped for fighters held by a domain */prune(Q,e=>!e.d);
  if(!over)for(const id of ['dup','mutant'])if(OR.some(o=>o.id===id)&&t>=dupTs[id]){dupTs[id]+=ST[id].int;if(E.mv(id,'split'))cloneAll(id);}

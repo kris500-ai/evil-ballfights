@@ -1987,7 +1987,7 @@ function asGoner(f,D){asS('asLaugh');asS('asSuck');const S=ST.asriel,t0=T(),cx=D
 /* --- Phase 2: Rainbow Bolts. Each bolt follows an arc along the side of the arena (no homing) down toward the bottom; once it reaches the end of that path its homing grows exponentially. Contact with an enemy or the far wall pops it --- */
 const asReach=(x,y,ux,uy,r)=>{let d=0;for(;d<2800;d+=8){const px=x+ux*(d+8),py=y+uy*(d+8),q=E.fit(px,py,r);if(Math.abs(q[0]-px)>.5||Math.abs(q[1]-py)>.5)break;}return d;};   /* how far a ball can travel from here in a direction */
 function asWings(f){const S=ST.asriel,cx=AR.x+AR.w/2;asS('asSpell');gMove(f,cx,AR.y+AR.h*.28,.4);f.wing=T()+S.wgDur+.6;
- const n=Math.round(S.wgDur/S.wgInt);for(let i=0;i<n;i++)schedF(f,.5+i*S.wgInt,()=>{if(asGone(f))return;asS('asStar');for(let k=0;k<S.wgN;k++){
+ const n=Math.round(S.wgDur/S.wgInt);for(let i=0;i<n;i++)schedF(f,.5+i*S.wgInt,()=>{if(asGone(f))return;if(i%2===0)asS('asStar');for(let k=0;k<S.wgN;k++){
   if(asCnt>380)break;asCnt++;const side=(i+k)%2?1:-1,x0=f.x+side*f.r*3.2,y0=f.y-f.r*.4,hue=rnd();
   const dx=Math.max(50,asReach(x0,y0,side,0,8)-40)*(.65+.35*rnd()),dy=Math.max(50,asReach(x0+side*dx,y0,0,1,8)-44)*(.7+.3*rnd())/1.18;   /* the hook at the end of the arc dips 18% below dy, so scale it to stay clear of the floor */   /* each bolt bends down at its own depth, so they fan out */
   const rot=(rnd()-.5)*.1,cr=Math.cos(rot),sr=Math.sin(rot),TE=1.75,tr=[];let th=0,hm=-1;   /* hm < 0: still following its path */
@@ -3202,9 +3202,9 @@ const _tkGh=E.tick;E.tick=dt=>{_tkGh(dt);const S=ST.ghost,t=T();for(const f of F
  /* dash movement */
  if(f.gDash){const d=f.gDash,k=Math.min(1,(t-d.t0)/d.dur),e=1-(1-k)*(1-k);f.x=d.x0+(d.x1-d.x0)*e;f.y=d.y0+(d.y1-d.y0)*e;f.vx=f.vy=0;gAfter(f,'#000');if(k>=1){f.gDash=0;const a=Math.atan2(d.y1-d.y0,d.x1-d.x0);f.vx=Math.cos(a)*f.sp;f.vy=Math.sin(a)*f.sp;if(d.cb)d.cb();}continue;}
  /* dive fall */
- if(f.gDive&&f.gFall&&t>=f.gFall){const c=f.gDiveCfg;if(!c){f.gDive=0;continue;}f.y+=S.dvSp*dt;f.vx=f.vy=0;gAfter(f,c.black?'#000':'#fff');for(let q=0;q<3;q++)burst(f.x+(rnd()-.5)*f.r*2,f.y-f.r*(.5+rnd()),1,c.black?['#000','#c9d4f5']:['#fff','#cfe0ff'],160,3,0,.4);
+ if(f.gDive&&f.gFall&&t>=f.gFall){const c=f.gDiveCfg;if(!c){f.gDive=0;continue;}const y0=f.y;f.y+=S.dvSp*dt;f.vx=f.vy=0;{const q=E.fit(f.x,f.y,f.r);f.x=q[0];c.blk=(q[1]<f.y-.01)||(t>f.gFall+2.5);f.y=q[1];}gAfter(f,c.black?'#000':'#fff');for(let q=0;q<3;q++)burst(f.x+(rnd()-.5)*f.r*2,f.y-f.r*(.5+rnd()),1,c.black?['#000','#c9d4f5']:['#fff','#cfe0ff'],160,3,0,.4);
   for(const o of gFoes(f)){if(c.seen.has(o))continue;if(Math.hypot(o.x-f.x,o.y-f.y)<c.hitR+o.r){c.seen.add(o);gDmg(f,o,c.black?S.ddDmg:S.dvDmg,150);spr('spark',o.x,o.y,1.4);}}
-  if(f.y>=c.dst)gDiveLand(f);continue;}
+  if(f.y>=c.dst||c.blk)gDiveLand(f);continue;}   /* also lands when the arena edge (plus notches, angled bottoms) stops the fall */
  if(f.gAct>t||f.frz>t||f.tw||f.kb||f.jst)continue;
  if(f.gLock&&!f.foc&&!f.gDive)f.gLock=0;
  const preview=/[?&]preview=/.test(location.search);

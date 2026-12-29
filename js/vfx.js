@@ -13,7 +13,7 @@ function recolor(k,col,im){const ck=k+col;if(TC[ck])return TC[ck];const c=docume
  const p=d.data,[r,g,b]=rgb(col);for(let i=0;i<p.length;i+=4){if(!p[i+3])continue;const l=(p[i]*.3+p[i+1]*.59+p[i+2]*.11)/255,q=.3+l*1.15,w=Math.max(0,l-.7)*3;let R=r*q,G=g*q,B=b*q;R+=(255-R)*w;G+=(255-G)*w;B+=(255-B)*w;p[i]=R>255?255:R;p[i+1]=G>255?255:G;p[i+2]=B>255?255:B;}
  x.putImageData(d,0,0);return TC[ck]=c;}
 /* E.vfx(key,x,y,{w:display width of the effect's frame in px, s:scale, rot, flip, tint, alpha, speed, loop+dur, follow:fighter, top:false to sit under fighters, add:additive, anchor:'p' to use the effect's own pivot}) */
-E.vfx=(key,x,y,o)=>{if(!on||!IDX||live>150)return;const d=IDX[key];if(!d)return;o=o||{};const R=load(key),bk=E.bk||1,sc=(o.w?o.w/d.s[0]:(o.s||1))*bk,sp=o.speed||1;let tot=0;for(const f of d.f)tot+=f[6];tot/=1000;
+E.vfx=(key,x,y,o)=>{if(!on||E.rfx||!IDX||live>150)return;const d=IDX[key];if(!d)return;o=o||{};const R=load(key),bk=E.bk||1,sc=(o.w?o.w/d.s[0]:(o.s||1))*bk,sp=o.speed||1;let tot=0;for(const f of d.f)tot+=f[6];tot/=1000;
  const dur=o.loop?(o.dur||1):tot/sp;live++;const T0=E.t;
  E.fx({k:'vfx',low:1,dur,draw:(g,k)=>{const el=(E.t-T0)*1000*sp;if(k>=1){live=Math.max(0,live-1);return;}if(!R.ok)return;let ms=o.loop&&tot>0?el%(tot*1000):Math.min(el,tot*1000-1),i=0,a=0;while(i<d.f.length-1&&a+d.f[i][6]<=ms){a+=d.f[i][6];i++;}
   const f=d.f[i],px=o.anchor==='p'?d.p[0]:d.s[0]/2,py=o.anchor==='p'?d.p[1]:d.s[1]/2,fo=o.follow?o.follow:null,X=(fo?fo.x:x)+(o.dx||0),Y=(fo?fo.y:y)+(o.dy||0);
