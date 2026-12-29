@@ -1324,7 +1324,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V50.4';
+const VERSION='V51';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}
@@ -1342,7 +1342,8 @@ const KEY='ballfights.stats.v2',CFG='ballfights.cfg.v2';
 function loadOv(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
 function saveOv(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
 function loadStats(){const ov=loadOv(),r={};for(const s of SECTIONS){r[s.id]={};for(const [k,,d] of s.stats){const v=ov[s.id]&&ov[s.id][k];r[s.id][k]=typeof v==='number'&&isFinite(v)?v:d;}}return r;}
-function loadCfg(){try{return JSON.parse(localStorage.getItem(CFG))||null}catch(e){return null}}
+function loadCfg(){if(window.__tourCfg)return window.__tourCfg;   /* V51: a tournament match supplies its own two-fighter setup (js/tournament.js) */
+ try{return JSON.parse(localStorage.getItem(CFG))||null}catch(e){return null}}
 function saveCfg(c){try{localStorage.setItem(CFG,JSON.stringify(c))}catch(e){}}
 
 /* ---- Leaderboard (V24). A character's scores are wiped when its stats, move toggles or mechanics change. ---- */
