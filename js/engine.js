@@ -314,11 +314,17 @@ function step(dt){if(!rfxC||(rfxN++%60)===0)rfxC=E.rfxCfg();{let n=0;if(rfxC.at>
   for(let y=Math.max(0,cy-1);y<=Math.min(GH-1,cy+1);y++)for(let x=Math.max(0,cx-1);x<=Math.min(GW-1,cx+1);x++)for(let j=head[y*GW+x];j>=0;j=nxt[j]){
    if(j<=i)continue;const b=F[j];if(b.dead||b.hid||b.domOut||a.jst||b.jst||a.gPass||b.gPass)continue;   /* a jousting Lance passes through everyone */if((a.clone||a.var)&&(b.clone||b.var)&&(t-a.born<.4||t-b.born<.4))continue;
    const dx=b.x-a.x,dy=b.y-a.y,m=a.r+b.r,r2=dx*dx+dy*dy;if(r2>=m*m)continue;
-   const d=Math.sqrt(r2)||.01,nx=dx/d,ny=dy/d,ov=(m-d)/2,za=a.domHold&&E.dom&&E.dom.kind==='gojo',zb=b.domHold&&E.dom&&E.dom.kind==='gojo';   /* Gojo's domain: frozen fighters (and clones) are never pushed around */
+   const d=Math.sqrt(r2)||.01,nx=dx/d,ny=dy/d,ov=(m-d)/2,za=(a.domHold&&E.dom&&E.dom.kind==='gojo')||(a.id==='calamitas'&&a.bh),zb=(b.domHold&&E.dom&&E.dom.kind==='gojo')||(b.id==='calamitas'&&b.bh);   /* Gojo's domain: frozen fighters (and clones) are never pushed around */
    if(za&&zb){if(a.tm!==b.tm){dupHit(a,b);dupHit(b,a);}continue;}
    const wa=MASS(a),wb=MASS(b),ma=(za?0:zb?2:1)*2*wb/(wa+wb),mb=(zb?0:za?2:1)*2*wa/(wa+wb);a.x-=nx*ov*ma;a.y-=ny*ov*ma;b.x+=nx*ov*mb;b.y+=ny*ov*mb;   /* V34.10: Speedy is very light, the Timer ball heavy */
    const p=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(p>0){const ia=2*wb/(wa+wb)*p,ib=2*wa/(wa+wb)*p;if(!za){a.vx-=ia*nx;a.vy-=ia*ny;}if(!zb){b.vx+=ib*nx;b.vy+=ib*ny;}E.sp=a;if(a.id==='orbislam'||a.id==='speedy'||b.id==='orbislam'||b.id==='speedy')slamSnd(a.id==='orbislam'||a.id==='speedy'?a:b);else hitSnd();E.sp=null;}
    if(a.tm!==b.tm){dupHit(a,b);dupHit(b,a);}}}
+ if(F.length<=80)for(let it=0;it<3;it++){let mv=0;   /* V52.6: anti-clipping relaxation, so dashes, teleports and wall clamps never leave two balls overlapping */
+  for(let i=0;i<F.length;i++){const a=F[i];if(a.dead||a.hid||a.domOut||a.jst||a.gPass)continue;for(let j=i+1;j<F.length;j++){const b=F[j];if(b.dead||b.hid||b.domOut||b.jst||b.gPass)continue;if((a.clone||a.var)&&(b.clone||b.var)&&(t-a.born<.4||t-b.born<.4))continue;
+   const dx=b.x-a.x,dy=b.y-a.y,m=a.r+b.r-.5;if(Math.abs(dx)>=m||Math.abs(dy)>=m)continue;const r2=dx*dx+dy*dy;if(r2>=m*m)continue;
+   const za=(a.domHold&&E.dom&&E.dom.kind==='gojo')||(a.id==='calamitas'&&a.bh),zb=(b.domHold&&E.dom&&E.dom.kind==='gojo')||(b.id==='calamitas'&&b.bh);if(za&&zb)continue;
+   const d=Math.sqrt(r2)||.01,nx=dx/d,ny=dy/d,ov=m-d,wa=MASS(a),wb=MASS(b),ma=za?0:zb?1:wb/(wa+wb),mb=zb?0:za?1:wa/(wa+wb);a.x-=nx*ov*ma;a.y-=ny*ov*ma;b.x+=nx*ov*mb;b.y+=ny*ov*mb;mv=1;}}
+  if(!mv)break;for(const f of F)if(!f.dead&&!f.hid&&!f.domOut&&!f.noClamp&&isFinite(f.x)&&isFinite(f.y)){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];}}
  for(const f of F)if(!f.dead&&!f.hid&&!f.domOut&&!f.noClamp&&isFinite(f.x)&&isFinite(f.y)){const q=E.fit(f.x,f.y,f.r);if(q[0]!==f.x||q[1]!==f.y){f.x=q[0];f.y=q[1];}}   /* V33.1: nobody is ever left outside the arena after a dash, shove or collision */
  if(PLUS)for(const f of F)if(!f.dead&&!f.hid&&!f.domOut)voidPush(f,f.r);   /* plus arena: nobody is left inside a corner notch (collisions can shove frozen balls into one) */
  for(const h of H){if(E.domFrozenH&&E.domFrozenH(h))continue;E.sp=isFinite(h.x)?h:(h.src||null);E.bk=h.bk||1;let ns=1;if(!h.upd){const sp=Math.hypot(h.vx,h.vy);ns=Math.max(1,Math.min(14,Math.ceil(sp*dt/24)));}   /* fast hazards move in sub-steps so they cannot skip over targets */
@@ -386,7 +392,7 @@ function titleDraw(){let segs;
  segs.forEach((s,i)=>{txt(s[0],x,60,sz,s[1],'left',lum(s[1])<110?'#fff':0);x+=ws[i];});   /* name colour follows the body colour; dark ones get a white outline */
  const TS=window.__tourScore;if(TS&&!PV){   /* V51.3 tournament points above the title: same size, white; only the number of whoever just won a point flashes gold and swells */
   const age=(performance.now()-TS.t)/1000,pu=TS.side>=0?Math.max(0,1-age/1.3):0,mid=' - ';g.font=sz+'px '+FONT;const wn=[0,1].map(i=>g.measureText(String(TS.n[i])).width),wm=g.measureText(mid).width,tw=wn[0]+wm+wn[1];let px=CW/2-tw/2;
-  const num=i=>{const p=TS.side===i?pu:0,ss=sz*(1+.35*p);txt(String(TS.n[i]),px+wn[i]/2,60-sz-22,ss,p>0?'#ffd84a':'#fff','center');px+=wn[i];};
+  const num=i=>{const p=TS.side===i?pu:0,ss=sz*(1+.35*p);txt(String(TS.n[i]),px+wn[i]/2,60-sz-22,ss,'rgb(255,'+Math.round(216+39*(1-p))+','+Math.round(74+181*(1-p))+')','center');px+=wn[i];};
   num(0);txt(mid,px,60-sz-22,sz,'#fff','left');px+=wm;num(1);}
  if(PV)txt('PREVIEW AGAINST A DUMMY',CW/2,88,9,'#aaa','center');}
 /* ---- Focus Mode: click a cooldown bar to follow one fighter; zoom slider, fighter list and an X to leave ---- */
