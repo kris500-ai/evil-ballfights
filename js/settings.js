@@ -40,7 +40,8 @@ function audio(root){
   det.append(cd);}
  root.append(det);}
 const LOG=[
-['V52.3',['Guy with No Name damage per shot nerfed from 60 to 45. Win rate 41.5%.']],
+['V52.4',['Guy with No Name: new revolver shot sound on every shot (10 percent volume) and a revolver reload sound at the start of every reload (30 percent volume). Reload time extended from 2s to 2.8s to fit the reload sound.']],
+ ['V52.3',['Guy with No Name damage per shot nerfed from 60 to 45. Win rate 41.5%.']],
  ['V52.2',['Guy with No Name reverted: he stands still while firing again, back to 1000 health and 0.12s between shots (keeps the brown hat in both models). Win rate 61%.']],
  ['V52.1',['Guy with No Name now keeps bouncing around while he fires (no more stopping), and his hat is the same brown colour in both models. To keep him balanced while moving: 1200 health and 0.05s between shots (win rate 51%, B High). Tournament mode button is now purple. FIX: Grimm and Nightmare Grimm dive dash was broken (it was running the Ghost dive by mistake); it works again.']],
  ['V52',['NEW CHARACTER: Guy with No Name, in the new SpennTF2 category (Dealer Guy joins it too). He bounces around until an enemy lines up directly left or right of him, then stops and fires 6 shots in quick succession: yellow hitscan lines across the whole arena, 60 damage each, with gunshot VFX and a gun that kicks back. While firing he swaps to his gun model facing the enemy (one hand holding a six shooter, darker tilted hat). Then he reloads for 2 seconds. 800 health. Win rate 48.5% (B Mid). Added a revolver shot sound at 30 percent volume.']],

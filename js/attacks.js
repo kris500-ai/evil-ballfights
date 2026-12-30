@@ -3262,7 +3262,7 @@ const _tkGn=E.tick;E.tick=dt=>{_tkGn(dt);const S=ST.nameless,t=T();for(const f o
   f.frz=Math.max(f.frz,t+.08);f.vx=f.vy=0;
     if(q.n<S.shots&&t>=q.nt){gnShoot(f,q);q.n++;q.nt=t+S.sInt;}
   f.gnP=1-q.n/S.shots;
-  if(q.n>=S.shots&&t>=q.nt-S.sInt+.12){f.gnF=null;f.frz=0;f.gnR=t+S.reload;f.gnT0=t;const a=Math.atan2(q.vy0,q.vx0);f.vx=Math.cos(a)*f.sp;f.vy=Math.sin(a)*f.sp;}
+  if(q.n>=S.shots&&t>=q.nt-S.sInt+.12){f.gnF=null;f.frz=0;f.gnR=t+S.reload;f.gnT0=t;E.so='nameless';play('gnReload',1,1);const a=Math.atan2(q.vy0,q.vx0);f.vx=Math.cos(a)*f.sp;f.vy=Math.sin(a)*f.sp;}
   continue;}
  if(t<f.gnR){f.gnP=cl((t-f.gnT0)/S.reload,0,1);if(f.gnT0===undefined)f.gnP=1;continue;}
  f.gnP=1;
