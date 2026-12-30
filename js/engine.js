@@ -88,7 +88,7 @@ E.mkF=mkF;
 let RNDP=[];   /* random characters stay the same on Rematch; Rematch with new seed rerolls them */
 const pickRandom=(kind,fl)=>{const l=rndPool(kind,fl,ST);return l.length?l[(Math.random()*l.length)|0].id:null;};   /* normal Random skips characters with the blacklist toggle on; True Random picks from everyone */
 function reset(){
- if(E.tlClear)E.tlClear();t=0;bpN=0;E.t=0;E.sh=0;E.ts=1;E.ff=0;E.BN={};E.act={};E.tdone=null;E.dom=null;E.domFirst=null;E.domCdEnd=0;E.domCdLen=0;oaT=-1;for(const a of [F,H,FX,PT,Q,OR])a.length=0;over=0;win=null;ended=false;acc=0;LS={};seed=ST.match.seed|0;
+ if(E.tlClear)E.tlClear();t=0;bpN=0;E.t=0;E.alT=0;E.sh=0;E.ts=1;E.ff=0;E.BN={};E.act={};E.tdone=null;E.dom=null;E.domFirst=null;E.domCdEnd=0;E.domCdLen=0;oaT=-1;for(const a of [F,H,FX,PT,Q,OR])a.length=0;over=0;win=null;ended=false;acc=0;LS={};seed=ST.match.seed|0;
  const cx=AR.x+AR.w/2,cy=AR.y+AR.h/2;
  if(INSP){R0=E.R0=38;cv.width=cv.height=420;const h=mkF(INSP,0,'#fff',cx,cy,Math.PI/2);h.sa=Math.PI/2;h.fa=Math.PI/2;h.orig=1;h.next=1e9;F.push(h);OR.push(h);E.insH=h;return;}   /* V33.4: ?inspect=id draws one character for the inspect menu */
  if(PV){applyPvOv();R0=E.R0=BOSS?34:(LONG?34:38);let h;if(BOSS){h=mkF(PV.ch,0,'#ff4d4d',cx,cy,rnd()*6.28,5.5);h.hp=h.mx=h.hp*100;h.boss=1;}else h=mkF(PV.ch,0,'#ffffff',AR.x+110,cy,0);h.orig=1;h.next=PV.ch==='stick'?.8:1e9;const d=mkF('dummy',1,'#888888',BOSS?AR.x+AR.w-150:(PV.ch==='sword'||PV.ch==='ssword'||PV.ch==='axe'||PV.ch==='lance'||(PV.ch==='dagger'||PV.ch==='sdagger'||PV.ch==='scepter'||PV.ch==='flail')||PV.ch==='xbow')?cx+AR.w*.1:AR.x+AR.w-110,cy,0);d.vx=d.vy=0;d.sp=0;d.home=0;d.next=1e9;F.push(h,d);OR.push(h);pv={ph:0,at:0,dur:0,t0:.8};}
@@ -130,6 +130,7 @@ if(E.domReady&&E.domReady(f)){f.hp=1;if(E.domCheck(f,true))return;}   /* Gojo an
  if(f.id==='asriel'&&!f.deathDone&&!over&&!f.minion&&E.asDeath&&E.asDeath(f))return;   /* Asriel: Hyper Goner between phases, Angel of Death before the end */
  if(f.egg&&!f.cnt){f.cnt=1;E.egKilled=(E.egKilled||0)+1;}   /* egg counter updates the instant an egg breaks */
  if(E.noDie&&E.noDie(f))return;   /* Timer: the tested character cannot die */
+ if(!f.minion&&!f.clone&&window.Sfx&&Sfx.stopOwner&&!F.some(o=>o!==f&&!o.dead&&o.id===f.id))Sfx.stopOwner(f.id,.06);   /* V52.5: a character's sounds stop when it dies */
  f.dead=1;f.hp=0;f.gen++;oaT=-1;if(TLON&&f.orig&&!f.minion&&!f.clone)tlDeath(f);
  if(D1V1&&!f.clone&&!f.minion&&!f.owner&&!f.egg)snd('death1v1');   /* V51.1: death sound in 1v1 shortform matches */
  if(f.clone){if(F.length<250){burst(f.x,f.y,6,[f.fill,'#fff'],200,3,200,.4);}}
@@ -279,6 +280,8 @@ function winCheck(){if(T1)t1Deploy();
  const nm=f=>BOSS?(f.tm===0?'THE BOSS':'THE PARTY'):(FFAM?f.name.toUpperCase():TEAMS[f.tm].n.toUpperCase()+' TEAM');
  if(al.size===0){over=t;win={label:'DRAW',col:'#ffffff'};return;}
  if(al.size===1){const w=F.find(f=>!f.dead&&!f.minion&&!f.dying);if(!w)return;   /* a Wither still charging its Death Detonation can still draw the match */
+  /* V52.5: every enemy ally (summon) must be defeated before the win; safety cut-off after 25s so an unkillable summon can never stall a match */
+  if(F.some(m=>m.minion&&!m.dead&&!m.dying&&m.owner&&m.tm!==w.tm&&!m.untg&&!m.egg&&m.id!=='anchor'&&m.id!=='crystal'&&m.id!=='tball'&&m.id!=='zombie')){if(!E.alT)E.alT=t;if(t-E.alT<25)return;}
   over=t;win={label:nm(w),col:w.ring};return;}
  if(t>=CLIP()){const sc={};for(const f of F)if(!f.dead&&!f.minion)sc[f.tm]=(sc[f.tm]||0)+f.hp;
   const s=Object.entries(sc).sort((a,b)=>b[1]-a[1]);over=t;const w=F.find(f=>!f.dead&&!f.minion&&f.tm==s[0][0]);

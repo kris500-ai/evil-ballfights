@@ -803,7 +803,7 @@ function hNails(f,e){const S=ST.hornet;f.po=null;f.frz=T()+.5;const t0=T(),NL=S.
    draw:(g2,h)=>{const a=fired?h.ang:ang;g2.save();g2.shadowColor='#bfe3ff';g2.shadowBlur=12;hoNeedle(h.x-Math.cos(a)*NL*.5,h.y-Math.sin(a)*NL*.5,a,NL,fired?.95:.6);g2.restore();}});}
  hoS(f,.5,()=>hoEnd(f));}
 /* Bind: weave silk to heal (only after every 2 silk skills); a smaller, flatter thread whirl */
-function hoShock(f){const S=ST.hornet,d=S.bindStun===undefined?1.5:S.bindStun;f.gen++;f.vx=f.vy=0;f.frz=T()+d;f.noAtk=T()+d;f.next=Math.max(f.next||0,T()+d+.4);flt('STUNNED','#fff',f);sh(5);burst(f.x,f.y,22,['#fff','#e9d7de'],460,4,0,.5);for(let i=0;i<3;i++)schedF(f,i*.09,()=>{ring(f.x,f.y,f.r*(2.6+i*1.4),i?'#e9d7de':'#fff',.4);});}
+function hoShock(f){const S=ST.hornet,d=S.bindStun===undefined?1.5:S.bindStun;f.gen++;f.vx=f.vy=0;f.frz=T()+d;f.noAtk=T()+d;f.next=Math.max(f.next||0,T()+d+.4);flt('STUNNED','#fff',f);sh(5);burst(f.x,f.y,22,['#fff','#e9d7de'],460,4,0,.5);bigBoom(f.x,f.y,f.r,'explosions/small-explosion',['#ff4a5e','#fff','#e9d7de'],1.7);for(let i=0;i<3;i++)schedF(f,i*.09,()=>{ring(f.x,f.y,f.r*(2.6+i*1.4),i?'#e9d7de':'#fff',.4);});}
 function hBind(f){const S=ST.hornet;f.po='bind';f.pb=1;f.frz=T()+S.bindT+.15;const hp0=f.hp,t0=T();
  addH({k:'hbind',src:f,x:f.x,y:f.y,r:0,life:S.bindT+.4,upd:(h,dt)=>{h.x=f.x;h.y=f.y;if(f.dead||f.dying){f.pb=0;h.life=0;return;}
   if(f.hp<hp0-.1){f.pb=0;h.life=0;flt('INTERRUPTED','#fff',f);hoEnd(f);hoShock(f);return;}
@@ -3005,7 +3005,7 @@ const pOkP=f=>!f.dead&&!f.dying;
 const _tkPl=E.tick;E.tick=dt=>{_tkPl(dt);const t=T();for(const f of F){if(f.id!=='plasmidia'||!pOkP(f))continue;const S=ST.plasmidia;if(f.hid&&t>(f.hidU||0))f.hid=0;
  if(f.urOn&&f.urRingEnd&&t>f.urRingEnd&&!(E.dom&&E.dom.f===f))f.urOn=0;
  if(f.urV){for(const r of f.urV){const v=r.v;if(v.dead||v.dying)continue;v.x=r.x;v.y=r.y;v.vx=v.vy=0;v.frz=Math.max(v.frz,t+.1);v.noAtk=t+.25;}   /* V47.1: trapped fighters cannot hurt anyone (their weapons and passives are disabled) */if(t>f.urEnd)f.urV=null;}
- if(f.pnT===undefined)f.pnT=t+.6;const ph=f.hp<=f.mx*S.p3?3:f.hp<=f.mx*S.p2?2:1;if(f.phN===undefined)f.phN=ph;else if(ph>f.phN){f.phN=ph;sh(8);ring(f.x,f.y,f.r*2,PC,.3);ring(f.x,f.y,f.r*5,PBL,.5);ring(f.x,f.y,f.r*9,PC,.7);burst(f.x,f.y,30,[PC,'#fff',PBL],480,4,0,.6);(E.so='gerson',whoosh());}
+ if(f.pnT===undefined)f.pnT=t+.6;const ph=f.hp<=f.mx*S.p3?3:f.hp<=f.mx*S.p2?2:1;if(f.phN===undefined)f.phN=ph;else if(ph>f.phN){f.phN=ph;if(ph===2)pP2Redeath(f);sh(8);ring(f.x,f.y,f.r*2,PC,.3);ring(f.x,f.y,f.r*5,PBL,.5);ring(f.x,f.y,f.r*9,PC,.7);burst(f.x,f.y,30,[PC,'#fff',PBL],480,4,0,.6);(E.so='gerson',whoosh());}
  if(t>=f.pnT){f.pnT=t+S.ndGap*(.8+rnd()*.4);const busy=(f.frz>t&&!f.bub)||f.urOn||(E.dom&&E.dom.f===f);if(!busy&&!f.hid&&!f.dsh&&E.mv('plasmidia','needles')&&eN(f)){
   const spot=()=>[AR.x+40+rnd()*(AR.w-80),AR.y+40+rnd()*(AR.h-80)],[x,y]=spot();pCluster(f,x,y,S.ndN,S.ndTel,S.ndDmg);
   if(!f.bub&&f.hp<=f.mx*S.p2&&rnd()<S.ndDbl){const[x2,y2]=spot();schedF(f,.3,()=>pCluster(f,x2,y2,S.ndN,S.ndTel,S.ndDmg));}}}}};
@@ -3041,18 +3041,22 @@ function pBurst(f){const S=ST.plasmidia,e=eN(f);if(!e)return;const q=E.fit(e.x,e
  schedF(f,tot,()=>{sh(10);(E.so='gerson',whoosh());(E.so='gerson',thud());ring(bx,by,S.ebR,PC,.5);ring(bx,by,S.ebR*.6,'#fff',.4);burst(bx,by,40,[PC,'#fff',PBL],560,5,0,.7);blast(f,bx,by,S.ebR,S.ebDmg,{snd:1});const q2=E.fit(bx,by,f.r);f.x=q2[0];f.y=q2[1];f.hid=0;f.vx=f.vy=0;});}
 /* Plasmium Bubble */
 E.pBub=(tg,n)=>{const b=tg.bub;b.hp-=n;flt('-'+Math.round(n),'#fff',tg,1);burst(tg.x,tg.y,5,[PC,'#fff'],200,3,0,.3);tg.flash=T()+.05;if(b.hp<=0)pEndBub(tg,1);};
-function pEndBub(f,br){if(!f.bub)return;const S=ST.plasmidia;f.bub=null;ring(f.x,f.y,f.r*3,PBL,.4);burst(f.x,f.y,24,[PC,'#fff',PBL],380,4,0,.5);if(br){f.gen++;f.vx=f.vy=0;f.frz=T()+S.pbStun;f.noAtk=T()+S.pbStun;f.next=T()+Math.max(S[f.id==='plasmidia'?'gap':'gap'],S.pbStun+.4);flt('STUNNED',PC,f);}}
+function pEndBub(f,br){if(!f.bub)return;const S=ST.plasmidia;f.bub=null;ring(f.x,f.y,f.r*3,PBL,.4);burst(f.x,f.y,24,[PC,'#fff',PBL],380,4,0,.5);if(br){f.gen++;f.vx=f.vy=0;f.frz=T()+S.pbStun;f.noAtk=T()+S.pbStun;f.next=T()+Math.max(S[f.id==='plasmidia'?'gap':'gap'],S.pbStun+.4);flt('STUNNED',PC,f);bigBoom(f.x,f.y,f.r,'explosions/arcane-burst',[PC,PBL,'#fff'],1.7);}}
 function pBubble(f){const S=ST.plasmidia;pTele(f,AR.x+AR.w/2,AR.y+AR.h*.3,()=>{f.bub={hp:S.pbHp,max:S.pbHp};ring(f.x,f.y,f.r*3,PBL,.4);(E.so='gerson',whoosh());
  for(let k=0;k<S.pbN;k++)schedF(f,.3+k*S.pbInt,()=>{if(!f.bub)return;const h=Math.min(S.pbHeal,f.mx-f.hp);if(h>0){f.hp+=h;flt('+'+Math.round(h),PBL,f);}ring(f.x,f.y,f.r*1.8,PBL,.25);});
  schedF(f,.3+S.pbN*S.pbInt,()=>pEndBub(f,0));});}
+/* V52.5: reaching phase 2 she vanishes and goes straight into Unlife Redeath; if it misses she teleports back */
+function pBack(f){const q=E.fit(AR.x+f.r+rnd()*(AR.w-2*f.r),AR.y+f.r+rnd()*(AR.h-2*f.r),f.r);f.x=q[0];f.y=q[1];f.hid=0;f.hidU=0;f.vx=f.vy=0;f.frz=Math.max(f.frz,T()+.25);f.next=T()+.9;ring(f.x,f.y,f.r*3,PC,.4);burst(f.x,f.y,24,[PC,'#fff',PBL],380,4,0,.5);(E.so='gerson',whoosh());}
+function pP2Redeath(f){const S=ST.plasmidia,t=T();if(E.dom||!eN(f))return;E.cancelAtk&&E.cancelAtk(f);f.gen++;f.bub=null;f.vx=f.vy=0;f.p2fr=1;f.hid=1;f.hidU=t+S.urT+.5;f.frz=t+S.urT+.6;f.next=t+S.urT+1.6;burst(f.x,f.y,30,[PC,'#fff',PBL],480,4,0,.6);ring(f.x,f.y,f.r*4,PC,.5);pRedeath(f,1);
+ schedF(f,S.urT+.55,()=>{if(f.p2fr&&f.hid&&!(E.dom&&E.dom.f===f)){f.p2fr=0;pBack(f);}});}
 /* Unlife Redeath */
-function pRedeath(f){const S=ST.plasmidia;if(f.hp>f.mx*S.p3||E.dom)return pStream(f);const e=eN(f);if(!e)return;f.urOn=1;f.urRingEnd=T()+S.urT+.4;sh(6);ring(f.x,f.y,f.r*3,PC,.5);(E.so='gerson',whoosh());
+function pRedeath(f,force){const S=ST.plasmidia;if(!force&&(f.hp>f.mx*S.p3||E.dom))return pStream(f);const e=eN(f);if(!e)return;f.urOn=1;f.urRingEnd=T()+S.urT+.4;sh(6);ring(f.x,f.y,f.r*3,PC,.5);(E.so='gerson',whoosh());
  const t0=T(),T1=S.urT,UN=3,ba=rnd()*6.283;let lx=e.x,ly=e.y,lt=t0;
  addH({k:'prings',src:f,x:lx,y:ly,r:0,life:T1+.7,o:{},upd:()=>{const now=T(),dt=Math.min(.1,now-lt);lt=now;if(now-t0<T1*.7){const e2=eN(f);if(e2){const k=Math.min(1,dt*2.6);lx+=(e2.x-lx)*k;ly+=(e2.y-ly)*k;}}},
   draw:(g2,h)=>{const a=T()-t0,k=Math.min(1,a/T1),ez=1-(1-k)*(1-k),fade=k<1?1:Math.max(0,1-(a-T1)/.4),rr=S.urR*.62;g2.save();g2.translate(lx,ly);g2.strokeStyle=PC;g2.fillStyle='rgba(51,182,233,.12)';g2.shadowColor=PC;g2.shadowBlur=10;g2.lineWidth=4;g2.globalAlpha=.9*fade;
    for(let i=0;i<UN;i++){const d=700*(1-ez)+S.urR*.3*ez,ang=ba+i*2.0944+a*1.8,cx=Math.cos(ang)*d,cy=Math.sin(ang)*d,rot=a*5+i*2.1;g2.beginPath();g2.arc(cx,cy,rr,0,7);g2.fill();g2.beginPath();g2.arc(cx,cy,rr,rot,rot+4.2);g2.stroke();g2.beginPath();g2.arc(cx,cy,rr*.6,-rot,-rot+3);g2.stroke();}
    g2.restore();}});
- schedF(f,T1,()=>{if(!pOkP(f)){return;}sh(6);const vic=foes(f).filter(v=>Math.hypot(v.x-lx,v.y-ly)<S.urR+v.r*.3);if(!vic.length||E.dom){f.urOn=0;return;}
+ schedF(f,T1,()=>{if(!pOkP(f)){return;}sh(6);const vic=foes(f).filter(v=>Math.hypot(v.x-lx,v.y-ly)<S.urR+v.r*.3);if(!vic.length||E.dom){f.urOn=0;if(f.p2fr){f.p2fr=0;pBack(f);}return;}f.p2fr=0;
   const cx=AR.x+AR.w/2,cy=AR.y+AR.h/2,RM=LONG?S.urDomR:Math.hypot(AR.w,AR.h)*.6;f.vx=f.vy=0;f.invT=T()+S.domExp+S.urFade+S.urDomT+2;startDomain(f);const D=E.dom;D.kind='plasma';D.cx=LONG?cl(lx,AR.x+RM*.5,AR.x+AR.w-RM*.5):cx;D.cy=LONG?cl(ly,AR.y+RM*.5,AR.y+AR.h-RM*.5):cy;D.Rmax=RM;f.lab='UNLIFE REDEATH';f.urOn=1;f.urRingEnd=1e9;{const q=E.fit(D.cx,D.cy-RM*.22,f.r);f.x=q[0];f.y=q[1];ring(f.x,f.y,f.r*3,PC,.4);}
   for(const h of H)if(h.src===f&&h.k==='pneedle')h.life=0;});}
 /* Unlife Redeath as a real domain: black at first, the plasmium fades in, the trapped enemy takes the blow */
@@ -3133,7 +3137,7 @@ function gGo(f,x1,y1,dur,cb){const t=T(),d=Math.hypot(x1-f.x,y1-f.y)||1,ang=Math
  const r0=f.r;fx({k:'ghbow',low:1,dur:.35,draw:(g2,k)=>{g2.save();g2.translate(sx+Math.cos(ang)*d*Math.min(1,k*3)*.6,sy+Math.sin(ang)*d*Math.min(1,k*3)*.6);g2.rotate(ang);g2.globalAlpha=(1-k)*.9;g2.fillStyle='#000';g2.beginPath();g2.moveTo(r0*1.6,0);g2.quadraticCurveTo(-r0*.4,-r0*2.6*(.6+k),-r0*2.8,-r0*1.1);g2.quadraticCurveTo(-r0*1.2,0,-r0*2.8,r0*1.1);g2.quadraticCurveTo(-r0*.4,r0*2.6*(.6+k),r0*1.6,0);g2.shadowColor='#e6ecff';g2.shadowBlur=r0*.6;g2.fill();g2.shadowBlur=0;g2.fill();const og=g2.createLinearGradient(r0*1.6,0,-r0*2.8,0);og.addColorStop(0,'rgba(255,255,255,.98)');og.addColorStop(.45,'rgba(215,225,255,.55)');og.addColorStop(1,'rgba(255,255,255,0)');g2.strokeStyle=og;g2.lineWidth=Math.max(2,r0*.1);g2.lineJoin='round';g2.stroke();g2.restore();}});}
 /* idle black dash: the dodge. Returns true when the hit is avoided */
 E.ghDef=(f,src,n,o)=>{const S=ST.ghost,t=T();if(!(n>0))return false;
- if(f.foc&&t<f.foc){f.foc=0;f.gLock=0;f.frz=t+S.hlStun;f.skip=0;f.gAct=0;f.gStunT=t+S.hlStun;flt('INTERRUPTED','#fff',f);sh(4);(E.so='hornet',thud());
+ if(f.foc&&t<f.foc){f.foc=0;f.gLock=0;f.frz=t+S.hlStun;f.skip=0;f.gAct=0;f.gStunT=t+S.hlStun;flt('INTERRUPTED','#fff',f);sh(4);(E.so='hornet',thud());bigBoom(f.x,f.y,f.r,'explosions/holy-explosion',['#fff','#cfe0ff','#8aa4ff'],1.7);
   burst(f.x,f.y,22,['#fff','#e9f0ff'],460,4,0,.5);for(let i=0;i<3;i++)schedF(f,i*.09,()=>ring(f.x,f.y,f.r*(2.4+i*1.4),i?'#c9d6ff':'#fff',.4));return false;}
  if(o.sure||o.tru||t<f.dashT||f.gAct>t||f.frz>t||f.tw||f.kb||f.gDash||!E.mv('ghost','dash'))return false;
  const a=src&&src.x!==undefined?Math.atan2(f.y-src.y,f.x-src.x):rnd()*6.28,side=rnd()<.5?1:-1;let dx=Math.cos(a+side*1.2),dy=Math.sin(a+side*1.2);
@@ -3271,6 +3275,18 @@ const _tkGn=E.tick;E.tick=dt=>{_tkGn(dt);const S=ST.nameless,t=T();for(const f o
  if(best){f.gnF={d:best.x>f.x?1:-1,n:0,nt:t+S.wind,vx0:f.vx||1,vy0:f.vy||0};f.vx=f.vy=0;f.frz=t+.08;f.gnP=1;}
 }};}
 IMPL.nameless={};
+/* ===== V52.5: big cosmetic explosions (self stuns + phase changes) ===== */
+function bigBoom(x,y,r,key,cols,k){k=k||1;E.vfx(key,x,y,{w:r*9*k,tint:cols[0]});E.vfx(key,x,y,{w:r*5.5*k,tint:cols[1]||cols[0]});
+ for(let i=0;i<3;i++)schedF({gen:0,dead:0},i*.07,()=>{ring(x,y,r*(3+i*2.2)*k,cols[i%cols.length],.4+.08*i);});
+ burst(x,y,Math.round(30*k+14),cols,520*Math.min(k,2),5,0,.7);sh(Math.min(18,6+4*k));}
+E.bigBoom=bigBoom;
+const FEWPH={minos:1,sisyphus:1,asriel:1,warden:1,edragon:1,undyne:1,zmart:1,flowery:1,trobbio:1,ttrob:1,mah:1,hornet:1,plasmidia:1,ghost:1};
+const PHKEYS=['ph','ph2','p2','sub','as2','half','rage','last','brk','tfing','phN','fwSt','om','sup'];
+const _tkPb=E.tick;E.tick=dt=>{_tkPb(dt);for(const f of F){if(f.dead||f.minion||f.clone||f.dummy)continue;
+ if(!f.phMax){f.phMax={};for(const k of PHKEYS)f.phMax[k]=+f[k]||0;f.phT=T()+1;continue;}
+ let up=0;for(const k of PHKEYS){const v=+f[k]||0;if(v>f.phMax[k]){f.phMax[k]=v;up=1;}}
+ if(up&&T()>f.phT){f.phT=T()+.8;const sec=SECTIONS.find(q=>q.id===f.id)||{},c1=sec.line||'#fff',c2=sec.fill||'#fff',k=FEWPH[f.id]?2.1:1.4;
+  bigBoom(f.x,f.y,f.r,'explosions/big-explosion',[c2,c1,'#fff'],k);sFlash(c1,.22*Math.min(k,1.5));}}};
 IMPL.ghost={vs:[gPrev('vs'),s=>s.csT+1.5],ss:[gPrev('ss'),s=>s.csT+2],dive:[gPrev('dive'),s=>3.5],dark:[gPrev('dark'),s=>3.5],wraith:[gPrev('wraith'),s=>1.6+s.hwN*s.hwInt],shriek:[gPrev('shriek'),s=>1.8+(s.hwN+1)*s.hwInt],focus:[gPrev('focus'),s=>s.hlT+.8]};
 /* ---------- hooks ---------- */
 E.adapt=f=>adapt(f);
