@@ -3258,16 +3258,17 @@ const gnShoot=(f,q)=>{const S=ST.nameless,t=T(),d=q.d,y=f.y+f.r*.02,x0=f.x+d*f.r
 const _tkGn=E.tick;E.tick=dt=>{_tkGn(dt);const S=ST.nameless,t=T();for(const f of F){if(f.id!=='nameless'||f.dead||f.dying||f.domHold)continue;
  f.next=1e9;if(f.gnR===undefined){f.gnR=t+.4;f.gnF=null;f.gnP=1;}
  if(f.gnF){const q=f.gnF;
-  if(f.kb||f.tw||f.hid||f.jst||f.frz>t){f.gnF=null;f.gnR=t+S.reload;f.gnT0=t;continue;}   /* knocked out of it */
+  if(f.kb||f.tw||f.hid||f.jst){f.gnF=null;f.gnR=t+S.reload;f.gnT0=t;continue;}   /* knocked out of it */
+  f.frz=Math.max(f.frz,t+.08);f.vx=f.vy=0;
     if(q.n<S.shots&&t>=q.nt){gnShoot(f,q);q.n++;q.nt=t+S.sInt;}
   f.gnP=1-q.n/S.shots;
-  if(q.n>=S.shots&&t>=q.nt-S.sInt+.12){f.gnF=null;f.gnR=t+S.reload;f.gnT0=t;}
+  if(q.n>=S.shots&&t>=q.nt-S.sInt+.12){f.gnF=null;f.frz=0;f.gnR=t+S.reload;f.gnT0=t;const a=Math.atan2(q.vy0,q.vx0);f.vx=Math.cos(a)*f.sp;f.vy=Math.sin(a)*f.sp;}
   continue;}
  if(t<f.gnR){f.gnP=cl((t-f.gnT0)/S.reload,0,1);if(f.gnT0===undefined)f.gnP=1;continue;}
  f.gnP=1;
  if(f.frz>t||f.tw||f.kb||f.jst||f.hid||E.ctl&&E.ctl.ended&&E.ctl.ended())continue;
  let best=null,bd=1e9;for(const e of gFoes(f)){const dx=e.x-f.x;if(Math.abs(e.y-f.y)<=S.tol&&Math.abs(dx)>f.r&&Math.abs(dx)<bd){bd=Math.abs(dx);best=e;}}
- if(best){f.gnF={d:best.x>f.x?1:-1,n:0,nt:t+S.wind};f.gnP=1;}
+ if(best){f.gnF={d:best.x>f.x?1:-1,n:0,nt:t+S.wind,vx0:f.vx||1,vy0:f.vy||0};f.vx=f.vy=0;f.frz=t+.08;f.gnP=1;}
 }};}
 IMPL.nameless={};
 IMPL.ghost={vs:[gPrev('vs'),s=>s.csT+1.5],ss:[gPrev('ss'),s=>s.csT+2],dive:[gPrev('dive'),s=>3.5],dark:[gPrev('dark'),s=>3.5],wraith:[gPrev('wraith'),s=>1.6+s.hwN*s.hwInt],shriek:[gPrev('shriek'),s=>1.8+(s.hwN+1)*s.hwInt],focus:[gPrev('focus'),s=>s.hlT+.8]};
