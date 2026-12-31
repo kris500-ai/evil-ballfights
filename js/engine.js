@@ -13,7 +13,7 @@ const ZOM=!PV&&cfg.mode==='zombies',EGG=!PV&&cfg.mode==='eggs',TMR=!PV&&cfg.mode
 if(!PV&&(!cfg.roster||cfg.roster.length<(FIX?1:2))){location.replace('index.html');return;}
 const ST=E.ST=loadStats();
 const BOSS=PV?PVB:cfg.mode==='boss',PLUS=PV?PVX:(!FIX&&!BOSS&&cfg.arena==='plus'),LONG=PV?(PVL||PVB||PVX):(BOSS||(!FIX&&cfg.arena!=='short')),SC=LONG?1:2,CW=LONG?1600:540,CH0=ZL?1090:BOSS?1240:(PLUS?1740:(LONG?960:880)),CH=CH0+((LONG&&!PV)?Math.max(0,Math.ceil(cfg.roster.length/6)-2)*58:0),FFAM=cfg.mode==='ffa'&&!BOSS&&!PV&&!FIX;E.CW=CW;
-const D1V1=!PV&&!LONG&&!FIX&&!BOSS&&(cfg.roster||[]).length===2;   /* V51.1: a 1v1 in the small (shortform) arena */
+const D1V1=!PV&&!LONG&&!FIX&&!BOSS&&(cfg.roster||[]).length===2;E.D1V1=D1V1;   /* V51.1: a 1v1 in the small (shortform) arena */
 if(CH>CH0)document.body.classList.add('tall');   /* more than 12 fighters: the page scrolls so every bar is reachable */
 const isDup=f=>!!f&&(f.id==='dup'||f.id==='mutant');   /* Duplicator and Mutant share the splitting rules */
 const isF=o=>o.id==='fusion'||o.id==='orbislam'||o.id==='speedy';
@@ -145,8 +145,8 @@ E.fmt=n=>Math.ceil(n).toLocaleString('en-US');
 E.numCol=f=>{if(f.id==='mah'){if(f.hy>t)return['#ffd84a','#000'];if(f.hr>t)return['#ff2a2a','#000'];}if(f.last)return[Math.sin(t*12)>0?'#ff2a2a':'#8a0000','#000'];if(f.kr)return['#ff00ff','#000'];if(f.id==='kaizo'&&f.blk>0)return['#34e4ff','#000'];if(f.wth>t||f.blind>t)return['#2a2b30','#fff'];if(f.psn>t)return['#8dff9a','#000'];return null;};
 /* One entry point for all damage: Sans dodges, Mahoraga adapts, Wither armors, immunity frames. */
 const inVoid=tg=>!!(E.dom&&E.dom.kind==='gojo'&&E.dom.inside.has(tg));   /* Sans cannot dodge inside Unlimited Void */
-E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(src&&src.noAtk>t&&src!==tg)return false;if(tg.dead||tg.dying||over||n<=0||tg.domOut||(tg.untg&&tg.id!=='flowery'))return false;
- if(TLON&&src&&src.id&&src!==tg)tlHit(src,tg);   /* Flowery is untargetable while his allies live but area damage still hurts him */
+E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(src&&src.noAtk>t&&src!==tg)return false;if(tg.dead||tg.dying||over||n<=0||tg.domOut||(tg.untg&&tg.id!=='flowery'&&tg.id!=='stickbug'))return false;
+ if(src&&src.id&&src!==tg){if(TLON)tlHit(src,tg);else{const k0=tlRoot(src);if(k0&&k0!==tg){tg.lk=k0;tg.lkT=t;}}}   /* Flowery is untargetable while his allies live but area damage still hurts him */
  if(tg.pl&&E.soulParry&&E.soulParry(tg,src,n,o))return false;   /* the Soul's parry */
  if(tg.perch>t&&E.hh&&E.hh.r>0&&!o.sure&&E.dShield&&E.dShield(tg,E.hh))return false;   /* Ender Dragon: perched, ranged projectiles are deflected */
  if(tg.fwHide>t)return false;   /* Flowery invisible in Jarona Delta: nothing can touch her */
@@ -163,6 +163,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(src&&src.noAtk>t&&src!==tg)return false;
  if(tg.id==='opm'&&tg.last)n*=1-ST.opm.lsDR/100;if(tg.id==='undyne'&&tg.last)n*=1-ST.undyne.udDR/100;if(tg.id==='zmart'&&!tg.brk)n*=1-ST.zmart.arDR/100;   /* Serious Mode: damage reduction */
  if(tg.pry>t&&!o.sure&&src&&src.id!==tg.id&&E.hkRiposte){E.hkRiposte(tg,src);return false;}   /* Hollow Knight / Pure Vessel: parry */
  if(!o.noifr&&!o.sure&&t<tg.ifr)return false;tg.ifr=t+tg.ifrd;
+ if(tg.id==='stickbug'&&E.sbHit)E.sbHit(tg,src);   /* Stick Bug remembers who attacked him (Splinter Trap) */
  if(tg.id==='warden'&&E.wdHit)E.wdHit(tg,src);   /* Warden: counts hits per enemy until it enrages */
  if(tg.id==='mah'&&src&&src.id){tg.hb=tg.hb||{};tg.hb[src.id]=(tg.hb[src.id]||0)+1;}   /* hits taken per attacker type */
  if(tg.seen&&!tg.ad){if(o.karma)tg.seen.add('st:karma');if(o.wither)tg.seen.add('st:wither');if(o.poison)tg.seen.add('st:poison');}
@@ -173,7 +174,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(src&&src.noAtk>t&&src!==tg)return false;
  {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;if(sf&&sf.id==='zmart'&&sf.brk)n*=ST.zmart.brMul;if(sf&&sf.id==='radiance'&&sf.ph2)n*=ST.radiance.p2Mul;if(sf&&sf.wkN>0&&sf.wkT>t){n*=sf.wkn;sf.wkN--;}}   /* Flowery's Prism Blow: weakened hits */   /* Kaizo Knight: configurable damage multiplier */
  if(tg.pdr&&t<tg.pdr&&ST[tg.id]&&ST[tg.id].pfDR)n*=1-ST[tg.id].pfDR/100;   /* Grimm: damage reduction while puffed up */
  if(tg.id==='soul'&&tg.ym&&ST.soul.yVuln)n*=ST.soul.yVuln;   /* Yellow Soul: optional extra damage taken */
- if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;if(tg.jst&&tg.id==='lance')n*=1-ST.lance.jdr/100;if(tg.id==='asriel'&&tg.as2)n*=1-ST.asriel.p2dr/100;   /* Asriel's second phase: heavy damage resistance */   /* innate damage reduction (Knight) */
+ if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;if(tg.id==='stickbug'&&tg.sbDR)n*=1-ST.stickbug.dtDR/100;if(tg.jst&&tg.id==='lance')n*=1-ST.lance.jdr/100;if(tg.id==='asriel'&&tg.as2)n*=1-ST.asriel.p2dr/100;   /* Asriel's second phase: heavy damage resistance */   /* innate damage reduction (Knight) */
  if((tg.id==='assbear'||tg.id==='cybear')&&n>0)n=ST[tg.id].flat;   /* bears take a flat amount per hit */
  let kzb=0;if(tg.id==='kaizo'&&!o.tru&&!tg.dying&&ST.kaizo.blkN>0){const K=ST.kaizo;   /* Kaizo Knight block: some hits normally, then the next few at a high damage reduction */
   if(tg.blk>0){kzb=1;n*=1-K.blkDR/100;tg.blk--;tg.bhit=t+.3;E.ring(tg.x,tg.y,tg.r+22,'#cfe0ff',.3);burst(tg.x,tg.y,10,['#fff','#85a2fd'],260,3,0,.4);(E.so='kaizo',E.sfx('kzMetal',1,.92+Math.random()*.16));if(tg.blk<=0){tg.bbrk=t;E.sh=Math.max(E.sh,4);}}
@@ -282,7 +283,7 @@ function winCheck(){if(T1)t1Deploy();
  if(al.size===0){over=t;win={label:'DRAW',col:'#ffffff'};return;}
  if(al.size===1){const w=F.find(f=>!f.dead&&!f.minion&&!f.dying);if(!w)return;   /* a Wither still charging its Death Detonation can still draw the match */
   /* V52.5: every enemy ally (summon) must be defeated before the win; safety cut-off after 25s so an unkillable summon can never stall a match */
-  if(F.some(m=>m.minion&&!m.dead&&!m.dying&&m.owner&&m.tm!==w.tm&&!m.untg&&!m.egg&&m.id!=='anchor'&&m.id!=='crystal'&&m.id!=='tball'&&m.id!=='zombie')){if(!E.alT)E.alT=t;if(t-E.alT<25)return;}
+  if(F.some(m=>m.minion&&!m.dead&&!m.dying&&m.owner&&m.tm!==w.tm&&!m.untg&&!m.egg&&m.id!=='anchor'&&m.id!=='crystal'&&m.id!=='stotem'&&m.id!=='tball'&&m.id!=='zombie')){if(!E.alT)E.alT=t;if(t-E.alT<25)return;}
   over=t;win={label:nm(w),col:w.ring};return;}
  if(t>=CLIP()){const sc={};for(const f of F)if(!f.dead&&!f.minion)sc[f.tm]=(sc[f.tm]||0)+f.hp;
   const s=Object.entries(sc).sort((a,b)=>b[1]-a[1]);over=t;const w=F.find(f=>!f.dead&&!f.minion&&f.tm==s[0][0]);
@@ -370,7 +371,7 @@ const hudDark=f=>{const c=/^#([0-9a-f]{6})$/i.exec(f.fill||'');if(!c)return fals
 function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=one?[one]:(over&&LONG)?[...OR].sort((a,b)=>(b.dealt||0)-(a.dealt||0)):OR,cols=LONG?6:2,w=LONG?(AR.w-10*(cols-1))/cols:220,y0=AR.y+AR.h+(LONG?34:30),x0=AR.x;HUDR.length=0;
  ors.forEach((f,i)=>{const x=one?CW/2-w/2:x0+(i%cols)*(w+(LONG?10:20)),y=one?CH-72:y0+((i/cols)|0)*(LONG?58:60);   /* Focus Mode: just the focused fighter's bar, bottom centre */
  
-  const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):((f.id==='soul'||f.id==='psoul'||isF(f))?cl(f.hp/f.mx,0,1):f.dead?1:f.id==='axe'?cl((f.crit===undefined?ST.axe.crit0:f.crit)/100,0,1):(f.id==='dagger'||f.id==='sdagger'||f.id==='flail')?cl(f.hp/f.mx,0,1):f.id==='lance'?(f.jst?0:cl((t-f.n0)/Math.max(.1,f.jn-f.n0),0,1)):f.id==='hornet'?cl((f.silk||0)/ST.hornet.silkMax,0,1):(f.id==='bee'||f.id==='wbee')?cl(f.bP||0,0,1):f.id==='nameless'?cl(f.gnP===undefined?1:f.gnP,0,1):f.id==='ghost'?cl((f.soulN||0)/ST.ghost.soulMax,0,1):cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
+  const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):((f.id==='soul'||f.id==='psoul'||isF(f))?cl(f.hp/f.mx,0,1):f.dead?1:f.id==='axe'?cl((f.crit===undefined?ST.axe.crit0:f.crit)/100,0,1):(f.id==='dagger'||f.id==='sdagger'||f.id==='flail')?cl(f.hp/f.mx,0,1):f.id==='lance'?(f.jst?0:cl((t-f.n0)/Math.max(.1,f.jn-f.n0),0,1)):f.id==='hornet'?cl((f.silk||0)/ST.hornet.silkMax,0,1):(f.id==='bee'||f.id==='wbee'||f.id==='stickbug')?cl(f.bP||0,0,1):f.id==='nameless'?cl(f.gnP===undefined?1:f.gnP,0,1):f.id==='ghost'?cl((f.soulN||0)/ST.ghost.soulMax,0,1):cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
   g.save();if(gone&&OR.length>2)g.globalAlpha=.3;   /* defeated fighters fade when there are more than 2 */
   rr(x,y,w,28,9);g.fillStyle=f.id==='soul'?'#5a000d':f.id==='psoul'?'#2a2a30':hudDark(f)?'#7a7e8a':'#141414';g.fill();g.save();rr(x,y,w,28,9);g.clip();g.fillStyle=gone?'#333':(f.id==='soul'?'#ffe600':f.id==='psoul'?'#e4e4ee':f.id==='knight'?'#ffffff':f.fill);g.globalAlpha*=.55;g.fillRect(x,y,w*pr,28);g.restore();
   if(HOVF===f&&!FOC&&!gone){g.save();rr(x,y,w,28,9);g.clip();g.fillStyle='rgba(255,255,255,.3)';g.fillRect(x,y,w,28);g.restore();}   /* hover = click to focus */
