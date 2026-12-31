@@ -455,7 +455,8 @@ function draw(){
  if(ZOM&&E.zHud)E.zHud(g);if((EGG||TMR)&&E.mHud)E.mHud(g);
  if(over&&t>over+.3){g.fillStyle='rgba(0,0,0,.65)';g.fillRect(0,AR.y+AR.h/2-70,CW,140);txt(win.label,CW/2,AR.y+AR.h/2-16,win.label.length>14?(LONG?30:13):(LONG?36:20),win.col,'center','#000');if(win.label!=='DRAW'&&win.label.indexOf('TIME')<0&&win.label.indexOf('WAVE')<0)txt('WINS',CW/2,AR.y+AR.h/2+30,LONG?24:16,'#fff','center');}
 }
-function frame(now){if(!Sfx.live())Sfx.unlock();const d=Math.min(now-last,100)/1000;last=now;if(E.ff){if(ended||paused){E.ff=0;skipBtn();}else{const t1=performance.now();while(!ended&&performance.now()-t1<12)step(DT);if(ended){E.ff=0;skipBtn();}}}else if(!INSP&&!paused&&!ended&&!(E.hsT>now)){acc+=d*speed*E.ts;let n=0;while(acc>=DT&&n++<90){step(DT);acc-=DT;}}draw();requestAnimationFrame(frame);}
+function frame(now){if(paused&&!E.ff){if(Sfx.ac&&Sfx.ac.state==='running')try{Sfx.ac.suspend();}catch(e){}}else if(!Sfx.live())Sfx.unlock();   /* Pause stops all audio too */
+const d=Math.min(now-last,100)/1000;last=now;if(E.ff){if(ended||paused){E.ff=0;skipBtn();}else{const t1=performance.now();while(!ended&&performance.now()-t1<12)step(DT);if(ended){E.ff=0;skipBtn();}}}else if(!INSP&&!paused&&!ended&&!(E.hsT>now)){acc+=d*speed*E.ts;let n=0;while(acc>=DT&&n++<90){step(DT);acc-=DT;}}draw();requestAnimationFrame(frame);}
 document.getElementById('rematch').onclick=reset;
 cv.addEventListener('click',e=>{if(FOC||over)return;const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*CW,py=(e.clientY-r.top)/r.height*CH;for(const q of HUDR)if(px>=q.x&&px<=q.x+q.w&&py>=q.y&&py<=q.y+q.h){enterFocus(q.f);break;}});
 cv.addEventListener('mousemove',e=>{if(FOC){cv.style.cursor='';return;}const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*CW,py=(e.clientY-r.top)/r.height*CH;const hq=HUDR.find(q=>px>=q.x&&px<=q.x+q.w&&py>=q.y&&py<=q.y+q.h);HOVF=hq?hq.f:null;cv.style.cursor=hq?'pointer':'';});

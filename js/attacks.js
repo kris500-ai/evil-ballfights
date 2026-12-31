@@ -3356,8 +3356,8 @@ function wGust(f,tg){const S=ST.wbee,t0=T(),st={a:Math.atan2(tg.y-f.y,tg.x-f.x)}
   for(const e of foes(f)){if(e.dead||e.hid||(e.minion&&e.id!=='tball'))continue;const dx=e.x-f.x,dy=e.y-f.y,al=dx*c+dy*s,pe=-dx*s+dy*c;if(al<0||al>S.gL||Math.abs(pe)>S.gW/2+e.r*.5)continue;
    const ok=dmg(f,e,S.gDmg,{noifr:1,snd:1});if(ok!==false&&!e.dead){e.kb={n:S.gN,v:S.gKb,src:f,wd:S.gWd};e.tw=null;e.vx=c*S.gKb;e.vy=s*S.gKb;burst(e.x,e.y,10,[WC,'#fff'],300,3,0,.4);}}});}
 const wTD=s=>s.tnSum+.4,wGD=s=>s.gTel+.5;
-const wAtkS=()=>{E.so='wbee';play('wbAtk'+(1+Math.floor(rnd()*3)),1,1);};   /* one of the first three sounds at the start of every attack */
-IMPL.wbee={tornado:[(f)=>{wAtkS();wTornado(f);},wTD],gust:[(f,tg)=>{wAtkS();wGust(f,tg);},wGD]};
+const wAtkS=f=>{if(f.atkN%2===0)return;E.so='wbee';play('wbAtk'+(1+Math.floor(rnd()*3)),1,1);};   /* every 2 attacks */   /* one of the first three sounds at the start of every attack */
+IMPL.wbee={tornado:[(f)=>{wAtkS(f);wTornado(f);},wTD],gust:[(f,tg)=>{wAtkS(f);wGust(f,tg);},wGD]};
 L.wbee=f=>{const al=f.wbA===undefined?1:f.wbA;if(al<=0)return;g.save();g.globalAlpha=al;body(f,WC,WL);if(!f.dying)hpt(f,'#1d2b38');g.restore();};
 const _tkWb=E.tick;E.tick=dt=>{_tkWb(dt);const t=T(),S=ST.wbee;
  for(let i=tors.length-1;i>=0;i--){const o=tors[i],f=o.f;
