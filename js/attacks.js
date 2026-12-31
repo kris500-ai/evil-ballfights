@@ -3339,7 +3339,7 @@ E.bPick=bPick;const _tkBe=E.tick;E.tick=dt=>{_tkBe(dt);const t=T();for(let i=bSp
 {const WC='#CFDBDB',WL='#90A6BA',tors=[];
 const wRnd=(a,b)=>a+rnd()*(b-a);
 function wTornado(f){const S=ST.wbee;const x=f.x,y=f.y;
- const tor={f,x,y,a:rnd()*6.283,tA:wRnd(.4,.9),born:f.atkN,t0:T(),nx:T()+S.tnInt+.5,gone:0,fade:0};tors.push(tor);(E.so='wbee',whoosh());ring(x,y,f.r*3,WC,.4);burst(x,y,16,[WC,'#fff',WL],260,4,0,.5);
+ const tor={f,x,y,a:rnd()*6.283,tA:wRnd(.4,.9),born:f.atkN,t0:T(),nx:T()+S.tnInt+.5,gone:0,fade:0};tors.push(tor);E.so='wbee';tor.snd=window.Sfx&&Sfx.live()&&Sfx.loop?Sfx.loop('wbTor',0,'wbee'):null;ring(x,y,f.r*3,WC,.4);burst(x,y,16,[WC,'#fff',WL],260,4,0,.5);
  fx({k:'wtor',dur:60,draw:(g,k)=>{if(tor.gone)return;const t=T(),gr=cl((t-tor.t0)/S.tnGrow,0,1),R=S.tnR*gr,H=R*2.3,al=(tor.fade?Math.max(0,1-(t-tor.fade)/.5):1);if(al<=0||R<2)return;g.save();g.globalAlpha=al;
   const sw=Math.sin(t*3+tor.x)*R*.12;
   g.fillStyle='rgba(30,40,50,.35)';g.beginPath();g.ellipse(tor.x,tor.y+4,R*.55,R*.2,0,0,7);g.fill();
@@ -3351,17 +3351,19 @@ function wTornado(f){const S=ST.wbee;const x=f.x,y=f.y;
   for(const [w,c,d] of [[16,'rgba(207,219,219,.16)',[]],[8,'rgba(207,219,219,.26)',[26,22]],[3,'rgba(255,255,255,.55)',[10,34]]]){g.globalAlpha=al;g.strokeStyle=c;g.lineWidth=w;g.setLineDash(d);g.lineDashOffset=ph;g.beginPath();g.moveTo(f.x,f.y);g.quadraticCurveTo(mx,my,tor.x,tor.y);g.stroke();}g.restore();}});}
 function wGust(f,tg){const S=ST.wbee,t0=T(),st={a:Math.atan2(tg.y-f.y,tg.x-f.x)};
  fx({k:'wgi',low:1,dur:S.gTel,draw:(g,k)=>{if(f.dead)return;if(tg&&!tg.dead)st.a=Math.atan2(tg.y-f.y,tg.x-f.x);g.save();g.translate(f.x,f.y);g.rotate(st.a);g.fillStyle='rgba(255,30,30,'+(.05+.2*k)+')';g.strokeStyle='rgba(255,60,60,'+(.45+.5*Math.abs(Math.sin(k*14)))+')';g.lineWidth=4;g.fillRect(0,-S.gW/2,S.gL,S.gW);g.strokeRect(0,-S.gW/2,S.gL,S.gW);g.restore();}});
- schedF(f,S.gTel,()=>{if(f.dead)return;const a=st.a,c=Math.cos(a),s=Math.sin(a);(E.so='wbee',whoosh());sh(6);
+ schedF(f,S.gTel,()=>{if(f.dead)return;const a=st.a,c=Math.cos(a),s=Math.sin(a);(E.so='wbee',play('wbGust',1,1));sh(6);
   fx({k:'wgb',low:1,dur:.55,draw:(g,k)=>{g.save();g.translate(f.x,f.y);g.rotate(a);g.globalAlpha=1-k;g.lineCap='round';for(let i=0;i<16;i++){const py=((i*53)%100/100-.5)*S.gW*.92,sp=.6+((i*37)%10)/12,x0=(k*sp*S.gL*1.4+i*70)%S.gL,len=S.gL*.22;g.strokeStyle=i%3?'rgba(235,242,246,.75)':'rgba(144,166,186,.7)';g.lineWidth=3+i%3*2;g.beginPath();g.moveTo(x0,py);g.quadraticCurveTo(x0+len*.5,py+Math.sin(i+k*9)*14,x0+len,py);g.stroke();}g.restore();}});
   for(const e of foes(f)){if(e.dead||e.hid||(e.minion&&e.id!=='tball'))continue;const dx=e.x-f.x,dy=e.y-f.y,al=dx*c+dy*s,pe=-dx*s+dy*c;if(al<0||al>S.gL||Math.abs(pe)>S.gW/2+e.r*.5)continue;
    const ok=dmg(f,e,S.gDmg,{noifr:1,snd:1});if(ok!==false&&!e.dead){e.kb={n:S.gN,v:S.gKb,src:f,wd:S.gWd};e.tw=null;e.vx=c*S.gKb;e.vy=s*S.gKb;burst(e.x,e.y,10,[WC,'#fff'],300,3,0,.4);}}});}
 const wTD=s=>s.tnSum+.4,wGD=s=>s.gTel+.5;
-IMPL.wbee={tornado:[(f)=>wTornado(f),wTD],gust:[(f,tg)=>wGust(f,tg),wGD]};
+const wAtkS=()=>{E.so='wbee';play('wbAtk'+(1+Math.floor(rnd()*3)),1,1);};   /* one of the first three sounds at the start of every attack */
+IMPL.wbee={tornado:[(f)=>{wAtkS();wTornado(f);},wTD],gust:[(f,tg)=>{wAtkS();wGust(f,tg);},wGD]};
 L.wbee=f=>{const al=f.wbA===undefined?1:f.wbA;if(al<=0)return;g.save();g.globalAlpha=al;body(f,WC,WL);if(!f.dying)hpt(f,'#1d2b38');g.restore();};
 const _tkWb=E.tick;E.tick=dt=>{_tkWb(dt);const t=T(),S=ST.wbee;
  for(let i=tors.length-1;i>=0;i--){const o=tors[i],f=o.f;
   if(!o.fade&&(f.dead||f.dying||f.atkN>=o.born+S.tnLife))o.fade=t;
-  if(o.fade&&t-o.fade>.5){o.gone=1;tors.splice(i,1);continue;}
+  if(o.snd)o.snd.set(Math.min(1,cl((t-o.t0)/S.tnGrow,0,1)*(o.fade?Math.max(0,1-(t-o.fade)/.5):1)),.08);   /* fades in as it grows, out as it disappears */
+  if(o.fade&&t-o.fade>.5){if(o.snd)o.snd.stop(.1);o.gone=1;tors.splice(i,1);continue;}
   o.tA-=dt;if(o.tA<=0){o.a+=wRnd(-2,2);o.tA=wRnd(.35,.9);}
   {let bt=null,bd=1e9;for(const e of foes(f)){if(e.dead||e.hid||(e.minion&&e.id!=='tball'))continue;const d=Math.hypot(e.x-o.x,e.y-o.y);if(d<bd){bd=d;bt=e;}}
    if(bt){let da=Math.atan2(bt.y-o.y,bt.x-o.x)-o.a;da=Math.atan2(Math.sin(da),Math.cos(da));o.a+=cl(da,-1,1)*S.tnHome*dt;}   /* very slight homing */

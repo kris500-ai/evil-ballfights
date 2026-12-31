@@ -368,7 +368,7 @@ function drawF(f){if(f.dead||f.clone||f.hid)return;
 let HOVF=null;const HUDR=[];E.hudr=HUDR;E.focusOn=()=>!!FOC;   /* clickable cooldown bars (Focus Mode) */
 const fmtDmg=v=>v<1000?String(Math.round(v)):(v<10000?(v/1000).toFixed(1).replace(/\.0$/,''):Math.round(v/1000))+'K';
 const hudDark=f=>{const c=/^#([0-9a-f]{6})$/i.exec(f.fill||'');if(!c)return false;const n=parseInt(c[1],16);return(.299*(n>>16)+.587*((n>>8)&255)+.114*(n&255))<60;};
-function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=one?[one]:(over&&LONG)?[...OR].sort((a,b)=>(b.dealt||0)-(a.dealt||0)):OR,cols=LONG?6:2,w=LONG?(AR.w-10*(cols-1))/cols:220,y0=AR.y+AR.h+(LONG?34:30),x0=AR.x;HUDR.length=0;
+function hud(one){const hc=f=>f.id==='stickbug'?'#ffffff':FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors=one?[one]:(over&&LONG)?[...OR].sort((a,b)=>(b.dealt||0)-(a.dealt||0)):OR,cols=LONG?6:2,w=LONG?(AR.w-10*(cols-1))/cols:220,y0=AR.y+AR.h+(LONG?34:30),x0=AR.x;HUDR.length=0;
  ors.forEach((f,i)=>{const x=one?CW/2-w/2:x0+(i%cols)*(w+(LONG?10:20)),y=one?CH-72:y0+((i/cols)|0)*(LONG?58:60);   /* Focus Mode: just the focused fighter's bar, bottom centre */
  
   const dd=isDup(f),cyc=ST[f.id].int,crowd=dd?F.filter(o=>o.id===f.id&&!o.dead&&o.tm===f.tm).length:0,gone=dd?crowd===0:f.dead,pr=dd?((t%cyc)/cyc):((f.id==='soul'||f.id==='psoul'||isF(f))?cl(f.hp/f.mx,0,1):f.dead?1:f.id==='axe'?cl((f.crit===undefined?ST.axe.crit0:f.crit)/100,0,1):(f.id==='dagger'||f.id==='sdagger'||f.id==='flail')?cl(f.hp/f.mx,0,1):f.id==='lance'?(f.jst?0:cl((t-f.n0)/Math.max(.1,f.jn-f.n0),0,1)):f.id==='hornet'?cl((f.silk||0)/ST.hornet.silkMax,0,1):(f.id==='bee'||f.id==='wbee'||f.id==='stickbug')?cl(f.bP||0,0,1):f.id==='nameless'?cl(f.gnP===undefined?1:f.gnP,0,1):f.id==='ghost'?cl((f.soulN||0)/ST.ghost.soulMax,0,1):cl((t-f.n0)/Math.max(.1,f.next-f.n0),0,1));
@@ -387,7 +387,7 @@ function hud(one){const hc=f=>FFAM?(f.id==='knight'?'#ffffff':f.fill):f.ring,ors
 function lum(c){const m=/^#([0-9a-f]{6})$/i.exec(c);if(!m)return 255;const n=parseInt(m[1],16);return .299*(n>>16)+.587*((n>>8)&255)+.114*(n&255);}
 function titleDraw(){let segs;
  if(PV){const c=CHARS.find(q=>q.id===PV.ch)||{name:'',fill:'#fff'},mi=(MOVES[PV.ch]||[]).find(m=>m.id===PV.mv);segs=[[c.name.toUpperCase(),c.fill]];if(mi)segs.push([': '+mvName(PV.ch,mi.id,mi.name),'#fff']);}
- else if(OR.length<=3){segs=[];OR.forEach((f,i)=>{if(i)segs.push([' vs ','#fff']);segs.push([f.name.toUpperCase(),f.fill]);});}
+ else if(OR.length<=3){segs=[];OR.forEach((f,i)=>{if(i)segs.push([' vs ','#fff']);segs.push([f.name.toUpperCase(),/^rgba/.test(f.fill)?'#000000':f.fill]);});}
  else segs=[[OR.length+' FIGHTERS','#fff']];
  const len=segs.reduce((a,s)=>a+s[0].length,0),sz=len>36?8:len>26?10:len>18?14:20;g.font=sz+'px '+FONT;
  const ws=segs.map(s=>g.measureText(s[0]).width),tot=ws.reduce((a,b)=>a+b,0);let x=CW/2-tot/2;
