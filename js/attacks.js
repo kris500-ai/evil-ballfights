@@ -3294,11 +3294,12 @@ const _tkPb=E.tick;E.tick=dt=>{_tkPb(dt);for(const f of F){if(f.dead||f.minion||
 const bTri=(g,x,y,w,h,al,dk)=>{const ry=w*.45;g.save();g.globalAlpha=al;g.lineJoin='round';g.fillStyle=BL;g.beginPath();g.moveTo(x-w,y);g.lineTo(x,y-h);g.lineTo(x+w,y);g.ellipse(x,y,w,ry,0,0,Math.PI);g.closePath();g.fill();
  g.fillStyle=dk;g.beginPath();g.moveTo(x,y-h);g.lineTo(x+w,y);g.ellipse(x,y,w,ry,0,0,Math.PI/2);g.lineTo(x,y);g.closePath();g.fill();
  g.strokeStyle=BC;g.lineWidth=2.5;g.beginPath();g.moveTo(x-w,y);g.lineTo(x,y-h);g.lineTo(x+w,y);g.ellipse(x,y,w,ry,0,0,Math.PI);g.closePath();g.stroke();g.restore();};
+const bSp=[];const bHH=(s,age)=>age<s.up?s.H*(1-Math.pow(1-age/s.up,2)):age<s.up+s.stay?s.H:s.H*Math.max(0,1-(age-s.up-s.stay)/s.rt);
 const bSpike=(f,x0,y0)=>{const S=ST.bee,rx=S.spR,ry=rx*.45,x=cl(x0,AR.x+rx*.4,AR.x+AR.w-rx*.4),y=cl(y0,AR.y+ry*.4,AR.y+AR.h-ry*.4),tel=S.tel,stay=S.stay,H=rx*3.8;
  fx({k:'bsi',low:1,dur:tel,draw:(g,k)=>{g.save();g.fillStyle='rgba(255,30,30,'+(.06+.5*k)+')';g.strokeStyle='rgba(255,70,70,'+(.25+.6*k)+')';g.lineWidth=2.5;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fill();g.stroke();g.restore();}});
- schedF(f,tel,()=>{if(f.dead)return;(E.so='bee',thud());sh(2);burst(x,y,8,[BL,'#fff','#8fb8c4'],260,3,120,.4);
-  for(const e of foes(f)){if(e.hid||e.dead)continue;const ax=(e.x-x)/(rx+e.r*.45),ay=(e.y-y)/(ry+e.r*.45);if(ax*ax+ay*ay<1)dmg(f,e,S.sDmg,{noifr:1,snd:1});}
-  const up=.07,rt=.28,tot=up+stay+rt;
+ schedF(f,tel,()=>{if(f.dead)return;(E.so='bee',play('beeSpike',1,1));sh(2);burst(x,y,8,[BL,'#fff','#8fb8c4'],260,3,120,.4);
+  const up=.07,rt=.28,tot=up+stay+rt;bSp.push({f,x,y,rx,ry,H,up,stay,rt,tot,t0:T(),hit:new Set()});   /* V53.1: the spike hurts anything on it (indicator and the lower half of the spike) the whole time it is out, but each target only once per spike */
+
   fx({k:'bsp',dur:tot,draw:(g,k)=>{const el=k*tot,hh=el<up?H*(1-Math.pow(1-el/up,2)):el<up+stay?H:H*(1-(el-up-stay)/rt),al=el<up+stay?1:1-(el-up-stay)/rt;g.save();g.globalAlpha=al;g.lineJoin='round';
    g.fillStyle='rgba(20,30,40,.55)';g.beginPath();g.ellipse(x,y,rx*.5,ry*.5,0,0,7);g.fill();bTri(g,x,y,rx*.42,hh,al,'#7fb0bd');g.restore();}});});};
 const bFoes=f=>foes(f).filter(e=>!e.hid&&!e.dead&&Math.hypot(e.x-f.x,e.y-f.y)<=ST.bee.rad);
@@ -3316,10 +3317,14 @@ L.bee=f=>{const r=f.r,t=T();
 const _nhB=E.noHp;E.noHp=f=>(f.id==='bee'&&f.bDorm)||(_nhB&&_nhB(f));
 const _nnB=E.nextName;E.nextName=f=>f.id==='bee'&&(f.bDorm||f.bPh==='move')?(f.bDorm?'BURIED':'MOVING'):_nnB(f);
 const bPick=f=>{const S=ST.bee;const [x,y]=E.fit(AR.x+f.r+rnd()*(AR.w-2*f.r),AR.y+f.r+rnd()*(AR.h-2*f.r),f.r);f.bDx=x;f.bDy=y;f.bD0=Math.max(40,Math.hypot(x-f.x,y-f.y));f.bPh='move';f.bMt=T();f.next=1e9;f.lab='MOVING';f.n0=T();};
-const _tkBe=E.tick;E.tick=dt=>{_tkBe(dt);const t=T();for(const f of F){if(f.id!=='bee'||f.dead||f.dying)continue;
+const _tkBe=E.tick;E.tick=dt=>{_tkBe(dt);const t=T();for(let i=bSp.length-1;i>=0;i--){const s=bSp[i],age=t-s.t0;if(age>s.tot||s.f.dead){bSp.splice(i,1);continue;}const hh=bHH(s,age),S=ST.bee;
+  for(const e of foes(s.f)){if(e.hid||e.dead||s.hit.has(e))continue;const ax=(e.x-s.x)/(s.rx+e.r*.45),ay=(e.y-s.y)/(s.ry+e.r*.45);let hit=ax*ax+ay*ay<1;
+   if(!hit&&hh>4){const up=s.y-e.y;if(up>-e.r*.3&&up<hh*.5+e.r*.4&&Math.abs(e.x-s.x)<=s.rx*.42*(1-Math.max(0,up)/s.H)+e.r*.8)hit=true;}
+   if(hit&&dmg(s.f,e,S.sDmg,{noifr:1,snd:1})!==false)s.hit.add(e);else if(hit)s.hit.add(e);}}
+ for(const f of F){if(f.id!=='bee')continue;if(f.dead){if(!f.bDeadSnd){f.bDeadSnd=1;E.so=null;play('beeDie',1,1);}continue;}if(f.dying)continue;
  if(f.bPh===undefined){f.bDorm=1;f.bPh='dorm';f.untg=1;f.gPass=1;f.next=1e9;f.vx=f.vy=0;f.invT=1e9;f.bP=0;}
  if(f.bPh==='dorm'){f.frz=Math.max(f.frz,t+.1);f.vx=f.vy=0;f.next=1e9;f.bP=0;
-  for(const e of F){if(e.dead||e.hid||e.tm===f.tm||e.minion||e.clone||e.untg||e.gPass)continue;if(Math.hypot(e.x-f.x,e.y-f.y)<e.r+f.r*.5){f.bDorm=0;f.bPh='rise';f.bRise0=t;f.untg=1;f.invT=t+.75;f.frz=t+.75;f.bP=0;burst(f.x,f.y+f.r*.8,16,[BL,'#fff',BC],300,4,120,.5);ring(f.x,f.y+f.r,f.r*3,BL,.4);sh(4);(E.so='bee',thud());break;}}
+  for(const e of F){if(e.dead||e.hid||e.tm===f.tm||e.minion||e.clone||e.untg||e.gPass)continue;if(Math.hypot(e.x-f.x,e.y-f.y)<e.r+f.r*.5){f.bDorm=0;(E.so='bee',play('beeWake',1,1));f.bPh='rise';f.bRise0=t;f.untg=1;f.invT=t+.75;f.frz=t+.75;f.bP=0;burst(f.x,f.y+f.r*.8,16,[BL,'#fff',BC],300,4,120,.5);ring(f.x,f.y+f.r,f.r*3,BL,.4);sh(4);break;}}
   continue;}
  if(f.bPh==='rise'){f.bP=cl((t-f.bRise0)/.75,0,1);if(t>=f.bRise0+.75){f.untg=0;f.gPass=0;f.invT=0;bPick(f);}continue;}
  f.next=f.bPh==='move'?1e9:f.next;
