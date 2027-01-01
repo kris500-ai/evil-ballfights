@@ -3613,6 +3613,7 @@ L.gms=f=>{const r=f.r,t=T(),sk=f.sink||0;
 const _tkGm=E.tick;E.tick=dt=>{_tkGm(dt);const t=T(),S=ST.gms;
  for(const f of F){if(f.id!=='gms'||f.minion||f.dead)continue;
   gmTickBl(f,dt,t);
+  if(!f.gInit){f.gInit=1;f.frz=Math.max(f.frz||0,(f.next||t+1)-.05);f.vx=f.vy=0;}   /* starts perfectly still, like the Ender Dragon */
   if(f.skD)f.sink=f.skTo?cl((t-f.sk0)/f.skD,0,1):1-cl((t-f.sk0)/f.skD,0,1);
   if(f.gmv){const m=f.gmv,u=cl((t-m.t0)/m.d,0,1),e=u*u*(3-2*u);f.x=m.x0+(m.x1-m.x0)*e;f.y=m.y0+(m.y1-m.y0)*e;f.vx=f.vy=0;if(u>=1){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];f.gmv=null;}}
   if(!f.kb&&!E.dom)f.vx=f.vy=0;
@@ -3706,7 +3707,7 @@ function jPick(f){const S=ST.jevil,ph=f.jph||1;let k;
  else if(ph>=5){const pool=[];for(const p of [1,2,3,4])for(const a of JSEQ[p])if(a!=='final'){const w=a==='chaos'?S.chW:1;for(let i=0;i<w;i++)pool.push(a);}const q=pool.filter(a=>a!==f.jLast);k=q[(rnd()*q.length)|0];f.j5=(f.j5||0)+1;}
  else{const L=JSEQ[ph];if((f.jq||0)<L.length){k=L[f.jq||0];f.jq=(f.jq||0)+1;}else{const q=L.filter(a=>a!=='final'&&a!==f.jLast);k=q[(rnd()*q.length)|0];}}
  f.jLast=k;const dur=jDur[k](S),tp=k==='five'||k==='toss'||k==='final';
- return[JN[k],(f2,tg)=>{f2.jNx=null;f2.next=T()+Math.max(k==='final'?1e6:jGap(f2),dur+.2);if(!tp)jHop(f2);jFn[k](f2,tg);},dur];}
+ return[JN[k],(f2,tg)=>{f2.jNx=null;f2.next=T()+Math.max(k==='final'?1e6:jGap(f2),dur+.2);jFn[k](f2,tg);},dur];}
 const _sqJ=E.seq;E.seq=f=>{if(f.id!=='jevil'||f.minion)return _sqJ(f);if(!f.jNx)f.jNx=jPick(f);return[f.jNx];};
 IMPL.jevil={};for(const k in jFn)IMPL.jevil[k]=[jFn[k],jDur[k]];
 /* ---- look: white bullets like the game ---- */
@@ -3766,7 +3767,6 @@ const _tkJ=E.tick;E.tick=dt=>{_tkJ(dt);const t=T(),S=ST.jevil;
      dmg(f,e,Math.round(b.dmg*jS(f)),{snd:1});
      if(!b.pierce){bl.splice(i,1);break;}}}}
   if(f.jmv){const m=f.jmv,u=cl((t-m.t0)/m.d,0,1),e=u*u*(3-2*u);f.x=m.x0+(m.x1-m.x0)*e;f.y=m.y0+(m.y1-m.y0)*e;f.vx=f.vy=0;if(u>=1){const q=E.fit(f.x,f.y,f.r);f.x=q[0];f.y=q[1];f.jmv=null;}}
-  if(!f.kb&&!E.dom)f.vx=f.vy=0;
   if(f.jfin&&!f.domActive&&!E.dom&&f.jhd){f.jhd=0;f.untg=0;f.invT=0;}   /* visible and hittable again once the domain is over */
   if(f.dying)continue;
   const fr=f.hp/f.mx,ph=f.jph||1;
