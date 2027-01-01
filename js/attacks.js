@@ -3488,8 +3488,11 @@ function gmTickBl(f,dt,t){const bl=gBl(f),hr=ST.gms.bHr;
   if(b.m==='rest'){const s=gSlot(f,i),k=Math.min(1,dt*10);b.x+=(s.x-b.x)*k;b.y+=(s.y-b.y)*k;b.a+=angD(b.a,s.a)*k;b.act=0;}
   else if(b.m==='tw'){const w=b.tw,u=cl((t-w.t0)/w.d,0,1),e=u*u*(3-2*u);b.x=w.x0+(w.x1-w.x0)*e;b.y=w.y0+(w.y1-w.y0)*e;b.a=b.a*0+ (w.a0+w.da*e);if(u>=1)b.m=w.next;}
   else if(b.m==='hov'){const tg=b.tg;if(gLive(tg))b.x+=(tg.x+b.off-b.x)*Math.min(1,dt*9);if(t>=b.rel)bFire(b,0,b.spd);}
+  else if(b.m==='stuck'){if(t>=b.until){const s=gSlot(f,i);bGo(b,s.x,s.y,s.a,.3,'rest');}}
   else if(b.m==='vel'){b.x+=b.vx*dt;b.y+=b.vy*dt;const M=150;
    for(const e of foes(f)){if(!gLive(e)||b.hit.has(e))continue;const c=Math.cos(b.a),s=Math.sin(b.a),h=b.L*b.sc*.5;if(gSeg(e.x,e.y,b.x-c*h,b.y-s*h,b.x+c*h,b.y+s*h)<=hr+e.r*.7){b.hit.add(e);dmg(f,e,ST.gms.bDmg,{snd:1});burst(e.x,e.y,6,['#fff',GB],220,3,0,.35);}}
+   {const c=Math.cos(b.a),s=Math.sin(b.a),h=b.L*b.sc*.5,tx=b.x+c*h,ty=b.y+s*h;   /* the tip digs into the wall or floor */
+    if(tx<AR.x||tx>AR.x+AR.w||ty<AR.y||ty>AR.y+AR.h){b.m='stuck';b.act=0;b.vx=b.vy=0;b.until=t+.45;b.x+=c*10;b.y+=s*10;burst(cl(tx,AR.x,AR.x+AR.w),cl(ty,AR.y,AR.y+AR.h),6,['#fff',GB],200,3,0,.3);shl(2);return;}}
    if(b.x<AR.x-M||b.x>AR.x+AR.w+M||b.y<AR.y-M||b.y>AR.y+AR.h+M){const s=gSlot(f,i);bGo(b,s.x,s.y,s.a,.22,'rest');}}});}
 /* ---- helpers ---- */
 const gmFar=(f,away)=>{const S=ST.gms,mn=S.mvMin;let best=null,bs=-1;for(let i=0;i<40;i++){const x=AR.x+f.r+10+rnd()*(AR.w-2*f.r-20),y=AR.y+f.r+10+rnd()*(AR.h-2*f.r-20),d=Math.hypot(x-f.x,y-f.y);if(d<mn)continue;let sc=rnd();if(away){const e=eN(f);if(e)sc=Math.hypot(x-e.x,y-e.y)+rnd()*60;}if(sc>bs){bs=sc;best=[x,y];}}
@@ -3499,13 +3502,13 @@ const eT=(f,tg)=>(tg&&gLive(tg))?tg:(eN(f)||tg);
 const lanes=(n=4)=>{const a=[];for(let i=0;i<n;i++)a.push(AR.y+AR.h*(.5+i)/n);return a;};
 const pick3=()=>{const l=lanes(4),gp=(rnd()*4)|0;return l.filter((_,i)=>i!==gp);};
 /* ---- Blade Flurry / Walls / Rain ---- */
-function gmV(f,e){const S=ST.gms,bl=gBl(f);for(let j=0;j<3;j++){const b=bl[j];if(b.m!=='rest'&&b.m!=='hold')continue;bGo(b,e.x+(j-1)*64,AR.y+24,Math.PI/2,.12,'hov');b.tg=e;b.off=(j-1)*64;b.rel=T()+.12+S.flHover;b.spd=S.flSp;}(E.so='gms',whoosh());}
-function gmH(f,dir){const S=ST.gms,bl=gBl(f),ys=pick3();for(let j=0;j<3;j++){const b=bl[3+j];if(b.m!=='rest'&&b.m!=='hold')continue;const y=ys[j];bGo(b,dir>0?AR.x+16:AR.x+AR.w-16,y,dir>0?0:Math.PI,.14,'hold');schedF(f,.14+S.flHover,()=>bFire(b,dir*S.flSp,0));}(E.so='gms',whoosh());}
+function gmV(f,e){const S=ST.gms,bl=gBl(f);for(let j=0;j<3;j++){const b=bl[j];if(b.m!=='rest'&&b.m!=='hold')continue;bGo(b,e.x+(j-1)*64,AR.y+24,Math.PI/2,.18,'hov');b.tg=e;b.off=(j-1)*64;b.rel=T()+.18+S.flHover;b.spd=S.flSp;}(E.so='gms',whoosh());}
+function gmH(f,dir){const S=ST.gms,bl=gBl(f),ys=pick3();for(let j=0;j<3;j++){const b=bl[3+j];if(b.m!=='rest'&&b.m!=='hold')continue;const y=ys[j];bGo(b,dir>0?AR.x+16:AR.x+AR.w-16,y,dir>0?0:Math.PI,.2,'hold');schedF(f,.2+S.flHover,()=>bFire(b,dir*S.flSp,0));}(E.so='gms',whoosh());}
 function gmFlurry(f,tg){const S=ST.gms,ph=f.gph||1,seq=['v','h'];if(ph>=3&&rnd()>.22)seq.push('v');let d=0;const dir=rnd()<.5?1:-1;
  seq.forEach(w=>{schedF(f,d,()=>{if(!gOk(f))return;if(w==='v')gmV(f,eT(f,tg));else gmH(f,dir);});d+=S.flWave*(.75+rnd()*.6);});}
-function gmWalls(f,tg){const S=ST.gms,bl=gBl(f);for(const side of [0,1]){const ys=pick3();for(let j=0;j<3;j++){const b=bl[side*3+j];if(b.m!=='rest'&&b.m!=='hold')continue;bGo(b,side?AR.x+AR.w-14:AR.x+14,ys[j],side?Math.PI:0,.16,'hold');schedF(f,.16+S.wlHover,()=>bFire(b,(side?-1:1)*S.wlSp,0));}}(E.so='gms',whoosh());}
+function gmWalls(f,tg){const S=ST.gms,bl=gBl(f);for(const side of [0,1]){const ys=pick3();for(let j=0;j<3;j++){const b=bl[side*3+j];if(b.m!=='rest'&&b.m!=='hold')continue;bGo(b,side?AR.x+AR.w-14:AR.x+14,ys[j],side?Math.PI:0,.24,'hold');schedF(f,.24+S.wlHover,()=>bFire(b,(side?-1:1)*S.wlSp,0));}}(E.so='gms',whoosh());}
 function gmRain(f){const S=ST.gms,bl=gBl(f),xs=[];for(let tries=0;xs.length<6&&tries<200;tries++){const x=AR.x+20+rnd()*(AR.w-40);if(xs.every(q=>Math.abs(q-x)>46))xs.push(x);}while(xs.length<6)xs.push(AR.x+20+rnd()*(AR.w-40));
- bl.forEach((b,i)=>{if(b.m!=='rest'&&b.m!=='hold')return;bGo(b,xs[i],AR.y+20,Math.PI/2,.18,'hold');schedF(f,.18+S.rnHover,()=>bFire(b,0,S.rnSp));});(E.so='gms',whoosh());}
+ bl.forEach((b,i)=>{if(b.m!=='rest'&&b.m!=='hold')return;bGo(b,xs[i],AR.y+20,Math.PI/2,.26,'hold');schedF(f,.26+S.rnHover,()=>bFire(b,0,S.rnSp));});(E.so='gms',whoosh());}
 /* ---- Claw Swipe (dash + slash, then Blade Rain) and Glide ---- */
 function gmSwipe(f,tg){const S=ST.gms,[x1,y1]=gmFar(f,0),a=Math.atan2(y1-f.y,x1-f.x),BR=S.swR;(E.so='gms',whoosh());
  f.gpull={a,t0:T(),d:S.swWind};   /* no indicator: she draws back, dashes, then a white claw arc (like Grimm's dash uppercut, smaller) */
@@ -3520,7 +3523,7 @@ function gmGlide(f){const S=ST.gms,[x1,y1]=gmFar(f,1),d=S.glN*S.glInt;(E.so='gms
 function gmPerim(){const s=(rnd()*4)|0,u=rnd();return s===0?[AR.x+u*AR.w,AR.y]:s===1?[AR.x+AR.w,AR.y+u*AR.h]:s===2?[AR.x+u*AR.w,AR.y+AR.h]:[AR.x,AR.y+u*AR.h];}
 function gmLines(f,e0){const S=ST.gms,big=AR.w>700||AR.h>700,cx=big?f.x:CX(),cy=big?f.y:CY(),rho=big?240:Math.min(AR.w,AR.h)*.22,L=Math.hypot(AR.w,AR.h),ln=[];
  if(e0){const an=rnd()*3.14159;ln.push([e0.x-Math.cos(an)*L,e0.y-Math.sin(an)*L,e0.x+Math.cos(an)*L,e0.y+Math.sin(an)*L]);}   /* one strand always crosses where the enemy stands */
- while(ln.length<S.wbN){if(rnd()<.8){const px=cx+(rnd()*2-1)*rho,py=cy+(rnd()*2-1)*rho,an=rnd()*3.14159;ln.push([px-Math.cos(an)*L,py-Math.sin(an)*L,px+Math.cos(an)*L,py+Math.sin(an)*L]);}else{let a=gmPerim(),b=gmPerim();while(Math.hypot(a[0]-b[0],a[1]-b[1])<200)b=gmPerim();ln.push([a[0],a[1],b[0],b[1]]);}}
+ const NL=LONG?S.wbN:Math.round(S.wbN/2);while(ln.length<NL){if(rnd()<.8){const px=cx+(rnd()*2-1)*rho,py=cy+(rnd()*2-1)*rho,an=rnd()*3.14159;ln.push([px-Math.cos(an)*L,py-Math.sin(an)*L,px+Math.cos(an)*L,py+Math.sin(an)*L]);}else{let a=gmPerim(),b=gmPerim();while(Math.hypot(a[0]-b[0],a[1]-b[1])<200)b=gmPerim();ln.push([a[0],a[1],b[0],b[1]]);}}
  return ln;}
 function webRun(f,tg,rep){const S=ST.gms;(E.so='gms',thud());shl(6);ring(f.x,f.y,f.r*3.5,'#fff',.6);ring(f.x,f.y,f.r*5.5,GB,.7);
  const ln=gmLines(f,eT(f,tg)),tel=S.wbTel;
@@ -3550,7 +3553,7 @@ E.gmsGo=(f,D)=>{const S=ST.gms,vic=[...D.inside].filter(v=>!v.dead&&!v.dying),N=
 E.silh=f=>{const D=E.dom;return !!(D&&D.kind==='gms'&&D.ph==='active'&&(D.inside.has(f)||f===D.f));};
 E.silTxt=f=>{if(E.noHp&&E.noHp(f))return;const str=E.fmt(f.hp);txt(str,f.x,f.y+2,Math.round(Math.min(f.r*.47,f.r*1.7/str.length)),'#000000','center');};
 /* ---- Debris Rain: thick random columns (a third of the arena in total, a column's width between them) that hurt over time ---- */
-function gmCols(){const A=AR.w,n=2+((rnd()*3)|0),w=A/(3*n),extra=A-n*w-(n-1)*w,q=[];let sum=0;for(let i=0;i<=n;i++){q.push(rnd()+.05);sum+=q[i-0];}
+function gmCols(){const A=AR.w,n=1+((rnd()*2)|0),w=A/(3*n),extra=A-n*w-(n-1)*w,q=[];let sum=0;for(let i=0;i<=n;i++){q.push(rnd()+.05);sum+=q[i-0];}
  const gaps=q.map(v=>v/sum*extra);let x=AR.x+gaps[0];const cols=[];for(let i=0;i<n;i++){cols.push([x,x+w]);x+=w+w+gaps[i+1]-(i===n-1?w:0);}return cols;}
 function gmDebris(f,tel,dur){const S=ST.gms,cols=gmCols(),tot=tel+dur+.5,rocks=[],nr=Math.round(dur*7*cols.length);
  for(let i=0;i<nr;i++){const c=cols[(rnd()*cols.length)|0];rocks.push({x:c[0]+rnd()*(c[1]-c[0]),ts:tel+rnd()*dur,sz:4+rnd()*rnd()*26,sp:650+rnd()*600,ly:AR.y+30+rnd()*(AR.h-50),rt:rnd()*6,sh:rnd()*6});}
@@ -3583,17 +3586,17 @@ function gmFake(f){const S=ST.gms;f.gen++;bRest(f);f.gmv=null;f.gNx=null;f.fk=1;
 const GN={flurry:'BLADE FLURRY',walls:'BLADE WALLS',rain:'BLADE RAIN',web:'SILK WEB',debris:'DEBRIS RAIN',spike:'SPIKE PULL',swipe:'CLAW SWIPE',glide:'GLIDE'};
 const gGap=f=>{const S=ST.gms,ph=f.gph||1;return S.gap*(ph>=5?S.gm5:ph>=4?S.gm4:ph>=3?S.gm3:ph>=2?S.gm2:1);};
 const gDur={flurry:s=>s.flWave*3+1.5,walls:s=>s.wlHover+.5+AR.w/s.wlSp+.7,rain:s=>s.rnHover+.45+AR.h/s.rnSp+.8,swipe:s=>s.swWind+s.swDash+s.rnHover+.45+AR.h/s.rnSp+.8,glide:s=>s.glN*(s.glInt+.1)+.3,web:s=>s.wbShr+s.wbTel+.7,debris:s=>s.dbTel+s.dbDur+.3+s.rnHover+.45+AR.h/s.rnSp+.8,spike:s=>s.spTel+.028*20+1};
-const gFn={flurry:gmFlurry,walls:gmWalls,rain:(f)=>gmRain(f),swipe:gmSwipe,glide:(f)=>gmGlide(f),web:gmWeb,debris:gmDebrisAtk,spike:gmSpike};
+const gFn={flurry:gmFlurry,walls:gmWalls,rain:(f)=>gmRain(f),swipe:gmSwipe,glide:(f)=>gmGlide(f),web:gmWeb,debris:gmDebrisAtk};
 function gmPick(f){const S=ST.gms,ph=f.gph||1;let k;
  if(f.gTurn==='mv'){k=(f.gAlt=!f.gAlt)?'swipe':'glide';f.gTurn='atk';}
- else{const pool=['flurry','walls','rain'];if(ph>=4)pool.push('debris');if(ph>=5)pool.push('spike');
+ else{const pool=['flurry','walls','rain'];if(ph>=4)pool.push('debris');
   if(ph>=2&&(f.gBc||0)>=S.wbEvery){k='web';f.gBc=0;}
   else{const p=pool.filter(x=>x!==f.gLast);k=(p.length?p:pool)[(rnd()*(p.length||pool.length))|0];if(k==='flurry'||k==='walls'||k==='rain')f.gBc=(f.gBc||0)+1;}
   f.gLast=k;f.gTurn='mv';}
  const dur=gDur[k](S),mv=k==='swipe'||k==='glide';
  return[GN[k],(f2,tg)=>{f2.gNx=null;f2.next=T()+Math.max(mv?.25:gGap(f2),dur+.15);gFn[k](f2,tg);},dur];}
 const _sqG=E.seq;E.seq=f=>{if(f.id!=='gms'||f.minion)return _sqG(f);if(!f.gNx)f.gNx=gmPick(f);return[f.gNx];};
-IMPL.gms={flurry:[gmFlurry,gDur.flurry],walls:[gmWalls,gDur.walls],rain:[(f)=>gmRain(f),gDur.rain],swipe:[gmSwipe,gDur.swipe],glide:[(f)=>gmGlide(f),gDur.glide],web:[gmWeb,gDur.web],debris:[gmDebrisAtk,gDur.debris],spike:[gmSpike,gDur.spike]};
+IMPL.gms={flurry:[gmFlurry,gDur.flurry],walls:[gmWalls,gDur.walls],rain:[(f)=>gmRain(f),gDur.rain],swipe:[gmSwipe,gDur.swipe],glide:[(f)=>gmGlide(f),gDur.glide],web:[gmWeb,gDur.web],debris:[gmDebrisAtk,gDur.debris]};
 /* ---- look ---- */
 L.gms=f=>{const r=f.r,t=T(),sk=f.sink||0;
  if(f.fk||sk>0){g.save();g.globalAlpha=Math.max(f.fk?1:sk,.0);g.fillStyle='#000';g.strokeStyle=GB;g.lineWidth=4;g.beginPath();g.ellipse(f.x,f.y+r*.55,r*1.25,r*.55,0,0,7);g.fill();g.stroke();g.restore();}
