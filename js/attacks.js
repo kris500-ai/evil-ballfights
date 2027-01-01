@@ -3465,7 +3465,7 @@ const _tkSb=E.tick;E.tick=dt=>{_tkSb(dt);const t=T(),S=ST.stickbug,N=ST.snymph;
 /* ===== GRAND MOTHER SILK (V57) ===== */
 {const shl=n=>sh(Math.max(1,Math.round(n*.4)));const GB='#A88E6A',GD='#5d4a33',GL='#efe6d2';FEWPH.gms=1;
 const gSeg=(px,py,x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1,q=cl(((px-x1)*dx+(py-y1)*dy)/l2,0,1);return Math.hypot(px-x1-dx*q,py-y1-dy*q);};
-const gLive=e=>e&&!e.dead&&!e.dying&&!e.hid&&!(e.minion&&e.id!=='tball');
+const gLive=e=>e&&!e.dead&&!e.dying&&!e.hid;   /* minions (skeletons, nymphs, ...) are hit too */
 const gOk=f=>f&&!f.dead&&!f.dying;
 const CX=()=>AR.x+AR.w/2,CY=()=>AR.y+AR.h/2;
 const angD=(a,b)=>((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
@@ -3530,7 +3530,7 @@ function webRun(f,tg,rep){const S=ST.gms;(E.so='gms',thud());shl(6);ring(f.x,f.y
  fx({k:'gwb',dur:S.wbShr+tel+.5,draw:(g,k)=>{const el=k*(S.wbShr+tel+.5)-S.wbShr;if(el<0)return;g.save();g.lineCap='round';
    for(const l of ln){if(el<tel){const p=el/tel;g.globalAlpha=.25+.55*p;g.strokeStyle='#fff';g.shadowColor='#ffe0b8';g.shadowBlur=8+10*Math.abs(Math.sin(el*12));g.lineWidth=2+1.5*Math.sin(el*16)**2;g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(l[2],l[3]);g.stroke();}
     else{const q=Math.max(0,1-(el-tel)/.5);g.globalAlpha=q;g.strokeStyle='#fff';g.shadowColor='#ffe0b8';g.shadowBlur=22;g.lineWidth=4+10*q;g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(l[2],l[3]);g.stroke();}}g.restore();}});
- schedF(f,S.wbShr+tel,()=>{if(!gOk(f))return;(E.so='gms',whoosh());shl(7);const caught=foes(f).filter(e=>gLive(e)&&ln.some(l=>gSeg(e.x,e.y,l[0],l[1],l[2],l[3])<=S.wbW+e.r*.6));
+ schedF(f,S.wbShr+tel,()=>{if(!gOk(f))return;(E.so='gms',whoosh());shl(7);const caught=foes(f).filter(e=>gLive(e)&&!e.minion&&ln.some(l=>gSeg(e.x,e.y,l[0],l[1],l[2],l[3])<=S.wbW+e.r*.6));
   if(caught.length&&!E.dom){f.webRep=rep?1:0;gmDomain(f,caught);}else if(rep)schedF(f,.45,()=>{if(gOk(f))webRun(f,tg,0);});});}
 function gmWeb(f,tg){const S=ST.gms,ph=f.gph||1;f.frz=Math.max(f.frz,T()+(S.wbShr+S.wbTel+.7)*(ph>=3?2:1));webRun(f,tg,ph>=3);}
 function gmDomain(f,caught){const S=ST.gms,n=caught.length;f.vx=f.vy=0;bRest(f);
