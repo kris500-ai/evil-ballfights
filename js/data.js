@@ -942,7 +942,7 @@ SECTIONS.push({id:'jevil',title:'Jevil',char:true,name:'Jevil',fill:'#A6BDD0',li
  ['gm2','Phase 2: attack gap multiplier',0.9,'multiplier'],['gm3','Phase 3: attack gap multiplier',0.8,'multiplier'],['gm4','Phase 4: attack gap multiplier',0.7,'multiplier'],['gm5','Phase 5: attack gap multiplier',0.6,'multiplier'],['atkUp','Phase 5: damage increase per attack',0.05,'fraction'],['atkMax','Phase 5: most damage increase',0.5,'fraction'],['chW','Phase 5: how much more likely Chaos Bomb is',3,'multiplier'],
  ['dSp','Spade bullet damage',27,'damage'],['dHt','Heart bullet damage',27,'damage'],['dCl','Club bullet damage',27,'damage'],['dDi','Diamond bullet damage',31,'damage'],['dSc','Scythe damage',36,'damage'],['dCa','Carousel animal damage',22,'damage'],['dRed','Big red scythe damage',70,'damage'],
  ['fsN','Five-Spade: volleys',6,'count'],['fsInt','Five-Spade: time between volleys',0.66,'seconds'],['fsSp','Five-Spade: speed',400,'px/s'],['fsSpread','Five-Spade: spread between spades',0.17,'radians'],
- ['spN','Spade Spiral: spades',10,'count'],['spInt','Spade Spiral: time between spades',0.16,'seconds'],['spSp','Spade Spiral: speed',460,'px/s'],['spR','Spade Spiral: spade size',44,'radius px'],['sp2Mul','Spade Spiral II: more spades, faster (multiplier)',1.4,'multiplier'],
+ ['spN','Spade Spiral: spades',10,'count'],['spInt','Spade Spiral: time between spades',0.16,'seconds'],['spSp','Spade Spiral: speed',460,'px/s'],['spR','Spade Spiral: spade size',33,'radius px'],['sp2Mul','Spade Spiral II: more spades, faster (multiplier)',1.4,'multiplier'],
  ['hbN','Heart Bombs: bombs',6,'count'],['hbInt','Heart Bombs: time between bombs',0.75,'seconds'],['bmSp','All bombs: fall speed',260,'px/s'],['hbSp','Heart Bombs: heart speed',238,'px/s'],['hbRad','Heart Bombs: size of the heart square',30,'radius px'],
  ['scN','Spinning Scythes: scythes',4,'count'],['scDur','Spinning Scythes: duration',4.5,'seconds'],['scRot','Spinning Scythes: spin speed',1.6,'radians/s'],['scRad','Spinning Scythes: closest approach to the middle',40,'px'],['rsTel','Spinning Scythes II: red scythe warning',0.7,'seconds'],['rsSp','Spinning Scythes II: red scythe speed',1100,'px/s'],
  ['caRows','Carousel: animals per column',3,'count'],['caDur','Carousel: how long columns keep coming',4.5,'seconds'],['caColInt','Carousel: time between columns',0.55,'seconds'],['caSp','Carousel: speed',320,'px/s'],['caGap','Carousel: gap between animals',130,'px'],['caAmp','Carousel: how far they bob',12,'px'],
@@ -1417,7 +1417,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V58.2';
+const VERSION='V58.3';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

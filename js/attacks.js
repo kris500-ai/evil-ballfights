@@ -3663,7 +3663,7 @@ function jClubB(f){const S=ST.jevil;for(let i=0;i<S.cbN;i++)schedF(f,.2+i*S.cbIn
 function jSpadeB(f){const S=ST.jevil;for(let i=0;i<S.sbN;i++)schedF(f,.2+i*S.sbInt,()=>{if(!jOk(f))return;jBomb(f,'spade',jBX(),jBY(),(x,y)=>jFan(f,x,y,'spade',10,6.2832/10,S.sbSp,S.dSp,rnd()*6.283,30));});}
 function jDiam(f,slow){const S=ST.jevil,int=slow?S.dr2Int:S.drInt,sp=slow?S.dr2Sp:S.drSp,n=Math.floor(S.drDur/int);for(let i=0;i<n;i++)schedF(f,.2+i*int,()=>{if(!jOk(f))return;jb(f,{k:'dia',x:AR.x+14+rnd()*(AR.w-28),y:AR.y+AR.h+20,vy:-sp,r:13,dmg:S.dDi,life:5});});}
 function jThreeClub(f){const S=ST.jevil;for(let c=0;c<S.tcN;c++)schedF(f,.1+c*S.tcSpawn,()=>{if(!jOk(f))return;const s=(rnd()*4)|0,u=.12+rnd()*.76,x=s===0||s===2?AR.x+AR.w*u:s===1?AR.x+AR.w-24:AR.x+24,y=s===0?AR.y+24:s===2?AR.y+AR.h-24:AR.y+AR.h*u,t0=T(),fi=.35,sh=fi+S.tcBursts*S.tcGap+.1,tot=sh+.45;
-  jb(f,{k:'clubt',x,y,r:26,ghost:1,al:0,life:tot+.1,upd:(b,dt,t2)=>{const a=t2-t0;b.al=a<fi?a/fi:a>sh?Math.max(0,1-(a-sh)/.45):1;if(a>tot)return false;}});
+  jb(f,{k:'clubt',x,y,r:26,ghost:1,al:0,life:tot+.1,upd:(b,dt,t2)=>{const a=t2-t0;b.al=a<fi?a/fi:a>sh?Math.max(0,1-(a-sh)/.45):1;if(a<sh)b.rot=jAim(f,x,y)+HP;if(a>tot)return false;}});
   for(let k=0;k<S.tcBursts;k++)schedF(f,fi+k*S.tcGap,()=>{if(!jOk(f))return;(E.so='jevil',whoosh());jFan(f,x,y,'club3',3,.3,S.tcSp,S.dCl,jAim(f,x,y),S.tcR);});});}
 /* ---- phase 4 ---- */
 function jToss(f){const S=ST.jevil;for(let i=0;i<S.tsN;i++)schedF(f,.2+i*S.tsInt,()=>{if(!jOk(f))return;const x=rnd()<.5?AR.x+30+rnd()*80:AR.x+AR.w-30-rnd()*80,y=AR.y+40+rnd()*(AR.h-80);jTp(f,x,y);const a=jAim(f,f.x,f.y);jb(f,{k:'dia',x:f.x,y:f.y,r:14,dmg:S.dDi,vx:Math.cos(a)*S.tsSp,vy:Math.sin(a)*S.tsSp,rot:a+HP,life:4});});}
@@ -3682,7 +3682,7 @@ E.jevGo=(f,D)=>{const S=ST.jevil,t0=T(),rr=LONG?S.domR*.75:1e5,x0=Math.max(AR.x,
 function schedF2(d,fn){sched(d,()=>{if(!E.dom||E.dom.kind!=='jevil')return;fn();});}
 function jFall(f,x,y0,y1){const S=ST.jevil,W=S.fcW,t0=T();(E.so='jevil',whoosh());
  jb(f,{k:'tele',x,y:y0,w:W,h:y1-y0,ghost:1,life:S.fcTel+.1,upd:(b,dt,t)=>{if(t-t0>S.fcTel)return false;}});
- schedF2(S.fcTel,()=>{jb(f,{k:'fall',x,y:y0-W*3,w:W,r:W*.5,life:4,ghost:1,hit:new Set(),upd:(b,dt,t)=>{b.y+=S.fcSp*dt;b.rot=(b.rot||0)+dt*11;for(const e of foes(f)){if(!jLive(e)||b.hit.has(e))continue;if(Math.abs(e.x-b.x)<W/2+e.r*.6&&e.y<b.y+20&&e.y>b.y-W*3){b.hit.add(e);dmg(f,e,Math.round(S.fcDmg*jS(f)),{snd:1,noifr:1});}}
+ schedF2(S.fcTel,()=>{jb(f,{k:'fall',rot:rnd()*6.283,x,y:y0-W*3,w:W,r:W*.5,life:4,ghost:1,hit:new Set(),upd:(b,dt,t)=>{b.y+=S.fcSp*dt;b.rot=(b.rot||0)+dt*11;for(const e of foes(f)){if(!jLive(e)||b.hit.has(e))continue;if(Math.abs(e.x-b.x)<W/2+e.r*.6&&e.y<b.y+20&&e.y>b.y-W*3){b.hit.add(e);dmg(f,e,Math.round(S.fcDmg*jS(f)),{snd:1,noifr:1});}}
    if(b.y>=y1-10){jFlash(f,b.x,y1-6,W*.8);(E.so='jevil',thud());const tl=T();
     jb(f,{k:'pillar',x:b.x,y:y0,w:W,h:y1-y0,ghost:1,life:S.plDur+.2,nx:0,upd:(p,dt2,t2)=>{const u=t2-tl;if(u>S.plDur)return false;p.al=Math.min(1,(S.plDur-u)/.5,u/.08+.01);if(t2>=p.nx){p.nx=t2+.2;for(const e of foes(f)){if(jLive(e)&&Math.abs(e.x-p.x)<W/2+e.r*.6)dmg(f,e,Math.round(S.plDps*.2*jS(f)),{snd:0,noifr:1});}}}});return false;}}});});}
 /* the giant Devilsknife: falls slowly to almost the bottom, then bursts into a white ellipse that fills the domain and shatters */
@@ -3737,7 +3737,7 @@ function jDraw(g,f){const bl=f.jb;if(!bl)return;const t=T();
   else if(k==='bomb'){g.fillStyle='#fff';g.strokeStyle='#888';g.lineWidth=2;g.beginPath();for(let i=0;i<8;i++){const a=i*.7854+.3927;g.lineTo(Math.cos(a)*b.r*1.1,Math.sin(a)*b.r*1.1);}g.closePath();g.fill();g.stroke();g.fillStyle=JC[b.suit];g.scale(.55,.55);jShape(g,b.suit,b.r);g.fill();}
   else if(k==='scy'||k==='big'){g.rotate(b.rot||0);jScy(g,b.r*1.15,k==='big'?'#ff3030':'#dfe5f0');}
   else if(k==='horse'||k==='duck'){jAnimal(g,k,b.r*1.1);}
-  else if(k==='clubt'){g.strokeStyle=JC.clubt;g.lineWidth=3;jShape(g,'clubt',b.r);g.stroke();}
+  else if(k==='clubt'){g.rotate(b.rot||0);g.strokeStyle=JC.clubt;g.lineWidth=3;jShape(g,'clubt',b.r);g.stroke();}
   else{g.rotate(b.rot||0);g.fillStyle=JC[k]||'#fff';g.strokeStyle='#fff';g.lineWidth=2;jShape(g,k,b.r);g.fill();if(k!=='club3')g.stroke();}
   g.restore();}
  for(const b of bl){const k=b.k;
