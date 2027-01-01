@@ -449,7 +449,7 @@ function draw(){
  for(const f of FX)if(f.top)drawFx(f);
  for(const f of FX)if(f.k==='txt')drawFx(f);
  if(E.domMask)E.domMask(g);   /* during a domain everything outside the black circle is hidden */
- g.restore();if(!(E.gmsDom&&E.gmsDom())){g.lineWidth=LONG?5:3;g.strokeStyle='#fff';E.arPath(g);g.stroke();}
+ g.restore();g.lineWidth=LONG?5:3;g.strokeStyle='#fff';E.arPath(g);g.stroke();
  if(foc){g.restore();hud(focCur());}else{if(zf>1)g.restore();hud();}
  if(!Sfx.live())txt('CLICK OR PRESS ANY KEY FOR SOUND',CW/2,14,8,'#777','center');
  if(ZOM&&E.zHud)E.zHud(g);if((EGG||TMR)&&E.mHud)E.mHud(g);
