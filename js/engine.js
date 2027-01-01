@@ -445,7 +445,7 @@ function draw(){
  for(const f of FX)if(f.k!=='spr'&&f.k!=='txt'&&f.k!=='shatter'&&!f.top&&!f.low)drawFx(f);
  for(const p of PT){const k=(t-p.t)/p.l;g.save();g.globalAlpha=1-k*k;g.translate(p.x,p.y);g.rotate(p.r+k*4);g.fillStyle=p.c;g.fillRect(-p.s/2,-p.s/2,p.s,p.s);g.restore();}
  for(const f of FX)if(f.k==='spr')drawSpr(f);
- drawClones();for(const f of F)drawF(f);
+ drawClones();for(const f of F){const sil=E.silh&&E.silh(f);if(sil)g.filter='brightness(0) invert(1)';drawF(f);if(sil){g.filter='none';E.silTxt(f);}}   /* Silk Web domain: white silhouettes with black health text */
  for(const f of FX)if(f.top)drawFx(f);
  for(const f of FX)if(f.k==='txt')drawFx(f);
  if(E.domMask)E.domMask(g);   /* during a domain everything outside the black circle is hidden */
