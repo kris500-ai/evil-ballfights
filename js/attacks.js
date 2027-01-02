@@ -3820,6 +3820,7 @@ function fSlam(f,e0){const S=ST.frostmaw,t0=fTg(f,e0);if(!t0)return;const a=fAng
   f.frz=Math.max(f.frz,T()+S.smStill);f.vx=f.vy=0;});}   /* stays put for a moment after slamming */
 /* ---- 5. roar: blasts every enemy back into a wall (Flying) ---- */
 function fRoar(f){const S=ST.frostmaw;f.frz=Math.max(f.frz,T()+S.roTel+.5);f.vx=f.vy=0;f.roD=T()+S.roTel;(E.so='frostmaw',whoosh());
+ for(let i=0;i<6;i++)schedF(f,i*.32,()=>{const R=f.r*(3+i*1.5);ring(f.x,f.y,R,i%2?'#bfe9ff':'#ffffff',.7);ring(f.x,f.y,R*.55,'#8fd3ff',.55);sh(8);});   /* like the Ender Dragon roar: stands still while shockwaves roll out */
  fx({k:'fro',low:1,dur:S.roTel+.6,draw:(g,k)=>{if(!fOk(f))return;const tt=S.roTel/(S.roTel+.6);g.save();g.translate(f.x,f.y);g.strokeStyle='#ffffff';
    if(k<tt){const q=k/tt;for(let j=0;j<3;j++){const u=(q*1.3+j/3)%1;g.globalAlpha=.6*u*(1-q*.3);g.lineWidth=3;g.beginPath();g.arc(0,0,f.r*(3.2-u*2.4),0,7);g.stroke();}}
    else{const q=(k-tt)/(1-tt);for(let j=0;j<3;j++){const u=Math.max(0,q*1.2-j*.12);g.globalAlpha=(1-Math.min(1,u))*.85;g.lineWidth=12*(1-Math.min(1,u));g.beginPath();g.arc(0,0,f.r+u*900,0,7);g.stroke();}}
