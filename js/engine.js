@@ -150,7 +150,8 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(src&&src.noAtk>t&&src!==tg)return false;
  if(tg.pl&&E.soulParry&&E.soulParry(tg,src,n,o))return false;   /* the Soul's parry */
  if(tg.perch>t&&E.hh&&E.hh.r>0&&!o.sure&&E.dShield&&E.dShield(tg,E.hh))return false;   /* Ender Dragon: perched, ranged projectiles are deflected */
  if(tg.fwHide>t)return false;   /* Flowery invisible in Jarona Delta: nothing can touch her */
- if(!o.sure&&(tg.hid||tg.invT>t))return false;   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
+ if(!o.sure&&(tg.hid||tg.invT>t))return false;
+ if(tg.id==='wrought'&&!(tg.wvul>t)){E.wrBlock(tg,src);return false;}   /* Wroughtnaut negates all damage unless its axe is stuck */   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
  if(tg.bub&&!o.sure&&E.pBub){E.pBub(tg,n);return false;}   /* Plasmidia's bubble takes the hit instead */
  if(tg.id==='sans'&&t<tg.ifr&&!o.sure&&!inVoid(tg))return false;   /* immunity frames after a dash */
  if(tg.id==='frieren'&&!o.tru&&E.frDef&&E.frDef(tg,src,n,o))return false;
@@ -174,6 +175,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(src&&src.noAtk>t&&src!==tg)return false;
  {const sf=src&&(src.own||src.root||src.owner||src);if(sf&&ST[sf.id]&&ST[sf.id].dmul)n*=ST[sf.id].dmul;if(sf&&sf.id==='zmart'&&sf.brk)n*=ST.zmart.brMul;if(sf&&sf.id==='radiance'&&sf.ph2)n*=ST.radiance.p2Mul;if(sf&&sf.wkN>0&&sf.wkT>t){n*=sf.wkn;sf.wkN--;}}   /* Flowery's Prism Blow: weakened hits */   /* Kaizo Knight: configurable damage multiplier */
  if(tg.pdr&&t<tg.pdr&&ST[tg.id]&&ST[tg.id].pfDR)n*=1-ST[tg.id].pfDR/100;   /* Grimm: damage reduction while puffed up */
  if(tg.id==='soul'&&tg.ym&&ST.soul.yVuln)n*=ST.soul.yVuln;   /* Yellow Soul: optional extra damage taken */
+ if(tg.id==='wrought'&&tg.wvul>t)n=Math.min(ST.wrought.wCap,n*ST.wrought.wMul);   /* vulnerable: takes multiplied damage, capped per hit */
  if(ST[tg.id]&&ST[tg.id].dr)n*=1-ST[tg.id].dr/100;if(tg.id==='stickbug'&&tg.sbDR)n*=1-ST.stickbug.dtDR/100;if(tg.jst&&tg.id==='lance')n*=1-ST.lance.jdr/100;if(tg.id==='asriel'&&tg.as2)n*=1-ST.asriel.p2dr/100;   /* Asriel's second phase: heavy damage resistance */   /* innate damage reduction (Knight) */
  if((tg.id==='assbear'||tg.id==='cybear')&&n>0)n=ST[tg.id].flat;   /* bears take a flat amount per hit */
  let kzb=0;if(tg.id==='kaizo'&&!o.tru&&!tg.dying&&ST.kaizo.blkN>0){const K=ST.kaizo;   /* Kaizo Knight block: some hits normally, then the next few at a high damage reduction */

@@ -40,7 +40,8 @@ function audio(root){
   det.append(cd);}
  root.append(det);}
 const LOG=[
-['V59.3',['Frostmaw: Roar only knocks back enemies within about the small arena radius (matters for longforms only)']],
+['V60',['New character: Wroughtnaut (Minecraft). Negates all damage (cyan -0 with the Kaizo Knight block sound) except while its axe is stuck after Axe Slam, when it takes 5x damage capped at 500 per hit','Attacks: Axe Swing (double below half health, triple with a spin below 25%), Axe Slam, Stomp','Holds its double-bladed axe across its front']],
+ ['V59.3',['Frostmaw: Roar only knocks back enemies within about the small arena radius (matters for longforms only)']],
  ['V59.2',['Frostmaw: attack cooldown raised from 2s to 3.3s, health 800 to 1200 to compensate','Roar now lasts 2 seconds like the Ender Dragon roar: he stands still while shockwave rings roll out, then the blast hits']],
  ['V59.1',['Frostmaw: Ice Cube only used when the enemy is far away, 1.5x larger, bursts into falling ice shards','New attack: Roar, blasts all enemies into a wall (Flying) for damage. Used at the start of a battle and when the cube cannot be used','Double Slam is now one connected hitbox','Frost Breath cone is twice as long and much wider with a curved end, snow spread particles and expanding rings','Health 800, gap 2s, rebalanced to high C']],
  ['V59',['New character: Frostmaw (Minecraft). Swipe arc, Frost Breath (stacks slow and cooldown, 6 stacks freeze for 2s then shatter), Ice Cube (2 stacks), double fist slam below half HP','Balanced to high C']],
