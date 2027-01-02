@@ -3929,6 +3929,8 @@ function wPick(f){const S=ST.wrought,n=f.hp<=f.mx*.25?3:f.hp<=f.mx*.5?2:1,pool=[
  const dur=k==='swing'?(S.swTel+.35)*n+.3:wDur[k](S);
  return[WN[k],(f2,tg)=>{f2.wNx=null;f2.next=T()+Math.max(S.gap,dur+.2);wFn[k](f2,tg);},dur];}
 const _sqW=E.seq;E.seq=f=>{if(f.id!=='wrought'||f.minion)return _sqW(f);if(!f.wNx)f.wNx=wPick(f);return[f.wNx];};
+/* V60.4: Wroughtnaut and Frostmaw face the way they are walking (attacks still aim at the target) */
+{const _tkFace=E.tick;E.tick=function(dt){const r=_tkFace.apply(this,arguments),t=T();for(const f of F){if((f.id!=='wrought'&&f.id!=='frostmaw')||f.minion||f.dead||f.dying)continue;if(t<f.frz||(f.fbOn&&t<f.fbOn+.1))continue;const sp=Math.hypot(f.vx||0,f.vy||0);if(sp<20)continue;const d=(((Math.atan2(f.vy,f.vx)-(f.fa||0)+Math.PI)%6.2832)+6.2832)%6.2832-Math.PI;f.fa=(f.fa||0)+d*Math.min(1,(dt||1/60)*9);}return r;};}
 IMPL.wrought={};for(const k in wFn)IMPL.wrought[k]=[wFn[k],s=>wDur[k](s)];
 /* ---- look ---- */
 function wAxe(L0){const s=L0/100;g.save();g.scale(s,s);g.lineJoin='round';g.lineWidth=2/s*.9;
