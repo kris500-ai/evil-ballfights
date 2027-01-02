@@ -151,7 +151,7 @@ E.dmg=(src,tg,n,o)=>{o=o||{};E.sp=tg;if(src&&src.noAtk>t&&src!==tg)return false;
  if(tg.perch>t&&E.hh&&E.hh.r>0&&!o.sure&&E.dShield&&E.dShield(tg,E.hh))return false;   /* Ender Dragon: perched, ranged projectiles are deflected */
  if(tg.fwHide>t)return false;   /* Flowery invisible in Jarona Delta: nothing can touch her */
  if(!o.sure&&(tg.hid||tg.invT>t))return false;
- if(tg.id==='wrought'&&!(tg.wvul>t)){E.wrBlock(tg,src);return false;}   /* Wroughtnaut negates all damage unless its axe is stuck */   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
+ if(tg.id==='wrought'&&!(tg.wvul>t)&&!o.tru){E.wrBlock(tg,src);return false;}   /* Wroughtnaut negates all damage unless its axe is stuck */   /* sure-hit damage (domains, World-Cutting Slash) ignores dodges, barriers and invulnerability */   /* hidden fighters (afterimage moves, shadows) are invincible */
  if(tg.bub&&!o.sure&&E.pBub){E.pBub(tg,n);return false;}   /* Plasmidia's bubble takes the hit instead */
  if(tg.id==='sans'&&t<tg.ifr&&!o.sure&&!inVoid(tg))return false;   /* immunity frames after a dash */
  if(tg.id==='frieren'&&!o.tru&&E.frDef&&E.frDef(tg,src,n,o))return false;

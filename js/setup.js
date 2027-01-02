@@ -8,10 +8,10 @@ const ARENAS={short:['Small','The 480 x 480 arena from the shorts. Best for 2 to
 function fixBoss(){if(cfg.mode!=='boss')return;const b=cfg.roster.filter(e=>e.boss);if(b.length>1)b.slice(1).forEach(e=>e.boss=false);if(!b.length&&cfg.roster.length)cfg.roster[0].boss=true;}
 function seg(el,opts,cur,fn){el.innerHTML='';for(const [k,l] of opts){const b=document.createElement('button');b.textContent=l;b.dataset.k=k;b.className=k===cur?'on':'';b.onclick=()=>{fn(k);fixBoss();save();render()};el.append(b);}}
 const ball=c=>c==='tr'?'<span class="dot rnd"><svg viewBox="0 0 9 9" width="14" height="14" shape-rendering="crispEdges" fill="#000"><path d="M4 0h1v1h1v2h3v1H8v1H7v1h1v2H6V7H5V6H4v1H3v2H1V7h1V6H1V5h1V4H0V3h3V1h1z"/></svg></span>':c==='ur'?'<span class="dot rnd un">!</span>':c?`<span class="dot${c.id==='soul'?' heart':c.id==='psoul'?' heart grey':''}" style="background:${c.fill};border-color:${c.line}"></span>`:'<span class="dot rnd bg">?</span>';
-function add(id,tm){if(cfg.mode==='tour'){const F=window.__fl||{},fl={};for(const k of ['s','t','f','u'])if(F[k])fl[k]=F[k];TOUR.assignFromSetup(id,fl);return;}   /* V51 tournament: characters fill bracket slots instead of the lineup */
+function add(id,tm){if(cfg.mode==='tour'){const F=window.__fl||{},fl={};for(const k of ['s','t','f','u'])if(F[k])fl[k]=F[k];for(const k of ['ns','nt','nf','nu'])if(F[k]&&F[k].length)fl[k]=F[k].slice();TOUR.assignFromSetup(id,fl);return;}   /* V51 tournament: characters fill bracket slots instead of the lineup */
  if((id==='soul'||id==='psoul')&&cfg.roster.some(e=>e.id==='soul'||e.id==='psoul'))return;   /* only one Soul: there is only one player */
  const c=byId(id),boss=cfg.mode==='boss'&&(c&&c.bossOnly||!cfg.roster.some(e=>e.boss));
- if(boss)cfg.roster.forEach(e=>e.boss=false);const en={id,team:tm===undefined?cfg.roster.length%2:tm,boss:!!boss};if(id==='random'||id==='trandom'||id==='urandom'){const F=window.__fl||{},fl={};for(const k of ['s','t','f','u'])if(F[k])fl[k]=F[k];if(Object.keys(fl).length)en.fl=fl;}if(id==='fusion')en.mods=['speedy'];cfg.roster.push(en);}
+ if(boss)cfg.roster.forEach(e=>e.boss=false);const en={id,team:tm===undefined?cfg.roster.length%2:tm,boss:!!boss};if(id==='random'||id==='trandom'||id==='urandom'){const F=window.__fl||{},fl={};for(const k of ['s','t','f','u'])if(F[k])fl[k]=F[k];for(const k of ['ns','nt','nf','nu'])if(F[k]&&F[k].length)fl[k]=F[k].slice();if(Object.keys(fl).length)en.fl=fl;}if(id==='fusion')en.mods=['speedy'];cfg.roster.push(en);}
 /* hold Random / True Random for 3 seconds: a white tint fills the button, it turns rainbow, and releasing adds every available character */
 function holdAll(b,kind){let t0=0,raf=0,done=0;const HOLD=3000,stop=()=>{cancelAnimationFrame(raf);t0=0;b.style.removeProperty('--hold');b.classList.remove('holdfull');};
  const tick=()=>{if(!t0)return;const k=Math.min(1,(performance.now()-t0)/HOLD);b.style.setProperty('--hold',(k*100)+'%');if(k>=1){done=1;b.classList.add('holdfull');}raf=requestAnimationFrame(tick);};
@@ -21,17 +21,19 @@ function holdAll(b,kind){let t0=0,raf=0,done=0;const HOLD=3000,stop=()=>{cancelA
  b.onclick=()=>{if(done){done=0;return;}{const tm=cfg.roster.length%2;for(let i=0;i<(cfg.rndN||1);i++)add(kind,tm);}save();render();};}
 /* V38.4: keywords in the search bar pick filters: Sub:Low  Tier:A  From:Deltarune (quotes or _ for spaces)  Is:Normal / Is:Unbalanced */
 function kwParse(txt){const out={},FRS=[...new Set(CHARS.filter(c=>!c.bossOnly).map(c=>FRANCHISE[c.id]||'?'))];
- const rest=txt.replace(/\b(sub|tier|from|is):("[^"]*"|\S*)/gi,(m,k,v)=>{k=k.toLowerCase();v=v.replace(/^"|"$/g,'').replace(/_/g,' ').trim().toLowerCase();if(!v)return m;
-  if(k==='sub'){const h=['High','Mid','Low'].find(x=>x.toLowerCase()===v);if(h){out.s=h;return'';}}
-  else if(k==='tier'){const h=['SS','S','A','B','C'].find(x=>x.toLowerCase()===v);if(h){out.t=h;return'';}}
-  else if(k==='from'){const nm=x=>x==='?'?'unknown':x.toLowerCase();let h=FRS.find(x=>nm(x)===v);if(!h){const p=FRS.filter(x=>nm(x).startsWith(v));if(p.length===1)h=p[0];}if(h){out.f=h;return'';}}
-  else if(k==='is'){if(v==='normal'||v==='n'||v==='balanced'){out.u='n';return'';}if(v==='unbalanced'||v==='u'||v==='unb'){out.u='u';return'';}}
-  return m;});
+ /* V60.1: not:tier:s  not:from:silksong  not:sub:low  not:is:unbalanced exclude instead of filter (they can be repeated) */
+ const rest=txt.replace(/(?:\b(not):)?\b(sub|tier|from|is):("[^"]*"|\S*)/gi,(m,neg,k,v)=>{k=k.toLowerCase();v=v.replace(/^"|"$/g,'').replace(/_/g,' ').trim().toLowerCase();if(!v)return m;let key,h;
+  if(k==='sub'){h=['High','Mid','Low'].find(x=>x.toLowerCase()===v);key='s';}
+  else if(k==='tier'){h=['SS','S','A','B','C'].find(x=>x.toLowerCase()===v);key='t';}
+  else if(k==='from'){const nm=x=>x==='?'?'unknown':x.toLowerCase();h=FRS.find(x=>nm(x)===v);if(!h){const p=FRS.filter(x=>nm(x).startsWith(v));if(p.length===1)h=p[0];}key='f';}
+  else if(k==='is'){if(v==='normal'||v==='n'||v==='balanced')h='n';else if(v==='unbalanced'||v==='u'||v==='unb')h='u';key='u';}
+  if(h===undefined)return m;
+  if(neg){const nk='n'+key;(out[nk]=out[nk]||[]).push(h);}else out[key]=h;return'';});
  return{rest:rest.replace(/\s+/g,' ').trim(),out};}
 function kwApply(raw){window.__qraw=raw;const P=kwParse(raw),FL=window.__fl=window.__fl||{},KW=window.__kw=window.__kw||{};window.__q=P.rest;
- for(const k of ['s','t','f','u']){if(P.out[k]!==undefined){FL[k]=P.out[k];KW[k]=1;}else if(KW[k]){delete KW[k];FL[k]='';}}   /* a filter picked by a keyword goes away with the keyword */
+ for(const k of ['s','t','f','u','ns','nt','nf','nu']){if(P.out[k]!==undefined){FL[k]=P.out[k];KW[k]=1;}else if(KW[k]){delete KW[k];FL[k]='';}}   /* a filter picked by a keyword goes away with the keyword */
  const fb=$('#cfilt');if(fb)for(const x of fb.querySelectorAll('select[data-k]')){const k=x.dataset.k;x.value=FL[k]||'';x.classList.toggle('all',!x.value);x.classList.toggle(({s:'fsub',t:'ftier',f:'ffra',u:'fbal'})[k],!!x.value);}}
-function applyFilter(){const g=$('#grid'),q=(window.__q||'').trim().toLowerCase();const F=window.__fl||{};for(const c of g.children){const d=c.dataset;c.hidden=(!!q&&!((d.n||'').includes(q)||(d.f||'').toLowerCase().includes(q)))||(F.t&&d.t!==F.t)||(F.s&&d.s!==F.s)||(F.f&&d.f!==F.f)||(F.u&&F.u!=='sp'&&d.u!==F.u);}
+function applyFilter(){const g=$('#grid'),q=(window.__q||'').trim().toLowerCase();const F=window.__fl||{};for(const c of g.children){const d=c.dataset;c.hidden=(!!q&&!((d.n||'').includes(q)||(d.f||'').toLowerCase().includes(q)))||(F.t&&d.t!==F.t)||(F.s&&d.s!==F.s)||(F.f&&d.f!==F.f)||(F.u&&F.u!=='sp'&&d.u!==F.u)||(F.nt&&F.nt.includes(d.t))||(F.ns&&F.ns.includes(d.s))||(F.nf&&F.nf.includes(d.f))||(F.nu&&F.nu.includes(d.u));}
  const f=[...g.children].find(c=>!c.hidden);if(f){const h=f.getBoundingClientRect().height;if(h)g.style.maxHeight=(5*h+4*10+6)+'px';}}   /* the list shows up to five rows and scrolls */
 /* V35.9: character select ordering. Leaderboard orders put placement #1 first when ascending; characters with no score on that board always go last */
 function sortedChars(by,dir){const L=CHARS.slice();if(by==='date'){const ix=c=>{const i=ADDED.indexOf(c.id);return i<0?1e6+CHARS.indexOf(c):i;};L.sort((a,b)=>ix(a)-ix(b));if(dir==='desc')L.reverse();return L;}
@@ -44,7 +46,8 @@ function sortedChars(by,dir){const L=CHARS.slice();if(by==='date'){const ix=c=>{
  L.sort((a,b)=>{const ka=key(a),kb=key(b);if(ka===kb)return 0;if(ka===Infinity)return 1;if(kb===Infinity)return -1;return(ka-kb)*sg;});return L;}
 /* V35.10: translucent filter tags on Random entries, coloured like the filter tints */
 function rndTags(e){if(!e.fl)return'';const T=[['s','rts',v=>v],['t','rtt',v=>v+' tier'],['f','rtf',v=>v==='?'?'Unknown':v],['u','rtu',v=>v==='u'?'Unbalanced':'Normal']];
- return T.filter(x=>e.fl[x[0]]).map(x=>` <i class="rtag ${x[1]}">${String(x[2](e.fl[x[0]])).replace(/</g,'&lt;')}</i>`).join('');}
+ const NT=[['nt','rtt',v=>'not '+v+' tier'],['ns','rts',v=>'not '+v],['nf','rtf',v=>'not '+(v==='?'?'Unknown':v)],['nu','rtu',v=>v==='u'?'not Unbalanced':'not Normal']];
+ return NT.flatMap(x=>(e.fl[x[0]]||[]).map(v=>` <i class="rtag ${x[1]}">${String(x[2](v)).replace(/</g,'&lt;')}</i>`)).join('')+T.filter(x=>e.fl[x[0]]).map(x=>` <i class="rtag ${x[1]}">${String(x[2](e.fl[x[0]])).replace(/</g,'&lt;')}</i>`).join('');}
 const okE=e=>!isRndId(e.id)||rndPool(e.id,e.fl,loadStats()).length,nFight=()=>cfg.roster.filter(okE).length;   /* V35.11: Randoms whose filters match nothing do not count as fighters */
 function render(){
  const tourMode=cfg.mode==='tour';$('#linesec').hidden=tourMode;$('#tsec').hidden=!tourMode;
