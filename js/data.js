@@ -961,7 +961,7 @@ SECTIONS.push({id:'frostmaw',title:'Frostmaw',char:true,name:'Frostmaw',fill:'#D
  ['fbDur','Frost Breath: duration',3.2,'seconds'],['fbR','Frost Breath: reach',460,'px'],['fbAng','Frost Breath: cone width',50,'degrees'],['fbMv','Frost Breath: creeping speed',60,'px/s'],['fbTick','Frost Breath: exposure time per stack of Frost',0.5,'seconds'],['fbDmg','Frost Breath: damage per exposure tick',4,'damage'],
  ['cbTel','Ice Cube: wind-up',0.45,'seconds'],['cbSp','Ice Cube: speed',430,'px/s'],['cbR','Ice Cube: size',45,'radius px'],['cbMin','Ice Cube: only used when the enemy is at least this far away',700,'px'],['cbDmg','Ice Cube: damage',35,'damage'],['cbStk','Ice Cube: stacks of Frost applied',2,'count'],
  ['smTel','Double Slam: warning time',0.7,'seconds'],['smR','Double Slam: radius of each fist',90,'px'],['smDmg','Double Slam: damage',150,'damage'],['smStill','Double Slam: time he cannot move afterwards',0.66,'seconds'],
- ['roTel','Roar: duration before the blast',2,'seconds'],['roSp','Roar: speed enemies are blasted back at',1500,'px/s'],['roDmg','Roar: damage when they hit the wall',60,'damage'],['roStun','Roar: time they are stunned after the wall',0.4,'seconds']]});
+ ['roTel','Roar: duration before the blast',2,'seconds'],['roRad','Roar: radius it reaches (about the small arena)',520,'px'],['roSp','Roar: speed enemies are blasted back at',1500,'px/s'],['roDmg','Roar: damage when they hit the wall',60,'damage'],['roStun','Roar: time they are stunned after the wall',0.4,'seconds']]});
 SECTIONS.push({id:'ghost',title:'Ghost',char:true,name:'Ghost',fill:'#FFFFFF',line:'#424A62',text:'#1b2030',stats:[
  ['hp','Health',900,'HP'],['ifr','Immunity frames after a hit',0.33,'seconds'],['sz','Size (multiplier of a normal character)',0.8,'multiplier'],['mv','Move speed',240,'px/s'],['turn','Homing turn rate',1.4,'radians/s'],['gap','Pause between actions',0.5,'seconds'],
  ['nd','Nail damage',21,'damage'],['nlen','Nail reach',64,'px'],['slCd','Nail slash cooldown',0.5,'seconds'],['slArc','Nail slash half-angle',1.2,'radians'],['soulMax','Soul he can store',9,'count'],['cost','Soul cost of a spell',3,'count'],['csT','Spell cast time',0.4,'seconds'],
@@ -1430,7 +1430,7 @@ MOVES.pv=[{id:'triple',name:'SOUL TRIPLE SLASH',when:'Always',desc:'Sweeps forwa
  {id:'focus',name:'FOCUS EXPLOSION',when:'Always',desc:'Channels soul energy into a massive, expanding white sphere around itself before detonating smaller secondary spheres randomly across the arena.'},
  {id:'tendril',name:'VOID TENDRILS',when:'Low health',desc:'At low health it opens its shell and lashes out a sweeping wave of writhing black Void tendrils horizontally across half the arena.'},
  {id:'blitz',name:'TELEPORTATION BLITZ',when:'Always',desc:'Vanishes and reappears in pure white flashes between every attack, chaining aerial dives, lunges and dagger volleys with almost zero downtime.'}];
-const VERSION='V59.2';
+const VERSION='V59.3';
 /* user move names and move order (set on the Moves page) */
 const MVNAMES='ballfights.mvnames.v1',MVORDER='ballfights.mvorder.v1';
 function loadMvNames(){try{return JSON.parse(localStorage.getItem(MVNAMES)||'{}')||{};}catch(e){return{};}}

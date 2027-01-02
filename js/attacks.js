@@ -3826,7 +3826,7 @@ function fRoar(f){const S=ST.frostmaw;f.frz=Math.max(f.frz,T()+S.roTel+.5);f.vx=
    else{const q=(k-tt)/(1-tt);for(let j=0;j<3;j++){const u=Math.max(0,q*1.2-j*.12);g.globalAlpha=(1-Math.min(1,u))*.85;g.lineWidth=12*(1-Math.min(1,u));g.beginPath();g.arc(0,0,f.r+u*900,0,7);g.stroke();}}
    g.restore();}});
  schedF(f,S.roTel,()=>{if(!fOk(f))return;f.roD=0;f.roS=T();(E.so='frostmaw',play('wdSlam'));sh(18);ring(f.x,f.y,f.r*2.5,'#ffffff',.5);
-  for(const o of foes(f)){if(!fLive(o))continue;const an=Math.atan2(o.y-f.y,o.x-f.x);if(!o.minion)E.cancelAtk(o);o.fly={vx:Math.cos(an)*S.roSp,vy:Math.sin(an)*S.roSp,by:f,t0:T()};o.frz=Math.max(o.frz||0,T()+2);o.kb=null;}});}
+  for(const o of foes(f)){if(!fLive(o)||Math.hypot(o.x-f.x,o.y-f.y)>S.roRad)continue;const an=Math.atan2(o.y-f.y,o.x-f.x);if(!o.minion)E.cancelAtk(o);o.fly={vx:Math.cos(an)*S.roSp,vy:Math.sin(an)*S.roSp,by:f,t0:T()};o.frz=Math.max(o.frz||0,T()+2);o.kb=null;}});}
 /* ---- attack choice ---- */
 const FN={swipe:'ICE SWIPE',breath:'FROST BREATH',cube:'ICE CUBE',slam:'DOUBLE SLAM',roar:'ROAR'};
 const fFn={swipe:fSwipe,breath:fBreath,cube:fCube,slam:fSlam,roar:fRoar};
