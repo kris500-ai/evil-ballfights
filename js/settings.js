@@ -40,7 +40,8 @@ function audio(root){
   det.append(cd);}
  root.append(det);}
 const LOG=[
-['V60.2',['Wroughtnaut: the Axe Slam side profile is now a block across the pole with darker ends and a lighter middle']],
+['V60.3',['Wroughtnaut: the axe stays in its side position while he is stunned and vulnerable after Axe Slam']],
+ ['V60.2',['Wroughtnaut: the Axe Slam side profile is now a block across the pole with darker ends and a lighter middle']],
  ['V60.1',['Wroughtnaut: stomp damage now 60 at point blank down to 30 at the edge (a bit below the swing), stuck time 2.8s to compensate','Axe Slam now shows the side face of the axehead falling from above','Unlife Redeath (true damage) bypasses the Wroughtnaut armor','Removed the lines on his body; the axe is drawn behind his body','Character select search and Random filters: not:tier:s, not:from:silksong, not:sub:low, not:is:unbalanced exclude instead of filter (repeatable)']],
  ['V60',['New character: Wroughtnaut (Minecraft). Negates all damage (cyan -0 with the Kaizo Knight block sound) except while its axe is stuck after Axe Slam, when it takes 5x damage capped at 500 per hit','Attacks: Axe Swing (double below half health, triple with a spin below 25%), Axe Slam, Stomp','Holds its double-bladed axe across its front']],
  ['V59.3',['Frostmaw: Roar only knocks back enemies within about the small arena radius (matters for longforms only)']],

@@ -3946,7 +3946,7 @@ L.wrought=f=>{const r=f.r,t=T(),fa=f.fa||0,L0=r*2.7,sw=f.wS,sl=f.wSl,hands=[];g.
  const place=(ang,dist,sc,side)=>{const px=r*.25;g.save();g.translate(px,0);g.rotate(ang);g.translate(dist,0);g.rotate(HP);g.scale(sc||1,sc||1);(side?wAxeSide:wAxe)(L0);g.restore();hands.push([px+Math.cos(ang)*r*.5,Math.sin(ang)*r*.5]);};
  /* the axe is drawn first, so it sits behind the body */
  if(sl&&t<sl.t0+sl.tel){const u=(t-sl.t0)/sl.tel;g.save();g.globalAlpha=.25*u;g.fillStyle='#000';g.beginPath();g.ellipse(r*.25+L0*.95,0,r*.9*u+r*.3,r*.7*u+r*.2,0,0,7);g.fill();g.restore();place(0,r*.3+u*L0*.65,1.7-.7*u*u,1);}
- else if(sl&&sl.hit&&(f.wvul>t||t<sl.hit+.4)){place(0,L0*.95,1);}
+ else if(sl&&sl.hit&&(f.wvul>t||t<sl.hit+.4)){place(0,L0*.95,1,1);}   /* stays in the side position while stuck */
  else if(sw&&!sw.sw&&t<sw.t0+sw.tel){const u=(t-sw.t0)/sw.tel,off=sw.spin?-sw.sign*.7*u:-sw.sign*(sw.half+.3)*u;place(off,L0*.55,1);}
  else if(sw&&sw.sw&&t<sw.sw+.55){const u=Math.min(1,(t-sw.sw)/.16),off=sw.spin?sw.sign*(-.7+(6.2832+.7)*u):-sw.sign*(sw.half+.3)+sw.sign*(2*sw.half+.3)*u;place(off,L0*.55,1);}
  else{g.save();g.translate(r*.95,-L0*.5);wAxe(L0);g.restore();hands.push([r*.95,-r*.4],[r*.95,r*.45]);}
