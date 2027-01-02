@@ -3938,9 +3938,10 @@ function wAxe(L0){const s=L0/100;g.save();g.scale(s,s);g.lineJoin='round';g.line
  g.restore();}
 function wAxeSide(L0){const s=L0/100;g.save();g.scale(s,s);g.lineJoin='round';
  g.fillStyle='#39393c';g.strokeStyle='#1c1c1e';g.lineWidth=2;g.beginPath();g.rect(-4,-6,8,108);g.fill();g.stroke();
- g.fillStyle='#8c8f91';g.strokeStyle='#4a4a4c';g.lineWidth=2.6;g.beginPath();g.moveTo(-62,-26);g.lineTo(-9,-8);g.lineTo(9,-8);g.lineTo(62,-26);g.lineTo(62,52);g.lineTo(9,30);g.lineTo(-9,30);g.lineTo(-62,52);g.closePath();g.fill();g.stroke();
- g.fillStyle='rgba(255,255,255,.22)';g.beginPath();g.moveTo(-62,-26);g.lineTo(-9,-8);g.lineTo(9,-8);g.lineTo(62,-26);g.lineTo(62,-12);g.lineTo(9,4);g.lineTo(-9,4);g.lineTo(-62,-12);g.closePath();g.fill();
- g.fillStyle='#4a4a4c';g.fillRect(-50,10,8,8);g.fillRect(42,10,8,8);g.fillStyle='#6b6d70';g.fillRect(-12,-2,24,10);g.restore();}
+ /* head seen from the side: a block across the pole, darker ends and a lighter middle */
+ const hw=15;g.lineWidth=2.4;g.strokeStyle='#4a4a4c';
+ g.fillStyle='#74777a';g.fillRect(-hw,-26,hw*2,20);g.fillStyle='#9a9da0';g.fillRect(-hw,-6,hw*2,38);g.fillStyle='#74777a';g.fillRect(-hw,32,hw*2,20);
+ g.beginPath();g.rect(-hw,-26,hw*2,78);g.stroke();g.fillStyle='#4a4a4c';g.fillRect(-3,2,6,6);g.fillRect(-3,20,6,6);g.restore();}
 L.wrought=f=>{const r=f.r,t=T(),fa=f.fa||0,L0=r*2.7,sw=f.wS,sl=f.wSl,hands=[];g.save();g.translate(f.x,f.y);g.rotate(fa);
  const place=(ang,dist,sc,side)=>{const px=r*.25;g.save();g.translate(px,0);g.rotate(ang);g.translate(dist,0);g.rotate(HP);g.scale(sc||1,sc||1);(side?wAxeSide:wAxe)(L0);g.restore();hands.push([px+Math.cos(ang)*r*.5,Math.sin(ang)*r*.5]);};
  /* the axe is drawn first, so it sits behind the body */
